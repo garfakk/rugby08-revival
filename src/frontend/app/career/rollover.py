@@ -80,6 +80,9 @@ def run(career):
         if club["kind"] == "club":
             fin = club["finance"]
             fin.setdefault("history", []).append({"season": season, "cash": fin["cash"], "lines": fin.get("season", {})})
+            if cid == career.user_club:
+                summary["money"] = {"cash": round(fin["cash"]), "lines": {k: round(v) for k, v in
+                                                                          fin.get("season", {}).items()}}
             fin["season"] = {}
     # milestones -> tattoos / boot deals (the user's players)
     for pid in (career.clubs[career.user_club]["squad"] if career.user_club else []):
@@ -122,6 +125,7 @@ def run(career):
     career.data["season_index"] += 1
     career.set_today(saturday_on_or_after(date(int(season), 7, 1)))
     leavers = market.expire_contracts(career, rng, season)
+    summary["leavers"] = list(leavers or [])
     if leavers:
         career.news(f"Contracts ended, leaving: {', '.join(leavers)}.", "contract", [career.user_club])
     # retirements
@@ -134,6 +138,7 @@ def run(career):
             if p.team_id == career.user_club:
                 retired.append(p.name)
             market.move_player(career, pid, "retired")
+    summary["retired"] = retired
     if retired:
         career.news(f"Retiring: {', '.join(retired)}.", "retire", [career.user_club])
     # youth intake (+ boot deals for the user's stars)
@@ -157,6 +162,7 @@ def run(career):
             club["squad"].append(yp.pid)
             names.append(f"{yp.name} ({pos.replace('_', ' ')})")
         if cid == career.user_club:
+            summary["youth"] = names
             career.news(f"Academy graduates: {', '.join(names)}.", "youth", [cid])
         while len(club["squad"]) > T["squad_max"]:
             worst = min((career.players[q] for q in club["squad"] if q not in [career.user_club]),
@@ -191,6 +197,7 @@ def run(career):
             if int(s.get("until", 0)) >= int(career.season) and not (places.get(cid, 1) > n - 2 and rng.random() < 0.4):
                 kept.append(s)
             elif cid == career.user_club:
+                summary.setdefault("sponsors_left", []).append(f"{s['name']} ({s['slot'].replace('_', ' ')})")
                 career.news(f"Sponsor {s['name']} ({s['slot']}) leaves.", "sponsor", [cid])
         club["sponsors"] = kept
         if cid != career.user_club:

@@ -269,9 +269,35 @@ class Seasons(unittest.TestCase):
         self.assertEqual(len(a.data["honours"]), n)
         summary = rollover.run(a)
         self.assertEqual(a.season, "2025")
+        for key in ("leavers", "retired", "money"):
+            self.assertIn(key, summary)
         self.assertTrue(a.league.fixtures and not a.league.finished)
         self.assertIn("league_avg_ovr", summary)
         drop(a, b)
+
+
+@unittest.skipUnless(os.path.isdir(os.path.join(DATA, "teams")), "no data folder")
+class Calendar(unittest.TestCase):
+    def test_every_competition_plays_inside_the_season(self):
+        """A later edition's pinned dates (Nations Championship 2026) are moved into the career's season."""
+        c = make(seed=9, internationals=["six_nations", "nations_championship", "world_cup"])
+        for t in c.tournaments:
+            dates = sorted(f.date[:10] for f in t.fixtures if f.date)
+            self.assertGreaterEqual(dates[0], "2023-07-01", t.name)
+            self.assertLessEqual(dates[-1], "2024-07-31", t.name)
+        drop(c)
+
+    def test_board_place_target_has_a_margin(self):
+        from app.career import board
+        c = make(seed=9)
+        n = sum(1 for x in c.clubs.values() if x["kind"] == "club")
+        for cid, club in c.clubs.items():
+            if club["kind"] != "club":
+                continue
+            target = club["board"]["objectives"][0]["target"]
+            self.assertEqual(target, min(n, board.expected_place(c, cid) + 2))
+            self.assertGreater(target, 1)
+        drop(c)
 
 
 if __name__ == "__main__":

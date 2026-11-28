@@ -5,10 +5,30 @@ season, confidence through it, the review at its end.
 from . import club as C
 
 
+MARGIN = {"relaxed": 3, "standard": 2, "hardcore": 1}
+
+
+def _squad_strength(career, club):
+    from . import players as P
+    best = sorted((P.best_overall(career.players[q]) for q in club["squad"] if q in career.players), reverse=True)
+    return sum(best[:23]) / max(1, len(best[:23]))
+
+
 def expected_place(career, cid):
-    clubs = sorted((c for c in career.clubs.values() if c["kind"] == "club"),
-                   key=lambda c: -c["reputation"])
-    return [c["id"] for c in clubs].index(cid) + 1 if cid in career.clubs else 0
+    """Where the club should finish: its rank by reputation and by squad
+    strength (best 23), averaged."""
+    clubs = [c for c in career.clubs.values() if c["kind"] == "club"]
+    if cid not in {c["id"] for c in clubs}:
+        return 0
+    by_rep = [c["id"] for c in sorted(clubs, key=lambda c: -c["reputation"])]
+    by_squad = [c["id"] for c in sorted(clubs, key=lambda c: -_squad_strength(career, c))]
+    return max(1, round((by_rep.index(cid) + by_squad.index(cid)) / 2) + 1)
+
+
+def place_target(career, cid):
+    preset = career.data["setup"].get("preset", "standard")
+    n = sum(1 for c in career.clubs.values() if c["kind"] == "club")
+    return min(n, expected_place(career, cid) + MARGIN.get(preset, 2))
 
 
 def season_start(career):
@@ -16,14 +36,14 @@ def season_start(career):
     for cid, club in career.clubs.items():
         if club["kind"] != "club":
             continue
-        exp = expected_place(career, cid)
+        target = place_target(career, cid)
         cash = club["finance"]["cash"]
         wages = max(C.payroll(career, cid), club["cap"] * 0.9)
         club["board"] = {
             "confidence": club.get("board", {}).get("confidence", 60),
             "objectives": [
-                {"kind": "place", "target": max(1, exp + (1 if preset == "relaxed" else 0)),
-                 "text": f"Finish in the top {max(1, exp + (1 if preset == 'relaxed' else 0))}"},
+                {"kind": "place", "target": target,
+                 "text": "Win the league" if target == 1 else f"Finish in the top {target}"},
                 {"kind": "cash", "target": 0 if preset != "hardcore" else round(cash * 0.9),
                  "text": "Don't end the season in the red" if preset != "hardcore" else "Keep 90% of the cash"},
                 {"kind": "youth", "target": 2, "text": "Give 2 academy players 5+ appearances"},

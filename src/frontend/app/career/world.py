@@ -354,4 +354,31 @@ def build_tournament(career, template, season, participants, humans=(), internat
             controller += 1
         t.teams[tid] = entry
     engine.schedule(ds, t, participants)
+    fit_dates(t, season)
     return t
+
+
+def _shift_years(iso, k):
+    d = date.fromisoformat(iso[:10])
+    try:
+        d = d.replace(year=d.year + k)
+    except ValueError:                       # 29 February
+        d = d.replace(year=d.year + k, day=28)
+    return d.isoformat() + iso[10:]
+
+
+def fit_dates(t, season):
+    """A template's own dates (an edition pinned to its real calendar) moved
+    by whole years so the competition starts inside the career's season
+    (July of the year before to June): the Nations Championship 2026 used
+    for a 2024 season plays in 2023-24, not in 2026. Order is kept."""
+    dated = sorted(f.date for f in t.fixtures if f.date)
+    if not dated:
+        return
+    first = date.fromisoformat(dated[0][:10])
+    target = int(season) - (1 if first.month >= 7 else 0)
+    k = target - first.year
+    if k:
+        for f in t.fixtures:
+            if f.date:
+                f.date = _shift_years(f.date, k)

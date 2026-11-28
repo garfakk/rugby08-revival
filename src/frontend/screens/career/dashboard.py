@@ -46,6 +46,8 @@ from screens.tournament.common import DataTable, Section, SectionTitle, clear_la
 from screens.tournament.manual_result import ManualResultView
 from screens.tournament.squad import TournamentSquadScreen
 
+from .widgets import season_review, shelf_grid
+
 TABS = ["Home", "Squad", "Players", "Competition", "Club", "Market", "Staff", "Stadium", "Sponsors",
         "Cabinet", "News", "Nation"]
 (HOME, SQUAD, PLAYERS, COMP, CLUB, MARKET, STAFF, STADIUM, SPONSORS, CABINET, NEWS, NATION) = range(len(TABS))
@@ -291,8 +293,11 @@ class CareerDashboardScreen(Screen):
         self.sp_offers.button("ACCEPT", lambda: self._sponsor(True), "primary")
 
     def _build_cabinet(self, v):
-        self.shelves = _Panel(self, v, "trophies", ["Competition", "Team", "Titles", "Finals lost", "Semi-finals"],
-                              stretch=0, static=True)
+        v.addWidget(SectionTitle("trophy cabinet"))
+        self.shelf_note = Note("", color=FG_TERTIARY)
+        v.addWidget(self.shelf_note)
+        self.shelf_holder = QVBoxLayout()
+        v.addLayout(self.shelf_holder)
         self.editions = _Panel(self, v, "season by season", ["Season", "Competition", "Team", "Result", "Final",
                                                             "Top scorer"], stretch=1, static=True)
         self.awards = _Panel(self, v, "awards", ["Season", "Competition", "Award", "Player", "Team", ""], stretch=3,
@@ -563,11 +568,17 @@ class CareerDashboardScreen(Screen):
                       [("CANCEL", "neutral", "cancel"), ("RECORD", "primary", "ok")], go, content=view, width=820)
 
     def _next_season(self):
+        c = self.career
+        club = (c.clubs.get(c.user_club) or c.clubs.get(c.user_nation) or {}).get("name", "")
         r = self.session.next_season()
+        if not r.get("ok"):
+            self._say(r.get("text", ""))
+            return
         s = r.get("summary") or {}
         self.tabs.set_index(HOME)
-        self._say(f"Season {s.get('season', '')} starts." if r.get("ok") else r.get("text", ""))
+        self._say(f"Season {int(c.season) - 1}-{c.season[-2:]} starts: pre-season, the transfer window is open.")
         self.refresh()
+        season_review(self, s, club, lambda: self.primary_btn.setFocus())
 
     def _more_menu(self):
         items = [("week", "Advance one week"), ("season", "Simulate the rest of the season")]
@@ -947,8 +958,14 @@ class CareerDashboardScreen(Screen):
     # ── cabinet ──────────────────────────────────────────────────────────
     def _refresh_cabinet(self):
         cab = self.session.view("cabinet")
-        self.shelves.set_rows([[g["competition"], g["team_name"], g["wins"], g["runner_up"], g["semis"]]
-                               for g in cab["shelves"]])
+        clear_layout(self.shelf_holder)
+        if cab["shelves"]:
+            self.shelf_holder.addWidget(shelf_grid(self.ds, cab["shelves"]))
+            titles = sum(g["wins"] for g in cab["shelves"])
+            self.shelf_note.setText(f"{titles} title{'s' if titles != 1 else ''} in "
+                                    f"{len(cab['shelves'])} competition{'s' if len(cab['shelves']) != 1 else ''}.")
+        else:
+            self.shelf_note.setText("Nothing yet: every competition you play goes on the shelf once it is over.")
         eds = sorted((e for g in cab["shelves"] for e in g["editions"]), key=lambda e: e["season"], reverse=True)
         res = {"winner": ("CHAMPIONS", GREEN), "runner_up": ("runner-up", FG_PRIMARY)}
         self.editions.set_rows([[e["season"], e["competition"], e["team_name"],

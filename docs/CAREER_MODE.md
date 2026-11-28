@@ -55,6 +55,16 @@ it starts.
 - Squad: the tournament squad screen on the career's tournament (lineups
   saved in the career).
 
+## Seasons
+
+- Competitions whose template pins real dates (an edition of another year)
+  are moved by whole years into the career's season (world.fit_dates).
+- NEXT SEASON shows the season review (screens/career/widgets.py): place,
+  champion, board objectives, money, leavers, retirements, academy,
+  progression. Cabinet: one card per competition with its emblem.
+- Board place target = expected place (reputation and squad strength
+  ranks averaged) + 3 relaxed / 2 standard / 1 hardcore.
+
 ## Not yet
 
 - Seen in a real match (2026-11-28, tools/career_ingame_match.py + reR08
@@ -62,5 +72,5 @@ it starts.
   close up: post pads, straps
 - Shirt sponsor on the kit, stadium naming sponsor, giant screen
 - Kit and stadium customisation, fictional world, rookie leagues
-- 3D trophy cabinet (text for now)
+- 3D trophies in the cabinet (emblems for now)
 - Balance: see the mockup Lab results

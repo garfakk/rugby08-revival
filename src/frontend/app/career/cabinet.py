@@ -90,6 +90,7 @@ def view(career):
     for h in career.data["honours"]:
         key = (h["family"], h["team"])
         g = by.setdefault(key, {"competition": h["competition"], "team_name": h["team_name"], "trophy": h["trophy"],
+                                "family": h["family"],
                                 "wins": 0, "runner_up": 0, "semis": 0, "editions": []})
         g["wins"] += h["result"] == "winner"
         g["runner_up"] += h["result"] == "runner_up"
