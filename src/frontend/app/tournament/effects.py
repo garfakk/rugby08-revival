@@ -56,6 +56,7 @@ class ConditionKind:
 _conditions: dict = {}
 _modifiers: dict = {}        # name -> (priority, fn)
 _availability: dict = {}     # name -> fn
+_looks: dict = {}            # name -> (priority, fn)
 _components: dict = {}       # name -> (scope, default_factory)
 
 
@@ -73,6 +74,14 @@ def register_stat_modifier(name, fn, priority=50):
 
 def register_availability_rule(name, fn):
     _availability[name] = fn
+
+
+def register_look_modifier(name, fn, priority=50):
+    """fn(t, player, record, ctx) changes what the player wears in the game
+    (record: his flattened data, appearance keys skin_overlay, gloves,
+    headgear, socks...) for one match; lowest priority first. Only the game's
+    roster sees it (effective_record), never the data pack."""
+    _looks[name] = (priority, fn)
 
 
 def register_component(name, scope, default_factory):
@@ -120,6 +129,8 @@ def effective_record(t, player, ctx: MatchContext = None) -> dict:
     record = dict(player.base)
     for k, v in effective_stats(t, player, ctx).items():
         record[k] = str(v)
+    for _prio, fn in sorted(_looks.values(), key=lambda x: x[0]):
+        fn(t, player, record, ctx)
     return record
 
 

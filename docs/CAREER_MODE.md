@@ -41,13 +41,25 @@ it starts.
 - PLAY MATCH: the tournament bridge builds the match; the career sets the
   crowd size (attendance / capacity) and the pitch texture of the pitch's
   condition. The result comes back through the tournament bridge.
+- Sponsors (career/dressing.py), a club's home match: every sponsor on the
+  ad boards, the pitch-logo sponsor on the centre and 22 m logos, the pads
+  sponsor along the post pads. Generated per match in
+  user_data/career/<id>/match_dressing (absolute paths in cfg / match_data).
+- Looks (career/looks.py, through the tournament hook
+  `effects.register_look_modifier`, applied in `effective_record`): winter
+  baselayers (team colour or own choice) and gloves from the forecast,
+  bottoms below 5 °C, a national baselayer made in the nation's colour
+  (user_data/career/<id>/looks), straps on the injured part after an
+  injury, a scrum cap after a concussion. A player's own baselayer or
+  gloves are kept; layers go tattoos < baselayer < straps.
 - Squad: the tournament squad screen on the career's tournament (lineups
   saved in the career).
 
 ## Not yet
 
-- Sponsor boards / pitch logos / pads / screen written per match
-- Looks (baselayers, gloves, straps, national baselayer) applied to the game
+- Checked in a real match: ads, pitch logo, pads, baselayers, straps
+  (the pipeline test writes the files; nobody has looked at them in game)
+- Shirt sponsor on the kit, stadium naming sponsor, giant screen
 - Kit and stadium customisation, fictional world, rookie leagues
 - 3D trophy cabinet (text for now)
 - Balance: see the mockup Lab results

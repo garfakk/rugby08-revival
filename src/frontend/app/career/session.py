@@ -16,11 +16,16 @@ snapshot, so a crash in the game resumes with the match still to play.
 import json
 import os
 import shutil
+from datetime import timedelta
 
 from app.tournament import bridge, engine, trophy
 from app.tournament.session import TournamentSession
 
-from . import api, calendar, features, scoreline, tuning, world
+from shared.log import get_logger
+
+from . import api, calendar, dressing, features, looks, scoreline, tuning, world  # noqa: F401 (looks registers)
+
+log = get_logger(__name__)
 from .model import CAREERS, Career
 
 
@@ -95,8 +100,16 @@ class CareerSession:
 
     # ── queries ──
     def due(self):
-        """(tournament, fixture) of your match due now, else (None, None)."""
-        return calendar.due_human(self.career)
+        """(tournament, fixture) of your match due now, else (None, None):
+        only once the calendar has reached its date (advance() plays the
+        weeks before it: recovery, wages, the market...)."""
+        t, f = calendar.due_human(self.career)
+        if f is None:
+            return None, None
+        d = calendar._fdate(f)
+        if d is not None and d > self.career.today + timedelta(days=1):
+            return None, None
+        return t, f
 
     def next_match(self):
         t, f = self.due()
@@ -163,11 +176,24 @@ class CareerSession:
         self.snapshot("prematch")
         cfg = bridge.to_match_config(career.ds.store, t, f)
         apply_match_day(cfg, info)
+        # the home club's sponsors on the boards, pitch and pads (players'
+        # looks come through the tournament look modifier, looks.py)
+        try:
+            self._match_data_overrides = dressing.prepare(career, f, cfg)
+        except Exception:                      # never stop a match for a decoration
+            log.exception("career: sponsor dressing failed")
+            self._match_data_overrides = {}
         from shared.user_prefs import user_prefs
         if user_prefs.wind_mode == "advanced" and cfg.wind_power is None:
             from app.game_data import random_wind
             cfg.wind_power, cfg.wind_dir_deg = random_wind(engine.fixture_rng(t, f, "wind"))
         return cfg, repairs
+
+    def finish_match_data(self, match_data):
+        """What the career changes in the built match (after build_match_data)."""
+        if match_data:
+            match_data.update(getattr(self, "_match_data_overrides", None) or {})
+        return match_data
 
     def finish_game(self, t, f, game_result: dict):
         """The game's result recorded (the rest of the match day simulated)."""

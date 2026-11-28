@@ -1202,6 +1202,7 @@ class MainWindow(QMainWindow):
         from app.match_data_builder import build_match_data
         from app.tournament import calendar, report, weather
         from screens.tournament.common import competition_emblem
+        from app.career.dressing import on_show as sponsors_on_show
         cfg, repairs = session.begin_game(t, fixture)
         if repairs:
             log.info("Career: selection repaired before kick-off: %s", repairs)
@@ -1227,7 +1228,7 @@ class MainWindow(QMainWindow):
                 launch(cfg)
 
         def launch(cfg):
-            match_data = build_match_data(self.data, cfg)
+            match_data = session.finish_match_data(build_match_data(self.data, cfg))
             if not match_data:
                 session.abandon_game()
                 self.show_career("Couldn't set up this match.")
@@ -1278,6 +1279,7 @@ class MainWindow(QMainWindow):
                      f"Weather: {weather.forecast(t, fixture, self.data)['summary']}",
                      crowd,
                      f"Pitch: {info['condition']}" if info.get("condition") else "",
+                     *(f"{what.capitalize()}: {who}" for what, who in sponsors_on_show(session.career, fixture).items()),
                      f"Difficulty: {cfg.difficulty}"],
             home=side(cfg.home), away=side(cfg.away),
             on_kit=set_kit, on_kickoff=kickoff, on_back=back,

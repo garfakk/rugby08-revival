@@ -162,6 +162,99 @@ class Session(unittest.TestCase):
 
 
 @unittest.skipUnless(os.path.isdir(os.path.join(DATA, "teams")), "no data folder")
+class InGame(unittest.TestCase):
+    """What the game gets: players' looks and the home club's sponsors."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.c = make(seed=4)
+
+    @classmethod
+    def tearDownClass(cls):
+        drop(cls.c)
+
+    def _winter_home(self):
+        c = self.c
+        return next(f for f in c.league.fixtures if f.home == c.user_club and f.date[5:7] in ("01", "02"))
+
+    def test_winter_looks_reach_the_game_record(self):
+        from app.career import looks
+        from app.tournament import bridge, engine
+        c = self.c
+        t, f = c.league, self._winter_home()
+        engine.prepare_fixture(t, f)
+        sel = t.teams[c.user_club].selection["players"]
+        # one player back from a knee injury, one with his own baselayer
+        strapped, own = c.players[sel[0]], c.players[sel[1]]
+        strapped.components.setdefault("career", {})["look"] = {
+            "straps": [{"part": "knee", "side": "left", "matches_left": 2, "why": "sprained knee"}]}
+        own.base["skin_overlay"] = ["players/baselayers/baselayer_top_black.png"]
+        before = list(strapped.base.get("skin_overlay") or [])
+        _lineup, records = bridge.side_lineup(t, f, c.user_club)
+        by_pid = {bridge._source_pid(t, pid): pid for pid in sel}
+        rec = {by_pid[k]: v for k, v in records.items()}
+        self.assertIn("players/straps/knee_left.png", rec[strapped.pid]["skin_overlay"])
+        layers = rec[strapped.pid]["skin_overlay"]
+        base_at = [i for i, x in enumerate(layers) if "baselayer" in str(x)]
+        strap_at = [i for i, x in enumerate(layers) if "/straps/" in str(x)]
+        tattoo_at = [i for i, x in enumerate(layers) if "/tattoos/" in str(x)]
+        if base_at:                       # tattoos < baselayer < straps
+            self.assertTrue(all(i < min(base_at) for i in tattoo_at))
+            self.assertTrue(all(i > max(base_at) for i in strap_at))
+        self.assertEqual(rec[own.pid]["skin_overlay"][0], "players/baselayers/baselayer_top_black.png")
+        self.assertEqual(sum("baselayers" in str(x) for x in rec[own.pid]["skin_overlay"]), 1)   # kept, none added
+        self.assertEqual(list(strapped.base.get("skin_overlay") or []), before)   # the store is untouched
+        fc = looks._forecast(c, t, f)
+        if fc.get("baselayers"):
+            dressed = [r for r in rec.values() if any("baselayer" in str(x) for x in r.get("skin_overlay") or [])]
+            self.assertTrue(dressed)
+        for r in rec.values():
+            for layer in r.get("skin_overlay") or []:
+                from shared.config import config
+                self.assertTrue(os.path.isfile(os.path.join(config.mod_data_directory, layer)), layer)
+
+    def test_national_baselayer_is_made_in_the_nation_colour(self):
+        from PIL import Image
+        from app.career import looks
+        path = looks.baselayer_image(self.c, "top", "#1e3cA0", national=True)
+        self.assertTrue(os.path.isabs(path) and os.path.isfile(path))
+        with Image.open(path) as im:
+            px = [im.getpixel((x, y)) for x in range(0, 380, 20) for y in range(0, 150, 10)]
+        opaque = [p for p in px if p[3] > 200]
+        self.assertTrue(opaque)
+        r, g, b = (sum(p[i] for p in opaque) / len(opaque) for i in range(3))
+        self.assertGreater(b, r)
+
+    def test_sponsors_dress_the_home_match(self):
+        from app.career import dressing
+        from app.state import MatchConfig
+        from backend import adboards
+        c = self.c
+        club = c.clubs[c.user_club]
+        club["sponsors"] = [{"name": "Volta Energy", "slot": "boards", "fixed": 300},
+                            {"name": "Ember Coffee", "slot": "pitch_logo", "fixed": 200},
+                            {"name": "Tidal Beer", "slot": "shirt", "fixed": 900}]
+        f = self._winter_home()
+        cfg = MatchConfig()
+        over = dressing.prepare(c, f, cfg)
+        ads = adboards.load_set(cfg.adboards)
+        self.assertTrue(ads.sheets)
+        self.assertEqual(sorted(os.listdir(cfg.adboards))[0], "ad_00.png")
+        from PIL import Image
+        for n, size in dressing.PITCH_SIZES.items():
+            with Image.open(over["pitch_logos"].replace("%", str(n))) as im:
+                self.assertEqual(im.size, size)
+        self.assertIn("ad boards", dressing.on_show(c, f))
+        away = next(g for g in c.league.fixtures if g.away == c.user_club)
+        other = c.clubs[away.home]
+        saved, other["sponsors"] = other.get("sponsors"), []
+        cfg2 = MatchConfig()
+        self.assertEqual(dressing.prepare(c, away, cfg2), {})
+        self.assertIsNone(cfg2.adboards)                                   # the stadium's own
+        other["sponsors"] = saved
+
+
+@unittest.skipUnless(os.path.isdir(os.path.join(DATA, "teams")), "no data folder")
 class Seasons(unittest.TestCase):
     def test_season_rollover_and_determinism(self):
         from app.career import cabinet, calendar, rollover

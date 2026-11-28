@@ -217,10 +217,11 @@ class CareerDashboardScreen(Screen):
 
     def _build_players(self, v):
         self.players = _Panel(self, v, "squad", ["Pos", "Name", "Age", "Ovr", "Pot", "Form", "Mor", "Fat", "Status",
-                                                 "Role", "Wage", "Until"], stretch=1)
+                                                 "Role", "Wage", "Until"], stretch=1, widths={0: 130})
         self.players.table.activated_row.connect(lambda _r: self._open_player(self.players.key()))
         self.players.button("PLAYER", lambda: self._open_player(self.players.key()), "primary")
         self.train_intensity = self.players.button("TRAINING: NORMAL", self._intensity)
+        self.uniform_btn = self.players.button("BASELAYERS: TEAM COLOUR", self._uniform)
 
     def _build_competition(self, v):
         self.comp_pick = ChoiceField("Competition", allow_blank=False)
@@ -253,7 +254,7 @@ class CareerDashboardScreen(Screen):
             self.focus.register(f)
         v.addLayout(row)
         self.market = _Panel(self, v, "players", ["Name", "Pos", "Age", "Ovr", "Pot", "Club", "Wage", "Until",
-                                                  "Fee", "Asks"], stretch=0)
+                                                  "Fee", "Asks"], stretch=5, widths={0: 170, 1: 130})
         self.market.table.activated_row.connect(lambda _r: self._open_player(self.market.key()))
         self.market.button("PLAYER", lambda: self._open_player(self.market.key()))
         self.market.button("SCOUT", lambda: self._act("scout", pid=self.market.key()) if self.market.key() else None)
@@ -437,6 +438,25 @@ class CareerDashboardScreen(Screen):
                 day.append(f"Win chance {pct(nxt['win_probability'])}")
             if nxt.get("rental"):
                 day.append("Rented ground")
+            t_n, f_n = self.session.next_match()
+            team = next((x for x in (f_n.home, f_n.away) if x in c.human_ids()), None) if f_n is not None else None
+            if team:
+                from app.career import looks
+                worn = looks.for_match(c, t_n, f_n, team)["players"].values()
+                counts = {}
+                for items in worn:
+                    for x in items:
+                        key = ("baselayers" if "baselayer" in x else "gloves" if x == "gloves"
+                               else "straps" if "strap" in x else "scrum caps" if x == "scrum cap" else None)
+                        if key:
+                            counts[key] = counts.get(key, 0) + 1
+                if counts:
+                    day.append("Kit: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
+            if f_n is not None:
+                from app.career.dressing import on_show
+                shown = on_show(c, f_n)
+                if shown:
+                    day.append("On show: " + "; ".join(f"{k} {v}" for k, v in shown.items()))
             self.hero_day.setText("  ·  ".join(day))
             if due_f is not None:
                 self._set_primary("PLAY MATCH", self._play)
@@ -607,19 +627,29 @@ class CareerDashboardScreen(Screen):
         for r in s["players"]:
             status = r["unavailable"] or ("listed" if r["listed"] else "") or ("wants out" if r["asked_out"] else "")
             con = r.get("contract") or {}
-            rows.append([r["position"], r["name"], r["age"], r["ovr"], r.get("potential") or "", r["form"],
+            rows.append([r["position"].replace("_", " "), r["name"], r["age"], r["ovr"], r.get("potential") or "", r["form"],
                          r["morale"], r["fatigue"], (status, WARN) if status else "", r.get("role") or "",
                          k(con.get("wage")), con.get("until") or ""])
             keys.append(r["pid"])
         self.players.set_rows(rows, keys)
-        self.players.set_note(f"{len(rows)} players. Training {s['intensity']}.")
+        fc = (s.get("looks") or {}).get("forecast")
+        self.players.set_note(f"{len(rows)} players. Training {s['intensity']}."
+                              + (f" Next match: {fc}." if fc else ""))
         self.train_intensity.setText(f"TRAINING: {s['intensity'].upper()}")
+        team = self.career.data["setup"].get("uniform", "team") == "team"
+        self.uniform_btn.setText("BASELAYERS: TEAM COLOUR" if team else "BASELAYERS: OWN CHOICE")
 
     def _intensity(self):
         items = [("light", "Light: fresher, slower progress"), ("normal", "Normal"),
                  ("hard", "Hard: faster progress, more fatigue")]
         self._choose("Training intensity", items, lambda v: self._act("intensity", value=v),
                      self.career.data["setup"].get("intensity", "normal"))
+
+    def _uniform(self):
+        items = [("team", "Team colour: everyone who wears one wears the club's"),
+                 ("free", "Own choice: each player picks his colour")]
+        self._choose("Baselayers", items, lambda v: self._act("uniform", value=v),
+                     self.career.data["setup"].get("uniform", "team"))
 
     def _open_player(self, pid):
         if not pid:
@@ -642,6 +672,10 @@ class CareerDashboardScreen(Screen):
             lines.append("This season: " + ", ".join(f"{key} {v}" for key, v in line.items() if v))
         if p.get("fam"):
             lines.append("Positions learnt: " + ", ".join(f"{q} {v}" for q, v in p["fam"].items()))
+        sq = self.session.view("squad") if mine else {}
+        wear = [x for x in ((sq.get("looks") or {}).get("players") or {}).get(pid, []) if x != "captain"]
+        if wear:
+            lines.append("Next match he wears: " + ", ".join(wear))
         if p.get("focus") or p.get("retrain"):
             lines.append(f"Training focus: {p.get('focus') or 'none'}  ·  learning: {p.get('retrain') or 'none'}")
         if mine:
@@ -777,7 +811,7 @@ class CareerDashboardScreen(Screen):
         rows, keys = [], []
         for r in m["rows"]:
             lo, hi = r["ovr"]
-            rows.append([r["name"], r["position"], r["age"], f"{lo}" if lo == hi else f"{lo}-{hi}", r["potential"],
+            rows.append([r["name"], r["position"].replace("_", " "), r["age"], f"{lo}" if lo == hi else f"{lo}-{hi}", r["potential"],
                          r["club"], k(r["wage"]), r["until"] or "", k(r["fee"]) if r.get("club_id") else "free",
                          k(r.get("asking"))])
             keys.append(r["pid"])
