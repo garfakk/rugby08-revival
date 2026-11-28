@@ -65,6 +65,13 @@ it starts.
 - Board place target = expected place (reputation and squad strength
   ranks averaged) + 3 relaxed / 2 standard / 1 hardcore.
 
+- Squads: AI clubs sign up to 32 players, then the academy fills; your club
+  never starts a season under 28 (the academy steps in, with a news item).
+  Relaxed board: the club renews its own first-team players (31 or younger,
+  above the squad median) whose contract ends.
+- tools/career_soak.py: N seasons headless (5 seasons Top 14 2024: seasons end
+  late June, save ~4.5 MB after 5 seasons, ~85 s a season).
+
 ## Not yet
 
 - Seen in a real match (2026-11-28, tools/career_ingame_match.py + reR08

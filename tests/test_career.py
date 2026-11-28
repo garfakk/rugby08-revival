@@ -287,6 +287,21 @@ class Calendar(unittest.TestCase):
             self.assertLessEqual(dates[-1], "2024-07-31", t.name)
         drop(c)
 
+    def test_rollover_keeps_a_squad_and_relaxed_renews(self):
+        from app.career import calendar, rollover
+        from app.career import players as P
+        c = make(seed=13, preset="relaxed", internationals=[])
+        calendar.advance(c, include_human=True)
+        me = c.clubs[c.user_club]
+        best = max((c.players[q] for q in me["squad"] if P.age(c.cc(q), c.today) <= 30), key=P.best_overall)
+        for q in me["squad"]:                        # every contract ends now
+            c.cc(q)["contract"]["until"] = int(c.season)
+        rollover.run(c)
+        self.assertIn(best.pid, me["squad"])          # renewed by the club (relaxed)
+        self.assertGreater(int(c.cc(best.pid)["contract"]["until"]), int(c.season) - 1)
+        self.assertGreaterEqual(len(me["squad"]), c.T.get("user_squad_floor", 28))
+        drop(c)
+
     def test_board_place_target_has_a_margin(self):
         from app.career import board
         c = make(seed=9)

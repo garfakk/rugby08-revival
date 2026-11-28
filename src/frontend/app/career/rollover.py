@@ -42,6 +42,29 @@ def _final_places(career):
     return {tid: i + 1 for i, tid in enumerate(order)}
 
 
+def _relaxed_renewals(career, season):
+    """Relaxed board: the club's staff renew the first-team players whose
+    contract ends (31 or younger, better than the squad's median), for two
+    seasons at their asking wage."""
+    club = career.clubs[career.user_club]
+    squad = [career.players[q] for q in club["squad"]]
+    if not squad:
+        return
+    ovrs = sorted(P.best_overall(p) for p in squad)
+    median = ovrs[len(ovrs) // 2]
+    renewed = []
+    for p in squad:
+        c = career.cc(p.pid)
+        con = c.get("contract") or {}
+        if int(con.get("until") or 9999) > int(season) or P.age(c, career.today) > 31 or P.best_overall(p) < median:
+            continue
+        con.update(until=int(season) + 2, wage=P.asking_wage(career, p, career.user_club))
+        c["contract"] = con
+        renewed.append(p.name)
+    if renewed:
+        career.news(f"The club renewed: {', '.join(renewed)} (two seasons).", "contract", [career.user_club])
+
+
 def run(career):
     T = career.T
     rng = career.rng("rollover", career.season)
@@ -124,6 +147,8 @@ def run(career):
     career.data["season"] = str(int(season) + 1)
     career.data["season_index"] += 1
     career.set_today(saturday_on_or_after(date(int(season), 7, 1)))
+    if career.user_club and career.data["setup"].get("preset") == "relaxed":
+        _relaxed_renewals(career, season)
     leavers = market.expire_contracts(career, rng, season)
     summary["leavers"] = list(leavers or [])
     if leavers:
@@ -241,7 +266,29 @@ def run(career):
             guard += 1
             if not market.ai_sign(career, cid, rng, force=True):
                 break
+        # nobody left to sign: the academy's best step up
+        from app.tournament.strength import SLOT_POSITIONS, group_of
+        while len(club["squad"]) < T["squad_min"]:
+            need = market.needs(career, cid)
+            g = max(need, key=lambda k: need[k]) if need else rng.choice(sorted(market.NEED))
+            pos = next((q for q in SLOT_POSITIONS if group_of(q) == g), "centre")
+            yp = P.youth_player(career, cid, pos, rng, templates)
+            club["squad"].append(yp.pid)
     if career.user_club:
+        me = career.clubs[career.user_club]
+        floor = T.get("user_squad_floor", 28)
+        if len(me["squad"]) < floor:
+            from app.tournament.strength import SLOT_POSITIONS, group_of
+            promoted = []
+            while len(me["squad"]) < floor:
+                need = market.needs(career, career.user_club)
+                g = max(need, key=lambda k: need[k]) if need else rng.choice(sorted(market.NEED))
+                pos = next((q for q in SLOT_POSITIONS if group_of(q) == g), "centre")
+                yp = P.youth_player(career, career.user_club, pos, rng, templates)
+                me["squad"].append(yp.pid)
+                promoted.append(yp.name)
+            career.news(f"Too few players to start the season: the academy steps in ({', '.join(promoted)}). "
+                        "Sign or renew players to strengthen the squad.", "youth", [career.user_club])
         career.data["sponsor_offers"] = C.sponsor_offers(career, career.clubs[career.user_club], rng, n=4)
     career.data["staff_pool"] = C.staff_pool(career, rng)
     for cid in list(career.clubs):
