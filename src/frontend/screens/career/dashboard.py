@@ -468,12 +468,16 @@ class CareerDashboardScreen(Screen):
             self.hero_info.setText("")
             self.hero_day.setText("")
             self._set_primary("CONTINUE", self._advance)
+        ending = (sum(1 for pid in c.clubs[c.user_club]["squad"]
+                      if int((c.cc(pid).get("contract") or {}).get("until") or 9999) <= int(c.season))
+                  if c.user_club else 0)
         conf = h.get("confidence")
         rows = [["Cash", k(h.get("cash"))] if h.get("cash") is not None else None,
                 ["Board confidence", f"{round(conf)} / 100"] if conf is not None else None,
                 ["Popularity", f"{round(h['popularity'])}"] if h.get("popularity") is not None else None,
                 ["Transfer window", (h.get("window") or "closed").upper()],
                 ["Offers for your players", str(h.get("offers", 0))] if c.user_club else None,
+                ["Contracts ending this season", (str(ending), WARN if ending else FG_PRIMARY)] if c.user_club else None,
                 ["National team", h.get("nation")] if h.get("nation") else None]
         for tt in h["tournaments"]:
             rows.append([tt["name"], f"won by {tt['champion']}" if tt.get("champion") else

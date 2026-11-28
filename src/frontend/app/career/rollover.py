@@ -53,8 +53,7 @@ def run(career):
     # money
     for cid, place in places.items():
         club = career.clubs[cid]
-        cat = club.get("category")
-        career.ledger(cid, T["broadcast"].get(cat, T["broadcast"]["default"]), "broadcast")
+            # broadcast and the sponsors' fixed fees are paid monthly (calendar.week_tick)
         career.ledger(cid, T["merit_per_place"] * (n - place), "league merit")
         if place == 1:
             career.ledger(cid, T["title_prize"], "prize money")
@@ -63,7 +62,6 @@ def run(career):
         elif place <= 4:
             career.ledger(cid, T["semi_prize"], "prize money")
         for s in club.get("sponsors", []):
-            career.ledger(cid, s["fixed"], "sponsors")
             b = s.get("bonus") or {}
             if b.get("kind") == "top6" and place <= 6:
                 career.ledger(cid, b["amount"], "sponsor bonus")

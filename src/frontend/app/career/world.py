@@ -125,7 +125,7 @@ def create(ds, setup, tuning_values, seed=None) -> Career:
         club["finance"] = {"cash": round(weekly * career.T["starting_cash_weeks"] * (club["reputation"] / 80.0)),
                            "season": {}, "history": []}
         club["sponsors"] = []
-        for offer in C.sponsor_offers(career, club, rng, n=3 if cid == career.user_club else 12):
+        for offer in C.sponsor_offers(career, club, rng, n=12):
             offer["until"] = int(season) + offer["years"] - 1
             if not any(s["slot"] == offer["slot"] for s in club["sponsors"]):
                 club["sponsors"].append(offer)

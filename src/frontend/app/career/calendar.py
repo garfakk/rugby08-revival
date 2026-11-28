@@ -104,6 +104,14 @@ def week_tick(career):
             continue
         career.ledger(cid, -C.running_cost_week(career, cid), "wages & running costs")
         career.ledger(cid, C.merch_week(career, club), "merchandise")
+        if career.today.day <= 7:
+            # the first week of a month: a twelfth of the broadcast deal and
+            # of every sponsor's fixed fee (bonuses are paid as they are won)
+            career.ledger(cid, T["broadcast"].get(club.get("category"), T["broadcast"]["default"]) / 12.0,
+                          "broadcast")
+            fixed = sum(float(s.get("fixed") or 0) for s in club.get("sponsors", []))
+            if fixed:
+                career.ledger(cid, fixed / 12.0, "sponsors")
         C.pitch_week(career, club)
     features.straps_week(career, rng)
     if career.user_club and career.today.month in (1, 4) and career.today.day <= 7:

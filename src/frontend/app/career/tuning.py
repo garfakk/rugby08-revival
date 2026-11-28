@@ -23,7 +23,7 @@ DEFAULTS = {
                       "tighthead_prop": 1.1, "hooker": 0.85, "scrum_half": 1.05},
     "fee_factor": {"u25": 2.0, "25_29": 1.6, "30_32": 0.8, "33": 0.3},
     "fee_last_year": 0.35,               # fee multiplier when only this season is left
-    "broadcast": {"Top 14": 2500, "Premiership": 1600, "URC": 1500, "default": 1200},
+    "broadcast": {"Top 14": 2500, "Premiership": 2400, "URC": 2200, "default": 1500},
     "merit_per_place": 120,              # extra distribution per place above last
     "title_prize": 1500, "final_prize": 600, "semi_prize": 250,
     "merch_per_popularity": 9,           # k per season per popularity point
