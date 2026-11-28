@@ -1,4 +1,4 @@
-"""screens/game_modes.py — Game Modes hub: challenge mode and tournament."""
+"""screens/game_modes.py — Game Modes hub: challenge mode, tournament and career."""
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout
 
 from app.screen_base import Screen
@@ -8,11 +8,11 @@ from ui.theme import BG_BASE
 
 
 class GameModesScreen(Screen):
-    def __init__(self, on_back, on_challenge, on_tournament):
+    def __init__(self, on_back, on_challenge, on_tournament, on_career=None):
         super().__init__(on_back=on_back)
-        self._build(on_challenge, on_tournament)
+        self._build(on_challenge, on_tournament, on_career)
 
-    def _build(self, on_challenge, on_tournament):
+    def _build(self, on_challenge, on_tournament, on_career=None):
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
@@ -29,7 +29,7 @@ class GameModesScreen(Screen):
         for title, slot in (
             ("CHALLENGE MODE", on_challenge),
             ("TOURNAMENT", on_tournament),
-        ):
+        ) + ((("CAREER", on_career),) if on_career is not None else ()):
             tile = MenuTile(title)
             if slot is not None:
                 tile.activated.connect(slot)

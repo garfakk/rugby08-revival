@@ -172,6 +172,8 @@ class Config:
     # Tournaments the user designed (Tools > Tournament editor): their own
     # work, read live (no overlay mirror to rebuild), never touched by updates.
     self.directory_custom_tournaments = os.path.join(user_data_directory(), "custom_tournaments")
+    # Careers (Game modes > Career): the user's progress too, one folder per career.
+    self.directory_career_saves = os.path.join(user_data_directory(), "career")
     # The user's own edits of teams and players, laid over the data pack
     # (frontend/app/user_edits.py): a new data pack never overwrites them.
     self.directory_user_edits = os.path.join(user_data_directory(), "edits")

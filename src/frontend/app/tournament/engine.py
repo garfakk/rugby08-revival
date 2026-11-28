@@ -151,7 +151,17 @@ def create_tournament(ds, template, season, participants=None, humans=(), option
         entry.default_roles = {k: (v if v in entry.squad else "") for k, v in entry.default_roles.items()}
         t.teams[tid] = entry
     reputation.assign(ds, t)
+    schedule(ds, t, participants)
+    bus.emit("tournament_created", t=t)
+    return t
 
+
+def schedule(ds, t, participants) -> None:
+    """Stages, fixtures, venues, dates and every team's first selection of a
+    tournament whose teams (and players) are in place. create_tournament's
+    second half; a career builds its own teams around its shared players
+    and calls this (app/career/world.py)."""
+    template = t.template
     day = 0
     for spec in template.get("stages", []):
         stage = scheduler.build_stage(spec, participants.get(spec["id"], {}))
@@ -177,8 +187,6 @@ def create_tournament(ds, template, season, participants=None, humans=(), option
         # who really met in every fixture, and how it went (reality.py)
         t.components["reality"] = reality.real_schedule(t)
     simulator.field_par(t)
-    bus.emit("tournament_created", t=t)
-    return t
 
 
 # ── refs ──────────────────────────────────────────────────────────────────
