@@ -57,8 +57,9 @@ it starts.
 
 ## Not yet
 
-- Checked in a real match: ads, pitch logo, pads, baselayers, straps
-  (the pipeline test writes the files; nobody has looked at them in game)
+- Seen in a real match (2026-11-28, tools/career_ingame_match.py + reR08
+  harness): sponsor ad boards, pitch logos, baselayers, gloves. Not yet seen
+  close up: post pads, straps
 - Shirt sponsor on the kit, stadium naming sponsor, giant screen
 - Kit and stadium customisation, fictional world, rookie leagues
 - 3D trophy cabinet (text for now)
