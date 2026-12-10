@@ -267,21 +267,26 @@ def _templates(career):
     return [dict(career.players[q].base) for c in career.clubs.values() for q in c["squad"][:40]]
 
 
+def _top23(career, cid):
+    ovrs = sorted((P.best_overall(career.players[q]) for q in career.clubs[cid]["squad"]), reverse=True)[:23]
+    return sum(ovrs) / max(1, len(ovrs))
+
+
 def _starting_swaps(career, rng):
-    """Your stars above Division 3's line leave; generic players take their
-    places (the stock game's STARTINGSWAPS)."""
+    """Your best players leave until your squad is no better than Division
+    3's typical one; generic players take their places (the stock game's
+    STARTINGSWAPS)."""
     me = career.user_club
-    line = career.data["wl"]["restrict"]["d3"]
     W = career.T["wl"]
     club = career.clubs[me]
-    stars = sorted((career.players[q] for q in club["squad"] if P.best_overall(career.players[q]) >= line),
-                   key=P.best_overall, reverse=True)[: int(W["swaps_max"])]
-    if not stars:
-        return
+    others = sorted(_top23(career, c) for c in career.data["wl"]["divisions"]["d3"] if c != me)
+    target = others[len(others) // 2] if others else 80
     d3 = _division_ovr(career, "d3")
     level = d3[len(d3) // 2] if d3 else 72
     templates = _templates(career)
-    for p in stars:
+    gone = []
+    while _top23(career, me) > target and len(gone) < int(W["swaps_max"]):
+        p = max((career.players[q] for q in club["squad"]), key=P.best_overall)
         pos = P.position(p)
         market.move_player(career, p.pid, None)
         g = P.youth_player(career, me, pos, rng, templates, level=level, ages=(22, 30))
@@ -290,7 +295,12 @@ def _starting_swaps(career, rng):
         c["generic"] = True
         c["contract"] = {"club": me, "wage": 0, "until": 9999}
         club["squad"].append(g.pid)
-    career.news("Stars leave before the first season: " + ", ".join(p.name for p in stars) + ".", "transfer", [me])
+        gone.append(p.name)
+    reps = sorted(career.clubs[c]["reputation"] for c in career.data["wl"]["divisions"]["d3"] if c != me)
+    if reps:
+        club["reputation"] = min(club["reputation"], reps[len(reps) // 2])     # a name to make again
+    if gone:
+        career.news("Stars leave before the first season: " + ", ".join(gone) + ".", "transfer", [me])
 
 
 # ── a season ──────────────────────────────────────────────────────────────
@@ -483,7 +493,7 @@ def _ai_business(career, rng, force=False):
         if cid == career.user_club:
             continue
         short = len(club["squad"]) < W["squad_min"]
-        if not short and (len(club["squad"]) >= W["squad_max"] or rng.random() > 0.25) and not force:
+        if len(club["squad"]) >= W["squad_max"] or (not short and not force and rng.random() > 0.25):
             continue
         need = market.needs(career, cid)
         div = division_of(career, cid)
@@ -757,8 +767,9 @@ def rollover(career):
     summary["retired"] = R.retire_all(career, rng)
     templates = _templates(career)
     youth = []
+    mx = int(W["squad_max"])
     for cid, club in career.clubs.items():
-        for i in range(2):
+        for i in range(max(0, min(2, mx - len(club["squad"])))):
             need = market.needs(career, cid)
             g = max(need, key=lambda x: need[x]) if need else rng.choice(sorted(market.NEED))
             pos = next((q for q in SLOT_POSITIONS if group_of(q) == g), "centre")
@@ -769,8 +780,8 @@ def rollover(career):
                 youth.append(yp.name)
         C.finish_works(career, cid)
     summary["youth"] = youth
-    _trim_ai(career)
     _ai_business(career, rng, force=True)
+    _trim_ai(career)
     for cid in career.clubs:
         P.assign_roles(career, cid)
     _restrict(career)
@@ -843,8 +854,8 @@ def todo(career):
 def dress(cfg, t, info=None):
     """A World League match: the stock World League pads, and the
     division's own trophy when it is lifted."""
-    day = (cfg.environment or "day") == "day"
-    cfg.pads = "stock:tournaments/world_league" + ("_day" if day else "")
+    night = (cfg.environment or "day") == "night"
+    cfg.pads = "stock:tournaments/world_league" + ("" if night else "_day")
     if cfg.trophy_lift == "on":
         cfg.trophy = {"ceremony": t.template.get("wl_trophy", "Elite")}
 

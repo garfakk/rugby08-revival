@@ -154,7 +154,32 @@ def home(career):
            "champions": [{"competition": tt.name, "champion": name(career, tt.champion)}
                          for tt in career.tournaments if tt.champion]}
     out["mini_table"] = mini_table(career)
+    if state == "season_over":
+        out["headline"] = season_headline(career)
     return out
+
+
+def season_headline(career):
+    """"1st in Division 3 · promoted": your season in a line."""
+    t = career.league if career.user_club else None
+    if t is None:
+        return ""
+    pos, n = place_of(career, t, career.user_club)
+    if not pos:
+        return ""
+    text = f"{ordinal(pos)} in {t.name.rsplit(' ', 1)[0]}"
+    div = t.template.get("wl_division")
+    if div:
+        k = int(career.T["wl"]["promote"])
+        if div != "elite" and pos <= k:
+            text += "  ·  promoted"
+        elif div != "d3" and pos > n - k:
+            text += "  ·  relegated"
+        elif div == "elite" and pos == 1:
+            text += "  ·  champions"
+    elif t.champion == career.user_club:
+        text += "  ·  champions"
+    return text
 
 
 def tiles(career):
@@ -206,7 +231,10 @@ def mini_table(career):
         return None
     mine = next((r for r in rows if r["mine"]), None)
     keep = rows[:4] if mine is None or mine["pos"] <= 4 else rows[:3] + [mine]
-    return {"name": t.name, "rows": keep}
+    div = t.template.get("wl_division")
+    k = int(career.T["wl"]["promote"])
+    zones = {"up": 0 if div in (None, "elite") else k, "down": 0 if div in (None, "d3") else k, "n": len(rows)}
+    return {"name": t.name, "rows": keep, "zones": zones}
 
 
 def todo(career):

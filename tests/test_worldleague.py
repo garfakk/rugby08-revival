@@ -221,6 +221,7 @@ class Seasons(unittest.TestCase):
             self.assertEqual(cfg.trophy["ceremony"], "WLKO")
             cfg = MatchConfig()
             cfg.trophy_lift = "on"
+            cfg.environment = "overcast"
             WL.dress(cfg, c.league)
             self.assertEqual(cfg.trophy["ceremony"], "WL3")
             self.assertTrue(cfg.pads.endswith("_day"))

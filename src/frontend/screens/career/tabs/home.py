@@ -8,7 +8,7 @@ from PyQt5.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from ui.broadcast import Card, display_label, eyebrow_label
 from ui.editor_kit import Note, compact_button
-from ui.theme import ACCENT, BTN_HEIGHT, FG_MUTED, FG_SECONDARY, FG_TERTIARY, GREEN
+from ui.theme import ACCENT, BTN_HEIGHT, DANGER_LITE, FG_MUTED, FG_SECONDARY, FG_TERTIARY, GREEN
 
 from screens.tournament.common import (YOU_TINT, DataTable, FormStrip, NewsItem, PixmapLabel, ProgressStrip, clear_layout,
                                        tournament_crest)
@@ -163,8 +163,8 @@ class HomeTab(QWidget):
         elif state == "season_over":
             self.eyebrow.setText(f"SEASON {s.season_label()} OVER")
             champ = next((x["champion"] for x in h["champions"]), None)
-            self.title.setText(f"CHAMPIONS: {champ}".upper() if champ else "SEASON OVER")
-            self.info.setText("  ·  ".join(f"{x['competition']}: {x['champion']}" for x in h["champions"][1:4]))
+            self.title.setText((h.get("headline") or (f"Champions: {champ}" if champ else "Season over")).upper())
+            self.info.setText("  ·  ".join(f"{x['competition']}: {x['champion']}" for x in h["champions"][:3]))
             s.set_primary("NEXT SEASON", s.next_season)
         elif state == "match" and nxt:
             t, f = c.find_fixture(nxt["id"])
@@ -200,7 +200,10 @@ class HomeTab(QWidget):
         if mt:
             self.table_block._title = mt["name"].upper()
             self.table_block.update()
-            rows = [[r["pos"], r["name"], r["p"], f"{r['pd']:+}" if r["p"] else "0", {"text": r["pts"], "bold": True}]
+            z = mt.get("zones") or {}
+            zone = lambda pos: (GREEN if pos <= z.get("up", 0) else
+                                DANGER_LITE if pos > z.get("n", 99) - z.get("down", 0) else None)
+            rows = [[(r["pos"], zone(r["pos"])) if zone(r["pos"]) else r["pos"], r["name"], r["p"], f"{r['pd']:+}" if r["p"] else "0", {"text": r["pts"], "bold": True}]
                     for r in mt["rows"]]
             self.table.set_rows(rows, tint={i: YOU_TINT for i, r in enumerate(mt["rows"]) if r["mine"]})
             self.table.setFixedHeight(self.table.ROW_H * len(rows) + 4)

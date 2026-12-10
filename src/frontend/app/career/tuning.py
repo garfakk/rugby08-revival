@@ -104,7 +104,7 @@ DEFAULTS = {
         "offer_chance": [5, 15, 25, 40, 50],
         "offer_bonus": [11, 26],
         "goal_met": 15, "goal_missed": -20, "promoted": 10, "relegated": -25,
-        "swaps_max": 8, "free_agent_pool": 200,
+        "swaps_max": 14, "free_agent_pool": 200,
     },
 }
 
