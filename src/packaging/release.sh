@@ -67,6 +67,7 @@ if [ "$TARGET" != data ]; then
   cp "$SRC/update_sources.json" "$PROG/app_data/update_sources.json"      # where online updates come from
   cp "$SRC/CREDITS.MD" "$PROG/app_data/CREDITS.MD"
   cp "$HERE/RELEASE_README.txt" "$PROG/app_data/README.txt"
+  cp "$HERE/import_stock_roster.ps1" "$PROG/import_stock_roster.ps1"   # stock roster -> user edits
 fi
 [ -f "$PROG/R08Revival.exe" ] || die "no built program in $PROG (run without 'data' first)"
 

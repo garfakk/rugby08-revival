@@ -15,6 +15,8 @@ import urllib.error
 import pytest
 
 from app.updater import data, net, program, releases, schedule, sources
+
+_REAL_OPENER = net.opener      # the autouse offline guard replaces net.opener per test
 from app.updates import Updates
 
 REPO = "owner/game"
@@ -333,3 +335,32 @@ def test_update_api_can_be_pointed_at_a_test_server(monkeypatch):
     assert R.api_base() == "https://api.github.com"
     monkeypatch.setenv(R.API_ENV, "http://127.0.0.1:18765/")
     assert R.api_base() == "http://127.0.0.1:18765"
+
+
+def test_certificate_error_retries_with_bundled_cas(monkeypatch):
+    import ssl, urllib.error, urllib.request
+    calls = []
+
+    def fake_urlopen(request, timeout=None, context=None):
+        calls.append(context)
+        if context is None:
+            raise urllib.error.URLError(ssl.SSLCertVerificationError("CERTIFICATE_VERIFY_FAILED"))
+        return "ok"
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    assert _REAL_OPENER(urllib.request.Request("https://api.github.com/"), 5) == "ok"
+    assert calls[0] is None and calls[1] is not None
+
+
+def test_other_url_errors_are_not_retried(monkeypatch):
+    import urllib.error, urllib.request
+    calls = []
+
+    def fake_urlopen(request, timeout=None, context=None):
+        calls.append(context)
+        raise urllib.error.URLError("no route")
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    with pytest.raises(urllib.error.URLError):
+        _REAL_OPENER(urllib.request.Request("https://x/"), 5)
+    assert len(calls) == 1

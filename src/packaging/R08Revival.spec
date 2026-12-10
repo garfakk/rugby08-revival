@@ -1,6 +1,7 @@
 # PyInstaller spec for the Rugby 08 Revival frontend (Windows, onedir).
 # Build:  pyinstaller --noconfirm R08Revival.spec     (see build_wine.sh / build_windows.bat)
 import os
+from PyInstaller.utils.hooks import collect_data_files
 
 ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
 FRONTEND = os.path.join(ROOT, "frontend")
@@ -30,7 +31,7 @@ for pkg in ("backend", "shared"):
     hidden += modules_in(ROOT, pkg)
 hidden += ["tkinter", "tkinter.filedialog", "tkinter.messagebox", "winreg",
            "win32api", "win32con", "win32gui", "win32process", "pywintypes",
-           "PyQt5.sip", "PyQt5.QtMultimedia", "PyQt5.QtOpenGL"]
+           "PyQt5.sip", "PyQt5.QtMultimedia", "PyQt5.QtOpenGL", "certifi"]
 # PyOpenGL picks its platform/array backends by name at runtime; PyInstaller's own
 # collection can't import OpenGL on a build host without GL (e.g. wine), so list them.
 hidden += ["OpenGL.platform.win32", "OpenGL.GL", "OpenGL.GLU",
@@ -45,7 +46,9 @@ a = Analysis(
     [os.path.join(FRONTEND, "main.py")],
     pathex=[ROOT, FRONTEND],
     binaries=[],
-    datas=[(os.path.join(FRONTEND, "ui", "fonts"), os.path.join("ui", "fonts"))],
+    # certifi: the updater's fallback CA list when Windows' certificate store is outdated.
+    datas=[(os.path.join(FRONTEND, "ui", "fonts"), os.path.join("ui", "fonts"))]
+          + collect_data_files("certifi"),
     hiddenimports=hidden,
     hookspath=[],
     runtime_hooks=[],

@@ -12,6 +12,7 @@ Tests swap `opener` for a fake (see tests/unit/test_updater.py).
 import hashlib
 import json
 import os
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -33,9 +34,34 @@ class Cancelled(Exception):
     pass
 
 
+def _bundled_context():
+    """TLS context trusting the CA list shipped with the program (certifi),
+    or None. Windows only learns new root certificates when it needs them,
+    so an older install can fail GitHub's certificate with the system store."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return None
+
+
+def _is_certificate_error(exc):
+    reason = getattr(exc, "reason", exc)
+    return isinstance(reason, ssl.SSLCertVerificationError) or \
+        "CERTIFICATE_VERIFY_FAILED" in str(reason)
+
+
 def opener(request, timeout):
-    """The one place a connection is opened (replaced in tests)."""
-    return urllib.request.urlopen(request, timeout=timeout)
+    """The one place a connection is opened (replaced in tests). The system
+    certificate store first; if it rejects the server's certificate, the
+    bundled CA list (verification stays on)."""
+    try:
+        return urllib.request.urlopen(request, timeout=timeout)
+    except (urllib.error.URLError, ssl.SSLError) as e:
+        ctx = _bundled_context() if _is_certificate_error(e) else None
+        if ctx is None:
+            raise
+        return urllib.request.urlopen(request, timeout=timeout, context=ctx)
 
 
 def _request(url, accept=None):
