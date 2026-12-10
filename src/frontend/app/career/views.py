@@ -165,6 +165,9 @@ def season_headline(career):
     if t is None:
         return ""
     pos, n = place_of(career, t, career.user_club)
+    if not t.template.get("wl_division"):
+        from .rollover import _final_places
+        pos = _final_places(career).get(career.user_club, pos)     # after the play-offs
     if not pos:
         return ""
     text = f"{ordinal(pos)} in {t.name.rsplit(' ', 1)[0]}"

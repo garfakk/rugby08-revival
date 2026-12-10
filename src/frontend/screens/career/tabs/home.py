@@ -127,7 +127,7 @@ class HomeTab(QWidget):
         self.todo.body.addStretch(1)
         row.addWidget(self.todo, stretch=3)
         self.table_block = Block("table")
-        self.table = DataTable(["#", "Team", "P", "PD", "Pts"], stretch_col=1, widths={0: 28, 2: 30, 3: 56, 4: 40})
+        self.table = DataTable(["#", "Team", "P", "PD", "Pts"], stretch_col=1, widths={0: 28, 2: 30, 3: 64, 4: 44})
         self.table.set_static()
         self.table.horizontalHeader().hide()
         self.table.ROW_H = 28
