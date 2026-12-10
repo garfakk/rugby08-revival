@@ -37,7 +37,11 @@ class CareerSession:
     # ── lifecycle ──
     @classmethod
     def new(cls, ds, setup, seed=None):
-        c = world.create(ds, setup, tuning.DEFAULTS, seed=seed)
+        if setup.get("mode") == "world_league":
+            from . import worldleague
+            c = worldleague.create(ds, setup, tuning.DEFAULTS, seed=seed)
+        else:
+            c = world.create(ds, setup, tuning.DEFAULTS, seed=seed)
         s = cls(c)
         s.save()
         return s
@@ -175,14 +179,22 @@ class CareerSession:
         self.snapshot("last_match")
         self.snapshot("prematch")
         cfg = bridge.to_match_config(career.ds.store, t, f)
+        for slot in (cfg.home, cfg.away):
+            slot.age_season = str(career.season)      # kits may be an older season's
         apply_match_day(cfg, info)
         # the home club's sponsors on the boards, pitch and pads (players'
         # looks come through the tournament look modifier, looks.py)
-        try:
-            self._match_data_overrides = dressing.prepare(career, f, cfg)
-        except Exception:                      # never stop a match for a decoration
-            log.exception("career: sponsor dressing failed")
+        if career.mode == "world_league":
+            # the stock game's World League dressing and trophies
+            from . import worldleague
+            worldleague.dress(cfg, t, info)
             self._match_data_overrides = {}
+        else:
+            try:
+                self._match_data_overrides = dressing.prepare(career, f, cfg)
+            except Exception:                      # never stop a match for a decoration
+                log.exception("career: sponsor dressing failed")
+                self._match_data_overrides = {}
         from shared.user_prefs import user_prefs
         if user_prefs.wind_mode == "advanced" and cfg.wind_power is None:
             from app.game_data import random_wind

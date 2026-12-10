@@ -79,7 +79,6 @@ def decide(career, t, fixture, team_id, p, record=None):
     share = 0.0 if fc.get("roof_closed") else float(fc.get("baselayers", 0) or 0)
     share *= 0.6 if str(p.base.get("nationality", "")).lower() in WARM else 1.0
     share *= 0.7 if pos in FORWARDS_TIGHT else 1.2 if pos in OUTSIDE_BACKS else 1.0
-    policy = career.data["setup"].get("uniform", "team") if team_id in career.human_ids() else "team"
     out = {"baselayer": None, "gloves": False, "straps": [], "scrum_cap": False,
            "own_gloves": bool(record.get("gloves"))}
     roll = rng.random()
@@ -87,8 +86,6 @@ def decide(career, t, fixture, team_id, p, record=None):
         out["baselayer"] = {"own": True}
     elif roll < share:
         colour = club.get("kit_color", "#000000")
-        if not national and policy != "team":
-            colour = "#%02x%02x%02x" % PALETTE[rng.choice(list(PALETTE))]
         out["baselayer"] = {"colour": colour, "bottom": fc.get("temp", 10) <= 4, "national": national}
     gloves_share = float(fc.get("gloves", 0) or 0) * (1.5 if pos in HANDLERS else 0.6)
     out["gloves"] = rng.random() < gloves_share and not out["own_gloves"]

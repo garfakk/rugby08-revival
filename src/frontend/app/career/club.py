@@ -1,6 +1,6 @@
 """
 career/club.py — running a club: staff, facilities, stadium and pitch,
-attendance and tickets, venue rental, sponsors, finance and the board.
+attendance and tickets, the four upgrade tracks, sponsors and finance.
 
 Every amount is in k (thousands of a neutral unit).
 """
@@ -44,81 +44,125 @@ def capacity_of(stadium) -> int:
     return CAPACITY.get(name, 15000)
 
 
-# ── staff ─────────────────────────────────────────────────────────────────
-STAFF_ROLES = {
-    "head_coach": "Head coach", "forwards": "Forwards coach", "backs": "Backs coach",
-    "fitness": "Fitness / S&C", "medical": "Physio & doctor", "analyst": "Analyst & scout",
-    "groundsman": "Groundsman", "commercial": "Commercial manager", "academy": "Academy director",
+# ── the four upgrade tracks ──────────────────────────────────────────────
+# A club invests in four things, level 0..5. Everything the engine reads
+# (staff skills, facility levels) is derived from them (apply_tracks), so
+# the formulas of progression, injuries, the pitch and the crowd stay.
+TRACKS = {
+    "training": ("Training", "player growth"),
+    "medical": ("Medical", "fewer injuries"),
+    "academy": ("Academy", "young talent"),
+    "stadium": ("Stadium", "pitch and crowd"),
 }
-STAFF_EFFECT = {
-    "head_coach": "morale, cohesion, mental progression",
-    "forwards": "forwards' progression, set piece",
-    "backs": "backs' progression, kicking",
-    "fitness": "weekly recovery, physical decline, injury rate",
-    "medical": "injury length",
-    "analyst": "scouting accuracy, opposition preview, rental forecast",
-    "groundsman": "pitch recovery and wear",
-    "commercial": "sponsor offers, merchandise, rental forecast",
-    "academy": "youth intake quality and size",
-}
+TRACK_MAX = 5
+STADIUM_SEATS = {3: 2500, 5: 2500}        # seats added when the stadium reaches these levels
 
 
 def staff_wage(T, skill):
     return round(T["staff_wage_per_skill"] * skill * (1 + max(0, skill - 12) * 0.12))
 
 
-def make_staff(career, role, skill, rng):
-    names = career.data.get("name_pool", {})
-    first = rng.choice(names.get("first") or ["Alex"])
-    last = rng.choice(names.get("last") or ["Martin"])
-    return {"role": role, "name": f"{first} {last}", "skill": int(skill), "wage": staff_wage(career.T, skill),
-            "age": rng.randint(32, 64), "until": int(career.season) + rng.randint(0, 2)}
+def _skill(level):
+    return round(6 + 2.4 * level)
 
 
-def initial_staff(career, club, rng):
-    base = 8 + (club["reputation"] - 75) / 3.0
-    return {role: make_staff(career, role, max(3, min(18, round(base + rng.uniform(-3, 3)))), rng)
-            for role in STAFF_ROLES}
-
-
-def staff_pool(career, rng, n=14):
-    out = []
-    for i in range(n):
-        role = rng.choice(list(STAFF_ROLES))
-        out.append(dict(make_staff(career, role, rng.choice((6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)), rng),
-                        id=f"s{career.data['season']}_{i}_{rng.randint(0, 99999)}"))
+def initial_tracks(club, rng=None):
+    """Levels from the club's standing (reputation 70 -> 1, 90 -> 3)."""
+    base = max(0, min(3, round((club["reputation"] - 66) / 8.0)))
+    out = {}
+    for key in TRACKS:
+        jitter = rng.choice((-1, 0, 0, 1)) if rng else 0
+        out[key] = max(0, min(4, base + jitter))
     return out
+
+
+def apply_tracks(club, T=None):
+    """club["staff"] and club["facilities"] from club["tracks"]."""
+    tr = club.setdefault("tracks", {k: 1 for k in TRACKS})
+    tl, ml, al, sl = (int(tr.get(k, 0)) for k in ("training", "medical", "academy", "stadium"))
+    roles = {"head_coach": tl, "forwards": tl, "backs": tl, "fitness": (tl + ml) / 2.0, "medical": ml,
+             "academy": al, "groundsman": sl, "commercial": sl}
+    staff = {}
+    for role, lvl in roles.items():
+        sk = _skill(lvl)
+        staff[role] = {"role": role, "skill": sk, "wage": staff_wage(T, sk) if T else 0}
+    club["staff"] = staff
+    fac = club.get("facilities") or {}
+    third = lambda lvl: -(-lvl * 3 // 5)          # ceil(level x 3 / 5): 0..3
+    fac.update({"training": third(tl), "medical": third(ml), "academy": third(al),
+                "drainage": int(sl >= 1), "lights": int(sl >= 2), "irrigation": int(sl >= 3),
+                "heating": int(sl >= 4), "hybrid": int(sl >= 4),
+                "hospitality": int(sl >= 2) + int(sl >= 3) + int(sl >= 5)})
+    fac.setdefault("spent", 0)
+    fac.setdefault("building", [])
+    fac["synthetic"] = 0
+    club["facilities"] = fac
+    return club
 
 
 def skill(club, role) -> int:
     return int((club.get("staff") or {}).get(role, {}).get("skill", 8))
 
 
-# ── facilities and pitch ──────────────────────────────────────────────────
-FACILITIES = {
-    "training": ("Training ground", 3, "progression of every player"),
-    "medical": ("Medical centre", 3, "injury length"),
-    "academy": ("Academy", 3, "youth intake"),
-    "hospitality": ("Hospitality boxes", 3, "revenue per spectator"),
-    "drainage": ("Drainage", 1, "less mud, less rain wear"),
-    "irrigation": ("Irrigation", 1, "no hard summer pitch"),
-    "heating": ("Under-soil heating", 1, "no frozen pitch"),
-    "lights": ("Grow lights", 1, "winter pitch recovery"),
-    "hybrid": ("Hybrid surface", 1, "half the wear"),
-    "synthetic": ("Synthetic surface", 1, "no wear, no mud; fans dislike it"),
-    "expansion": ("Stand expansion (+seats)", 4, "capacity, built over the off-season"),
-}
+def track_cost(T, key, level):
+    return round(T["track_cost"][key] * (1 + 0.5 * level))
 
 
-def initial_facilities(club):
-    lvl = 1 if club["reputation"] >= 80 else 0
-    return {"training": lvl, "medical": lvl, "academy": lvl, "hospitality": lvl, "drainage": 1 if lvl else 0,
-            "irrigation": 0, "heating": 0, "lights": 0, "hybrid": 0, "synthetic": 0, "expansion": 0,
-            "building": [], "spent": 0}
+def track_building(club, key):
+    return any(j["key"] == key for j in (club.get("facilities") or {}).get("building", []))
 
 
-def facility_cost(T, key, level):
-    return round(T["facility_cost"][key] * (1 + 0.6 * level))
+def upgrade_track(career, cid, key):
+    """One level up: paid now; the stadium's works finish over the summer."""
+    club = career.clubs[cid]
+    lvl = int(club.setdefault("tracks", {}).get(key, 0))
+    if lvl >= TRACK_MAX or track_building(club, key):
+        return {"ok": False, "text": "Not available."}
+    cost = track_cost(career.T, key, lvl)
+    if club["finance"]["cash"] < cost:
+        return {"ok": False, "text": "Not enough funds."}
+    career.ledger(cid, -cost, "facilities")
+    fac = club["facilities"]
+    fac["spent"] = fac.get("spent", 0) + cost
+    name = TRACKS[key][0]
+    if key == "stadium":
+        fac.setdefault("building", []).append({"key": key, "ready": int(career.season) + 1})
+        text = f"{name} works start: ready next season."
+    else:
+        club["tracks"][key] = lvl + 1
+        apply_tracks(club, career.T)
+        text = f"{name} upgraded to level {lvl + 1}."
+    if cid == career.user_club:
+        career.news(text, "facility", [cid])
+    return {"ok": True, "text": text}
+
+
+def finish_works(career, cid):
+    """Season start: the stadium works paid for last season are done."""
+    club = career.clubs[cid]
+    fac = club.get("facilities") or {}
+    for job in list(fac.get("building", [])):
+        if job["ready"] <= int(career.season):
+            fac["building"].remove(job)
+            lvl = int(club["tracks"].get(job["key"], 0)) + 1
+            club["tracks"][job["key"]] = lvl
+            if job["key"] == "stadium":
+                club["capacity"] = club.get("capacity", 15000) + STADIUM_SEATS.get(lvl, 0)
+            apply_tracks(club, career.T)
+            if cid == career.user_club:
+                career.news(f"{TRACKS[job['key']][0]} works finished: level {lvl}.", "facility", [cid])
+
+
+def auto_price(career, club):
+    """Season start: the ticket price follows last season's crowds (+10 % when
+    full, -10 % when half empty), between 0.8 and 1.3 times the fair price."""
+    ref = career.T["ticket_reference"] * club.get("price_scale", 1.0)
+    fills = club.pop("fills", [])
+    price = club.get("ticket_price", ref)
+    if fills:
+        fill = sum(fills) / len(fills)
+        price *= 1.1 if fill >= 0.95 else 0.9 if fill < 0.6 else 1.0
+    club["ticket_price"] = round(max(0.8 * ref, min(1.3 * ref, price)), 1)
 
 
 def surface(club):
@@ -227,7 +271,7 @@ def texture_name(t, fixture, club, cond, ds=None):
 
 # ── attendance ────────────────────────────────────────────────────────────
 
-def demand(career, club, fixture, t, venue_capacity, rental=None, presale_boost=0.0, price=None):
+def demand(career, club, fixture, t, venue_capacity, price=None):
     """Expected spectators (before the capacity cap) and the factors."""
     T = career.T
     opp_id = fixture.away if fixture.home == club["id"] else fixture.home
@@ -274,82 +318,30 @@ def demand(career, club, fixture, t, venue_capacity, rental=None, presale_boost=
         comfort *= 0.97
     factors["comfort"] = round(comfort, 2)
     d = base * form * of * comp * wf * pf * comfort
-    if rental:
-        far = T["rental_distance_same_country"] if rental.get("same_country", True) else T["rental_distance_abroad"]
-        nov = T["rental_novelty"] * (T["rental_novelty_decay"] ** career.data.get("rental_count", 0))
-        big = 1.0 + 0.6 * max(0, (opp.get("reputation", 75) - 80)) / 15.0 + (0.5 if fixture.knockout else 0)
-        extra = max(0.0, nov - 1.0 + (big - 1.0) * T["rental_big_game_weight"]) * T["rental_event_weight"]
-        d = d * far + base * extra
-        factors.update({"distance": far, "novelty": round(nov, 2), "big_game": round(big, 2)})
-    d *= 1.0 + presale_boost
     return max(300.0, d), factors
 
 
 def attendance(career, club, fixture, t, rng):
     """Spectators at a home match of `club`, with money in and out."""
     T = career.T
-    rental = career.data["rentals"].get(fixture.id)
-    sid = rental["stadium_id"] if rental else club.get("stadium_id")
+    sid = club.get("stadium_id")
     stadium = career.ds.stadiums.get(str(sid)) or {}
-    cap = rental["capacity"] if rental else club.get("capacity", capacity_of(stadium))
-    boost = (rental or {}).get("presale_boost", 0.0)
-    exp, factors = demand(career, club, fixture, t, cap, rental, boost,
-                          price=(rental or {}).get("price"))
+    cap = club.get("capacity", capacity_of(stadium))
+    exp, factors = demand(career, club, fixture, t, cap)
     real = exp * rng.uniform(0.85, 1.15)
     att = int(min(cap, real))
-    price = (rental or {}).get("price", club.get("ticket_price", T["ticket_reference"]))
-    st_share = 0.0 if rental else min(att, cap * T["season_ticket_share"] * min(1.0, club.get("popularity", 40) / 60))
+    price = club.get("ticket_price", T["ticket_reference"])
+    st_share = min(att, cap * T["season_ticket_share"] * min(1.0, club.get("popularity", 40) / 60))
     gate = ((att - st_share) * price + st_share * price * T["season_ticket_discount"]) / 1000.0
     hosp = att * T["hospitality_per_head"] * (club.get("facilities") or {}).get("hospitality", 0) / 1000.0
-    if rental:
-        venue_cut = gate * T["rental_gate_share"]
-        costs = att * T["rental_per_head_cost"] / 1000.0 + rental["fee"] * (1 - T["rental_deposit_share"]) \
-            + T["rental_logistics"]
-        hosp *= 0.5
-    else:
-        venue_cut = 0.0
-        costs = att * T["per_head_cost"] / 1000.0
+    costs = att * T["per_head_cost"] / 1000.0
     fill = att / float(cap)
     crowd = "full" if fill >= 0.85 else "busy" if fill >= 0.6 else "half" if fill >= 0.35 else "sparse"
     return {"attendance": att, "capacity": cap, "fill": round(fill, 3), "crowd": crowd,
             "stadium_id": str(sid), "stadium": stadium.get("name", str(sid)), "expected": int(exp),
             "turned_away": max(0, int(real - cap)), "price": price, "factors": factors,
-            "gate": round(gate, 1), "hospitality": round(hosp, 1), "venue_cut": round(venue_cut, 1),
-            "costs": round(costs, 1), "rental": bool(rental),
-            "net": round(gate + hosp - venue_cut - costs, 1)}
-
-
-def rental_forecast(career, club, fixture, t, stadium_id, price):
-    T = career.T
-    st = career.ds.stadiums.get(str(stadium_id)) or {}
-    cap = capacity_of(st)
-    rental = {"stadium_id": str(stadium_id), "capacity": cap,
-              "same_country": str(st.get("country", "")).lower() == str(club.get("country", "")).lower(),
-              "fee": round(T["rental_fee_per_seat"] * cap / 1000.0 * 10, 1), "price": price}
-    exp, factors = demand(career, club, fixture, t, cap, rental, 0.0, price=price)
-    width = max(0.08, 0.35 - 0.015 * (skill(club, "analyst") + skill(club, "commercial") - 20)
-                - 0.03 * min(3, career.data.get("rental_count", 0)))
-    net_per_head = price * (1 - T["rental_gate_share"]) / 1000.0 + T["hospitality_per_head"] * \
-        (club.get("facilities") or {}).get("hospitality", 0) * 0.5 / 1000.0 - T["rental_per_head_cost"] / 1000.0
-    fixed = rental["fee"] + T["rental_logistics"]
-    breakeven = int(fixed / net_per_head) if net_per_head > 0 else None
-
-    def profit(n):
-        n = min(cap, n)
-        return round(n * net_per_head - fixed, 1)
-
-    own = attendance_preview(career, club, fixture, t)
-    lo, hi = exp * (1 - width), exp * (1 + width)
-    p_loss = None
-    if breakeven is not None:
-        # share of the band below break-even (uniform band)
-        p_loss = 1.0 if breakeven >= hi else 0.0 if breakeven <= lo else (breakeven - lo) / (hi - lo)
-    return {"stadium_id": str(stadium_id), "stadium": st.get("name"), "capacity": cap, "fee": rental["fee"],
-            "same_country": rental["same_country"], "expected": int(min(cap, exp)),
-            "low": int(min(cap, lo)), "high": int(min(cap, hi)), "breakeven": breakeven,
-            "profit_expected": profit(exp), "profit_low": profit(lo), "profit_high": profit(hi),
-            "loss_chance": round(p_loss, 2) if p_loss is not None else None,
-            "home_net_expected": own["net"], "factors": factors, "deposit": round(rental["fee"] * T["rental_deposit_share"], 1)}
+            "gate": round(gate, 1), "hospitality": round(hosp, 1), "venue_cut": 0.0,
+            "costs": round(costs, 1), "net": round(gate + hosp - costs, 1)}
 
 
 def attendance_preview(career, club, fixture, t):
@@ -363,45 +355,115 @@ SPONSOR_NAMES = ["Atlas Assurance", "Volta Energy", "Nordic Freight", "Crestline
                  "Quartz Software", "Harbour Logistics", "Meridian Health", "Silverline Rail", "Tidal Beer",
                  "Copperleaf Foods", "Aurora Mobile", "Vertex Sportswear", "Kestrel Bikes", "Bluefin Seafood",
                  "Oakridge Homes", "Lumen Lighting", "Falcon Security", "Riverstone Wines", "Zephyr Tyres"]
-SLOT_SURFACE = {"shirt": "kit chest (kit texture)", "kit_supplier": "kit style + merch",
-                "naming": "stadium name, giant screen", "boards": "ad boards (adboards.py)",
-                "pitch_logo": "pitch logo (pitch_logos.py)", "pads": "post pads (stadium_dressing.py)",
-                "screen": "giant screen strip (stadium_screen.py)"}
-BONUS_KINDS = {"win": "per win", "try_bonus": "per try-bonus point", "top6": "finish in the top 6",
-               "title": "win the league", "home_sellout": "per sold-out home match"}
+SLOT_NAMES = {"shirt": "Main sponsor", "kit_supplier": "Kit", "naming": "Stadium name", "boards": "Ad boards",
+              "pitch_logo": "Pitch logo", "pads": "Post pads", "screen": "Big screen"}
+MAIN_SLOT = "shirt"
+BONUS_KINDS = {"win": "per win", "try_bonus": "per try bonus", "top6": "top 6 finish",
+               "title": "league title", "home_sellout": "per home sell-out"}
 
 
 def prestige(career, club) -> float:
     return club["reputation"] * 0.6 + club.get("popularity", 40) * 0.4
 
 
-def sponsor_offers(career, club, rng, n=4):
+def sponsor_offers(career, club, rng, n=4, slot=None, bonus=True):
+    """`n` offers for `slot` (else random free slots). Only the main
+    sponsor's deal carries a bonus clause by default for the user's club."""
     T = career.T
     taken = {s["slot"] for s in club.get("sponsors", [])}
     free = [s for s in T["sponsor_slots"] if s not in taken] or list(T["sponsor_slots"])
     pres = prestige(career, club)
     market = club.get("price_scale", 1.0)
     out = []
+    names = list(SPONSOR_NAMES)
+    rng.shuffle(names)
     for i in range(n):
-        slot = rng.choice(free)
-        base = T["sponsor_slots"][slot] * (pres / 70.0) ** 2.2 * market
+        sl = slot or rng.choice(free)
+        base = T["sponsor_slots"][sl] * (pres / 70.0) ** 2.2 * market
         base *= 1 + 0.04 * (skill(club, "commercial") - 10)
         value = base * rng.uniform(0.8, 1.2)
-        bonus_share = T["sponsor_bonus_share"] * rng.uniform(0.5, 1.4)
-        fixed = round(value * (1 - bonus_share))
-        kind = rng.choice(list(BONUS_KINDS))
-        if kind in ("win", "try_bonus", "home_sellout"):
-            per = round(value * bonus_share / 12.0, 1)
-        else:
-            per = round(value * bonus_share * (3 if kind == "title" else 1.5))
-        out.append({"id": f"o{career.season}_{rng.randint(0, 10 ** 9)}", "name": rng.choice(SPONSOR_NAMES),
-                    "slot": slot, "surface": SLOT_SURFACE[slot], "fixed": fixed,
-                    "bonus": {"kind": kind, "label": BONUS_KINDS[kind], "amount": per},
-                    "years": rng.choice((1, 2, 2, 3)), "expires": career.data["date"]})
+        offer = {"id": f"o{career.season}_{rng.randint(0, 10 ** 9)}", "name": names[i % len(names)],
+                 "slot": sl, "years": rng.choice((1, 2, 2, 3)), "bonus": None, "fixed": round(value)}
+        if bonus:
+            bonus_share = T["sponsor_bonus_share"] * rng.uniform(0.5, 1.4)
+            offer["fixed"] = round(value * (1 - bonus_share))
+            kind = rng.choice(list(BONUS_KINDS))
+            if kind in ("win", "try_bonus", "home_sellout"):
+                per = round(value * bonus_share / 12.0, 1)
+            else:
+                per = round(value * bonus_share * (3 if kind == "title" else 1.5))
+            offer["bonus"] = {"kind": kind, "label": BONUS_KINDS[kind], "amount": per}
+        out.append(offer)
     return out
 
 
+def fill_sponsors(career, cid, rng):
+    """Every free slot gets a deal (the user's main sponsor is chosen, not
+    filled: a choice of three is put up instead)."""
+    club = career.clubs[cid]
+    club.setdefault("sponsors", [])
+    user = cid == career.user_club
+    taken = {s["slot"] for s in club["sponsors"]}
+    for sl in career.T["sponsor_slots"]:
+        if sl in taken:
+            continue
+        if user and sl == MAIN_SLOT:
+            career.data["sponsor_choice"] = sponsor_offers(career, club, rng, 3, slot=MAIN_SLOT)
+            continue
+        o = sponsor_offers(career, club, rng, 1, slot=sl, bonus=not user)[0]
+        o["until"] = int(career.season) + o["years"] - 1
+        club["sponsors"].append(o)
+
+
+def main_sponsor(club):
+    return next((s for s in club.get("sponsors", []) if s["slot"] == MAIN_SLOT), None)
+
+
+def choose_main_sponsor(career, offer_id=None):
+    """The user signs one of the main-sponsor offers (None: the best)."""
+    offers = career.data.get("sponsor_choice") or []
+    if not offers:
+        return {"ok": False, "text": "No offer."}
+    o = next((x for x in offers if x["id"] == offer_id), None) if offer_id else \
+        max(offers, key=lambda x: x["fixed"] + 10 * ((x.get("bonus") or {}).get("amount") or 0))
+    if o is None:
+        return {"ok": False, "text": "Gone."}
+    club = career.clubs[career.user_club]
+    o = dict(o, until=int(career.season) + o["years"] - 1)
+    club["sponsors"] = [s for s in club.get("sponsors", []) if s["slot"] != MAIN_SLOT] + [o]
+    career.data["sponsor_choice"] = []
+    career.news(f"{o['name']} is the new main sponsor ({o['years']} season{'s' if o['years'] > 1 else ''}).",
+                "sponsor", [career.user_club])
+    return {"ok": True, "text": f"{o['name']} signed."}
+
+
 # ── finance ───────────────────────────────────────────────────────────────
+
+LEDGER_GROUPS = {
+    "Matchday": ("matchday", "merchandise"),
+    "TV & prizes": ("broadcast", "league merit", "prize money"),
+    "Sponsors": ("sponsors", "sponsor bonus"),
+    "Transfers": ("transfer fees",),
+    "Wages & costs": ("wages & running costs", "travel", "signing & agent fees", "contract pay-offs",
+                      "staff pay-offs", "facilities", "venue rental", "marketing", "scouting"),
+}
+
+
+def ledger_group(what):
+    for group, kinds in LEDGER_GROUPS.items():
+        if what in kinds:
+            return group
+    return "Other"
+
+
+def grouped(lines):
+    """{group: amount} of a season's {category: amount} (only groups used)."""
+    out = {}
+    for what, amount in (lines or {}).items():
+        g = ledger_group(what)
+        out[g] = round(out.get(g, 0) + amount)
+    return out
+
 
 def payroll(career, club_id) -> float:
     total = 0.0

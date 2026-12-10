@@ -23,6 +23,7 @@ from app.tournament.model import PlayerState, Tournament
 from . import saves_directory, tuning
 from .data import wrap
 
+SAVE_VERSION = 2
 CAREERS = {}            # id -> Career (open careers; modifiers find theirs by t.components["career"])
 
 
@@ -51,6 +52,11 @@ class Career:
     @property
     def T(self):
         return self.data["tuning"]
+
+    @property
+    def mode(self):
+        """"career" or "world_league"."""
+        return self.data["setup"].get("mode", "career")
 
     @property
     def clubs(self):
@@ -153,6 +159,7 @@ class Career:
             return CAREERS[cid]
         with open(os.path.join(cls.directory(cid), "career.json"), encoding="utf-8") as fh:
             raw = json.load(fh)
+        migrate(raw)
         players = {k: PlayerState.from_dict(v) for k, v in raw["players"].items()}
         tours = []
         for d in raw["tournaments"]:
@@ -179,6 +186,8 @@ class Career:
                 nation = d["clubs"].get(d["setup"].get("nation") or "", {})
                 out.append({"id": d["id"], "name": d.get("name", d["id"]), "season": d["season"],
                             "date": d["date"], "club": club.get("name"), "nation": nation.get("name"),
+                            "club_id": d["setup"].get("club"), "mode": d["setup"].get("mode", "career"),
+                            "division": _division_name(d),
                             "updated": d.get("updated", "")})
             except Exception as e:
                 out.append({"id": name, "name": name, "error": str(e)})
@@ -194,9 +203,19 @@ class Career:
             shutil.rmtree(d)
 
 
+def _division_name(d):
+    """The World League division of the save's club ("Division 3"), else None."""
+    cid = d["setup"].get("club")
+    for div, ids in ((d.get("wl") or {}).get("divisions") or {}).items():
+        if cid in ids:
+            return {"elite": "Elite", "d1": "Division 1", "d2": "Division 2", "d3": "Division 3"}.get(div)
+    return None
+
+
 def new_data(setup, seed, tuning_values) -> dict:
     return {
         "id": f"career-{uuid.uuid4().hex[:8]}",
+        "version": SAVE_VERSION,
         "name": setup.get("name") or "Career",
         "seed": seed,
         "setup": setup,
@@ -211,15 +230,76 @@ def new_data(setup, seed, tuning_values) -> dict:
         "awards": [],
         "records": {},
         "history": [],
-        "market": {"free_agents": [], "listed": [], "scouted": {}, "scouting": {}, "offers": []},
-        "staff_pool": [],
-        "sponsor_offers": [],
-        "rentals": {},
+        "market": {"free_agents": [], "listed": [], "offers": []},
+        "sponsor_choice": [],
         "match_info": {},
         "finished_season": False,
         "sacked": False,
         "created": datetime.now().isoformat(timespec="seconds"),
     }
+
+
+# ── save versions ─────────────────────────────────────────────────────────
+
+def _v1_to_v2(raw):
+    """Version 1 (12 tabs): staff, 11 facilities, rentals, scouting, focus,
+    budgets -> the four tracks; the rest dropped."""
+    from . import club as C
+    d = raw["data"]
+    setup = d["setup"]
+    setup.setdefault("mode", "career")
+    for k in ("intensity", "uniform", "squads"):
+        setup.pop(k, None)
+    for k in ("rentals", "rental_count", "staff_pool", "sponsor_offers"):
+        d.pop(k, None)
+    d["sponsor_choice"] = []
+    d["tuning"]["training_load"] = 4
+    m = d.setdefault("market", {})
+    m.pop("scouted", None)
+    m.pop("scouting", None)
+    for club in d.get("clubs", {}).values():
+        if club.get("kind") != "club":
+            continue
+        if "tracks" not in club:
+            staff = club.get("staff") or {}
+            fac = club.get("facilities") or {}
+            lvl = lambda sk: max(0, min(5, round((sk - 6) / 2.4)))
+            mean = lambda roles: sum(staff.get(r, {}).get("skill", 8) for r in roles) / len(roles)
+            stad = sum(int(bool(fac.get(k))) for k in ("drainage", "lights", "irrigation", "heating")) \
+                + int(bool(fac.get("hybrid") or fac.get("synthetic")))
+            club["tracks"] = {"training": max(lvl(mean(("head_coach", "forwards", "backs"))), fac.get("training", 0)),
+                              "medical": max(lvl(mean(("medical",))), fac.get("medical", 0)),
+                              "academy": max(lvl(mean(("academy",))), fac.get("academy", 0)),
+                              "stadium": min(5, stad)}
+            fac["building"] = []
+            club["facilities"] = fac
+            C.apply_tracks(club, d.get("tuning"))
+        b = club.get("board") or {}
+        for k in ("budget", "spent", "warnings"):
+            b.pop(k, None)
+        b["objectives"] = [o for o in b.get("objectives", []) if o.get("kind") != "youth"]
+    for p in raw.get("players", {}).values():
+        c = (p.get("components") or {}).get("career") or {}
+        c.pop("focus", None)
+        c.pop("retrain", None)
+
+
+MIGRATIONS = {1: _v1_to_v2}
+
+
+def migrate(raw):
+    """Bring a saved career up to SAVE_VERSION, then its tuning up to date
+    (new keys from the defaults, the save's own values kept)."""
+    from . import tuning
+    d = raw["data"]
+    v = int(d.get("version", 1))
+    while v < SAVE_VERSION:
+        d["tuning"] = tuning.merged(d.get("tuning"))
+        MIGRATIONS[v](raw)
+        v += 1
+    d["version"] = SAVE_VERSION
+    d["tuning"] = tuning.merged(d.get("tuning"))
+    return raw
 
 
 def saturday_on_or_after(d: date) -> date:

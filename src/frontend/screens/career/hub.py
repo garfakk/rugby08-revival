@@ -1,7 +1,8 @@
 """
-screens/career/hub.py — Career mode's front door: NEW CAREER, then the
-saved careers, newest first (club, nation, season, date in the career, last
-played), each with a delete zone. Pad: A open, X delete, Y new, B back.
+screens/career/hub.py — Career mode's (or the World League's) front door:
+NEW, then the saved ones of that mode, newest first (club, nation or
+division, season, date in the career, last played), each with a delete
+zone. Pad: A open, X delete, Y new, B back.
 """
 from PyQt5.QtCore import QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QPainter
@@ -43,27 +44,27 @@ class CareerCard(ActivatableCard):
         x = 28
         p.setFont(tracked_font(FONT_DISPLAY, 20, QFont.Bold, 0.8))
         p.setPen(QColor(FG_PRIMARY))
-        p.drawText(QRectF(x, 12, w - x - 230, 30), Qt.AlignLeft | Qt.AlignVCenter,
-                   p.fontMetrics().elidedText(s.get("name", "").upper(), Qt.ElideRight, w - x - 230))
+        p.drawText(QRectF(x, 12, w - x - 300, 30), Qt.AlignLeft | Qt.AlignVCenter,
+                   p.fontMetrics().elidedText(s.get("name", "").upper(), Qt.ElideRight, w - x - 300))
         if s.get("error"):
             p.setPen(QColor(WARN))
             p.setFont(tracked_font(FONT_DISPLAY, 11, QFont.DemiBold, 1.4))
             p.drawText(QRectF(x, 50, w - x, 24), Qt.AlignLeft | Qt.AlignVCenter, "SAVE CAN'T BE READ")
             return
-        teams = "  ·  ".join(n for n in (s.get("club"), s.get("nation")) if n)
+        teams = "  ·  ".join(n for n in (s.get("club"), s.get("nation"), s.get("division")) if n)
         p.setFont(tracked_font(FONT_DISPLAY, 12, QFont.Bold, 0.6))
         p.setPen(QColor(FG_SECONDARY))
-        p.drawText(QRectF(x, 50, w - x - 230, 26), Qt.AlignLeft | Qt.AlignVCenter, teams.upper())
-        rx = w - 230
+        p.drawText(QRectF(x, 50, w - x - 300, 26), Qt.AlignLeft | Qt.AlignVCenter, teams.upper())
+        rx = w - 300
         p.setFont(tracked_font(FONT_DISPLAY, 11, QFont.Bold, 1.2))
         p.setPen(QColor(FG_TERTIARY))
         season = s.get("season")
         if season:
-            p.drawText(QRectF(rx, 14, 210, 20), Qt.AlignRight | Qt.AlignVCenter,
+            p.drawText(QRectF(rx, 14, 280, 20), Qt.AlignRight | Qt.AlignVCenter,
                        f"SEASON {int(season) - 1}-{str(season)[-2:]}  ·  {s.get('date', '')}")
         p.setFont(tracked_font(FONT_DISPLAY, 10, QFont.DemiBold, 1.0))
         p.setPen(QColor(FG_MUTED))
-        p.drawText(QRectF(rx, 56, 210, 22), Qt.AlignRight | Qt.AlignVCenter,
+        p.drawText(QRectF(rx, 56, 280, 22), Qt.AlignRight | Qt.AlignVCenter,
                    relative_time(s.get("updated")).upper())
 
 
@@ -76,13 +77,28 @@ class CareerHubScreen(Screen):
         self._saves = []
         self._cards = []
         self._selected = None
+        self.mode = "career"
         self._build()
+
+    def set_mode(self, mode):
+        """"career" or "world_league": the saves and the NEW tile of that mode."""
+        self.mode = mode
+        wl = mode == "world_league"
+        self.header_career.setVisible(not wl)
+        self.header_wl.setVisible(wl)
+        self.new_tile.title = "NEW WORLD LEAGUE" if wl else "NEW CAREER"
+        self.new_tile.update()
+        self.saves_title.set_title("your world leagues" if wl else "your careers")
 
     def _build(self):
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
-        root.addWidget(page_header("Career", on_back=self.on_back_cb))
+        self.header_career = page_header("Career", on_back=self.on_back_cb)
+        self.header_wl = page_header("World League", on_back=self.on_back_cb)
+        self.header_wl.hide()
+        root.addWidget(self.header_career)
+        root.addWidget(self.header_wl)
         body = QWidget()
         body.setObjectName("careerHubBody")
         body.setStyleSheet(f"QWidget#careerHubBody {{ background: {BG_BASE}; }}")
@@ -126,7 +142,7 @@ class CareerHubScreen(Screen):
         motion.stagger_in([self.new_tile] + self._cards[:8], step=55)
 
     def reload(self):
-        self._saves = CareerSession.list_saves()
+        self._saves = [s for s in CareerSession.list_saves() if (s.get("mode") or "career") == self.mode]
         for w in self._cards:
             self.focus.unregister(w)
         self._cards = []

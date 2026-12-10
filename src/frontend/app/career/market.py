@@ -1,7 +1,6 @@
 """
 career/market.py — the player market: free agents, transfers (release
-fees), renewals, sales, scouting (ratings as ranges until scouted) and the
-AI clubs' own business.
+fees), renewals, sales and the AI clubs' own business.
 
 Rugby-like: most moves happen at the end of a contract; a player under
 contract costs his release fee (players.release_fee: wage x years left x
@@ -10,7 +9,6 @@ age factor, much less in his last season).
 from app.tournament import selection
 from app.tournament.strength import FORWARD_GROUPS, group_of
 
-from . import board
 from . import club as C
 from . import players as P
 
@@ -69,36 +67,18 @@ def move_player(career, pid, to_club):
 
 # ── what the user sees ────────────────────────────────────────────────────
 
-def displayed(career, p):
-    """(low, high) overall as the user knows it."""
-    ovr = P.best_overall(p)
-    if p.team_id == career.user_club or p.pid in career.data["market"]["scouted"]:
-        return round(ovr), round(ovr)
-    club = career.clubs.get(career.user_club) or {}
-    err = max(1, round(8 - C.skill(club, "analyst") * 0.35))
-    rng = career.rng("scout", p.pid)
-    mid = ovr + rng.uniform(-err / 2, err / 2)
-    return round(mid - err), round(mid + err)
-
-
 def row(career, p):
     c = career.cc(p.pid)
-    lo, hi = displayed(career, p)
     club = career.clubs.get(p.team_id, {}) if p.team_id else {}
-    pot = c.get("potential", 0)
-    known = p.team_id == career.user_club or p.pid in career.data["market"]["scouted"]
     return {"pid": p.pid, "name": p.name, "position": P.position(p), "positions": p.positions,
-            "age": P.age(c, career.today), "ovr": [lo, hi],
-            "potential": pot if known else ("high" if pot - P.best_overall(p) > 6 else "medium" if pot - P.best_overall(p) > 2 else "low"),
+            "age": P.age(c, career.today), "ovr": round(P.best_overall(p)), "potential": c.get("potential", 0),
             "club": club.get("name") or ("abroad" if c.get("abroad") else "free agent"),
             "club_id": p.team_id, "nationality": p.base.get("nationality", ""),
             "wage": c.get("contract", {}).get("wage", 0), "until": c.get("contract", {}).get("until"),
-            "fee": P.release_fee(career, p), "listed": bool(c.get("listed")),
-            "asking": P.asking_wage(career, p, career.user_club) if career.user_club else None,
-            "scouting": p.pid in career.data["market"]["scouting"]}
+            "fee": asking_fee(career, p), "listed": bool(c.get("listed"))}
 
 
-def listing(career, position="", max_age=99, kind="all", text="", limit=150):
+def listing(career, position="", kind="all", text="", limit=150):
     out = []
     text = text.lower()
     for pid, p in career.players.items():
@@ -107,29 +87,69 @@ def listing(career, position="", max_age=99, kind="all", text="", limit=150):
             continue
         if position and group_of(P.position(p)) != group_of(position):
             continue
-        if P.age(c, career.today) > max_age:
-            continue
         free = not p.team_id and not c.get("abroad")
         if kind == "free" and not free:
             continue
         if kind == "listed" and not c.get("listed"):
             continue
-        if kind == "abroad" and not c.get("abroad"):
-            continue
         if text and text not in p.name.lower():
             continue
         out.append(p)
     out.sort(key=lambda p: -P.best_overall(p))
+    if kind == "reach":
+        rows = []
+        for p in out:
+            terms = sign_terms(career, p.pid)
+            if terms["ok"]:
+                rows.append(dict(row(career, p), fee=terms["fee"], wage=terms["wage"]))
+                if len(rows) >= limit:
+                    break
+        return rows
     return [row(career, p) for p in out[:limit]]
 
 
-def scout(career, pid):
-    m = career.data["market"]
-    club = career.clubs[career.user_club]
-    cost = 8
-    career.ledger(career.user_club, -cost, "scouting")
-    m["scouting"][pid] = max(1, 3 - C.skill(club, "analyst") // 7)      # weeks
-    return {"ok": True, "text": f"Scout sent ({m['scouting'][pid]} week(s), {cost}k)."}
+def _key_player(career, p):
+    seller = career.clubs.get(p.team_id) or {}
+    top = sorted((career.players[x] for x in seller.get("squad", []) if x in career.players),
+                 key=P.best_overall, reverse=True)[:12]
+    return p.pid in [q.pid for q in top]
+
+
+def asking_fee(career, p):
+    """What his club wants to let him go (key players cost 30 % more)."""
+    fee = P.release_fee(career, p)
+    if fee and p.team_id in career.clubs and _key_player(career, p):
+        fee = round(fee * 1.3)
+    return round(fee)
+
+
+def _expected_role(career, p, to_club):
+    club = career.clubs[to_club]
+    squad = [career.players[q] for q in club["squad"] if q in career.players and q != p.pid]
+    rank = sorted([P.best_overall(x) for x in squad] + [P.best_overall(p)], reverse=True).index(P.best_overall(p))
+    return "star" if rank < 4 else "first" if rank < 18 else "rotation"
+
+
+def sign_terms(career, pid, years=2):
+    """{fee, wage, ok, why}: what signing him takes, and whether it can be
+    done now (window, funds, wage limit, his ambition)."""
+    p = career.players[pid]
+    me = career.user_club
+    c = career.cc(pid)
+    free = not c.get("contract", {}).get("club")
+    fee = 0 if free else asking_fee(career, p)
+    role = _expected_role(career, p, me)
+    answer, wage, why = _player_answer(career, p, me, 0, years, role)
+    out = {"fee": fee, "wage": wage, "role": role, "ok": True, "why": ""}
+    if not free and not window_open(career):
+        out.update(ok=False, why="Transfer window closed")
+    elif answer == "refuse" and "ambitious" in why:
+        out.update(ok=False, why="Not interested in your club")
+    elif career.clubs[me]["finance"]["cash"] < fee + round(wage * 0.1):
+        out.update(ok=False, why="Not enough funds")
+    elif C.cap_room(career, me) < wage and career.data["setup"].get("preset") != "relaxed":
+        out.update(ok=False, why="Over the wage limit")
+    return out
 
 
 # ── negotiation ───────────────────────────────────────────────────────────
@@ -160,50 +180,35 @@ def _player_answer(career, p, to_club, wage, years, role):
     return "refuse", round(asking), "far from what he expects"
 
 
-def bid(career, pid, fee, wage, years, role="first"):
+def bid(career, pid, years=2):
+    """Sign him at his asking terms (sign_terms): done, or one reason."""
     p = career.players.get(pid)
     me = career.user_club
     if p is None or not me:
         return {"ok": False, "text": "Unknown player."}
+    terms = sign_terms(career, pid, years)
+    if not terms["ok"]:
+        return {"ok": False, "text": terms["why"] + "."}
     c = career.cc(pid)
-    free = not c.get("contract", {}).get("club")
-    if not free and not window_open(career):
-        return {"ok": False, "text": "The transfer window is closed (free agents only)."}
-    if C.cap_room(career, me) < wage and career.data["setup"].get("preset") != "relaxed":
-        return {"ok": False, "text": f"Salary cap: only {C.cap_room(career, me)}k of room for a {wage}k wage."}
-    want = P.release_fee(career, p)
-    if not free:
-        seller = career.clubs.get(p.team_id) or {}
-        key = p.pid in [q.pid for q in sorted((career.players[x] for x in seller.get("squad", [])),
-                                              key=P.best_overall, reverse=True)[:12]]
-        want = round(want * (1.3 if key else 1.0))
-        if fee < want:
-            return {"ok": False, "answer": "counter", "fee": want,
-                    "text": f"{seller.get('name', 'His club')} want {want}k to release him."}
-        if career.clubs[me]["finance"]["cash"] < fee:
-            return {"ok": False, "text": "Not enough cash."}
-    answer, asking, why = _player_answer(career, p, me, wage, years, role)
-    if answer != "accept":
-        return {"ok": False, "answer": answer, "asking": asking,
-                "text": f"{p.name} {'refuses' if answer == 'refuse' else 'wants'} {asking}k" + (f": {why}." if why else ".")}
+    fee, wage = terms["fee"], terms["wage"]
     seller_id = p.team_id
-    if fee and seller_id in career.clubs:
+    if fee:
         career.ledger(me, -fee, "transfer fees")
-        career.ledger(seller_id, fee, "transfer fees")
-        board.spend(career, me, "transfers", fee)
-    elif fee:
-        career.ledger(me, -fee, "transfer fees")
-        board.spend(career, me, "transfers", fee)
-    signing = round(wage * 0.1)
-    career.ledger(me, -signing, "signing & agent fees")
+        if seller_id in career.clubs:
+            career.ledger(seller_id, fee, "transfer fees")
+    career.ledger(me, -round(wage * 0.1), "signing & agent fees")
     move_player(career, pid, me)
     c["contract"] = {"club": me, "wage": wage, "until": int(career.season) + max(1, years) - 1}
-    c["role"], c["role_promised"] = role, True
+    c["role"], c["role_promised"] = terms["role"], True
     c["morale"] = min(100, c.get("morale", 60) + 10)
     c["joined"] = career.data["date"]
-    career.news(f"{p.name} signs for {career.clubs[me]['name']} ({wage}k a season, {years} year(s)"
-                + (f", fee {fee}k" if fee else "") + ").", "transfer", [me], pid)
+    career.news(f"{p.name} signs for {career.clubs[me]['name']}" + (f" ({_k(fee)})" if fee else "") + ".",
+                "transfer", [me], pid)
     return {"ok": True, "text": f"{p.name} signed."}
+
+
+def _k(v):
+    return f"{v / 1000:.1f}M" if abs(v) >= 1000 else f"{round(v)}k"
 
 
 def window_is_summer(career):
@@ -211,20 +216,24 @@ def window_is_summer(career):
     return window(career) == "summer"
 
 
-def renew(career, pid, wage, years, role="first"):
+def renew_terms(career, pid, years=2):
     p = career.players[pid]
-    answer, asking, why = _player_answer(career, p, p.team_id, wage, years, role)
+    role = career.cc(pid).get("role") or _expected_role(career, p, p.team_id)
+    return {"wage": round(P.asking_wage(career, p, p.team_id)), "role": role, "years": years}
+
+
+def renew(career, pid, years=2):
+    """A new contract at his asking wage, `years` more seasons."""
+    p = career.players[pid]
     c = career.cc(pid)
-    if answer != "accept":
-        return {"ok": False, "answer": answer, "asking": asking,
-                "text": f"{p.name} {'refuses' if answer == 'refuse' else 'wants'} {asking}k" + (f": {why}." if why else ".")}
+    terms = renew_terms(career, pid, years)
     end = max(int(c.get("contract", {}).get("until", career.season)), int(career.season)) + max(1, years)
-    c["contract"] = {"club": p.team_id, "wage": wage, "until": end}
-    c["role"], c["role_promised"] = role, True
+    c["contract"] = {"club": p.team_id, "wage": terms["wage"], "until": end}
+    c["role"] = terms["role"]
     c["morale"] = min(100, c.get("morale", 60) + 6)
     c.pop("asked_out", None)
-    career.news(f"{p.name} extends his contract to {end} ({wage}k).", "contract", [p.team_id], pid)
-    return {"ok": True, "text": "Contract extended."}
+    career.news(f"{p.name} extends his contract to {end}.", "contract", [p.team_id], pid)
+    return {"ok": True, "text": f"Contract to {end}."}
 
 
 def release(career, pid):
@@ -232,7 +241,7 @@ def release(career, pid):
     c = career.cc(pid)
     left = c.get("contract", {}).get("wage", 0) * (P.years_left(career, p) + 1) * 0.5
     career.ledger(p.team_id, -round(left), "contract pay-offs")
-    career.news(f"{p.name} is released ({round(left)}k paid off).", "contract", [p.team_id], pid)
+    career.news(f"{p.name} is released ({_k(left)} paid off).", "contract", [p.team_id], pid)
     move_player(career, pid, None)
     return {"ok": True, "text": "Released."}
 
@@ -260,24 +269,15 @@ def respond(career, offer_id, accept):
     move_player(career, p.pid, buyer)
     c = career.cc(p.pid)
     c["contract"] = {"club": buyer, "wage": offer["wage"], "until": int(career.season) + 2}
-    career.news(f"{p.name} sold to {career.clubs[buyer]['name']} for {offer['fee']}k.", "transfer",
+    career.news(f"{p.name} sold to {career.clubs[buyer]['name']} for {_k(offer['fee'])}.", "transfer",
                 [career.user_club, buyer], p.pid)
     return {"ok": True, "text": "Sold."}
 
 
-# ── weekly: scouting, AI business, offers ─────────────────────────────────
+# ── weekly: AI business, offers ─────────────────────────────────
 
 def week(career, rng):
     m = career.data["market"]
-    for pid in list(m["scouting"]):
-        m["scouting"][pid] -= 1
-        if m["scouting"][pid] <= 0:
-            del m["scouting"][pid]
-            m["scouted"][pid] = career.data["date"]
-            p = career.players.get(pid)
-            if p:
-                career.news(f"Scouting report on {p.name}: overall {round(P.best_overall(p))}, "
-                            f"potential {career.cc(pid).get('potential')}.", "scout", [], pid)
     m["offers"] = [o for o in m["offers"] if o.get("expires", "") >= career.data["date"]]
     if not window_open(career):
         return
@@ -338,7 +338,7 @@ def ai_sign(career, cid, rng, force=False):
     c = career.cc(p.pid)
     c["contract"] = {"club": cid, "wage": w, "until": int(career.season) + rng.randint(1, 3)}
     if P.best_overall(p) >= career.data.get("league_ovr", {}).get("median", 80):
-        career.news(f"{club['name']} sign {p.name}" + (f" ({fee}k)" if fee else "") + ".", "transfer", [cid], p.pid)
+        career.news(f"{club['name']} sign {p.name}" + (f" ({_k(fee)})" if fee else "") + ".", "transfer", [cid], p.pid)
     return p
 
 
@@ -365,7 +365,7 @@ def _offer_for_user_player(career, rng):
     from datetime import timedelta
     offer["expires"] = (career.today + timedelta(days=14)).isoformat()
     career.data["market"]["offers"].append(offer)
-    career.news(f"{b['name']} offer {fee}k for {p.name}.", "offer", [me["id"]], p.pid)
+    career.news(f"{b['name']} offer {_k(fee)} for {p.name}.", "offer", [me["id"]], p.pid)
 
 
 # ── season end ────────────────────────────────────────────────────────────

@@ -13,7 +13,7 @@ import uuid
 from datetime import date, datetime, timedelta
 
 from app import variants as V
-from app.tournament import engine, formats, scheduler
+from app.tournament import engine, formats, scheduler, selection
 from app.tournament import reputation as REP
 from app.tournament.model import PlayerState, TeamEntry, Tournament, SCHEMA_VERSION
 
@@ -34,19 +34,51 @@ def editions(ds):
     return _EDITIONS[id(ds)]
 
 
+def newest_season(ds):
+    """The career's latest start season: next season (today), or later
+    when the data already has it."""
+    data = max((int(x) for seasons in ds.teams.values() for x in seasons if str(x).isdigit()), default=0)
+    return max(data, date.today().year + 1)
+
+
 def leagues(ds):
-    """[{family, name, editions: [{id, season, label, teams}]}] — club leagues only."""
+    """[{family, name, category, seasons, editions: [{id, season, label, teams}]}]
+    — club leagues only. `seasons`: every start season a career can pick,
+    from the first edition to newest_season (a season without an edition
+    plays the latest earlier one's clubs, as they last were in the data)."""
     out = []
+    last = newest_season(ds)
     for fam, eds in editions(ds).items():
         if not eds or not eds[0].template.get("category"):
             continue
+        first = min(int(e.season) for e in eds)
         out.append({"family": fam, "name": eds[0].template.get("name", fam).rsplit(" ", 1)[0],
                     "category": eds[0].template.get("category"),
+                    "seasons": [str(y) for y in range(first, last + 1)],
                     "editions": [{"id": e.id, "season": e.season, "label": e.label,
                                   "teams": [{"id": t, "name": ds.team_name(t, e.season)}
                                             for g in e.participants.values() for ts in g.values() for t in ts]}
                                  for e in eds]})
     return out
+
+
+def edition_upto(ds, family, season):
+    """The family's latest edition at or before `season`, else its first."""
+    eds = sorted(editions(ds).get(family) or [], key=lambda e: int(e.season))
+    if not eds:
+        return None
+    earlier = [e for e in eds if int(e.season) <= int(season)]
+    return earlier[-1] if earlier else eds[0]
+
+
+def teams_for(ds, family, season):
+    """[{id, name}] of the clubs a `family` career starting in `season` has."""
+    ds = wrap(ds)
+    ed = edition_upto(ds, family, season)
+    if ed is None:
+        return []
+    ids = [t for g in ed.participants.values() for ts in g.values() for t in ts]
+    return [{"id": t, "name": ds.team_name(t, season)} for t in ids]
 
 
 def _is_international(ds, edition):
@@ -96,13 +128,15 @@ def _category_country(category, stadium):
 def create(ds, setup, tuning_values, seed=None) -> Career:
     ds = wrap(ds)
     seed = int(seed if seed is not None else random.randrange(1, 2 ** 31))
-    edition = next(e for fam in editions(ds).values() for e in fam if e.id == setup["league"])
-    setup = dict(setup, league_family=edition_family(ds, edition.id), start_season=edition.season,
-                 league_template=edition.template.get("id"))
+    if setup.get("league") and not setup.get("league_family"):          # "top_14@2024"
+        edition = next(e for fam in editions(ds).values() for e in fam if e.id == setup["league"])
+        setup = dict(setup, league_family=edition_family(ds, edition.id), start_season=edition.season)
+    edition = edition_upto(ds, setup["league_family"], setup["start_season"])
+    setup = dict(setup, start_season=str(setup["start_season"]), league_template=edition.template.get("id"))
     data = new_data(setup, seed, tuning_values)
     career = Career(data, {}, [], ds)
     rng = career.rng("create")
-    season = edition.season
+    season = str(setup["start_season"])
     first = int(season) - 1
     career.set_today(saturday_on_or_after(date(first, 7, 1)))
     data["league_template"] = copy.deepcopy(edition.template)
@@ -118,38 +152,54 @@ def create(ds, setup, tuning_values, seed=None) -> Career:
     data["league_ovr"] = {"p05": q(0.05), "p25": q(0.25), "median": q(0.5), "p90": q(0.9)}
     _calibrate_wages(career)
     for cid, club in career.clubs.items():
-        club["staff"] = C.initial_staff(career, club, rng)
-        club["facilities"] = C.initial_facilities(club)
+        club["tracks"] = C.initial_tracks(club, rng)
+        C.apply_tracks(club, career.T)
         club["pitch"] = {"health": 78.0 + rng.uniform(-6, 8)}
         weekly = C.running_cost_week(career, cid)
         club["finance"] = {"cash": round(weekly * career.T["starting_cash_weeks"] * (club["reputation"] / 80.0)),
                            "season": {}, "history": []}
         club["sponsors"] = []
-        for offer in C.sponsor_offers(career, club, rng, n=12):
-            offer["until"] = int(season) + offer["years"] - 1
-            if not any(s["slot"] == offer["slot"] for s in club["sponsors"]):
-                club["sponsors"].append(offer)
         P.assign_roles(career, cid)
-    if setup.get("squads") == "rookie" and career.user_club:
-        for pid in career.clubs[career.user_club]["squad"]:
-            p = career.players[pid]
-            P.init_player(career, p, career.user_club, rng, rookie=True)
-            c = career.cc(pid)
-            c["contract"]["wage"] = P.wage(career, p)
-        _calibrate_wages(career, only=career.user_club)
     if setup.get("role") in ("national", "both") and setup.get("nation"):
         _ensure_nation(career, setup["nation"], season, rng)
     for cid in career.human_ids():
         if cid in career.clubs:
             career.clubs[cid]["human"] = True
-    data["staff_pool"] = C.staff_pool(career, rng)
-    if career.user_club:
-        data["sponsor_offers"] = C.sponsor_offers(career, career.clubs[career.user_club], rng, n=4)
+    for cid, club in career.clubs.items():
+        if club["kind"] == "club":
+            C.fill_sponsors(career, cid, rng)
+    if "internationals" not in setup:
+        setup["internationals"] = auto_internationals(career)
+        data["setup"] = setup
     build_season(career)
     from . import board
     board.season_start(career)
     career.news(f"Welcome. Pre-season {first}-{season} starts. The summer transfer window is open.", "welcome")
     return career
+
+
+def auto_internationals(career):
+    """The international competitions a career follows: the World Cup, every
+    one the user's nation plays, and every one whose nations hold at least
+    15 % of the league's players (they take them away on duty)."""
+    ds = career.ds
+    nats = {}
+    total = 0
+    for c in career.clubs.values():
+        if c["kind"] != "club":
+            continue
+        for pid in c["squad"]:
+            n = str(career.players[pid].base.get("nationality", "")).lower()
+            nats[n] = nats.get(n, 0) + 1
+            total += 1
+    out = []
+    for comp in internationals(ds):
+        teams = set(comp["teams"])
+        names = {ds.team_name(t).lower() for t in teams}
+        share = sum(nats.get(n, 0) for n in names) / max(1, total)
+        if comp["family"] == "world_cup" or (career.user_nation in teams) or share >= 0.15:
+            out.append(comp["family"])
+    return out
 
 
 def edition_family(ds, edition_id):
@@ -161,7 +211,7 @@ def edition_family(ds, edition_id):
 
 def _add_club(career, tid, season, rng, team_names, kind="club"):
     ds = career.ds
-    tseason = engine.pick_season(ds.teams[tid], str(season))
+    tseason = ds.roster_season(tid, season)
     info = ds.team_season(tid, tseason, "")
     squad = engine.usable_squad(ds, tid, tseason, "")
     stadium_id = scheduler.home_ground(ds.stadiums, tid, info, team_names)
@@ -171,7 +221,7 @@ def _add_club(career, tid, season, rng, team_names, kind="club"):
     category = info.get("category", "")
     club = {"id": tid, "name": info.get("name", tid), "kind": kind, "category": category,
             "country": _category_country(category, stadium) if kind == "club" else info.get("name"),
-            "data_season": tseason, "squad": [], "stadium_id": str(stadium_id), "reputation": rep,
+            "data_season": tseason, "kit_season": tseason, "squad": [], "stadium_id": str(stadium_id), "reputation": rep,
             "popularity": max(10.0, min(95.0, 20 + (rep - 60) * 2.0)),
             "capacity": C.capacity_of(stadium),
             "price_scale": PRICE_SCALE.get(category, 0.7),
@@ -183,6 +233,11 @@ def _add_club(career, tid, season, rng, team_names, kind="club"):
     club["cap"] = career.T["salary_cap"].get(category, career.T["salary_cap"]["default"])
     career.clubs[tid] = club
     records = ds.get_players(squad, tseason)
+    if int(tseason) < int(season):          # players as they last were, up to the career's season
+        for pid in squad:
+            newer = ds.latest_record_upto(pid, season)
+            if newer is not None and newer.get("_data_season", "") > tseason:
+                records[int(pid)] = newer
     pool = career.data["name_pool"]
     for pid in squad:
         rec = records.get(int(pid))
@@ -258,9 +313,8 @@ def build_season(career):
     ds = career.ds
     season = career.season
     setup = career.data["setup"]
-    league_ed = edition_for(ds, setup["league_family"], season)
-    tpl = copy.deepcopy(league_ed.template if league_ed and league_ed.season == season
-                        else career.data["league_template"])
+    league_ed = edition_upto(ds, setup["league_family"], season)
+    tpl = copy.deepcopy(league_ed.template if league_ed is not None else career.data["league_template"])
     tpl["season"] = season
     tpl["name"] = f"{tpl.get('name', 'League').rsplit(' ', 1)[0]} {int(season) - 1}-{season}"
     clubs = [cid for cid, c in career.clubs.items() if c["kind"] == "club"]
@@ -290,9 +344,32 @@ def build_season(career):
             career.user_nation in ts for g in parts.values() for ts in g.values()) else []
         tours.append(build_tournament(career, tpl2, season, parts, humans, international=True))
     career.tournaments = tours
+    refresh_kits(career)
     for nid, c in career.clubs.items():
         if c["kind"] == "nation":
             refresh_nation_squad(career, nid)
+
+
+def refresh_kits(career):
+    """Every team wears the kits (crest, name) of its latest data season up
+    to the career's season; squads are the career's own and stay."""
+    ds = career.ds
+    for cid, club in career.clubs.items():
+        if cid not in ds.teams:
+            continue
+        ks = ds.kit_season(cid, career.season)
+        if ks and ks != club.get("kit_season"):
+            info = ds.team_season(cid, ks, "")
+            club["kit_season"] = ks
+            if info.get("kits"):
+                club["kits"] = list(info["kits"])
+                club["kit_color"] = next(iter(info["kits"].values()), {}).get("color", club.get("kit_color"))
+            club["name"] = info.get("name", club["name"])
+        for t in career.tournaments:
+            e = t.teams.get(cid)
+            if e is not None:
+                e.season = club.get("kit_season") or club["data_season"]
+                e.name = club["name"]
 
 
 def refresh_nation_squad(career, nid):
@@ -344,7 +421,7 @@ def build_tournament(career, template, season, participants, humans=(), internat
         club = career.clubs[tid]
         human = tid in humans
         squad = list(club.get("calls") if club["kind"] == "nation" else club["squad"])
-        entry = TeamEntry(team_id=tid, season=club["data_season"], variant="", name=club["name"], human=human,
+        entry = TeamEntry(team_id=tid, season=club.get("kit_season") or club["data_season"], variant="", name=club["name"], human=human,
                           controller=controller if human else 0,
                           default_roles={k: v for k, v in club.get("roles", {}).items() if v in squad},
                           set_plays=dict(club.get("set_plays") or {}), stadium_id=club.get("stadium_id", ""),
@@ -382,3 +459,25 @@ def fit_dates(t, season):
         for f in t.fixtures:
             if f.date:
                 f.date = _shift_years(f.date, k)
+
+
+def switch_club(career, new_cid):
+    """You take over `new_cid` (a job offer): the human flag moves in the
+    clubs and in every tournament of the season; matches already played
+    stay as they were."""
+    old = career.user_club
+    career.data["setup"]["club"] = new_cid
+    for cid, club in career.clubs.items():
+        club["human"] = cid == new_cid
+    for t in career.tournaments:
+        for tid, entry in t.teams.items():
+            if tid not in (old, new_cid):
+                continue
+            entry.human = tid == new_cid
+            entry.controller = 1 if entry.human else 0
+            entry.selection = (selection.auto_select(t, tid) if entry.human else selection.ai_select(t, tid))
+    if career.mode == "world_league":
+        from . import worldleague
+        mine = worldleague.my_division(career)
+        career.tournaments.sort(key=lambda t: (t.template.get("wl_division") != mine,
+                                               t.template.get("wl_division") == "cup"))

@@ -32,27 +32,22 @@ def place_target(career, cid):
 
 
 def season_start(career):
+    """Each club's objectives: a place, and, on Hard or for a club in debt,
+    funds at or above zero (or 90 % of today's funds on Hard)."""
     preset = career.data["setup"].get("preset", "standard")
     for cid, club in career.clubs.items():
         if club["kind"] != "club":
             continue
         target = place_target(career, cid)
         cash = club["finance"]["cash"]
-        wages = max(C.payroll(career, cid), club["cap"] * 0.9)
-        club["board"] = {
-            "confidence": club.get("board", {}).get("confidence", 60),
-            "objectives": [
-                {"kind": "place", "target": target,
-                 "text": "Win the league" if target == 1 else f"Finish in the top {target}"},
-                {"kind": "cash", "target": 0 if preset != "hardcore" else round(cash * 0.9),
-                 "text": "Don't end the season in the red" if preset != "hardcore" else "Keep 90% of the cash"},
-                {"kind": "youth", "target": 2, "text": "Give 2 academy players 5+ appearances"},
-            ],
-            "budget": {"wages": round(wages), "transfers": round(max(0, cash) * 0.3),
-                       "infrastructure": round(max(0, cash) * 0.2)},
-            "spent": {"transfers": 0, "infrastructure": 0},
-            "warnings": 0,
-        }
+        objectives = [{"kind": "place", "target": target,
+                       "text": "Win the league" if target == 1 else f"Finish in the top {target}"}]
+        if preset == "hardcore":
+            objectives.append({"kind": "cash", "target": round(max(0, cash) * 0.9),
+                               "text": "Keep 90% of the funds"})
+        elif cash < 0:
+            objectives.append({"kind": "cash", "target": 0, "text": "End the season out of debt"})
+        club["board"] = {"confidence": club.get("board", {}).get("confidence", 60), "objectives": objectives}
 
 
 def match_result(career, cid, won, drew, expected_win):
@@ -68,22 +63,13 @@ def match_result(career, cid, won, drew, expected_win):
     b["confidence"] = round(max(0, min(100, b["confidence"])), 1)
 
 
-def spend(career, cid, kind, amount):
-    """Record spending against a budget; warns once over it (+ tolerance)."""
-    club = career.clubs[cid]
-    b = club.get("board")
-    if not b:
-        return
-    b["spent"][kind] = b["spent"].get(kind, 0) + amount
-    limit = b["budget"].get(kind, 0) * (1 + career.T["board_overspend_tolerance"])
-    if b["spent"][kind] > limit and cid == career.user_club:
-        b["warnings"] += 1
-        b["confidence"] = max(0, b["confidence"] - 6)
-        career.news(f"The board is unhappy: {kind} budget exceeded "
-                    f"({round(b['spent'][kind])}k of {b['budget'][kind]}k).", "board", [cid])
+def security_word(value):
+    """Job security in a word."""
+    v = float(value or 0)
+    return "Secure" if v >= 70 else "Stable" if v >= 45 else "Under pressure" if v >= 25 else "At risk"
 
 
-def season_review(career, cid, place, academy_apps):
+def season_review(career, cid, place):
     club = career.clubs[cid]
     b = club.get("board")
     if not b:
@@ -91,17 +77,12 @@ def season_review(career, cid, place, academy_apps):
     preset = career.data["setup"].get("preset", "standard")
     met = []
     for o in b["objectives"]:
-        if o["kind"] == "place":
-            ok = place <= o["target"]
-        elif o["kind"] == "cash":
-            ok = club["finance"]["cash"] >= o["target"]
-        else:
-            ok = academy_apps >= o["target"]
+        ok = place <= o["target"] if o["kind"] == "place" else club["finance"]["cash"] >= o["target"]
         o["met"] = ok
         met.append(ok)
-        b["confidence"] += 8 if ok else -10
+        b["confidence"] += 10 if ok else -12
     b["confidence"] = round(max(0, min(100, b["confidence"])), 1)
-    verdict = "delighted" if all(met) else "satisfied" if sum(met) >= 2 else "disappointed"
+    verdict = "delighted" if all(met) else "satisfied" if any(met) else "disappointed"
     sacked = preset == "hardcore" and b["confidence"] < career.T["board_sack"]
     if preset == "relaxed" and club["finance"]["cash"] < 0:
         career.ledger(cid, -club["finance"]["cash"] + 200, "owner top-up")

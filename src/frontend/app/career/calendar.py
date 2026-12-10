@@ -61,6 +61,9 @@ def due_human(career):
 
 def window(career):
     """'summer' / 'winter' / None."""
+    if career.mode == "world_league":
+        from . import worldleague
+        return worldleague.window(career)
     d = career.today
     league = career.league
     first = min((_fdate(f) for f in league.fixtures if f.date), default=None) if league else None
@@ -80,7 +83,8 @@ def season_over(career):
 def week_tick(career):
     T = career.T
     rng = career.rng("week", career.data["date"])
-    intensity = career.data["setup"].get("intensity", "normal")
+    load = T["training_load"]
+    wl = career.mode == "world_league"
     for pid, p in career.players.items():
         c = p.components.get("career")
         if not c or c.get("retired"):
@@ -89,11 +93,8 @@ def week_tick(career):
         f = p.components.get("fatigue")
         fitness = int(p.base.get("fitness") or 60)
         rec = T["fatigue_recovery"] + (fitness - 60) / 5.0 + T["fitness_effect"] * (C.skill(club, "fitness") - 10)
-        load = T["training_load"].get(intensity if p.team_id == career.user_club else "normal", 4)
         if f is not None:
             f["level"] = int(max(0, min(100, f.get("level", 0) - rec + load)))
-        if c.get("retrain"):
-            P.train_position_week(career, p, rng, club.get("staff") or {})
         c["morale"] = round(c.get("morale", 60) + (60 - c.get("morale", 60)) * 0.05 * T["morale_drift"], 1)
         if p.team_id == career.user_club and c.get("morale", 60) < 25 and not c.get("asked_out"):
             c["asked_out"] = True
@@ -101,6 +102,9 @@ def week_tick(career):
                         [p.team_id], pid)
     for cid, club in career.clubs.items():
         if club["kind"] != "club":
+            continue
+        C.pitch_week(career, club)
+        if wl:
             continue
         career.ledger(cid, -C.running_cost_week(career, cid), "wages & running costs")
         career.ledger(cid, C.merch_week(career, club), "merchandise")
@@ -112,18 +116,17 @@ def week_tick(career):
             fixed = sum(float(s.get("fixed") or 0) for s in club.get("sponsors", []))
             if fixed:
                 career.ledger(cid, fixed / 12.0, "sponsors")
-        C.pitch_week(career, club)
     features.straps_week(career, rng)
-    if career.user_club and career.today.month in (1, 4) and career.today.day <= 7:
+    if not wl and career.user_club and career.today.month in (1, 4) and career.today.day <= 7:
         ending = [career.players[q].name for q in career.clubs[career.user_club]["squad"]
                   if int(career.cc(q).get("contract", {}).get("until", 9999)) <= int(career.season)]
         if ending:
-            career.news(f"Contracts ending this season ({len(ending)}): {', '.join(ending)}. "
-                        "Renew them from their page or they leave in the summer.", "contract", [career.user_club])
-    market.week(career, rng)
-    for f, booking in list(career.data["rentals"].items()):
-        if booking.get("status") == "booked":
-            booking["presale_week"] = booking.get("presale_week", 0) + 1
+            career.news(f"Contracts ending this season: {', '.join(ending)}.", "contract", [career.user_club])
+    if wl:
+        from . import worldleague
+        worldleague.week(career, rng)
+    else:
+        market.week(career, rng)
     career.set_today(career.today + timedelta(days=7))
 
 
@@ -132,16 +135,13 @@ def week_tick(career):
 def pre_match(career, t, f):
     features.CURRENT[t.id] = f
     home = career.clubs.get(f.home) or {}
-    rental = career.data["rentals"].get(f.id)
-    if rental and rental.get("status") == "booked":
-        f.stadium_id = rental["stadium_id"]
     fc = weather.forecast(t, f, career.ds)
-    own_pitch = home if home.get("kind") == "club" and not rental else None
+    own_pitch = home if home.get("kind") == "club" and str(f.stadium_id) == str(home.get("stadium_id")) else None
     cond = C.pitch_condition(own_pitch, fc)
     info = {"forecast": fc, "condition": cond, "home_club": f.home if home.get("kind") == "club" else None,
             "texture": C.texture_name(t, f, own_pitch, cond, career.ds), "dirt": C.dirt_level(cond),
             "pitch_health": (own_pitch or {}).get("pitch", {}).get("health")}
-    if home.get("kind") == "club":
+    if own_pitch is not None:
         att = C.attendance(career, home, f, t, career.rng("att", f.id))
         info.update(att)
     else:
@@ -163,26 +163,20 @@ def post_match(career, t, f):
     T = career.T
     home, away = career.clubs.get(f.home) or {}, career.clubs.get(f.away) or {}
     winner = res.winner_id()
+    wl = career.mode == "world_league"
     if home.get("kind") == "club" and info.get("attendance") is not None:
-        career.ledger(f.home, info["gate"] + info["hospitality"] - info["venue_cut"] - info["costs"], "matchday")
-        if not info.get("rental"):
-            C.pitch_wear(career, home, info.get("forecast") or {})
-        else:
-            career.data["rental_count"] = career.data.get("rental_count", 0) + 1
-            b = career.data["rentals"][f.id]
-            b["status"] = "played"
-            b["result"] = {k: info.get(k) for k in ("attendance", "capacity", "fill", "net", "gate", "costs")}
-            career.news(f"{info.get('stadium')}: {info['attendance']:,} for the rented match "
-                        f"(fill {round(info['fill'] * 100)}%, net {info['net']}k).", "stadium", [f.home])
-            if info["fill"] < 0.45:
-                home["popularity"] = max(5, home["popularity"] - 1.5)
-                career.news("Rows of empty seats: an embarrassing turnout.", "stadium", [f.home])
+        if not wl:
+            career.ledger(f.home, info["gate"] + info["hospitality"] - info["costs"], "matchday")
+        C.pitch_wear(career, home, info.get("forecast") or {})
+        home.setdefault("fills", []).append(info.get("fill", 0))
         rec = career.data["records"].setdefault(f.home, {})
         if info["attendance"] > rec.get("attendance", {}).get("value", 0):
             rec["attendance"] = {"value": info["attendance"], "date": career.data["date"],
                                  "stadium": info.get("stadium")}
-    if away.get("kind") == "club":
+    if away.get("kind") == "club" and not wl:
         career.ledger(f.away, -T["travel_per_away"], "travel")
+    if not wl and career.user_club in (f.home, f.away) and career.data.get("sponsor_choice"):
+        C.choose_main_sponsor(career)            # not chosen by the first match: the best offer
     for side, club in ((res.home, home), (res.away, away)):
         if club.get("kind") != "club":
             continue
@@ -190,6 +184,8 @@ def post_match(career, t, f):
         club["popularity"] = round(max(5, min(100, club["popularity"] + (T["popularity_win"] if won else 0 if drew
                                                                           else T["popularity_loss"]))), 2)
         opp = away if club is home else home
+        if wl:
+            continue
         board.match_result(career, side.team_id, won, drew, club["reputation"] >= opp.get("reputation", 75))
         for s in club.get("sponsors", []):
             b = s.get("bonus") or {}
@@ -202,8 +198,12 @@ def post_match(career, t, f):
                 amount = b["amount"]
             if amount:
                 career.ledger(side.team_id, amount, "sponsor bonus")
+    for side in (res.home, res.away):
         if side.team_id in career.human_ids():
-            _records(career, side.team_id, res, won, drew)
+            _records(career, side.team_id, res, winner == side.team_id, winner is None)
+    if wl:
+        from . import worldleague
+        worldleague.post_match(career, t, f)
     for tt in career.tournaments:
         if tt.finished and tt.id not in career.data.setdefault("closed", []):
             career.data["closed"].append(tt.id)

@@ -317,3 +317,188 @@ class Calendar(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnySeason(unittest.TestCase):
+    """A career starts in any season: a team the data lacks that year plays
+    as it last was (squad and kit), and kits follow the calendar."""
+
+    def test_previous_season(self):
+        from app.variants import previous_season
+        seasons = {"2009": 1, "2010": 1, "2018": 1, "2024": 1}
+        self.assertEqual(previous_season(seasons, "2015"), "2010")
+        self.assertEqual(previous_season(seasons, "2027"), "2024")
+        self.assertEqual(previous_season(seasons, "2018"), "2018")
+        self.assertEqual(previous_season(seasons, "2005"), "2009")
+        self.assertEqual(previous_season(seasons, "2015", ok=lambda s: s != "2010"), "2009")
+        self.assertEqual(previous_season({}, "2015"), "")
+
+    def test_start_beyond_the_data(self):
+        c = make(league_family="5002", start_season="2027", league=None)
+        try:
+            self.assertEqual(c.season, "2027")
+            clubs = [x for x in c.clubs.values() if x["kind"] == "club"]
+            self.assertEqual(len(clubs), 14)
+            self.assertTrue(all(int(x["data_season"]) <= 2027 for x in clubs))
+            self.assertTrue(all(len(x["squad"]) >= 22 for x in clubs))
+            dates = sorted(f.date[:10] for t in c.tournaments for f in t.fixtures if f.date)
+            self.assertGreaterEqual(dates[0], "2026-07-01")
+            self.assertLessEqual(dates[-1], "2027-07-31")
+            self.assertEqual(c.league.teams["10101"].season, c.clubs["10101"]["kit_season"])
+        finally:
+            drop(c)
+
+    def test_gap_season_uses_the_last_clubs_before_it(self):
+        from app.career import world
+        teams = world.teams_for(store(), "5002", "2013")
+        self.assertEqual(len(teams), 14)
+        c = make(league_family="5002", start_season="2013", league=None)
+        try:
+            self.assertTrue(all(x["data_season"] <= "2013" for x in c.clubs.values() if x["kind"] == "club"))
+        finally:
+            drop(c)
+
+    def test_kits_follow_the_calendar_squads_stay(self):
+        from app.career import world
+        c = make(league_family="5002", start_season="2023", league=None)
+        try:
+            club = c.clubs["10101"]
+            self.assertEqual(club["kit_season"], "2023")
+            squad = list(club["squad"])
+            c.data["season"] = "2024"
+            world.refresh_kits(c)
+            self.assertEqual(club["kit_season"], "2024")
+            self.assertEqual(club["squad"], squad)
+            self.assertEqual(c.league.teams["10101"].season, "2024")
+        finally:
+            drop(c)
+
+    def test_match_ages_count_in_the_career_season(self):
+        from app import match_data_builder as M
+        from app.state import TeamSlot
+        self.assertEqual(M._player_age({"birthdate": "2000/01/01"}, TeamSlot(season="2024", age_season="2030").age_season), 30)
+        src = open(M.__file__, encoding="utf-8").read()
+        self.assertIn("slot.age_season or slot.season", src)
+
+
+class Simple(unittest.TestCase):
+    """The simplified club: four tracks drive the derived staff, one main
+    sponsor is chosen, ticket prices follow the crowds, money reads in five
+    lines, and the to-do list holds what wants a decision."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.c = make(seed=9)
+
+    @classmethod
+    def tearDownClass(cls):
+        drop(cls.c)
+
+    def test_tracks_drive_the_derived_staff(self):
+        from app.career import club as C
+        club = dict(self.c.clubs["10101"])
+        club["tracks"] = {"training": 5, "medical": 0, "academy": 2, "stadium": 4}
+        club["facilities"] = {}
+        C.apply_tracks(club, self.c.T)
+        self.assertEqual(club["staff"]["forwards"]["skill"], 18)
+        self.assertEqual(club["staff"]["medical"]["skill"], 6)
+        self.assertEqual(club["facilities"]["training"], 3)
+        self.assertEqual(club["facilities"]["hybrid"], 1)
+        self.assertEqual(C.surface(club), "hybrid")
+
+    def test_upgrade_costs_funds(self):
+        from app.career import club as C
+        club = self.c.clubs["10101"]
+        lvl = club["tracks"]["medical"]
+        club["finance"]["cash"] += 10000
+        cash = club["finance"]["cash"]
+        r = C.upgrade_track(self.c, "10101", "medical")
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(club["tracks"]["medical"], lvl + 1)
+        self.assertEqual(club["finance"]["cash"], cash - C.track_cost(self.c.T, "medical", lvl))
+        r = C.upgrade_track(self.c, "10101", "stadium")
+        self.assertTrue(C.track_building(club, "stadium"))
+
+    def test_auto_ticket_price_stays_in_bounds(self):
+        from app.career import club as C
+        club = dict(self.c.clubs["10102"])
+        ref = self.c.T["ticket_reference"] * club["price_scale"]
+        for fills in ([1.0] * 5, [0.3] * 5):
+            for _ in range(10):
+                club["fills"] = list(fills)
+                C.auto_price(self.c, club)
+            self.assertTrue(0.8 * ref - 0.1 <= club["ticket_price"] <= 1.3 * ref + 0.1)
+
+    def test_main_sponsor_choice(self):
+        from app.career import club as C
+        from app.career import views
+        c = make(seed=10)
+        try:
+            self.assertEqual(len(c.data["sponsor_choice"]), 3)
+            self.assertIn("sponsor", [x["id"] for x in views.todo(c)])
+            club = c.clubs["10101"]
+            self.assertEqual(len(club["sponsors"]), len(c.T["sponsor_slots"]) - 1)
+            pick = c.data["sponsor_choice"][1]
+            self.assertTrue(C.choose_main_sponsor(c, pick["id"])["ok"])
+            self.assertEqual(C.main_sponsor(club)["name"], pick["name"])
+            self.assertNotIn("sponsor", [x["id"] for x in views.todo(c)])
+        finally:
+            drop(c)
+
+    def test_ledger_groups_cover_every_category(self):
+        import re
+        from app.career import club as C
+        src = "".join(open(os.path.join(ROOT, "src", "frontend", "app", "career", f), encoding="utf-8").read()
+                      for f in os.listdir(os.path.join(ROOT, "src", "frontend", "app", "career")) if f.endswith(".py"))
+        cats = set(re.findall(r'ledger\([^)]*?,\s*[^,]+,\s*"([^"]+)"\)', src))
+        self.assertTrue(cats)
+        self.assertEqual({k for k in cats if C.ledger_group(k) == "Other"}, {"owner top-up"})
+
+    def test_signing_at_asking_terms(self):
+        from app.career import market
+        c = self.c
+        c.clubs["10101"]["finance"]["cash"] = 50000
+        row = market.listing(c)[-1]
+        terms = market.sign_terms(c, row["pid"])
+        self.assertEqual(terms["fee"], row["fee"])
+        r = market.bid(c, row["pid"], 2)
+        self.assertEqual(r["ok"], terms["ok"], (r, terms))
+        if terms["ok"]:
+            self.assertIn(row["pid"], c.clubs["10101"]["squad"])
+            self.assertEqual(c.cc(row["pid"])["contract"]["wage"], terms["wage"])
+
+
+class SaveVersions(unittest.TestCase):
+    def test_v1_save_loads_and_plays_a_week(self):
+        import json
+        from app.career.model import Career, SAVE_VERSION
+        from app.career.session import CareerSession
+        s = CareerSession.new(store(), dict(SETUP), seed=4)
+        cid = s.id
+        path = os.path.join(_SAVES, cid, "career.json")
+        s.close()
+        raw = json.load(open(path, encoding="utf-8"))
+        d = raw["data"]
+        d.pop("version")
+        d["tuning"].pop("wl")
+        d["tuning"]["training_load"] = {"light": 0, "normal": 4, "hard": 9}
+        d["rentals"], d["staff_pool"] = {}, []
+        d["market"]["scouted"] = {}
+        club = d["clubs"]["10101"]
+        club.pop("tracks")
+        club["staff"] = {r: {"skill": 14} for r in ("head_coach", "forwards", "backs", "medical", "academy")}
+        club["facilities"] = {"training": 2, "drainage": 1, "lights": 1}
+        club["board"]["budget"] = {"wages": 1}
+        json.dump(raw, open(path, "w", encoding="utf-8"))
+        s = CareerSession.load(cid, store())
+        try:
+            c = s.career
+            self.assertEqual(c.data["version"], SAVE_VERSION)
+            self.assertIn("wl", c.T)
+            self.assertEqual(c.T["training_load"], 4)
+            self.assertEqual(c.clubs["10101"]["tracks"]["training"], 3)
+            self.assertNotIn("budget", c.clubs["10101"]["board"])
+            s.advance_week()
+            self.assertTrue(Career.list_saves())
+        finally:
+            s.close()

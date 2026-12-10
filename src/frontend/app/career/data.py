@@ -50,11 +50,25 @@ class CareerData:
         earlier = sorted(s for s in p["stats"] if s <= str(season))
         return self.get_players([str(pid)], earlier[-1]).get(int(pid)) if earlier else None
 
+    def roster_season(self, tid, season):
+        """The data season a team plays `season` with: the latest one at or
+        before it with a full squad, else the earliest later one."""
+        from app.tournament import engine
+        seasons = self._ds.teams.get(str(tid)) or {}
+        return V.previous_season(seasons, season, lambda s: len(engine.usable_squad(self._ds, tid, s)) >= 22) \
+            or V.previous_season(seasons, season)
+
+    def kit_season(self, tid, season):
+        """The data season whose kits (crest, name) a team wears in `season`."""
+        seasons = self._ds.teams.get(str(tid)) or {}
+        return V.previous_season(seasons, season, lambda s: bool((seasons.get(s) or {}).get("kits"))) \
+            or V.previous_season(seasons, season)
+
     def team_name(self, tid, season=None):
         seasons = self._ds.teams.get(str(tid)) or {}
         if not seasons:
             return str(tid)
-        s = V.pick_season(seasons, str(season)) if season else max(seasons)
+        s = V.previous_season(seasons, str(season)) if season else max(seasons, key=int)
         return (seasons.get(s) or {}).get("name", str(tid))
 
     def nations(self):

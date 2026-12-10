@@ -36,6 +36,7 @@ for season in range(int(sys.argv[4])):
     me = c.clubs[c.user_club]
     print(f"{c.season}: my matches {n}, end {end}, squads {sizes[0]}({small})-{sizes[-1]} mine {len(me['squad'])}, cash {round(me['finance']['cash'])}, "
           f"{time.time() - t0:.0f}s", flush=True)
+    if os.environ.get("SOAK_LEDGER"): print("   ledger", {k: round(v) for k, v in sorted(me["finance"].get("season", {}).items())}, flush=True)
     assert end <= f"{c.season}-07-31", end
     r = s.next_season(); assert r.get("ok"), r
     sid = s.id; s.save(); s.close(); s = CareerSession.load(sid, ds)

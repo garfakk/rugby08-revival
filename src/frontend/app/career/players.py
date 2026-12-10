@@ -5,7 +5,7 @@ potential, progression and decline, retirement, youth intake, positions.
 Ratings live in PlayerState.base (the record the engine reads); the career
 component (career.cc(pid)) holds the rest:
   born, potential, form, morale, role, contract {club, wage, until},
-  fam {position: 0..100}, retrain, focus, season {apps, minutes...}, look {...}
+  fam {position: 0..100}, season {apps, minutes...}, look {...}
 """
 import math
 from datetime import date
@@ -129,7 +129,7 @@ def release_fee(career, p) -> float:
 
 # ── creation ──────────────────────────────────────────────────────────────
 
-def init_player(career, p: PlayerState, club_id, rng, rookie=False):
+def init_player(career, p: PlayerState, club_id, rng):
     c = p.components.setdefault("career", {})
     today = career.today
     by = born_year(p.base)
@@ -139,15 +139,8 @@ def init_player(career, p: PlayerState, club_id, rng, rookie=False):
     c["born"] = by
     a = age(c, today)
     ovr = best_overall(p)
-    T = career.T
-    if rookie:
-        for k in RATINGS:
-            r = to_int(p.base.get(k), 50)
-            p.base[k] = str(max(1, min(99, round(40 + (r - 40) * T["rookie_scale"]))))
     young = max(0, 27 - a) / 7.0
     c["potential"] = round(min(97, ovr + rng.uniform(0, 3) + young * rng.uniform(1, 8)))
-    if rookie:
-        c["potential"] = round(min(97, c["potential"] + T["rookie_potential_bonus"]))
     c["form"] = 50
     c["morale"] = 60 + rng.randint(-5, 10)
     c["fam"] = {}
@@ -212,7 +205,7 @@ def coach_for(group_name, pos):
     return "backs" if not fwd else "forwards"
 
 
-def progress_player(career, p, rng, staff=None, facilities=None, intensity="normal") -> dict:
+def progress_player(career, p, rng, staff=None, facilities=None) -> dict:
     """One season of development. Returns {group: delta} applied."""
     T = career.T
     c = career.cc(p.pid)
@@ -234,7 +227,6 @@ def progress_player(career, p, rng, staff=None, facilities=None, intensity="norm
     motm = min(1.5, 0.4 * line.get("motm", 0))
     morale = c.get("morale", 60)
     morale_f = 0.3 if morale > 70 else (-0.6 if morale < 30 else 0.0)
-    xp = T["training_xp"].get(intensity, 1.0)
     fac = 1.0 + 0.05 * (facilities or {}).get("training", 0)
     pull = max(0.0, c.get("potential", ovr) - ovr) * T["potential_pull"] if a <= 27 else 0.0
     out = {}
@@ -247,9 +239,7 @@ def progress_player(career, p, rng, staff=None, facilities=None, intensity="norm
         coach = (staff or {}).get(coach_for(gname, pos), {}).get("skill", 10)
         cm = 1.0 + T["coach_effect"] * (coach - 10)
         pos_part = max(0.0, base) + pull + perf[gname] + motm + morale_f
-        if c.get("focus") == gname:
-            pos_part += T["focus_bonus"]
-        pos_part *= play * cm * xp * fac
+        pos_part *= play * cm * fac
         neg_part = min(0.0, base)
         if gname == "Physical":
             sc = (staff or {}).get("fitness", {}).get("skill", 10)
@@ -292,20 +282,6 @@ def learnable(p, pos) -> bool:
     return group_of(pos) in LEARNABLE.get(group_of(position(p)), {group_of(position(p))})
 
 
-def train_position_week(career, p, rng, staff):
-    c = career.cc(p.pid)
-    target = c.get("retrain")
-    if not target:
-        return
-    a = age(c, career.today)
-    coach = staff.get("forwards" if group_of(target) in FORWARD_GROUPS else "backs", {}).get("skill", 10)
-    gain = career.T["familiarity_week"] * (1 + 0.05 * (coach - 10)) * (1.2 if a <= 24 else 1.0 if a <= 29 else 0.7)
-    cap = 60 + 40 * suitability(p, target)
-    fam = c.setdefault("fam", {})
-    fam[target] = round(min(cap, familiarity(c, target) + gain), 1)
-    sync_positions(career, p)
-
-
 def sync_positions(career, p):
     """Familiarity >= 85 -> listed in position2/3 (the engine reads those)."""
     c = career.cc(p.pid)
@@ -340,14 +316,16 @@ def wants_to_retire(career, p, rng) -> bool:
     return False
 
 
-def youth_player(career, club_id, pos, rng, template_pool):
-    """A generated academy player: a real record of that position as a
-    template, ratings shifted to the league's youth level."""
+def youth_player(career, club_id, pos, rng, template_pool, level=None, ages=(18, 20)):
+    """A generated player: a real record of that position as a template,
+    ratings shifted to `level` (default the league's youth level), aged
+    `ages`. Academy players by default."""
     T = career.T
     templates = [r for r in template_pool if (r.get("position1") == pos)] or template_pool
     tpl = dict(rng.choice(templates))
     tmp = PlayerState(pid="tmp", team_id=club_id, name="", base=tpl)
-    target = career.data.get("league_ovr", {}).get("p05", T["youth_level"]) - rng.uniform(-1, 4)
+    target = level if level is not None else career.data.get("league_ovr", {}).get("p05", T["youth_level"])
+    target -= rng.uniform(-1, 4)
     shift = best_overall(tmp) - target
     for k in RATINGS:
         tpl[k] = str(max(1, min(99, round(to_int(tpl.get(k), 50) - shift + rng.uniform(-2, 2)))))
@@ -358,7 +336,7 @@ def youth_player(career, club_id, pos, rng, template_pool):
     first, last = rng.choice(firsts), rng.choice(lasts)
     tpl.update({"first_name": first, "last_name": last, "display_name": f"{first[0]}.{last}"[:14],
                 "position1": pos, "position2": "", "position3": "",
-                "birthdate": f"{career.today.year - rng.randint(18, 20)}/06/01", "_source_pid": pid,
+                "birthdate": f"{career.today.year - rng.randint(*ages)}/06/01", "_source_pid": pid,
                 "_youth": True, "_template_face_of": tpl.get("display_name", "")})
     p = PlayerState(pid=pid, team_id=club_id, name=tpl["display_name"], base=tpl)
     career.players[pid] = p
