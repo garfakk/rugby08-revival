@@ -209,6 +209,661 @@
     "158882"
    ],
    "primaryStadium": "43"
+  },
+  "2016": {
+   "name": "Chile",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#072c8c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e5e4e4"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "158878",
+    "longGK": "162064",
+    "shortGK": "162064",
+    "longPunt": "162064",
+    "shortPunt": "162064",
+    "kickoff": "162064"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "162052",
+    "158861",
+    "162055",
+    "162057",
+    "162056",
+    "162059",
+    "162060",
+    "158872",
+    "162062",
+    "162064",
+    "158881",
+    "158878",
+    "162065",
+    "162069",
+    "162070",
+    "162054",
+    "152854",
+    "162053",
+    "162051",
+    "162058",
+    "162061",
+    "162063",
+    "162066",
+    "162067",
+    "162068"
+   ],
+   "primaryStadium": "43"
+  },
+  "2025": {
+   "name": "Chile",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#072c8c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e5e4e4"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158879",
+    "shortGK": "158879",
+    "longPunt": "158879",
+    "shortPunt": "158879",
+    "kickoff": "158879"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "158854",
+    "158860",
+    "158855",
+    "158863",
+    "158865",
+    "158867",
+    "158868",
+    "158870",
+    "162173",
+    "158879",
+    "158886",
+    "158877",
+    "158921",
+    "162175",
+    "162177",
+    "162169",
+    "158856",
+    "159550",
+    "162171",
+    "159545",
+    "162178",
+    "162174",
+    "162170",
+    "158859",
+    "162172",
+    "162176"
+   ],
+   "primaryStadium": "43"
+  },
+  "2020": {
+   "name": "Chile",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#072c8c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e5e4e4"
+    }
+   },
+   "roles": {
+    "captain": "158871",
+    "viceCaptain": "158878",
+    "longGK": "162759",
+    "shortGK": "162759",
+    "longPunt": "162759",
+    "shortPunt": "162759",
+    "kickoff": "162759"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "158854",
+    "158860",
+    "158855",
+    "158863",
+    "158865",
+    "158871",
+    "158870",
+    "158872",
+    "158876",
+    "162759",
+    "158886",
+    "158878",
+    "158877",
+    "158884",
+    "158883",
+    "158856",
+    "163533",
+    "158861",
+    "158859",
+    "158857",
+    "158867",
+    "158868",
+    "158869",
+    "162061",
+    "162757",
+    "162758",
+    "158879",
+    "158922",
+    "158882",
+    "162760",
+    "162761"
+   ],
+   "primaryStadium": "43"
+  },
+  "2022": {
+   "name": "Chile",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#072c8c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e5e4e4"
+    }
+   },
+   "roles": {
+    "captain": "158871",
+    "viceCaptain": "158878",
+    "longGK": "158874",
+    "shortGK": "158874",
+    "longPunt": "158874",
+    "shortPunt": "158874",
+    "kickoff": "158874"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "158854",
+    "158860",
+    "158855",
+    "158863",
+    "158865",
+    "158871",
+    "158870",
+    "158872",
+    "158876",
+    "158874",
+    "158886",
+    "158878",
+    "158877",
+    "158880",
+    "158881",
+    "158856",
+    "163058",
+    "158862",
+    "158859",
+    "152857",
+    "158867",
+    "158868",
+    "158873",
+    "162759",
+    "158921",
+    "158882",
+    "162175",
+    "163060"
+   ],
+   "primaryStadium": "43"
+  },
+  "2026": {
+   "name": "Chile",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#072c8c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e5e4e4"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158879",
+    "shortGK": "158879",
+    "longPunt": "158879",
+    "shortPunt": "158879",
+    "kickoff": "158879"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "158854",
+    "158860",
+    "158855",
+    "158863",
+    "158865",
+    "158867",
+    "158868",
+    "163095",
+    "162173",
+    "158874",
+    "158886",
+    "158879",
+    "158877",
+    "162175",
+    "162177",
+    "158856",
+    "159550",
+    "158858",
+    "158862",
+    "163093",
+    "158859",
+    "162171",
+    "163094",
+    "159544",
+    "158871",
+    "158870",
+    "158876",
+    "158921",
+    "163096",
+    "163099",
+    "158880",
+    "158885",
+    "163098",
+    "163097",
+    "158920"
+   ],
+   "primaryStadium": "43"
+  },
+  "2017": {
+   "name": "Chile",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#072c8c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e5e4e4"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "158878",
+    "longGK": "163331",
+    "shortGK": "163331",
+    "longPunt": "163331",
+    "shortPunt": "163331",
+    "kickoff": "163331"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "162055",
+    "158861",
+    "162053",
+    "162058",
+    "163321",
+    "162059",
+    "162060",
+    "162061",
+    "162062",
+    "163331",
+    "163336",
+    "158878",
+    "162065",
+    "163335",
+    "158883",
+    "158858",
+    "163058",
+    "163533",
+    "162051",
+    "163320",
+    "163322",
+    "163323",
+    "163324",
+    "163326",
+    "162757",
+    "163325",
+    "162063",
+    "163328",
+    "163327",
+    "158874",
+    "163329",
+    "163330",
+    "162066",
+    "163332",
+    "163334",
+    "163333",
+    "163338",
+    "163339",
+    "163337",
+    "158884",
+    "158886"
+   ],
+   "primaryStadium": "43"
+  },
+  "2018": {
+   "name": "Chile",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#072c8c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e5e4e4"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "158878",
+    "longGK": "163381",
+    "shortGK": "163381",
+    "longPunt": "163381",
+    "shortPunt": "163381",
+    "kickoff": "163381"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "162055",
+    "158861",
+    "162053",
+    "162058",
+    "163321",
+    "162060",
+    "163322",
+    "162061",
+    "162062",
+    "163381",
+    "163335",
+    "158878",
+    "162065",
+    "158884",
+    "163387",
+    "158858",
+    "163533",
+    "163374",
+    "163373",
+    "162051",
+    "163372",
+    "163375",
+    "163376",
+    "158863",
+    "163323",
+    "163377",
+    "158867",
+    "163378",
+    "163326",
+    "162757",
+    "158869",
+    "163379",
+    "162063",
+    "163380",
+    "163334",
+    "163339",
+    "163340",
+    "163341",
+    "158879",
+    "163383",
+    "163382",
+    "163384",
+    "163388",
+    "158886",
+    "162069",
+    "163385",
+    "163386",
+    "158882"
+   ],
+   "primaryStadium": "43"
+  },
+  "2019": {
+   "name": "Chile",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#072c8c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e5e4e4"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "158878",
+    "longGK": "163381",
+    "shortGK": "163381",
+    "longPunt": "163381",
+    "shortPunt": "163381",
+    "kickoff": "163381"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "162055",
+    "158861",
+    "162053",
+    "162058",
+    "163321",
+    "162060",
+    "163322",
+    "162061",
+    "162062",
+    "163381",
+    "163335",
+    "158878",
+    "162065",
+    "158884",
+    "163387",
+    "158858",
+    "163533",
+    "163374",
+    "163373",
+    "162051",
+    "163372",
+    "163375",
+    "163376",
+    "158863",
+    "163323",
+    "163377",
+    "158867",
+    "163378",
+    "163326",
+    "162757",
+    "158869",
+    "163379",
+    "162063",
+    "163380",
+    "163334",
+    "163339",
+    "163340",
+    "158879",
+    "163383",
+    "163382",
+    "163384",
+    "158886",
+    "162069",
+    "163385",
+    "163386"
+   ],
+   "primaryStadium": "43"
   }
  }
 }

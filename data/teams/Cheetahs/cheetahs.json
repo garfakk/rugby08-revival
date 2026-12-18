@@ -76,8 +76,8 @@
     "156137",
     "156195"
    ],
-   "enabled": false,
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2010": {
    "name": "Cheetahs",
@@ -442,8 +442,8 @@
     "157694",
     "157784"
    ],
-   "enabled": false,
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2008": {
    "name": "Cheetahs",
@@ -524,8 +524,8 @@
     "156137",
     "156195"
    ],
-   "enabled": false,
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2016": {
    "name": "Cheetahs",
@@ -706,8 +706,8 @@
     "157694",
     "157784"
    ],
-   "enabled": false,
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2024": {
    "name": "Cheetahs",
@@ -788,8 +788,8 @@
     "157694",
     "157784"
    ],
-   "enabled": false,
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2014": {
    "name": "Cheetahs",
@@ -889,6 +889,465 @@
     "157266"
    ],
    "enabled": false,
+   "primaryStadium": "37"
+  },
+  "2011": {
+   "name": "Cheetahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#e2e3df",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dc5616",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143341",
+    "viceCaptain": "143177",
+    "longGK": "156188",
+    "shortGK": "156188",
+    "longPunt": "143177",
+    "shortPunt": "143177",
+    "kickoff": "143177"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154066",
+    "143177",
+    "142421",
+    "155588",
+    "156194",
+    "149584",
+    "156160",
+    "155574",
+    "155605",
+    "156188",
+    "160190",
+    "156095",
+    "153056",
+    "160162",
+    "156204",
+    "156201",
+    "153582",
+    "156102",
+    "155474",
+    "155603",
+    "156098",
+    "156094",
+    "155606",
+    "155591",
+    "160182",
+    "153245",
+    "153412",
+    "155518",
+    "155490",
+    "160208",
+    "160210",
+    "155512",
+    "156103",
+    "160171",
+    "160207",
+    "143341"
+   ],
+   "primaryStadium": "37"
+  },
+  "2012": {
+   "name": "Cheetahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#e2e3df",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dc5616",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143177",
+    "longGK": "155055",
+    "shortGK": "155055",
+    "longPunt": "143177",
+    "shortPunt": "143177",
+    "kickoff": "143177"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154066",
+    "143177",
+    "142421",
+    "155539",
+    "155474",
+    "153412",
+    "158716",
+    "155518",
+    "156252",
+    "155055",
+    "154062",
+    "160162",
+    "153056",
+    "160320",
+    "156094",
+    "160319",
+    "145565",
+    "155603",
+    "156098",
+    "156949",
+    "160190",
+    "160182",
+    "153582",
+    "160321",
+    "155606",
+    "155490",
+    "154331",
+    "154586",
+    "156199",
+    "156160",
+    "156201"
+   ],
+   "primaryStadium": "37"
+  },
+  "2013": {
+   "name": "Cheetahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#e2e3df",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dc5616",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143177",
+    "longGK": "156049",
+    "shortGK": "156049",
+    "longPunt": "143177",
+    "shortPunt": "143177",
+    "kickoff": "143177"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153582",
+    "143177",
+    "145565",
+    "154065",
+    "156091",
+    "154586",
+    "156160",
+    "153412",
+    "156252",
+    "156049",
+    "144769",
+    "153056",
+    "158492",
+    "160190",
+    "154062",
+    "156201",
+    "154066",
+    "142421",
+    "155490",
+    "155518",
+    "155605",
+    "156094",
+    "160391",
+    "160182",
+    "160404",
+    "149584",
+    "155055",
+    "156098",
+    "160208",
+    "158333",
+    "155474",
+    "160383",
+    "156949",
+    "160162",
+    "154331",
+    "160319",
+    "155603",
+    "160320",
+    "158716",
+    "155539",
+    "157069",
+    "156203"
+   ],
+   "primaryStadium": "37"
+  },
+  "2015": {
+   "name": "Cheetahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#d6d8d0",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2014/away_front.webp",
+     "backKitFile": "kits_2014/away_back.webp",
+     "previewFile": "kits_2014/away_preview.png",
+     "color": "#b33f02",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156084",
+    "shortGK": "156084",
+    "longPunt": "154062",
+    "shortPunt": "154062",
+    "kickoff": "154062"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156251",
+    "154612",
+    "157055",
+    "157092",
+    "153327",
+    "154054",
+    "156160",
+    "160391",
+    "155605",
+    "152863",
+    "144769",
+    "154069",
+    "157174",
+    "160190",
+    "156084",
+    "157147",
+    "154066",
+    "160528",
+    "154065",
+    "157180",
+    "156612",
+    "154062",
+    "158583",
+    "152848",
+    "156610",
+    "160542",
+    "160461",
+    "158492",
+    "156980",
+    "160533",
+    "153412",
+    "160458",
+    "157175",
+    "157038",
+    "160535",
+    "158333",
+    "155518",
+    "155055",
+    "157184",
+    "157265",
+    "160551",
+    "157266",
+    "156094",
+    "160404"
+   ],
+   "primaryStadium": "37"
+  },
+  "2017": {
+   "name": "Cheetahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018_2/home_front.webp",
+     "backKitFile": "kits_2018_2/home_back.webp",
+     "previewFile": "kits_2018_2/home_preview.png",
+     "color": "#df770f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018_2/away_front.webp",
+     "backKitFile": "kits_2018_2/away_back.webp",
+     "previewFile": "kits_2018_2/away_preview.png",
+     "color": "#d66f01",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "157070",
+    "shortGK": "157070",
+    "longPunt": "157070",
+    "shortPunt": "157070",
+    "kickoff": "157070"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154080",
+    "154612",
+    "157181",
+    "160589",
+    "157092",
+    "154054",
+    "156160",
+    "145622",
+    "156610",
+    "157070",
+    "144769",
+    "157609",
+    "154069",
+    "157038",
+    "156980",
+    "160551",
+    "144255",
+    "157155",
+    "157271",
+    "157172",
+    "156612",
+    "157184",
+    "157265",
+    "157175",
+    "157274",
+    "156971",
+    "160190",
+    "160461",
+    "157693",
+    "156251",
+    "160591",
+    "153639",
+    "152848",
+    "157158",
+    "157039",
+    "160391",
+    "157623",
+    "156195",
+    "157050",
+    "157055",
+    "157712"
+   ],
    "primaryStadium": "37"
   }
  }

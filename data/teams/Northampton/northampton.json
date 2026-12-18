@@ -979,8 +979,8 @@
     "157226",
     "157678"
    ],
-   "enabled": false,
-   "primaryStadium": "10"
+   "primaryStadium": "10",
+   "noKit": true
   },
   "2021": {
    "name": "Northampton",
@@ -1072,8 +1072,8 @@
     "157841",
     "158066"
    ],
-   "enabled": false,
-   "primaryStadium": "10"
+   "primaryStadium": "10",
+   "noKit": true
   },
   "2016": {
    "name": "Northampton",
@@ -1162,8 +1162,797 @@
     "156995",
     "11008"
    ],
-   "enabled": false,
-   "primaryStadium": "10"
+   "primaryStadium": "10",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Northampton",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#154a23",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1936,
+       0.1888,
+       0.6012,
+       0.058
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcce",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1266,
+       0.6012,
+       0.0879
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "115791",
+    "viceCaptain": "156689",
+    "longGK": "157545",
+    "shortGK": "157545",
+    "longPunt": "141334",
+    "shortPunt": "122830",
+    "kickoff": "141334"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "148216",
+    "115791",
+    "156885",
+    "118007",
+    "157543",
+    "157503",
+    "158265",
+    "156882",
+    "156881",
+    "157545",
+    "158236",
+    "157549",
+    "157544",
+    "141334",
+    "122830",
+    "158296",
+    "143953",
+    "156509",
+    "157484",
+    "156833",
+    "160094",
+    "156243",
+    "156510",
+    "152334",
+    "156689",
+    "157548",
+    "156753",
+    "156547",
+    "156655",
+    "157300",
+    "143915",
+    "156663",
+    "156892",
+    "158239"
+   ],
+   "primaryStadium": "10",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Northampton",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#154a23",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1936,
+       0.1888,
+       0.6012,
+       0.058
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcce",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1266,
+       0.6012,
+       0.0879
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "115791",
+    "viceCaptain": "",
+    "longGK": "152969",
+    "shortGK": "152969",
+    "longPunt": "141334",
+    "shortPunt": "122830",
+    "kickoff": "141334"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "148216",
+    "156655",
+    "156523",
+    "154334",
+    "157543",
+    "152334",
+    "157503",
+    "156882",
+    "156881",
+    "152969",
+    "158236",
+    "157549",
+    "154263",
+    "141334",
+    "122830",
+    "156727",
+    "143953",
+    "156510",
+    "157484",
+    "156664",
+    "153220",
+    "157545",
+    "154530",
+    "156833",
+    "156647",
+    "157544",
+    "157300",
+    "155302",
+    "158917",
+    "156885",
+    "157346",
+    "118007",
+    "115791",
+    "156958",
+    "156547",
+    "156663",
+    "160094",
+    "160240",
+    "158296"
+   ],
+   "primaryStadium": "10",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Northampton",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#154a23",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1936,
+       0.1888,
+       0.6012,
+       0.058
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcce",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1266,
+       0.6012,
+       0.0879
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "115791",
+    "viceCaptain": "",
+    "longGK": "157545",
+    "shortGK": "157545",
+    "longPunt": "122830",
+    "shortPunt": "122830",
+    "kickoff": "122830"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "148216",
+    "115791",
+    "156523",
+    "154334",
+    "157543",
+    "152334",
+    "157503",
+    "156882",
+    "156881",
+    "157545",
+    "156663",
+    "126500",
+    "154263",
+    "156969",
+    "122830",
+    "156727",
+    "143953",
+    "156510",
+    "157484",
+    "158332",
+    "153220",
+    "152969",
+    "156791",
+    "154530",
+    "118007",
+    "152348",
+    "156138",
+    "156885",
+    "158917",
+    "156664",
+    "155302",
+    "156647",
+    "157346",
+    "160240",
+    "156928",
+    "156958"
+   ],
+   "primaryStadium": "10",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Northampton",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#154a23",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1936,
+       0.1888,
+       0.6012,
+       0.058
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcce",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1266,
+       0.6012,
+       0.0879
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "115791",
+    "viceCaptain": "",
+    "longGK": "157545",
+    "shortGK": "157545",
+    "longPunt": "122830",
+    "shortPunt": "122830",
+    "kickoff": "122830"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156510",
+    "156727",
+    "156885",
+    "154334",
+    "157543",
+    "152334",
+    "157103",
+    "156882",
+    "154660",
+    "157545",
+    "156663",
+    "143523",
+    "152348",
+    "156138",
+    "122830",
+    "155302",
+    "153247",
+    "156994",
+    "118007",
+    "157086",
+    "156881",
+    "154263",
+    "156557",
+    "158332",
+    "160407",
+    "156969",
+    "157503",
+    "115791",
+    "156995",
+    "156993",
+    "157556",
+    "145686",
+    "156664",
+    "156928",
+    "126500",
+    "156647",
+    "160417",
+    "160240",
+    "156958",
+    "158917"
+   ],
+   "primaryStadium": "10",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Northampton",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#154a23",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1936,
+       0.1888,
+       0.6012,
+       0.058
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcce",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1266,
+       0.6012,
+       0.0879
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "115791",
+    "viceCaptain": "",
+    "longGK": "157545",
+    "shortGK": "157545",
+    "longPunt": "154263",
+    "shortPunt": "157545",
+    "kickoff": "154263"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156510",
+    "156727",
+    "156557",
+    "118007",
+    "157543",
+    "152334",
+    "157103",
+    "157552",
+    "156881",
+    "157545",
+    "156663",
+    "152348",
+    "154263",
+    "156969",
+    "122830",
+    "155302",
+    "153247",
+    "156994",
+    "154334",
+    "156882",
+    "154660",
+    "156138",
+    "156958",
+    "157086",
+    "156993",
+    "157556",
+    "157503",
+    "115791",
+    "143523",
+    "154652",
+    "156647",
+    "156664",
+    "126500",
+    "145686",
+    "157104",
+    "156641",
+    "156995",
+    "156885",
+    "160502"
+   ],
+   "primaryStadium": "10",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2025": {
+   "name": "Northampton",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#141412",
+     "shirtName": {
+      "area": [
+       0.08,
+       0.3331,
+       0.84,
+       0.068
+      ],
+      "color": "#e6e7e6",
+      "enabled": true
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e2e0dd",
+     "shirtName": {
+      "area": [
+       0.08,
+       0.3059,
+       0.84,
+       0.098
+      ],
+      "color": "#002460"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156437",
+    "shortGK": "156437",
+    "longPunt": "156437",
+    "shortPunt": "156437",
+    "kickoff": "156437"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152503",
+    "152470",
+    "160627",
+    "145559",
+    "152506",
+    "152432",
+    "144761",
+    "157697",
+    "10072",
+    "156437",
+    "156417",
+    "152782",
+    "152466",
+    "152468",
+    "158094",
+    "157675",
+    "152359",
+    "157245",
+    "158095",
+    "155741",
+    "158156",
+    "157937",
+    "158081",
+    "156420",
+    "146866",
+    "158066",
+    "157995",
+    "152473",
+    "157736",
+    "152469",
+    "160663",
+    "157573",
+    "160642",
+    "157178",
+    "158093",
+    "160730",
+    "157748",
+    "157819",
+    "158051",
+    "160695",
+    "160619",
+    "160648",
+    "160729",
+    "157027",
+    "160670",
+    "160732",
+    "160662",
+    "160672",
+    "160694",
+    "160731"
+   ],
+   "primaryStadium": "10",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2026": {
+   "name": "Northampton",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#141412",
+     "shirtName": {
+      "area": [
+       0.08,
+       0.3331,
+       0.84,
+       0.068
+      ],
+      "color": "#e6e7e6",
+      "enabled": true
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e2e0dd",
+     "shirtName": {
+      "area": [
+       0.08,
+       0.3059,
+       0.84,
+       0.098
+      ],
+      "color": "#002460"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156437",
+    "shortGK": "156437",
+    "longPunt": "156437",
+    "shortPunt": "156437",
+    "kickoff": "156437"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152503",
+    "157748",
+    "156420",
+    "152506",
+    "154219",
+    "152432",
+    "144761",
+    "152333",
+    "10072",
+    "156437",
+    "157937",
+    "152782",
+    "158066",
+    "152468",
+    "158094",
+    "160663",
+    "152359",
+    "144440",
+    "160642",
+    "157819",
+    "158156",
+    "152466",
+    "160860",
+    "158095",
+    "146866",
+    "152469",
+    "142313",
+    "160991",
+    "160627",
+    "152473",
+    "156417",
+    "160662",
+    "152470",
+    "160730",
+    "157995",
+    "161003",
+    "157245",
+    "157675",
+    "155741",
+    "160892",
+    "160648",
+    "160732",
+    "160923"
+   ],
+   "primaryStadium": "10",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

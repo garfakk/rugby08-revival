@@ -1706,6 +1706,96 @@
     "121726",
     "109567"
    ]
+  },
+  "2014": {
+   "name": "Clermont",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "stadium": "",
+   "primaryStadium": "stade_marcel_michelin",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c8b40b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#0f174d",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "124021",
+    "viceCaptain": "124230",
+    "longGK": "124230",
+    "shortGK": "124230",
+    "longPunt": "124230",
+    "shortPunt": "124230",
+    "kickoff": "124230"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153042",
+    "124937",
+    "106602",
+    "103818",
+    "108075",
+    "128022",
+    "153229",
+    "100788",
+    "124021",
+    "124230",
+    "121726",
+    "130003",
+    "153599",
+    "121078",
+    "110002",
+    "153802",
+    "153806",
+    "124050",
+    "156272",
+    "118397",
+    "128315",
+    "127606",
+    "100750",
+    "111521",
+    "155047",
+    "158383",
+    "142311",
+    "149497",
+    "112079",
+    "153996",
+    "153234",
+    "156769",
+    "103753",
+    "110940",
+    "153817",
+    "153820"
+   ]
   }
  }
 }

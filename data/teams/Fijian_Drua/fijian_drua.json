@@ -87,8 +87,8 @@
     "146188",
     "155951"
    ],
-   "enabled": false,
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2023": {
    "name": "Fijian Drua",
@@ -263,6 +263,179 @@
     "155930"
    ],
    "enabled": true,
+   "primaryStadium": "62"
+  },
+  "2025": {
+   "name": "Fijian Drua",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#023abf"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#afbab7"
+    }
+   },
+   "roles": {
+    "captain": "146448",
+    "viceCaptain": "155927",
+    "longGK": "156024",
+    "shortGK": "156024",
+    "longPunt": "145409",
+    "shortPunt": "156024",
+    "kickoff": "145409"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154169",
+    "146662",
+    "145471",
+    "156033",
+    "146195",
+    "155974",
+    "156017",
+    "155991",
+    "144549",
+    "145409",
+    "155995",
+    "156342",
+    "156028",
+    "155840",
+    "156025",
+    "146736",
+    "145045",
+    "145255",
+    "155931",
+    "146710",
+    "155994",
+    "156024",
+    "156488",
+    "155927",
+    "154166",
+    "146613",
+    "146194",
+    "160834",
+    "155932",
+    "146026",
+    "156012",
+    "146448",
+    "155990",
+    "155930",
+    "146473",
+    "146188",
+    "155975",
+    "155645",
+    "156035"
+   ],
+   "primaryStadium": "62"
+  },
+  "2026": {
+   "name": "Fijian Drua",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#023abf"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#afbab7"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "155927",
+    "longGK": "156024",
+    "shortGK": "156024",
+    "longPunt": "146188",
+    "shortPunt": "156024",
+    "kickoff": "146188"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154169",
+    "146736",
+    "145471",
+    "146195",
+    "145559",
+    "155974",
+    "155927",
+    "155991",
+    "155669",
+    "156024",
+    "154173",
+    "156012",
+    "152408",
+    "155840",
+    "156025",
+    "161090",
+    "145045",
+    "145255",
+    "156033",
+    "160834",
+    "144549",
+    "161059",
+    "146188",
+    "155990",
+    "146710",
+    "155932",
+    "156488",
+    "156017",
+    "161039",
+    "161102",
+    "145409",
+    "156342",
+    "155995",
+    "161094",
+    "156027",
+    "161095",
+    "155994",
+    "155930",
+    "161096",
+    "154166"
+   ],
    "primaryStadium": "62"
   }
  }

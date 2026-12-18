@@ -75,8 +75,8 @@
     "156849",
     "157436"
    ],
-   "enabled": false,
-   "primaryStadium": "galway"
+   "primaryStadium": "galway",
+   "noKit": true
   },
   "2009": {
    "name": "Connacht",
@@ -607,8 +607,8 @@
     "157865",
     "157958"
    ],
-   "enabled": false,
-   "primaryStadium": "galway"
+   "primaryStadium": "galway",
+   "noKit": true
   },
   "2021": {
    "name": "Connacht",
@@ -700,8 +700,8 @@
     "158059",
     "158063"
    ],
-   "enabled": false,
-   "primaryStadium": "galway"
+   "primaryStadium": "galway",
+   "noKit": true
   },
   "2022": {
    "name": "Connacht",
@@ -1060,7 +1060,624 @@
     "157130",
     "157586"
    ],
-   "enabled": false,
+   "primaryStadium": "galway",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Connacht",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#0d4329"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#8e8e8e"
+    }
+   },
+   "roles": {
+    "captain": "156854",
+    "viceCaptain": "143144",
+    "longGK": "153078",
+    "shortGK": "153078",
+    "longPunt": "153078",
+    "shortPunt": "153078",
+    "kickoff": "153078"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157444",
+    "121085",
+    "158275",
+    "157438",
+    "157433",
+    "158266",
+    "157439",
+    "156854",
+    "156947",
+    "153078",
+    "157434",
+    "157445",
+    "156872",
+    "156953",
+    "143144",
+    "157437",
+    "157443",
+    "156637",
+    "157435",
+    "156499",
+    "157416",
+    "156500",
+    "156862",
+    "160089",
+    "157447",
+    "156534",
+    "160042",
+    "160123",
+    "160102",
+    "156531",
+    "156164",
+    "160070",
+    "160067",
+    "160099",
+    "160112",
+    "160133",
+    "157436"
+   ],
+   "primaryStadium": "galway"
+  },
+  "2012": {
+   "name": "Connacht",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#0d4329"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#8e8e8e"
+    }
+   },
+   "roles": {
+    "captain": "156854",
+    "viceCaptain": "143144",
+    "longGK": "157412",
+    "shortGK": "157412",
+    "longPunt": "143144",
+    "shortPunt": "143144",
+    "kickoff": "143144"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157444",
+    "157437",
+    "156637",
+    "157438",
+    "157433",
+    "158258",
+    "157439",
+    "156854",
+    "156947",
+    "157412",
+    "156106",
+    "156245",
+    "156534",
+    "156953",
+    "156531",
+    "158325",
+    "157443",
+    "160223",
+    "156730",
+    "156114",
+    "158300",
+    "143144",
+    "160293",
+    "156533",
+    "160157",
+    "156500",
+    "160225",
+    "158266",
+    "160123",
+    "157411",
+    "160238",
+    "156945",
+    "160100",
+    "160156",
+    "160042",
+    "142300",
+    "152671",
+    "156176"
+   ],
+   "primaryStadium": "galway"
+  },
+  "2013": {
+   "name": "Connacht",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#0d4329"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#8e8e8e"
+    }
+   },
+   "roles": {
+    "captain": "156854",
+    "viceCaptain": "143144",
+    "longGK": "143021",
+    "shortGK": "143021",
+    "longPunt": "143021",
+    "shortPunt": "143021",
+    "kickoff": "143021"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157444",
+    "155303",
+    "155495",
+    "157438",
+    "157433",
+    "158258",
+    "158266",
+    "156114",
+    "153075",
+    "143021",
+    "156106",
+    "160225",
+    "156534",
+    "156718",
+    "156531",
+    "157437",
+    "156637",
+    "157443",
+    "157435",
+    "158294",
+    "158300",
+    "11362",
+    "156500",
+    "158325",
+    "156533",
+    "160100",
+    "143144",
+    "156730",
+    "156854",
+    "160367",
+    "160293",
+    "160380",
+    "157003",
+    "160238",
+    "160157",
+    "156988",
+    "157411",
+    "156945",
+    "160156",
+    "142300",
+    "156947",
+    "152670",
+    "156985"
+   ],
+   "primaryStadium": "galway"
+  },
+  "2014": {
+   "name": "Connacht",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#0d4329"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#8e8e8e"
+    }
+   },
+   "roles": {
+    "captain": "156854",
+    "viceCaptain": "143144",
+    "longGK": "143021",
+    "shortGK": "143021",
+    "longPunt": "143021",
+    "shortPunt": "143021",
+    "kickoff": "143021"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157444",
+    "155303",
+    "156637",
+    "155333",
+    "156730",
+    "155336",
+    "158294",
+    "156854",
+    "153075",
+    "143021",
+    "157003",
+    "160225",
+    "156534",
+    "157434",
+    "156988",
+    "152671",
+    "157443",
+    "156533",
+    "157438",
+    "156114",
+    "158300",
+    "11362",
+    "156947",
+    "157435",
+    "155495",
+    "156531",
+    "143144",
+    "156125",
+    "156718",
+    "157085",
+    "160101",
+    "156500",
+    "157036",
+    "142300",
+    "152670",
+    "152802",
+    "156923",
+    "160367",
+    "160409",
+    "160450",
+    "160380",
+    "152545"
+   ],
+   "primaryStadium": "galway"
+  },
+  "2015": {
+   "name": "Connacht",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#0d4329"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#8e8e8e"
+    }
+   },
+   "roles": {
+    "captain": "156854",
+    "viceCaptain": "",
+    "longGK": "152670",
+    "shortGK": "152670",
+    "longPunt": "152670",
+    "shortPunt": "152670",
+    "kickoff": "152670"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156533",
+    "156123",
+    "156637",
+    "152801",
+    "155333",
+    "156854",
+    "157036",
+    "156114",
+    "153075",
+    "152670",
+    "157003",
+    "160225",
+    "11362",
+    "156718",
+    "156988",
+    "152802",
+    "142300",
+    "152671",
+    "157443",
+    "160065",
+    "157128",
+    "157085",
+    "157435",
+    "156730",
+    "158294",
+    "152546",
+    "155363",
+    "156531",
+    "156500",
+    "145625",
+    "143135",
+    "155495",
+    "155336",
+    "157434",
+    "153363",
+    "160481",
+    "160487",
+    "155303",
+    "157438",
+    "160101",
+    "157130",
+    "152545"
+   ],
+   "primaryStadium": "galway"
+  },
+  "2025": {
+   "name": "Connacht",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#063426"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#c9a2a2"
+    }
+   },
+   "roles": {
+    "captain": "142302",
+    "viceCaptain": "152671",
+    "longGK": "153958",
+    "shortGK": "153958",
+    "longPunt": "153958",
+    "shortPunt": "153958",
+    "kickoff": "153958"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156533",
+    "152671",
+    "142300",
+    "155335",
+    "157743",
+    "157169",
+    "158102",
+    "157797",
+    "152533",
+    "153958",
+    "158153",
+    "152546",
+    "152536",
+    "153124",
+    "11816",
+    "158063",
+    "152521",
+    "157988",
+    "152528",
+    "142302",
+    "152545",
+    "152539",
+    "155341",
+    "158144",
+    "158134",
+    "158024",
+    "158136",
+    "157030",
+    "157255",
+    "156229",
+    "158106",
+    "160738",
+    "160634",
+    "152670",
+    "157966",
+    "157236",
+    "158182",
+    "157997",
+    "155792",
+    "160652",
+    "157237",
+    "157990"
+   ],
+   "primaryStadium": "galway"
+  },
+  "2026": {
+   "name": "Connacht",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#063426"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#c9a2a2"
+    }
+   },
+   "roles": {
+    "captain": "142302",
+    "viceCaptain": "152671",
+    "longGK": "153958",
+    "shortGK": "153958",
+    "longPunt": "153958",
+    "shortPunt": "153958",
+    "kickoff": "153958"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160972",
+    "152671",
+    "142300",
+    "155335",
+    "152528",
+    "157169",
+    "158102",
+    "157797",
+    "152533",
+    "153958",
+    "158153",
+    "152539",
+    "158136",
+    "155799",
+    "160930",
+    "160973",
+    "158106",
+    "157030",
+    "157236",
+    "158144",
+    "158134",
+    "160931",
+    "157997",
+    "152670",
+    "160928",
+    "158063",
+    "142302",
+    "152546",
+    "157966",
+    "152521",
+    "160634",
+    "160738",
+    "157988",
+    "156533",
+    "152536",
+    "160929",
+    "158182",
+    "152545",
+    "157990",
+    "158024",
+    "155792",
+    "160870",
+    "161029",
+    "11816"
+   ],
    "primaryStadium": "galway"
   }
  }

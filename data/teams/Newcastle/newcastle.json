@@ -997,8 +997,8 @@
     "158269",
     "156157"
    ],
-   "enabled": false,
-   "primaryStadium": "11"
+   "primaryStadium": "11",
+   "noKit": true
   },
   "2021": {
    "name": "Newcastle",
@@ -1095,8 +1095,8 @@
     "157984",
     "158030"
    ],
-   "enabled": false,
-   "primaryStadium": "11"
+   "primaryStadium": "11",
+   "noKit": true
   },
   "2016": {
    "name": "Newcastle",
@@ -1185,8 +1185,8 @@
     "155421",
     "157587"
    ],
-   "enabled": false,
-   "primaryStadium": "11"
+   "primaryStadium": "11",
+   "noKit": true
   },
   "2020": {
    "name": "Newcastle",
@@ -1287,6 +1287,710 @@
    ],
    "enabled": false,
    "primaryStadium": "11"
+  },
+  "2011": {
+   "name": "Newcastle",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#7d7f7c",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1128,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#707173",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2092,
+       0.1459,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "157378",
+    "viceCaptain": "155569",
+    "longGK": "155569",
+    "shortGK": "155569",
+    "longPunt": "155569",
+    "shortPunt": "155569",
+    "kickoff": "155569"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157311",
+    "156890",
+    "142377",
+    "157378",
+    "153009",
+    "156388",
+    "158224",
+    "143006",
+    "157305",
+    "155569",
+    "160091",
+    "155545",
+    "156810",
+    "157364",
+    "157489",
+    "157304",
+    "156548",
+    "152345",
+    "160092",
+    "155280",
+    "156525",
+    "157351",
+    "154267",
+    "156527",
+    "160113",
+    "158219",
+    "155537",
+    "157487",
+    "154520",
+    "160110",
+    "157279",
+    "156571",
+    "157491",
+    "160103",
+    "156392",
+    "156815",
+    "160134",
+    "160109",
+    "156641",
+    "158223",
+    "156501",
+    "157482"
+   ],
+   "primaryStadium": "11",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Newcastle",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#7d7f7c",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1128,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#707173",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2092,
+       0.1459,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "157378",
+    "viceCaptain": "155569",
+    "longGK": "155569",
+    "shortGK": "155569",
+    "longPunt": "155569",
+    "shortPunt": "155569",
+    "kickoff": "155569"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156548",
+    "157304",
+    "142377",
+    "157378",
+    "153009",
+    "156388",
+    "158224",
+    "143006",
+    "156525",
+    "155569",
+    "160227",
+    "160110",
+    "154264",
+    "160091",
+    "153579",
+    "160113",
+    "160259",
+    "160211",
+    "156828",
+    "156527",
+    "160103",
+    "160134",
+    "154664",
+    "156095",
+    "157489",
+    "155537",
+    "158268",
+    "160228",
+    "158219",
+    "157311",
+    "157351",
+    "156082",
+    "159016",
+    "160054",
+    "160092",
+    "156890",
+    "148211",
+    "156757",
+    "160291",
+    "155280",
+    "160109",
+    "156641"
+   ],
+   "primaryStadium": "11",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Newcastle",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#7d7f7c",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1128,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#707173",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2092,
+       0.1459,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "142864",
+    "shortGK": "142864",
+    "longPunt": "143687",
+    "shortPunt": "142864",
+    "kickoff": "143687"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160434",
+    "157304",
+    "160275",
+    "143624",
+    "156502",
+    "156388",
+    "158224",
+    "143006",
+    "143687",
+    "142864",
+    "160227",
+    "157517",
+    "160068",
+    "157346",
+    "157489",
+    "143028",
+    "157017",
+    "152345",
+    "157306",
+    "158260",
+    "143272",
+    "157478",
+    "156914",
+    "160110",
+    "142687",
+    "157087",
+    "157516",
+    "160228",
+    "156641",
+    "123245",
+    "154264",
+    "156890",
+    "126424",
+    "156527",
+    "153467",
+    "156548",
+    "160406",
+    "156525",
+    "157372",
+    "155421"
+   ],
+   "primaryStadium": "11",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Newcastle",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#7d7f7c",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1128,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#707173",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2092,
+       0.1459,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156527",
+    "shortGK": "156527",
+    "longPunt": "143687",
+    "shortPunt": "143687",
+    "kickoff": "143687"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152345",
+    "157304",
+    "157017",
+    "158311",
+    "157087",
+    "156388",
+    "158224",
+    "143006",
+    "143687",
+    "156527",
+    "143920",
+    "156974",
+    "157517",
+    "153467",
+    "157489",
+    "143028",
+    "158259",
+    "154707",
+    "156535",
+    "160228",
+    "160268",
+    "157478",
+    "160523",
+    "156914",
+    "157374",
+    "157116",
+    "123245",
+    "142644",
+    "157516",
+    "157346",
+    "160275",
+    "153559",
+    "144366",
+    "156841",
+    "160515",
+    "143624",
+    "160512",
+    "142864",
+    "158260",
+    "143272",
+    "157106",
+    "156254",
+    "145468",
+    "160068",
+    "155421",
+    "158228",
+    "154264"
+   ],
+   "primaryStadium": "11",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2025": {
+   "name": "Newcastle",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#141514",
+     "shirtName": {
+      "area": [
+       0.1162,
+       0.2808,
+       0.7793,
+       0.098
+      ],
+      "color": "#e6e7e6"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#247e51",
+     "shirtName": {
+      "area": [
+       0.1105,
+       0.2808,
+       0.7867,
+       0.098
+      ],
+      "color": "#e6e7e6"
+     }
+    }
+   },
+   "roles": {
+    "captain": "152333",
+    "viceCaptain": "152429",
+    "longGK": "157587",
+    "shortGK": "157587",
+    "longPunt": "157587",
+    "shortPunt": "157587",
+    "kickoff": "157587"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157611",
+    "152429",
+    "156987",
+    "155347",
+    "156602",
+    "158033",
+    "153401",
+    "152333",
+    "156918",
+    "157587",
+    "157685",
+    "157646",
+    "157239",
+    "160706",
+    "158194",
+    "158088",
+    "160683",
+    "153007",
+    "153794",
+    "160650",
+    "160755",
+    "157890",
+    "158198",
+    "157055",
+    "163570",
+    "155518",
+    "157726",
+    "158189",
+    "157170",
+    "157198",
+    "157769",
+    "160633",
+    "158071",
+    "155353",
+    "160717",
+    "146478",
+    "157742",
+    "160790",
+    "158098",
+    "160705",
+    "157824",
+    "160756"
+   ],
+   "primaryStadium": "11",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2026": {
+   "name": "Newcastle",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#141514",
+     "shirtName": {
+      "area": [
+       0.1162,
+       0.2808,
+       0.7793,
+       0.098
+      ],
+      "color": "#e6e7e6"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#247e51",
+     "shirtName": {
+      "area": [
+       0.1105,
+       0.2808,
+       0.7867,
+       0.098
+      ],
+      "color": "#e6e7e6"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "157587",
+    "shortGK": "157587",
+    "longPunt": "157587",
+    "shortPunt": "157587",
+    "kickoff": "157587"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157611",
+    "156914",
+    "156987",
+    "153792",
+    "157631",
+    "153401",
+    "155739",
+    "160650",
+    "160917",
+    "157587",
+    "157685",
+    "157239",
+    "158198",
+    "153782",
+    "157890",
+    "158088",
+    "153007",
+    "163570",
+    "160705",
+    "154559",
+    "157824",
+    "160633",
+    "157971",
+    "157055",
+    "160790",
+    "160949",
+    "160756",
+    "155787",
+    "158033",
+    "160857",
+    "145984",
+    "158071",
+    "160683",
+    "160717",
+    "157198",
+    "157170",
+    "156602",
+    "156918",
+    "155690",
+    "161036",
+    "145018",
+    "155347",
+    "161013",
+    "160865",
+    "160876",
+    "157726",
+    "161018"
+   ],
+   "primaryStadium": "11",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

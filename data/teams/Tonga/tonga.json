@@ -1249,6 +1249,405 @@
     "146325"
    ],
    "primaryStadium": "62"
+  },
+  "2013": {
+   "name": "Tonga",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview_2.png",
+     "color": "#e50719"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview_2.png",
+     "color": "#dd0618"
+    }
+   },
+   "roles": {
+    "captain": "148221",
+    "viceCaptain": "",
+    "longGK": "154029",
+    "shortGK": "154029",
+    "longPunt": "156119",
+    "shortPunt": "156119",
+    "kickoff": "156119"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "pocket",
+    "right": "miss"
+   },
+   "players": [
+    "156124",
+    "161925",
+    "160430",
+    "161928",
+    "161927",
+    "148220",
+    "148221",
+    "153332",
+    "156119",
+    "154029",
+    "154031",
+    "155009",
+    "153866",
+    "156106",
+    "148209",
+    "156140",
+    "153605",
+    "161926",
+    "156780",
+    "154986",
+    "154019",
+    "161929",
+    "157046",
+    "158330",
+    "154028",
+    "161930",
+    "154999",
+    "161931",
+    "155008",
+    "114893"
+   ],
+   "primaryStadium": "62"
+  },
+  "2014": {
+   "name": "Tonga",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview_2.png",
+     "color": "#e50719"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview_2.png",
+     "color": "#dd0618"
+    }
+   },
+   "roles": {
+    "captain": "148221",
+    "viceCaptain": "",
+    "longGK": "154017",
+    "shortGK": "154017",
+    "longPunt": "156119",
+    "shortPunt": "156119",
+    "kickoff": "156119"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "pocket",
+    "right": "miss"
+   },
+   "players": [
+    "156140",
+    "148223",
+    "156623",
+    "161928",
+    "155014",
+    "148220",
+    "148221",
+    "153332",
+    "156119",
+    "154017",
+    "156106",
+    "155009",
+    "153866",
+    "155008",
+    "148209",
+    "153605",
+    "156124",
+    "153040",
+    "154985",
+    "153893",
+    "156780",
+    "145246",
+    "160430",
+    "148233",
+    "154019",
+    "153050",
+    "157046",
+    "161930",
+    "145468",
+    "154999",
+    "162289",
+    "156242",
+    "162290",
+    "155024"
+   ],
+   "primaryStadium": "62"
+  },
+  "2011": {
+   "name": "Tonga",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2022/home_preview.png",
+     "color": "#980705"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2022/away_preview.png",
+     "color": "#bbb9ae"
+    }
+   },
+   "roles": {
+    "captain": "118058",
+    "viceCaptain": "148223",
+    "longGK": "154017",
+    "shortGK": "154017",
+    "longPunt": "148209",
+    "shortPunt": "148209",
+    "kickoff": "148209"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "pocket",
+    "right": "miss"
+   },
+   "players": [
+    "148216",
+    "148223",
+    "143193",
+    "148237",
+    "163527",
+    "154025",
+    "154019",
+    "118058",
+    "154028",
+    "154017",
+    "154014",
+    "154016",
+    "148211",
+    "154030",
+    "148209",
+    "156124",
+    "154519",
+    "160142",
+    "153605",
+    "148217",
+    "161925",
+    "142919",
+    "156623",
+    "161928",
+    "155014",
+    "148233",
+    "148231",
+    "155452",
+    "153332",
+    "156119",
+    "161930",
+    "148229",
+    "155009",
+    "162523",
+    "162524",
+    "162525",
+    "154031",
+    "160250",
+    "156106"
+   ],
+   "primaryStadium": "62"
+  },
+  "2015": {
+   "name": "Tonga",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview_2.png",
+     "color": "#e50719"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview_2.png",
+     "color": "#dd0618"
+    }
+   },
+   "roles": {
+    "captain": "148221",
+    "viceCaptain": "",
+    "longGK": "154999",
+    "shortGK": "154999",
+    "longPunt": "154999",
+    "shortPunt": "154999",
+    "kickoff": "154999"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "pocket",
+    "right": "miss"
+   },
+   "players": [
+    "148216",
+    "145246",
+    "156623",
+    "145420",
+    "155014",
+    "154994",
+    "148221",
+    "158330",
+    "145468",
+    "154999",
+    "156106",
+    "155009",
+    "154215",
+    "155008",
+    "148209",
+    "153605",
+    "156124",
+    "156140",
+    "156780",
+    "148223",
+    "161928",
+    "161927",
+    "148220",
+    "154019",
+    "153332",
+    "154998",
+    "154028",
+    "154017",
+    "155001",
+    "153866",
+    "154031"
+   ],
+   "primaryStadium": "62"
+  },
+  "2026": {
+   "name": "Tonga",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview_2.png",
+     "color": "#e50719"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview_2.png",
+     "color": "#dd0618"
+    }
+   },
+   "roles": {
+    "captain": "144313",
+    "viceCaptain": "",
+    "longGK": "156462",
+    "shortGK": "156462",
+    "longPunt": "156462",
+    "shortPunt": "156462",
+    "kickoff": "156462"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "145384",
+    "145422",
+    "144313",
+    "146778",
+    "144157",
+    "163101",
+    "163100",
+    "145478",
+    "146425",
+    "156462",
+    "145965",
+    "146125",
+    "144257",
+    "156448",
+    "156312",
+    "154987",
+    "154906",
+    "156418",
+    "155779",
+    "146777",
+    "145473",
+    "144960",
+    "146712",
+    "156492",
+    "155813",
+    "145468",
+    "155760",
+    "157837",
+    "155027",
+    "153665"
+   ],
+   "primaryStadium": "62"
   }
  }
 }

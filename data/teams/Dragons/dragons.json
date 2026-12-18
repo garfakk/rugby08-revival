@@ -83,8 +83,8 @@
     "157306",
     "158276"
    ],
-   "enabled": false,
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2009": {
    "name": "Dragons",
@@ -644,8 +644,8 @@
     "145703",
     "157987"
    ],
-   "enabled": false,
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2021": {
    "name": "Dragons",
@@ -740,8 +740,8 @@
     "157751",
     "157750"
    ],
-   "enabled": false,
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2022": {
    "name": "Dragons",
@@ -1106,7 +1106,688 @@
     "157715",
     "157717"
    ],
-   "enabled": false,
+   "primaryStadium": "35",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Dragons",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#212020",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#b49327",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "153215",
+    "viceCaptain": "156741",
+    "longGK": "153221",
+    "shortGK": "153221",
+    "longPunt": "153221",
+    "shortPunt": "153221",
+    "kickoff": "153221"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156536",
+    "160146",
+    "155683",
+    "142626",
+    "156754",
+    "156578",
+    "153215",
+    "145526",
+    "157469",
+    "153221",
+    "156878",
+    "157463",
+    "156516",
+    "156584",
+    "153218",
+    "156829",
+    "157471",
+    "156731",
+    "156587",
+    "156546",
+    "157474",
+    "157314",
+    "144120",
+    "160071",
+    "156901",
+    "142420",
+    "157467",
+    "160117",
+    "156741",
+    "158284",
+    "156792",
+    "160097",
+    "157468",
+    "160088",
+    "158302",
+    "156746",
+    "157537",
+    "156567",
+    "148307",
+    "160144",
+    "157473",
+    "160118",
+    "154118",
+    "158253",
+    "160152",
+    "156763",
+    "156790"
+   ],
+   "primaryStadium": "35"
+  },
+  "2012": {
+   "name": "Dragons",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#212020",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#b49327",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "153215",
+    "viceCaptain": "156741",
+    "longGK": "153221",
+    "shortGK": "153221",
+    "longPunt": "153221",
+    "shortPunt": "153221",
+    "kickoff": "153221"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "163564",
+    "156731",
+    "160271",
+    "156754",
+    "142626",
+    "153215",
+    "160272",
+    "157474",
+    "157469",
+    "153221",
+    "156878",
+    "157463",
+    "156841",
+    "156584",
+    "158302",
+    "156821",
+    "144120",
+    "160117",
+    "156901",
+    "145526",
+    "157288",
+    "155563",
+    "156536",
+    "160219",
+    "160277",
+    "160236",
+    "156578",
+    "153218",
+    "160118",
+    "153434",
+    "157314",
+    "156741",
+    "142420",
+    "156516",
+    "160254",
+    "160071",
+    "156829",
+    "152931",
+    "160146",
+    "160097",
+    "160274",
+    "156587",
+    "160276",
+    "155683",
+    "156566",
+    "156567",
+    "156868",
+    "160288"
+   ],
+   "primaryStadium": "35"
+  },
+  "2013": {
+   "name": "Dragons",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#212020",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#b49327",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "152920",
+    "shortGK": "152920",
+    "longPunt": "158309",
+    "shortPunt": "158309",
+    "kickoff": "158309"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156536",
+    "153434",
+    "160271",
+    "160365",
+    "156754",
+    "160219",
+    "156631",
+    "157474",
+    "156587",
+    "160277",
+    "152920",
+    "156841",
+    "160071",
+    "153218",
+    "160118",
+    "156731",
+    "157471",
+    "144120",
+    "160360",
+    "145526",
+    "157469",
+    "158309",
+    "156705",
+    "158385",
+    "160117",
+    "160236",
+    "157463",
+    "156584",
+    "156868",
+    "160152",
+    "152931",
+    "142420",
+    "160356",
+    "156578",
+    "155563",
+    "163564",
+    "160377",
+    "154520",
+    "160097",
+    "160254",
+    "160272",
+    "160288"
+   ],
+   "primaryStadium": "35"
+  },
+  "2014": {
+   "name": "Dragons",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#212020",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#b49327",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "152920",
+    "shortGK": "152920",
+    "longPunt": "158309",
+    "shortPunt": "158309",
+    "kickoff": "158309"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156705",
+    "156827",
+    "156665",
+    "154240",
+    "156754",
+    "156578",
+    "156631",
+    "157474",
+    "153217",
+    "153221",
+    "152931",
+    "156868",
+    "160071",
+    "152920",
+    "158309",
+    "153434",
+    "157471",
+    "145200",
+    "152925",
+    "145526",
+    "157469",
+    "146972",
+    "160356",
+    "156587",
+    "160377",
+    "153218",
+    "143436",
+    "160219",
+    "156536",
+    "160117",
+    "157463",
+    "160097",
+    "154037",
+    "160118",
+    "144499",
+    "160152",
+    "156584",
+    "160277",
+    "160271",
+    "155417",
+    "157335",
+    "160272",
+    "157109"
+   ],
+   "primaryStadium": "35"
+  },
+  "2015": {
+   "name": "Dragons",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#212020",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#b49327",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "152920",
+    "shortGK": "152920",
+    "longPunt": "110002",
+    "shortPunt": "110002",
+    "kickoff": "110002"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157355",
+    "156827",
+    "156183",
+    "156091",
+    "154240",
+    "156578",
+    "156631",
+    "145526",
+    "156587",
+    "153221",
+    "152931",
+    "156868",
+    "155417",
+    "152920",
+    "110002",
+    "156821",
+    "156661",
+    "160117",
+    "152925",
+    "156556",
+    "153217",
+    "157335",
+    "156705",
+    "157109",
+    "144499",
+    "157474",
+    "156536",
+    "160097",
+    "157022",
+    "155484",
+    "157463",
+    "157019",
+    "143573",
+    "157015",
+    "157471",
+    "156878",
+    "143595",
+    "157143",
+    "157230",
+    "157136",
+    "160510",
+    "160377",
+    "160071",
+    "160503",
+    "157137"
+   ],
+   "primaryStadium": "35"
+  },
+  "2025": {
+   "name": "Dragons",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_3/ball_%.png",
+   "banners": "logos_3/banner_%.png",
+   "logos": {
+    "main": "logos_3/logo.png",
+    "frontend": "logos_3/logo_frontend.png",
+    "small": "logos_3/logo_small.png",
+    "left": "logos_3/logo_left.png",
+    "right": "logos_3/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#141414"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#919292"
+    }
+   },
+   "roles": {
+    "captain": "157018",
+    "viceCaptain": "158116",
+    "longGK": "157105",
+    "shortGK": "157105",
+    "longPunt": "157105",
+    "shortPunt": "157105",
+    "kickoff": "157105"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153965",
+    "158172",
+    "157749",
+    "157099",
+    "154240",
+    "144244",
+    "145501",
+    "142420",
+    "155318",
+    "157105",
+    "157708",
+    "157018",
+    "157874",
+    "145703",
+    "160720",
+    "144499",
+    "146777",
+    "160739",
+    "158208",
+    "157022",
+    "157642",
+    "158211",
+    "157143",
+    "158116",
+    "153979",
+    "158174",
+    "158197",
+    "154236",
+    "157225",
+    "158170",
+    "157234",
+    "157019",
+    "152911",
+    "160651",
+    "157775",
+    "160723",
+    "145374",
+    "157875",
+    "157004",
+    "154682",
+    "160636",
+    "153001",
+    "160786",
+    "160716",
+    "152919",
+    "158159",
+    "160649",
+    "157782",
+    "157872"
+   ],
+   "primaryStadium": "35"
+  },
+  "2026": {
+   "name": "Dragons",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_3/ball_%.png",
+   "banners": "logos_3/banner_%.png",
+   "logos": {
+    "main": "logos_3/logo.png",
+    "frontend": "logos_3/logo_frontend.png",
+    "small": "logos_3/logo_small.png",
+    "left": "logos_3/logo_left.png",
+    "right": "logos_3/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#141414"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#919292"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "157262",
+    "shortGK": "157262",
+    "longPunt": "157262",
+    "shortPunt": "157262",
+    "kickoff": "157262"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153965",
+    "158172",
+    "158105",
+    "154375",
+    "154236",
+    "158174",
+    "160901",
+    "156469",
+    "155318",
+    "157262",
+    "145703",
+    "157874",
+    "146125",
+    "153367",
+    "160720",
+    "160636",
+    "160737",
+    "152928",
+    "153439",
+    "153002",
+    "158192",
+    "157143",
+    "144244",
+    "157234",
+    "154240",
+    "160716",
+    "152912",
+    "157749",
+    "158170",
+    "144499",
+    "155027",
+    "157775",
+    "144459",
+    "157708",
+    "158211",
+    "161001",
+    "161010",
+    "160723",
+    "158197",
+    "160739",
+    "160868",
+    "160891",
+    "152911",
+    "158208",
+    "160912",
+    "160775",
+    "157875",
+    "157022"
+   ],
    "primaryStadium": "35"
   }
  }

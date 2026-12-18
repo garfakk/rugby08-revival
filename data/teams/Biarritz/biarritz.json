@@ -556,8 +556,8 @@
     "154305",
     "153178"
    ],
-   "enabled": false,
-   "primaryStadium": "20"
+   "primaryStadium": "20",
+   "noKit": true
   },
   "2016": {
    "name": "Biarritz",
@@ -944,6 +944,352 @@
    ],
    "enabled": false,
    "primaryStadium": "20"
+  },
+  "2011": {
+   "name": "Biarritz",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "stadium": "",
+   "primaryStadium": "20",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png",
+    "frontend": "logos_1/logo.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d7d8d4"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#a90a09"
+    }
+   },
+   "roles": {
+    "captain": "130109",
+    "viceCaptain": "155456",
+    "longGK": "124855",
+    "shortGK": "124855",
+    "longPunt": "155456",
+    "shortPunt": "155456",
+    "kickoff": "155456"
+   },
+   "setPlays": {
+    "left": "pivot",
+    "up": "miss",
+    "right": "pocket",
+    "down": "dummy_switch"
+   },
+   "players": [
+    "155443",
+    "153167",
+    "156241",
+    "130109",
+    "157295",
+    "155450",
+    "156381",
+    "103625",
+    "124855",
+    "155456",
+    "143166",
+    "155464",
+    "155459",
+    "155462",
+    "115147",
+    "155439",
+    "155442",
+    "155046",
+    "154275",
+    "153634",
+    "152897",
+    "155455",
+    "115834",
+    "153178",
+    "147140",
+    "152451",
+    "153094",
+    "155460",
+    "130833",
+    "152762",
+    "155104",
+    "155463",
+    "156238",
+    "155465",
+    "155452",
+    "160085",
+    "163556",
+    "155453",
+    "155449",
+    "154305"
+   ]
+  },
+  "2012": {
+   "name": "Biarritz",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "stadium": "",
+   "primaryStadium": "20",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png",
+    "frontend": "logos_1/logo.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d7d8d4"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#a90a09"
+    }
+   },
+   "roles": {
+    "captain": "130109",
+    "viceCaptain": "155456",
+    "longGK": "155456",
+    "shortGK": "155456",
+    "longPunt": "155456",
+    "shortPunt": "155456",
+    "kickoff": "155456"
+   },
+   "setPlays": {
+    "left": "pivot",
+    "up": "miss",
+    "right": "pocket",
+    "down": "dummy_switch"
+   },
+   "players": [
+    "155046",
+    "152601",
+    "142353",
+    "130109",
+    "154275",
+    "152451",
+    "156381",
+    "153634",
+    "152897",
+    "155456",
+    "143166",
+    "130833",
+    "155455",
+    "155462",
+    "101497",
+    "153167",
+    "115834",
+    "153477",
+    "156238",
+    "154202",
+    "124855",
+    "152762",
+    "155464",
+    "155439",
+    "155449",
+    "153094",
+    "158495",
+    "155459",
+    "153178",
+    "157295",
+    "103625",
+    "160239",
+    "128149",
+    "153801",
+    "156215",
+    "156216",
+    "155463",
+    "160263",
+    "160252",
+    "155443",
+    "156241",
+    "147140",
+    "160085",
+    "155450"
+   ]
+  },
+  "2013": {
+   "name": "Biarritz",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "stadium": "",
+   "primaryStadium": "20",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png",
+    "frontend": "logos_1/logo.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d7d8d4"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#a90a09"
+    }
+   },
+   "roles": {
+    "captain": "130109",
+    "viceCaptain": "155456",
+    "longGK": "155456",
+    "shortGK": "155456",
+    "longPunt": "155456",
+    "shortPunt": "155456",
+    "kickoff": "155456"
+   },
+   "setPlays": {
+    "left": "pivot",
+    "up": "miss",
+    "right": "pocket",
+    "down": "dummy_switch"
+   },
+   "players": [
+    "153477",
+    "152601",
+    "142353",
+    "130109",
+    "154275",
+    "152451",
+    "156381",
+    "153634",
+    "124855",
+    "155456",
+    "143166",
+    "130833",
+    "155455",
+    "155462",
+    "101497",
+    "128149",
+    "156083",
+    "161107",
+    "155439",
+    "154537",
+    "156824",
+    "157295",
+    "158964",
+    "155450",
+    "161108",
+    "103625",
+    "152762",
+    "155565",
+    "158495",
+    "155459",
+    "153094",
+    "156878"
+   ]
+  },
+  "2014": {
+   "name": "Biarritz",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "stadium": "",
+   "primaryStadium": "20",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png",
+    "frontend": "logos_1/logo.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d7d8d4"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#a90a09"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "155456",
+    "longGK": "155456",
+    "shortGK": "155456",
+    "longPunt": "155456",
+    "shortPunt": "155456",
+    "kickoff": "155456"
+   },
+   "setPlays": {
+    "left": "pivot",
+    "up": "miss",
+    "right": "pocket",
+    "down": "dummy_switch"
+   },
+   "players": [
+    "153477",
+    "152601",
+    "142353",
+    "154275",
+    "157295",
+    "155450",
+    "156381",
+    "153634",
+    "124855",
+    "155456",
+    "143166",
+    "130833",
+    "155459",
+    "155462",
+    "101497",
+    "128149",
+    "153805",
+    "154195",
+    "154537",
+    "161933",
+    "160131",
+    "156824",
+    "158964",
+    "156535",
+    "152647",
+    "153553",
+    "103625",
+    "161934",
+    "160139",
+    "158465",
+    "11129",
+    "152897",
+    "161932",
+    "154544",
+    "153482",
+    "161935",
+    "144916",
+    "161936"
+   ]
   }
  }
 }

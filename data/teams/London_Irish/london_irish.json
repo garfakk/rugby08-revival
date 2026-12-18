@@ -764,8 +764,8 @@
     "157379",
     "157552"
    ],
-   "enabled": false,
-   "primaryStadium": "7"
+   "primaryStadium": "7",
+   "noKit": true
   },
   "2020": {
    "name": "London Irish",
@@ -862,8 +862,8 @@
     "157729",
     "157731"
    ],
-   "enabled": false,
-   "primaryStadium": "brentford_community_stadium"
+   "primaryStadium": "brentford_community_stadium",
+   "noKit": true
   },
   "2021": {
    "name": "London Irish",
@@ -955,8 +955,8 @@
     "157899",
     "156585"
    ],
-   "enabled": false,
-   "primaryStadium": "brentford_community_stadium"
+   "primaryStadium": "brentford_community_stadium",
+   "noKit": true
   },
   "2016": {
    "name": "London Irish",
@@ -1057,6 +1057,607 @@
    ],
    "enabled": false,
    "primaryStadium": "7"
+  },
+  "2011": {
+   "name": "London Irish",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#0a2018",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1676,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#bbbeba",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1755,
+       0.6012,
+       0.0879
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "156692",
+    "viceCaptain": "152969",
+    "longGK": "152969",
+    "shortGK": "152969",
+    "longPunt": "104313",
+    "shortPunt": "104313",
+    "kickoff": "104313"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156864",
+    "157554",
+    "156742",
+    "124488",
+    "156692",
+    "110021",
+    "157557",
+    "154265",
+    "156407",
+    "152969",
+    "156887",
+    "152483",
+    "143224",
+    "142682",
+    "104313",
+    "156888",
+    "157556",
+    "148033",
+    "157382",
+    "156573",
+    "157418",
+    "156107",
+    "157366",
+    "158297",
+    "155354",
+    "158248",
+    "143788",
+    "157551",
+    "156696",
+    "157555",
+    "157550",
+    "157553",
+    "142299",
+    "156550",
+    "156846",
+    "160064",
+    "157552",
+    "156532"
+   ],
+   "primaryStadium": "7",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "London Irish",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#0a2018",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1676,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#bbbeba",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1755,
+       0.6012,
+       0.0879
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "156692",
+    "viceCaptain": "",
+    "longGK": "158248",
+    "shortGK": "158248",
+    "longPunt": "143788",
+    "shortPunt": "143788",
+    "kickoff": "143788"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155354",
+    "156888",
+    "156742",
+    "124488",
+    "158297",
+    "157553",
+    "156573",
+    "157557",
+    "157418",
+    "156107",
+    "143788",
+    "156600",
+    "152483",
+    "156887",
+    "158248",
+    "157554",
+    "156407",
+    "157522",
+    "148033",
+    "156571",
+    "157551",
+    "156658",
+    "156864",
+    "143206",
+    "104313",
+    "157556",
+    "157548",
+    "160260",
+    "156503",
+    "156696",
+    "152350",
+    "157382",
+    "154276",
+    "158301",
+    "160292",
+    "160261",
+    "145624",
+    "156692",
+    "160266",
+    "118805",
+    "160269",
+    "152436",
+    "156846",
+    "160064"
+   ],
+   "primaryStadium": "7",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "London Irish",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#0a2018",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1676,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#bbbeba",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1755,
+       0.6012,
+       0.0879
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158248",
+    "shortGK": "158248",
+    "longPunt": "143788",
+    "shortPunt": "143788",
+    "kickoff": "143788"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155354",
+    "143028",
+    "156623",
+    "156941",
+    "143206",
+    "154276",
+    "156573",
+    "156696",
+    "157418",
+    "157354",
+    "152350",
+    "152483",
+    "156243",
+    "143788",
+    "158248",
+    "156888",
+    "155508",
+    "160260",
+    "158297",
+    "157553",
+    "160357",
+    "156887",
+    "160064",
+    "156600",
+    "156571",
+    "156658",
+    "160292",
+    "157552",
+    "155602",
+    "152436",
+    "125620",
+    "156846",
+    "157556",
+    "160372",
+    "160211",
+    "153349",
+    "155327",
+    "156996",
+    "160132",
+    "156987"
+   ],
+   "primaryStadium": "7",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "London Irish",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#0a2018",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1676,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#bbbeba",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1755,
+       0.6012,
+       0.0879
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156243",
+    "shortGK": "156243",
+    "longPunt": "142635",
+    "shortPunt": "142635",
+    "kickoff": "142635"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143278",
+    "156888",
+    "160260",
+    "156941",
+    "160138",
+    "154276",
+    "156917",
+    "160292",
+    "125620",
+    "142635",
+    "158307",
+    "160038",
+    "156243",
+    "156887",
+    "158248",
+    "160332",
+    "158275",
+    "156623",
+    "160064",
+    "156696",
+    "157418",
+    "160086",
+    "156644",
+    "160414",
+    "160211",
+    "156996",
+    "156554",
+    "157354",
+    "152350",
+    "143595",
+    "143206",
+    "143788",
+    "157553",
+    "156658",
+    "160446",
+    "160216",
+    "157552",
+    "157094",
+    "156701",
+    "160431",
+    "160365"
+   ],
+   "primaryStadium": "7",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "London Irish",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#0a2018",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1676,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#bbbeba",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1755,
+       0.6012,
+       0.0879
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156243",
+    "shortGK": "156243",
+    "longPunt": "160315",
+    "shortPunt": "160315",
+    "kickoff": "160315"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143781",
+    "156888",
+    "123967",
+    "156941",
+    "143435",
+    "154276",
+    "156917",
+    "160292",
+    "153787",
+    "160315",
+    "156551",
+    "156243",
+    "156644",
+    "156554",
+    "158307",
+    "160332",
+    "156623",
+    "160260",
+    "160064",
+    "156936",
+    "125620",
+    "160038",
+    "160086",
+    "157418",
+    "111447",
+    "156887",
+    "156534",
+    "156923",
+    "160138",
+    "157510",
+    "157094",
+    "156987",
+    "156996",
+    "160412",
+    "160414",
+    "160513",
+    "160295",
+    "160246",
+    "160431",
+    "160522",
+    "157213",
+    "157222",
+    "157227"
+   ],
+   "primaryStadium": "7",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

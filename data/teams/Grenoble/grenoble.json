@@ -183,8 +183,8 @@
     "154900",
     "142373"
    ],
-   "enabled": false,
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2017": {
    "name": "Grenoble",
@@ -278,6 +278,269 @@
    ],
    "enabled": true,
    "primaryStadium": "22"
+  },
+  "2015": {
+   "name": "Grenoble",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153575",
+    "shortGK": "153575",
+    "longPunt": "150474",
+    "shortPunt": "153575",
+    "kickoff": "150474"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "128149",
+    "152601",
+    "156076",
+    "156071",
+    "153808",
+    "156181",
+    "154305",
+    "146087",
+    "156175",
+    "153575",
+    "153411",
+    "154697",
+    "144352",
+    "150474",
+    "160494",
+    "157005",
+    "153178",
+    "153581",
+    "153801",
+    "154524",
+    "160178",
+    "160197",
+    "156147",
+    "153803",
+    "152872",
+    "144029",
+    "146727",
+    "153059",
+    "158520",
+    "11318",
+    "153758",
+    "160491",
+    "152893",
+    "156255",
+    "156378",
+    "160488",
+    "155024",
+    "160504",
+    "160505",
+    "160492",
+    "160506",
+    "158536",
+    "154329",
+    "158507",
+    "158524"
+   ],
+   "primaryStadium": "22",
+   "noKit": true
+  },
+  "2013": {
+   "name": "Grenoble",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "",
+    "shortGK": "",
+    "longPunt": "",
+    "shortPunt": "",
+    "kickoff": ""
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153801",
+    "162390",
+    "156076",
+    "156071",
+    "162394",
+    "154305",
+    "162396",
+    "153178",
+    "162398",
+    "153239",
+    "158407",
+    "154697",
+    "162400",
+    "153466",
+    "160494",
+    "160488",
+    "162391",
+    "157441",
+    "160492",
+    "162399",
+    "162392",
+    "162393",
+    "160081",
+    "162395",
+    "108714",
+    "162397",
+    "153116",
+    "162401",
+    "158519",
+    "158483",
+    "162402",
+    "162403"
+   ],
+   "primaryStadium": "22",
+   "noKit": true
+  },
+  "2014": {
+   "name": "Grenoble",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "",
+    "shortGK": "",
+    "longPunt": "",
+    "shortPunt": "",
+    "kickoff": ""
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153801",
+    "153581",
+    "156076",
+    "156071",
+    "153808",
+    "154305",
+    "156181",
+    "146087",
+    "157005",
+    "154329",
+    "150474",
+    "154697",
+    "156378",
+    "152872",
+    "160494",
+    "160197",
+    "153803",
+    "153758",
+    "154524",
+    "154525",
+    "153572",
+    "158450",
+    "162391",
+    "162390",
+    "156145",
+    "154470",
+    "157441",
+    "162394",
+    "162396",
+    "158438",
+    "153178",
+    "160492",
+    "108714",
+    "156270",
+    "153363",
+    "158435",
+    "158381",
+    "153059",
+    "155024",
+    "153466",
+    "158407",
+    "155113"
+   ],
+   "primaryStadium": "22",
+   "noKit": true
   }
  }
 }

@@ -73,8 +73,8 @@
     "156061",
     "153253"
    ],
-   "enabled": false,
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2010": {
    "name": "Waratahs",
@@ -948,6 +948,702 @@
     "142331"
    ],
    "enabled": false,
+   "primaryStadium": "3"
+  },
+  "2011": {
+   "name": "Waratahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#99b8d1",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#131531",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143240",
+    "viceCaptain": "147232",
+    "longGK": "143710",
+    "shortGK": "143710",
+    "longPunt": "143710",
+    "shortPunt": "143710",
+    "kickoff": "143710"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153085",
+    "142803",
+    "143703",
+    "143510",
+    "143679",
+    "153253",
+    "143240",
+    "153595",
+    "107267",
+    "143710",
+    "142615",
+    "156063",
+    "143120",
+    "155004",
+    "143530",
+    "154092",
+    "147232",
+    "156061",
+    "154096",
+    "155515",
+    "156717",
+    "153091",
+    "155607",
+    "156067",
+    "160186",
+    "155562",
+    "155521",
+    "142902",
+    "156169",
+    "160198",
+    "155530",
+    "154729",
+    "155579",
+    "143915",
+    "156780",
+    "153090"
+   ],
+   "primaryStadium": "3"
+  },
+  "2012": {
+   "name": "Waratahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#99b8d1",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#131531",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "143710",
+    "shortGK": "143710",
+    "longPunt": "143710",
+    "shortPunt": "143710",
+    "kickoff": "143710"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153085",
+    "142803",
+    "143703",
+    "143510",
+    "143679",
+    "153253",
+    "155515",
+    "142902",
+    "156717",
+    "143710",
+    "160198",
+    "147244",
+    "156063",
+    "155004",
+    "155517",
+    "154092",
+    "154729",
+    "156061",
+    "145014",
+    "160164",
+    "155605",
+    "155530",
+    "153090",
+    "155607",
+    "154096",
+    "143878",
+    "156151",
+    "160192",
+    "154100",
+    "143530",
+    "160324",
+    "158575",
+    "156169",
+    "155521"
+   ],
+   "primaryStadium": "3"
+  },
+  "2013": {
+   "name": "Waratahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#99b8d1",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#131531",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153090",
+    "shortGK": "153090",
+    "longPunt": "143530",
+    "shortPunt": "143530",
+    "kickoff": "143530"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153085",
+    "142803",
+    "143703",
+    "154096",
+    "143679",
+    "153253",
+    "145069",
+    "142902",
+    "156717",
+    "153090",
+    "160325",
+    "155530",
+    "147244",
+    "160198",
+    "143530",
+    "154092",
+    "154729",
+    "156061",
+    "153252",
+    "155521",
+    "158567",
+    "146189",
+    "143510",
+    "144322",
+    "156068",
+    "145014",
+    "154100",
+    "143710",
+    "156063",
+    "145705",
+    "142615",
+    "146232",
+    "156141",
+    "144614",
+    "160164",
+    "144157",
+    "157062"
+   ],
+   "primaryStadium": "3"
+  },
+  "2014": {
+   "name": "Waratahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#99b8d1",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#131531",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153090",
+    "shortGK": "153090",
+    "longPunt": "146189",
+    "shortPunt": "153090",
+    "kickoff": "146189"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154729",
+    "142803",
+    "143703",
+    "154350",
+    "143679",
+    "153253",
+    "145069",
+    "142950",
+    "153097",
+    "153090",
+    "160325",
+    "155530",
+    "153091",
+    "157153",
+    "146189",
+    "153084",
+    "156061",
+    "153085",
+    "145705",
+    "142902",
+    "156717",
+    "147244",
+    "154651",
+    "143710",
+    "156942",
+    "155521",
+    "156604",
+    "154100",
+    "158566",
+    "160198",
+    "154092",
+    "146232",
+    "154096",
+    "144322",
+    "158567",
+    "154202",
+    "153252"
+   ],
+   "primaryStadium": "3"
+  },
+  "2015": {
+   "name": "Waratahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#99b8d1",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#131531",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153090",
+    "shortGK": "153090",
+    "longPunt": "146189",
+    "shortPunt": "153090",
+    "kickoff": "146189"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153085",
+    "142803",
+    "143703",
+    "145705",
+    "154350",
+    "153253",
+    "145069",
+    "142950",
+    "153097",
+    "153090",
+    "157153",
+    "155530",
+    "153091",
+    "146189",
+    "156604",
+    "153084",
+    "156061",
+    "154729",
+    "153252",
+    "142902",
+    "156717",
+    "147244",
+    "155521",
+    "156942",
+    "154100",
+    "158566",
+    "145418",
+    "143679",
+    "154651",
+    "143510",
+    "144721",
+    "144471",
+    "154202",
+    "145023"
+   ],
+   "primaryStadium": "3"
+  },
+  "2017": {
+   "name": "Waratahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#99b8d1",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#131531",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153090",
+    "shortGK": "153090",
+    "longPunt": "146189",
+    "shortPunt": "153090",
+    "kickoff": "146189"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153086",
+    "153084",
+    "153085",
+    "143510",
+    "145705",
+    "153089",
+    "145069",
+    "144721",
+    "153097",
+    "153090",
+    "155695",
+    "155530",
+    "142331",
+    "163558",
+    "146189",
+    "158566",
+    "154729",
+    "153317",
+    "160473",
+    "155621",
+    "153974",
+    "157167",
+    "145941",
+    "155013",
+    "156169",
+    "155620",
+    "146232",
+    "157153",
+    "158567",
+    "153253",
+    "156942",
+    "142902",
+    "154672",
+    "156061",
+    "160592",
+    "158678",
+    "155652"
+   ],
+   "primaryStadium": "3"
+  },
+  "2025": {
+   "name": "Waratahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#83b4d3"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#cbd5dc"
+    }
+   },
+   "roles": {
+    "captain": "153974",
+    "viceCaptain": "155825",
+    "longGK": "155862",
+    "shortGK": "155862",
+    "longPunt": "145941",
+    "shortPunt": "155862",
+    "kickoff": "145941"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144147",
+    "144471",
+    "145597",
+    "155686",
+    "155785",
+    "155787",
+    "155825",
+    "145303",
+    "153974",
+    "155862",
+    "155797",
+    "155824",
+    "156018",
+    "156020",
+    "145941",
+    "155747",
+    "155861",
+    "155997",
+    "155960",
+    "146332",
+    "155856",
+    "156494",
+    "155857",
+    "160830",
+    "156010",
+    "155947",
+    "155851",
+    "144961",
+    "160827",
+    "146376",
+    "155875",
+    "156030",
+    "155838",
+    "155988"
+   ],
+   "primaryStadium": "3"
+  },
+  "2026": {
+   "name": "Waratahs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#83b4d3"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#cbd5dc"
+    }
+   },
+   "roles": {
+    "captain": "153974",
+    "viceCaptain": "155825",
+    "longGK": "155639",
+    "shortGK": "155639",
+    "longPunt": "145941",
+    "shortPunt": "155639",
+    "kickoff": "145941"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155861",
+    "156030",
+    "155988",
+    "145110",
+    "155851",
+    "161082",
+    "155825",
+    "160827",
+    "153974",
+    "155639",
+    "146376",
+    "155824",
+    "156494",
+    "155797",
+    "145941",
+    "142306",
+    "155997",
+    "155875",
+    "155742",
+    "145257",
+    "155947",
+    "161083",
+    "160830",
+    "155957",
+    "155862",
+    "161091",
+    "155741",
+    "155821",
+    "161053",
+    "156010",
+    "161040",
+    "155989",
+    "155785",
+    "161104",
+    "155786"
+   ],
    "primaryStadium": "3"
   }
  }

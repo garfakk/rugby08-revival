@@ -765,8 +765,8 @@
     "157465",
     "152874"
    ],
-   "enabled": false,
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2021": {
    "name": "Benetton",
@@ -863,8 +863,8 @@
     "158022",
     "146154"
    ],
-   "enabled": false,
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2010": {
    "name": "Benetton",
@@ -1040,7 +1040,688 @@
     "143017",
     "144991"
    ],
-   "enabled": false,
+   "primaryStadium": "40",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Benetton",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#2d6649",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d1cc",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158840",
+    "shortGK": "158840",
+    "longPunt": "146972",
+    "shortPunt": "146972",
+    "kickoff": "146972"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143164",
+    "142882",
+    "142509",
+    "158833",
+    "160150",
+    "160045",
+    "143362",
+    "143017",
+    "158840",
+    "146972",
+    "156772",
+    "142610",
+    "152880",
+    "143282",
+    "160149",
+    "160151",
+    "158829",
+    "152855",
+    "143035",
+    "158835",
+    "153299",
+    "158764",
+    "158837",
+    "158830",
+    "158842",
+    "142914",
+    "156867",
+    "153303",
+    "158781",
+    "158845",
+    "156150",
+    "143743",
+    "143080",
+    "158824",
+    "156839",
+    "158252",
+    "158821",
+    "158852",
+    "156946",
+    "143699",
+    "158834",
+    "152882"
+   ],
+   "primaryStadium": "40"
+  },
+  "2012": {
+   "name": "Benetton",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#2d6649",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d1cc",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "146972",
+    "shortGK": "146972",
+    "longPunt": "146972",
+    "shortPunt": "146972",
+    "kickoff": "146972"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156839",
+    "160151",
+    "142509",
+    "158833",
+    "160150",
+    "156946",
+    "143362",
+    "158781",
+    "158842",
+    "146972",
+    "143282",
+    "142610",
+    "156540",
+    "158764",
+    "160149",
+    "158821",
+    "152855",
+    "158830",
+    "143035",
+    "160045",
+    "153299",
+    "157281",
+    "158835",
+    "143164",
+    "142914",
+    "156150",
+    "158829",
+    "143017",
+    "152882",
+    "152880",
+    "143080",
+    "158824",
+    "158845",
+    "160231",
+    "144991",
+    "156867",
+    "158252",
+    "160232",
+    "158840",
+    "143743",
+    "158837",
+    "153303",
+    "152751"
+   ],
+   "primaryStadium": "40"
+  },
+  "2013": {
+   "name": "Benetton",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#2d6649",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d1cc",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "157281",
+    "shortGK": "157281",
+    "longPunt": "143080",
+    "shortPunt": "143080",
+    "kickoff": "143080"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156839",
+    "142882",
+    "142509",
+    "160150",
+    "143035",
+    "156946",
+    "144119",
+    "143017",
+    "152882",
+    "157281",
+    "143300",
+    "156540",
+    "142610",
+    "158764",
+    "143080",
+    "160362",
+    "152855",
+    "143164",
+    "152874",
+    "156867",
+    "158842",
+    "160376",
+    "158835",
+    "158821",
+    "160149",
+    "156909",
+    "146972",
+    "156099",
+    "143362",
+    "158833",
+    "142914",
+    "156085",
+    "142901",
+    "144991",
+    "152751",
+    "158830",
+    "158252",
+    "158840",
+    "152880",
+    "158829",
+    "160331",
+    "153354",
+    "152878",
+    "158852",
+    "158834",
+    "143282"
+   ],
+   "primaryStadium": "40"
+  },
+  "2014": {
+   "name": "Benetton",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#2d6649",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d1cc",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158840",
+    "shortGK": "158840",
+    "longPunt": "143080",
+    "shortPunt": "143080",
+    "kickoff": "143080"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156909",
+    "142882",
+    "142509",
+    "158833",
+    "152751",
+    "158835",
+    "143362",
+    "142914",
+    "158840",
+    "155565",
+    "143300",
+    "142610",
+    "152878",
+    "158764",
+    "143080",
+    "160362",
+    "152855",
+    "143164",
+    "143035",
+    "143017",
+    "158842",
+    "160376",
+    "156867",
+    "152874",
+    "158829",
+    "160149",
+    "160150",
+    "158830",
+    "153354",
+    "157281",
+    "158821",
+    "156839",
+    "158252",
+    "152882",
+    "144119",
+    "144991",
+    "160449",
+    "160165",
+    "160441",
+    "160415",
+    "160331",
+    "156537",
+    "156892",
+    "158841"
+   ],
+   "primaryStadium": "40"
+  },
+  "2015": {
+   "name": "Benetton",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#2d6649",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d1cc",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "160389",
+    "shortGK": "160389",
+    "longPunt": "144991",
+    "shortPunt": "160389",
+    "kickoff": "144991"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154681",
+    "158329",
+    "157033",
+    "152751",
+    "160150",
+    "153351",
+    "144119",
+    "160262",
+    "158841",
+    "160389",
+    "158764",
+    "160441",
+    "144991",
+    "160490",
+    "152833",
+    "160362",
+    "160057",
+    "160449",
+    "152874",
+    "156946",
+    "160165",
+    "160376",
+    "154646",
+    "160301",
+    "154160",
+    "160519",
+    "158252",
+    "158833",
+    "158291",
+    "157324",
+    "152878",
+    "153354",
+    "158830",
+    "152882",
+    "152821",
+    "158752",
+    "143362",
+    "160480",
+    "143017",
+    "145623",
+    "160338",
+    "142610"
+   ],
+   "primaryStadium": "40"
+  },
+  "2025": {
+   "name": "Benetton",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#0d5836"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#20242f"
+    }
+   },
+   "roles": {
+    "captain": "145082",
+    "viceCaptain": "145535",
+    "longGK": "157634",
+    "shortGK": "157634",
+    "longPunt": "152475",
+    "shortPunt": "152475",
+    "kickoff": "152475"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156456",
+    "145422",
+    "146657",
+    "145159",
+    "144560",
+    "156427",
+    "146424",
+    "145535",
+    "155339",
+    "152475",
+    "153971",
+    "145248",
+    "152597",
+    "156426",
+    "157634",
+    "158150",
+    "145383",
+    "152757",
+    "146502",
+    "146322",
+    "145935",
+    "146675",
+    "146335",
+    "157925",
+    "145435",
+    "144257",
+    "153972",
+    "145082",
+    "155624",
+    "157210",
+    "154172",
+    "152754",
+    "159671",
+    "142598",
+    "145200",
+    "152756",
+    "160671",
+    "160774",
+    "146385",
+    "160653",
+    "160666",
+    "156409",
+    "157954",
+    "158124",
+    "146196",
+    "160784"
+   ],
+   "primaryStadium": "40"
+  },
+  "2026": {
+   "name": "Benetton",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#0d5836"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#20242f"
+    }
+   },
+   "roles": {
+    "captain": "145082",
+    "viceCaptain": "",
+    "longGK": "152475",
+    "shortGK": "152475",
+    "longPunt": "152475",
+    "shortPunt": "152475",
+    "kickoff": "152475"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152756",
+    "158150",
+    "146657",
+    "145159",
+    "157925",
+    "156427",
+    "145082",
+    "145380",
+    "155339",
+    "152475",
+    "153971",
+    "144257",
+    "145248",
+    "156426",
+    "157210",
+    "160996",
+    "145383",
+    "152757",
+    "146502",
+    "146322",
+    "145935",
+    "146335",
+    "160671",
+    "157634",
+    "146675",
+    "144560",
+    "160774",
+    "146424",
+    "145422",
+    "156456",
+    "154172",
+    "160966",
+    "158114",
+    "160666",
+    "156015",
+    "155624",
+    "145200",
+    "146196",
+    "145435",
+    "160989",
+    "161033",
+    "153972",
+    "156022",
+    "160874",
+    "163561",
+    "159615",
+    "160784",
+    "160988",
+    "155745"
+   ],
    "primaryStadium": "40"
   }
  }

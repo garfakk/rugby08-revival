@@ -292,8 +292,116 @@
     "157297",
     "157283"
    ],
-   "enabled": false,
-   "primaryStadium": "11"
+   "primaryStadium": "11",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Leeds",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#071331",
+     "shirtName": {
+      "area": [
+       0.1936,
+       0.0727,
+       0.6012,
+       0.058
+      ],
+      "color": "#f5f5f5",
+      "enabled": false
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#daddd9",
+     "shirtName": {
+      "area": [
+       0.1936,
+       0.0747,
+       0.6012,
+       0.068
+      ],
+      "color": "#000000",
+      "enabled": false
+     }
+    }
+   },
+   "roles": {
+    "captain": "108880",
+    "viceCaptain": "156765",
+    "longGK": "157404",
+    "shortGK": "157404",
+    "longPunt": "157404",
+    "shortPunt": "157404",
+    "kickoff": "157404"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155578",
+    "125898",
+    "156557",
+    "156765",
+    "157290",
+    "156528",
+    "108880",
+    "157377",
+    "156513",
+    "157404",
+    "160040",
+    "156511",
+    "156245",
+    "156834",
+    "157289",
+    "157283",
+    "156512",
+    "156871",
+    "155277",
+    "157277",
+    "143272",
+    "156724",
+    "156791",
+    "148062",
+    "152348",
+    "144023",
+    "157522",
+    "158345",
+    "160060",
+    "160093",
+    "156788",
+    "158797",
+    "160051",
+    "160095",
+    "160127",
+    "156647",
+    "156530",
+    "157286"
+   ],
+   "primaryStadium": "11",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

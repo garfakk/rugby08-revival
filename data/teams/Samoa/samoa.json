@@ -1506,6 +1506,267 @@
    ],
    "enabled": true,
    "primaryStadium": "62"
+  },
+  "2026": {
+   "name": "Samoa",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_wc_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#12193e"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_wc_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#12183d"
+    }
+   },
+   "roles": {
+    "captain": "145023",
+    "viceCaptain": "",
+    "longGK": "152475",
+    "shortGK": "152475",
+    "longPunt": "152475",
+    "shortPunt": "152475",
+    "kickoff": "152475"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "145023",
+    "146201",
+    "156039",
+    "146674",
+    "154685",
+    "146366",
+    "144204",
+    "146617",
+    "144500",
+    "152475",
+    "162201",
+    "146082",
+    "144467",
+    "155818",
+    "155673",
+    "154682",
+    "154684",
+    "154693",
+    "153087",
+    "158702",
+    "153659",
+    "161049",
+    "155745",
+    "160526",
+    "153315",
+    "163530",
+    "155941",
+    "144213",
+    "160619",
+    "157841",
+    "161051",
+    "153958",
+    "154658",
+    "154648",
+    "155774",
+    "153961",
+    "142331",
+    "162202",
+    "162203",
+    "162204",
+    "162205",
+    "154688",
+    "162207",
+    "160829"
+   ],
+   "primaryStadium": "62"
+  },
+  "2015": {
+   "name": "Samoa",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview_2.png",
+     "color": "#033bac"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview_2.png",
+     "color": "#0b3ba7"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154504",
+    "shortGK": "154504",
+    "longPunt": "154504",
+    "shortPunt": "154504",
+    "kickoff": "154504"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "153637",
+    "153648",
+    "112654",
+    "142465",
+    "142644",
+    "148076",
+    "144768",
+    "154667",
+    "154660",
+    "154504",
+    "143920",
+    "156105",
+    "154263",
+    "156969",
+    "160417",
+    "154268",
+    "152885",
+    "162652",
+    "152853",
+    "154641",
+    "154671",
+    "154657",
+    "154276",
+    "153330",
+    "154271",
+    "154661",
+    "154645",
+    "162653",
+    "154654",
+    "154676",
+    "154652",
+    "153185",
+    "160516",
+    "154649",
+    "157269",
+    "162654",
+    "154651",
+    "162656",
+    "152746",
+    "153467"
+   ],
+   "primaryStadium": "62"
+  },
+  "2025": {
+   "name": "Samoa",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_wc_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#12193e"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_wc_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#12183d"
+    }
+   },
+   "roles": {
+    "captain": "145023",
+    "viceCaptain": "",
+    "longGK": "144057",
+    "shortGK": "144057",
+    "longPunt": "144057",
+    "shortPunt": "144057",
+    "kickoff": "144057"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "145023",
+    "146345",
+    "156039",
+    "146674",
+    "146659",
+    "146687",
+    "144204",
+    "146617",
+    "157841",
+    "144057",
+    "157089",
+    "154687",
+    "154666",
+    "162201",
+    "160829",
+    "158702",
+    "154682",
+    "154693",
+    "154668",
+    "160796",
+    "154685",
+    "163107",
+    "154686",
+    "160619",
+    "144213",
+    "155778",
+    "161051",
+    "145096",
+    "154648",
+    "154658",
+    "154688",
+    "161078",
+    "162207",
+    "162204",
+    "163106",
+    "155619"
+   ],
+   "primaryStadium": "62"
   }
  }
 }

@@ -86,8 +86,88 @@
     "145636",
     "156781"
    ],
-   "enabled": false,
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
+  },
+  "2008": {
+   "name": "Albi",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "",
+   "banners": "",
+   "logos": {
+    "main": "",
+    "frontend": "",
+    "small": "",
+    "left": "",
+    "right": ""
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158462",
+    "shortGK": "158462",
+    "longPunt": "158462",
+    "shortPunt": "158462",
+    "kickoff": "158462"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158454",
+    "158453",
+    "156249",
+    "158458",
+    "163410",
+    "163413",
+    "158457",
+    "158456",
+    "158465",
+    "158462",
+    "158377",
+    "158477",
+    "152630",
+    "147314",
+    "163417",
+    "158472",
+    "163406",
+    "163407",
+    "163408",
+    "163409",
+    "156265",
+    "163411",
+    "156406",
+    "163412",
+    "158388",
+    "163414",
+    "158451",
+    "163415",
+    "152628",
+    "163416",
+    "153186",
+    "158431"
+   ],
+   "primaryStadium": "23",
+   "noKit": true
   }
  }
 }

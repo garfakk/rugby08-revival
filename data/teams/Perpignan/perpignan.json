@@ -855,7 +855,6 @@
    "primaryStadium": "30"
   },
   "2025": {
-   "enabled": false,
    "name": "Perpignan",
    "type": "club",
    "category": "Top 14",
@@ -950,10 +949,11 @@
     "151801",
     "151787"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true,
+   "draft": true
   },
   "2026": {
-   "enabled": false,
    "name": "Perpignan",
    "type": "club",
    "category": "Top 14",
@@ -1048,10 +1048,11 @@
     "151798",
     "144787"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true,
+   "draft": true
   },
   "2018": {
-   "enabled": false,
    "name": "Perpignan",
    "type": "club",
    "category": "Pro D2",
@@ -1125,10 +1126,10 @@
     "153945",
     "153889"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2020": {
-   "enabled": false,
    "name": "Perpignan",
    "type": "club",
    "category": "Pro D2",
@@ -1202,10 +1203,10 @@
     "153945",
     "153889"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2021": {
-   "enabled": false,
    "name": "Perpignan",
    "type": "club",
    "category": "Pro D2",
@@ -1293,7 +1294,8 @@
     "142290",
     "153890"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2008": {
    "name": "Perpignan",
@@ -1381,11 +1383,10 @@
     "153510",
     "153246"
    ],
-   "enabled": false,
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2016": {
-   "enabled": false,
    "name": "Perpignan",
    "type": "club",
    "category": "Top 14",
@@ -1458,6 +1459,93 @@
     "153868",
     "153945",
     "153889"
+   ],
+   "primaryStadium": "30",
+   "noKit": true
+  },
+  "2014": {
+   "name": "Perpignan",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#cdcecd",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#ac1e07",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "142785",
+    "shortGK": "142785",
+    "longPunt": "142785",
+    "shortPunt": "142785",
+    "kickoff": "142785"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "145469",
+    "117841",
+    "143193",
+    "11924",
+    "143435",
+    "147034",
+    "111447",
+    "158756",
+    "146648",
+    "142785",
+    "157520",
+    "142371",
+    "143967",
+    "163495",
+    "153246",
+    "161916",
+    "156124",
+    "154852",
+    "153167",
+    "160525",
+    "142626",
+    "152450",
+    "153226",
+    "153230",
+    "153083",
+    "156155",
+    "145496",
+    "144376",
+    "152880",
+    "157457",
+    "153866",
+    "153868",
+    "153602"
    ],
    "primaryStadium": "30"
   }

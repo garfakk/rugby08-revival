@@ -280,8 +280,8 @@
     "158669",
     "146533"
    ],
-   "enabled": false,
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   },
   "2020": {
    "name": "Sunwolves",
@@ -359,7 +359,190 @@
     "158639",
     "155649"
    ],
-   "enabled": false,
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
+  },
+  "2016": {
+   "name": "Sunwolves",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#da3504",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#1b1c19"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154561",
+    "shortGK": "154561",
+    "longPunt": "154561",
+    "shortPunt": "154504",
+    "kickoff": "154561"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154576",
+    "145398",
+    "146585",
+    "147663",
+    "160560",
+    "154724",
+    "158556",
+    "160572",
+    "160555",
+    "154504",
+    "160570",
+    "154563",
+    "160559",
+    "154567",
+    "156204",
+    "160553",
+    "154549",
+    "154551",
+    "160300",
+    "160569",
+    "144927",
+    "154561",
+    "160568",
+    "154554",
+    "144913",
+    "147654",
+    "154657",
+    "155019",
+    "153272",
+    "154148",
+    "160571",
+    "154574",
+    "154577"
+   ],
+   "primaryStadium": "japan_national_stadium"
+  },
+  "2017": {
+   "name": "Sunwolves",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#da3504",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#1b1c19"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154561",
+    "shortGK": "154561",
+    "longPunt": "154561",
+    "shortPunt": "154561",
+    "kickoff": "154561"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144913",
+    "154548",
+    "160605",
+    "160300",
+    "156178",
+    "154558",
+    "158556",
+    "154573",
+    "154246",
+    "154561",
+    "154565",
+    "160559",
+    "154659",
+    "160610",
+    "145348",
+    "160553",
+    "154549",
+    "154574",
+    "145734",
+    "158583",
+    "147654",
+    "154562",
+    "144921",
+    "154576",
+    "144927",
+    "160598",
+    "160611",
+    "154560",
+    "160602",
+    "160575",
+    "154564",
+    "155714",
+    "160568",
+    "146815",
+    "154569",
+    "154563",
+    "156204",
+    "154600",
+    "147663",
+    "154554",
+    "145398",
+    "146585",
+    "160572",
+    "154657",
+    "154577",
+    "160570",
+    "154557",
+    "154571",
+    "160569",
+    "160571"
+   ],
    "primaryStadium": "japan_national_stadium"
   }
  }

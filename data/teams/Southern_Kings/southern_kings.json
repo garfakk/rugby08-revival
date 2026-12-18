@@ -267,7 +267,184 @@
     "157621",
     "157852"
    ],
-   "enabled": false,
+   "primaryStadium": "58",
+   "noKit": true
+  },
+  "2016": {
+   "name": "Southern Kings",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2019/home_front.webp",
+     "backKitFile": "kits_2019/home_back.webp",
+     "previewFile": "kits_2019/home_preview.png",
+     "color": "#23221d"
+    },
+    "away": {
+     "frontKitFile": "kits_2019/away_front.webp",
+     "backKitFile": "kits_2019/away_back.webp",
+     "previewFile": "kits_2019/away_preview.png",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154593",
+    "shortGK": "154593",
+    "longPunt": "154593",
+    "shortPunt": "154593",
+    "kickoff": "154593"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156154",
+    "160172",
+    "158572",
+    "153327",
+    "157177",
+    "154833",
+    "157270",
+    "160463",
+    "160558",
+    "154593",
+    "156144",
+    "160453",
+    "144937",
+    "156811",
+    "157263",
+    "160563",
+    "160564",
+    "157181",
+    "157597",
+    "157171",
+    "160561",
+    "160390",
+    "160567",
+    "160404",
+    "160173",
+    "157598",
+    "157058",
+    "160562",
+    "163532",
+    "153335",
+    "153942",
+    "160566",
+    "153868"
+   ],
+   "primaryStadium": "58"
+  },
+  "2017": {
+   "name": "Southern Kings",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2019/home_front.webp",
+     "backKitFile": "kits_2019/home_back.webp",
+     "previewFile": "kits_2019/home_preview.png",
+     "color": "#23221d"
+    },
+    "away": {
+     "frontKitFile": "kits_2019/away_front.webp",
+     "backKitFile": "kits_2019/away_back.webp",
+     "previewFile": "kits_2019/away_preview.png",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "155489",
+    "shortGK": "155489",
+    "longPunt": "155489",
+    "shortPunt": "155489",
+    "kickoff": "155489"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160470",
+    "157057",
+    "155492",
+    "157056",
+    "156978",
+    "157635",
+    "157270",
+    "157183",
+    "156601",
+    "155489",
+    "145094",
+    "156802",
+    "153868",
+    "156144",
+    "157263",
+    "160173",
+    "157163",
+    "160402",
+    "158638",
+    "160562",
+    "160561",
+    "160587",
+    "160608",
+    "157704",
+    "160536",
+    "157705",
+    "156154",
+    "157706",
+    "160607",
+    "155589",
+    "157703",
+    "157171",
+    "154084",
+    "157065",
+    "160453",
+    "154593",
+    "157177",
+    "157058",
+    "154833",
+    "160463",
+    "157597",
+    "153335",
+    "154622",
+    "153327",
+    "156811",
+    "160558",
+    "160585",
+    "158626",
+    "160599",
+    "160404"
+   ],
    "primaryStadium": "58"
   }
  }

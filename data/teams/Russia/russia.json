@@ -202,6 +202,795 @@
     "158887"
    ],
    "primaryStadium": "38"
+  },
+  "2010": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "158917",
+    "viceCaptain": "158913",
+    "longGK": "158913",
+    "shortGK": "158913",
+    "longPunt": "158913",
+    "shortPunt": "158913",
+    "kickoff": "158913"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "161786",
+    "158932",
+    "162124",
+    "161783",
+    "161784",
+    "161789",
+    "158900",
+    "161781",
+    "161780",
+    "161790",
+    "161777",
+    "158913",
+    "161778",
+    "158917",
+    "161776",
+    "160251",
+    "161787",
+    "161788",
+    "161782",
+    "161791",
+    "161779",
+    "161792"
+   ],
+   "primaryStadium": "38"
+  },
+  "2018": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "158917",
+    "viceCaptain": "",
+    "longGK": "158908",
+    "shortGK": "158908",
+    "longPunt": "158908",
+    "shortPunt": "158908",
+    "kickoff": "158908"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "157668",
+    "158889",
+    "162124",
+    "156922",
+    "158896",
+    "158933",
+    "158902",
+    "158903",
+    "158905",
+    "158908",
+    "158915",
+    "158912",
+    "158911",
+    "162164",
+    "158917",
+    "158932",
+    "162125",
+    "162123",
+    "158897",
+    "162129",
+    "162128",
+    "162126",
+    "158895",
+    "158910",
+    "158928",
+    "161778",
+    "162130",
+    "162132"
+   ],
+   "primaryStadium": "38"
+  },
+  "2011": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "158917",
+    "viceCaptain": "158913",
+    "longGK": "158913",
+    "shortGK": "158913",
+    "longPunt": "158913",
+    "shortPunt": "158913",
+    "kickoff": "158913"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "161787",
+    "158932",
+    "162412",
+    "156922",
+    "158897",
+    "162406",
+    "158900",
+    "162409",
+    "161780",
+    "158908",
+    "158915",
+    "158913",
+    "158910",
+    "161777",
+    "158917",
+    "160251",
+    "162404",
+    "161788",
+    "161784",
+    "162410",
+    "162408",
+    "161790",
+    "161786",
+    "162413",
+    "161783",
+    "162405",
+    "156077",
+    "162407",
+    "161791",
+    "161778",
+    "158928",
+    "162411",
+    "161789",
+    "162416",
+    "162417",
+    "162418",
+    "162419",
+    "161776"
+   ],
+   "primaryStadium": "38"
+  },
+  "2012": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "158917",
+    "viceCaptain": "158913",
+    "longGK": "158913",
+    "shortGK": "158913",
+    "longPunt": "158913",
+    "shortPunt": "158913",
+    "kickoff": "158913"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "162425",
+    "162413",
+    "162124",
+    "158897",
+    "153171",
+    "162410",
+    "162597",
+    "162430",
+    "162157",
+    "161791",
+    "158915",
+    "158911",
+    "158913",
+    "158917",
+    "161776",
+    "160251",
+    "162426",
+    "162595",
+    "161784",
+    "158900",
+    "162429",
+    "162599",
+    "162411",
+    "161778"
+   ],
+   "primaryStadium": "38"
+  },
+  "2013": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "158917",
+    "viceCaptain": "158913",
+    "longGK": "158913",
+    "shortGK": "158913",
+    "longPunt": "158913",
+    "shortPunt": "158913",
+    "kickoff": "158913"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "162124",
+    "160251",
+    "162594",
+    "161784",
+    "161783",
+    "162597",
+    "158900",
+    "162598",
+    "162157",
+    "158907",
+    "158915",
+    "158911",
+    "158913",
+    "162601",
+    "158917",
+    "162413",
+    "162595",
+    "162125",
+    "162405",
+    "162602",
+    "158908",
+    "162596",
+    "161791",
+    "162599",
+    "162600",
+    "162417"
+   ],
+   "primaryStadium": "38"
+  },
+  "2014": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "161784",
+    "viceCaptain": "158913",
+    "longGK": "158913",
+    "shortGK": "158913",
+    "longPunt": "158913",
+    "shortPunt": "158913",
+    "kickoff": "158913"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "162124",
+    "158889",
+    "162622",
+    "158897",
+    "161784",
+    "158904",
+    "158900",
+    "162606",
+    "162157",
+    "158907",
+    "158914",
+    "158911",
+    "158913",
+    "162609",
+    "158917",
+    "158932",
+    "162595",
+    "162603",
+    "162604",
+    "162597",
+    "162607",
+    "161776",
+    "162125",
+    "158887",
+    "162413",
+    "162605",
+    "162405",
+    "161783",
+    "158908",
+    "161791",
+    "158910",
+    "158928",
+    "162417",
+    "162648",
+    "162611",
+    "162612",
+    "162613",
+    "162614",
+    "162615",
+    "162616",
+    "162617",
+    "162410",
+    "162426",
+    "162620",
+    "162608"
+   ],
+   "primaryStadium": "38"
+  },
+  "2015": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "162649",
+    "shortGK": "162649",
+    "longPunt": "162649",
+    "shortPunt": "162649",
+    "kickoff": "162649"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "158894",
+    "158889",
+    "158893",
+    "162644",
+    "162606",
+    "162597",
+    "162645",
+    "162646",
+    "162157",
+    "158908",
+    "162649",
+    "158911",
+    "158910",
+    "162609",
+    "162164",
+    "162124",
+    "162594",
+    "162598",
+    "162126",
+    "162595",
+    "162603",
+    "162125",
+    "162643",
+    "162607",
+    "161778",
+    "162648",
+    "162647"
+   ],
+   "primaryStadium": "38"
+  },
+  "2017": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "158917",
+    "viceCaptain": "",
+    "longGK": "158908",
+    "shortGK": "158908",
+    "longPunt": "158908",
+    "shortPunt": "158908",
+    "kickoff": "158908"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "157668",
+    "162701",
+    "158890",
+    "158896",
+    "158897",
+    "158933",
+    "158900",
+    "162129",
+    "162157",
+    "158908",
+    "158915",
+    "158911",
+    "158910",
+    "162164",
+    "158917",
+    "162144",
+    "158894",
+    "158887",
+    "158893",
+    "162703",
+    "162702",
+    "162606",
+    "158907",
+    "162128",
+    "162130",
+    "162131",
+    "162648",
+    "162704",
+    "162705"
+   ],
+   "primaryStadium": "38"
+  },
+  "2016": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158907",
+    "shortGK": "158907",
+    "longPunt": "158907",
+    "shortPunt": "158907",
+    "kickoff": "158907"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "162595",
+    "162413",
+    "158890",
+    "158897",
+    "162703",
+    "162597",
+    "162645",
+    "162129",
+    "162598",
+    "158907",
+    "158915",
+    "158911",
+    "162648",
+    "162164",
+    "158917",
+    "162701",
+    "158888",
+    "158893",
+    "162405",
+    "162607",
+    "162128",
+    "158908",
+    "158934",
+    "162717",
+    "162132",
+    "162606",
+    "162720",
+    "162721",
+    "162722",
+    "162723",
+    "162124"
+   ],
+   "primaryStadium": "38"
+  },
+  "2021": {
+   "name": "Russia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2020/home_front.webp",
+     "backKitFile": "kits_2020/home_back.webp",
+     "previewFile": "kits_2020/home_preview.png",
+     "color": "#761613"
+    },
+    "away": {
+     "frontKitFile": "kits_2020/away_front.webp",
+     "backKitFile": "kits_2020/away_back.webp",
+     "previewFile": "kits_2020/away_preview.png",
+     "color": "#133572"
+    }
+   },
+   "roles": {
+    "captain": "158917",
+    "viceCaptain": "158900",
+    "longGK": "158908",
+    "shortGK": "158908",
+    "longPunt": "158908",
+    "shortPunt": "158908",
+    "kickoff": "158908"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "157668",
+    "158889",
+    "158893",
+    "156922",
+    "158895",
+    "158904",
+    "158900",
+    "158903",
+    "162155",
+    "158908",
+    "158914",
+    "158911",
+    "158912",
+    "158915",
+    "158917",
+    "162144",
+    "163082",
+    "162123",
+    "162147",
+    "162146",
+    "163080",
+    "162141",
+    "163081",
+    "162140",
+    "162139",
+    "157757",
+    "158896",
+    "163083",
+    "162151",
+    "162702",
+    "163084",
+    "162148",
+    "163092",
+    "163085",
+    "162153",
+    "163089",
+    "158902",
+    "163086",
+    "163090",
+    "158907",
+    "162159",
+    "162128",
+    "162161",
+    "163087",
+    "162131",
+    "162163",
+    "162165",
+    "163088",
+    "163091"
+   ],
+   "primaryStadium": "38"
   }
  }
 }

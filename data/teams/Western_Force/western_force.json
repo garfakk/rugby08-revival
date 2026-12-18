@@ -77,8 +77,8 @@
     "155582",
     "156136"
    ],
-   "enabled": false,
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2010": {
    "name": "Western Force",
@@ -502,8 +502,8 @@
     "155582",
     "156136"
    ],
-   "enabled": false,
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2016": {
    "name": "Western Force",
@@ -583,8 +583,8 @@
     "156064",
     "155494"
    ],
-   "enabled": false,
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2018": {
    "name": "Western Force",
@@ -665,6 +665,719 @@
     "153986"
    ],
    "enabled": false,
+   "primaryStadium": "31"
+  },
+  "2011": {
+   "name": "Western Force",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#4768ac",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#4566ab",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142440",
+    "viceCaptain": "143404",
+    "longGK": "142635",
+    "shortGK": "142635",
+    "longPunt": "142635",
+    "shortPunt": "142635",
+    "kickoff": "142635"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156136",
+    "155513",
+    "143157",
+    "156178",
+    "142440",
+    "153248",
+    "142947",
+    "156187",
+    "142510",
+    "156133",
+    "153061",
+    "153340",
+    "155577",
+    "156070",
+    "142635",
+    "156185",
+    "156053",
+    "160192",
+    "153104",
+    "143404",
+    "155488",
+    "142563",
+    "156069",
+    "156173",
+    "160196",
+    "160195",
+    "143728",
+    "160164",
+    "160165",
+    "160199",
+    "155549",
+    "153101"
+   ],
+   "primaryStadium": "31"
+  },
+  "2012": {
+   "name": "Western Force",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#4768ac",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#4566ab",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142440",
+    "viceCaptain": "143404",
+    "longGK": "154564",
+    "shortGK": "154564",
+    "longPunt": "142510",
+    "shortPunt": "142510",
+    "kickoff": "142510"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153247",
+    "155513",
+    "143157",
+    "156127",
+    "142440",
+    "153248",
+    "142947",
+    "156187",
+    "142510",
+    "160322",
+    "121726",
+    "154564",
+    "144908",
+    "156070",
+    "160326",
+    "156780",
+    "156136",
+    "160301",
+    "146216",
+    "143404",
+    "155488",
+    "156173",
+    "155579",
+    "155655",
+    "160323",
+    "160170",
+    "153104",
+    "160196",
+    "158573",
+    "155514",
+    "156185",
+    "156178",
+    "142563",
+    "156143",
+    "155617",
+    "156977"
+   ],
+   "primaryStadium": "31"
+  },
+  "2013": {
+   "name": "Western Force",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#4768ac",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#4566ab",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142440",
+    "viceCaptain": "",
+    "longGK": "154564",
+    "shortGK": "154564",
+    "longPunt": "144908",
+    "shortPunt": "144908",
+    "kickoff": "144908"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153247",
+    "160189",
+    "143157",
+    "156127",
+    "156178",
+    "153248",
+    "158573",
+    "155655",
+    "154343",
+    "160389",
+    "156173",
+    "144908",
+    "154564",
+    "160170",
+    "155584",
+    "154705",
+    "153101",
+    "156136",
+    "153104",
+    "155515",
+    "160395",
+    "160196",
+    "160400",
+    "142947",
+    "157034",
+    "152833",
+    "155513",
+    "147246",
+    "156070",
+    "142510",
+    "158312",
+    "156185",
+    "155516",
+    "160301",
+    "160322",
+    "121726",
+    "156977",
+    "146216",
+    "155579",
+    "142440"
+   ],
+   "primaryStadium": "31"
+  },
+  "2014": {
+   "name": "Western Force",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#4768ac",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#4566ab",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153056",
+    "shortGK": "153056",
+    "longPunt": "144908",
+    "shortPunt": "144908",
+    "kickoff": "144908"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156136",
+    "155513",
+    "143157",
+    "156178",
+    "155588",
+    "153248",
+    "158573",
+    "155631",
+    "154343",
+    "145738",
+    "156070",
+    "153056",
+    "144908",
+    "153094",
+    "152833",
+    "160189",
+    "153985",
+    "153101",
+    "153104",
+    "147246",
+    "155531",
+    "157034",
+    "144157",
+    "155514",
+    "154717",
+    "160464",
+    "153256",
+    "160196",
+    "155515",
+    "160465",
+    "144460",
+    "157154",
+    "153247",
+    "154705",
+    "158312",
+    "160301",
+    "146216",
+    "160389",
+    "142510",
+    "155584",
+    "142947",
+    "160329",
+    "156127",
+    "156185"
+   ],
+   "primaryStadium": "31"
+  },
+  "2015": {
+   "name": "Western Force",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#4768ac",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#4566ab",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153056",
+    "shortGK": "153056",
+    "longPunt": "144908",
+    "shortPunt": "144908",
+    "kickoff": "144908"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153101",
+    "155513",
+    "143157",
+    "156178",
+    "145420",
+    "153248",
+    "158573",
+    "155631",
+    "154343",
+    "145738",
+    "156070",
+    "153056",
+    "160465",
+    "153094",
+    "153256",
+    "160189",
+    "160402",
+    "153985",
+    "153104",
+    "155656",
+    "155531",
+    "144908",
+    "155588",
+    "157034",
+    "155400",
+    "154717",
+    "144157",
+    "155515",
+    "155661",
+    "160196",
+    "163559",
+    "160464",
+    "152833",
+    "156136",
+    "157154",
+    "155514",
+    "155643",
+    "147246",
+    "160400"
+   ],
+   "primaryStadium": "31"
+  },
+  "2017": {
+   "name": "Western Force",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "155531",
+    "shortGK": "155531",
+    "longPunt": "142318",
+    "shortPunt": "156604",
+    "kickoff": "142318"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153101",
+    "142803",
+    "143157",
+    "155643",
+    "144157",
+    "153248",
+    "145293",
+    "155631",
+    "155531",
+    "156604",
+    "153094",
+    "153100",
+    "153093",
+    "158647",
+    "142318",
+    "160189",
+    "157154",
+    "153102",
+    "145110",
+    "153976",
+    "154863",
+    "154717",
+    "156261",
+    "155680",
+    "143676",
+    "153256",
+    "155661",
+    "155526",
+    "142359",
+    "155656",
+    "160609",
+    "160465",
+    "153008",
+    "146533",
+    "158648",
+    "160594",
+    "160400",
+    "160584",
+    "160168",
+    "158573",
+    "144314",
+    "157034",
+    "153104"
+   ],
+   "primaryStadium": "31",
+   "noKit": true
+  },
+  "2025": {
+   "name": "Western Force",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#0242cc"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#32302b"
+    }
+   },
+   "roles": {
+    "captain": "145194",
+    "viceCaptain": "155659",
+    "longGK": "144269",
+    "shortGK": "144269",
+    "longPunt": "144269",
+    "shortPunt": "144269",
+    "kickoff": "144269"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156007",
+    "157725",
+    "155834",
+    "155858",
+    "153983",
+    "153552",
+    "155788",
+    "155659",
+    "145194",
+    "155989",
+    "155795",
+    "155715",
+    "157393",
+    "155821",
+    "144269",
+    "155823",
+    "153086",
+    "153957",
+    "155550",
+    "155830",
+    "155669",
+    "155866",
+    "156014",
+    "155730",
+    "160824",
+    "155859",
+    "144326",
+    "155780",
+    "155826",
+    "155904",
+    "153091",
+    "155656",
+    "160828",
+    "160795",
+    "160797",
+    "160805",
+    "160808",
+    "155935"
+   ],
+   "primaryStadium": "31"
+  },
+  "2026": {
+   "name": "Western Force",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#0242cc"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#32302b"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144269",
+    "shortGK": "144269",
+    "longPunt": "144269",
+    "shortPunt": "144269",
+    "kickoff": "144269"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153086",
+    "144326",
+    "161063",
+    "155858",
+    "153983",
+    "153552",
+    "155788",
+    "155904",
+    "155859",
+    "155780",
+    "144579",
+    "155715",
+    "153091",
+    "161103",
+    "144269",
+    "157725",
+    "153977",
+    "154692",
+    "155935",
+    "155830",
+    "161089",
+    "155866",
+    "153135",
+    "156007",
+    "155922",
+    "155795",
+    "156014",
+    "156020",
+    "160805",
+    "158948",
+    "158023",
+    "161098",
+    "155656",
+    "155996"
+   ],
    "primaryStadium": "31"
   }
  }

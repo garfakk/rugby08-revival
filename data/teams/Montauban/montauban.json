@@ -83,8 +83,8 @@
     "158439",
     "152851"
    ],
-   "enabled": false,
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2009": {
    "name": "Montauban",
@@ -253,6 +253,96 @@
     "158428",
     "158433",
     "158954"
+   ],
+   "primaryStadium": "23"
+  },
+  "2026": {
+   "name": "Montauban",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#66a358"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#181a18"
+    }
+   },
+   "roles": {
+    "captain": "162541",
+    "viceCaptain": "",
+    "longGK": "163446",
+    "shortGK": "163446",
+    "longPunt": "163446",
+    "shortPunt": "163446",
+    "kickoff": "163446"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "classic",
+    "left": "classic",
+    "right": "loop"
+   },
+   "players": [
+    "155056",
+    "153036",
+    "155623",
+    "157903",
+    "163440",
+    "145632",
+    "163442",
+    "162541",
+    "163445",
+    "163446",
+    "154224",
+    "163447",
+    "163448",
+    "154410",
+    "154984",
+    "153797",
+    "163435",
+    "163436",
+    "163437",
+    "163438",
+    "153709",
+    "155071",
+    "163439",
+    "153799",
+    "156320",
+    "163441",
+    "153046",
+    "145598",
+    "153899",
+    "153109",
+    "154055",
+    "163443",
+    "163444",
+    "158045",
+    "144811",
+    "154233",
+    "154969",
+    "157259",
+    "163449",
+    "152448",
+    "152779",
+    "156338",
+    "163450"
    ],
    "primaryStadium": "23"
   }

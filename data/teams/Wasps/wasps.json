@@ -849,8 +849,8 @@
     "157315",
     "157312"
    ],
-   "enabled": false,
-   "primaryStadium": "79"
+   "primaryStadium": "79",
+   "noKit": true
   },
   "2020": {
    "name": "Wasps",
@@ -939,8 +939,8 @@
     "157307",
     "152433"
    ],
-   "enabled": false,
-   "primaryStadium": "coventry_arena"
+   "primaryStadium": "coventry_arena",
+   "noKit": true
   },
   "2021": {
    "name": "Wasps",
@@ -1032,8 +1032,8 @@
     "155744",
     "157891"
    ],
-   "enabled": false,
-   "primaryStadium": "coventry_arena"
+   "primaryStadium": "coventry_arena",
+   "noKit": true
   },
   "2024": {
    "name": "Wasps",
@@ -1111,8 +1111,8 @@
     "157565",
     "156726"
    ],
-   "enabled": false,
-   "primaryStadium": "coventry_arena"
+   "primaryStadium": "coventry_arena",
+   "noKit": true
   },
   "2016": {
    "name": "Wasps",
@@ -1199,8 +1199,590 @@
     "142524",
     "157014"
    ],
-   "enabled": false,
-   "primaryStadium": "coventry_arena"
+   "primaryStadium": "coventry_arena",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Wasps",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#191c19",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2053,
+       0.1411,
+       0.6012,
+       0.098
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d19f15",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1572,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "155284",
+    "longGK": "156725",
+    "shortGK": "156725",
+    "longPunt": "124484",
+    "shortPunt": "124484",
+    "kickoff": "124484"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "102258",
+    "155325",
+    "156824",
+    "101071",
+    "158238",
+    "107085",
+    "160111",
+    "143573",
+    "157493",
+    "156725",
+    "143113",
+    "124484",
+    "158312",
+    "155322",
+    "156843",
+    "153570",
+    "157312",
+    "158313",
+    "153637",
+    "13651",
+    "160143",
+    "153184",
+    "158303",
+    "157520",
+    "155284",
+    "157494",
+    "126500",
+    "157492",
+    "157497",
+    "127594",
+    "152481",
+    "155323",
+    "156685",
+    "10433",
+    "157319",
+    "155272",
+    "156224",
+    "146838",
+    "153004",
+    "153782",
+    "100021",
+    "142279",
+    "158286",
+    "157317",
+    "152349"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Wasps",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#191c19",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2053,
+       0.1411,
+       0.6012,
+       0.098
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d19f15",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1572,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156745",
+    "shortGK": "156745",
+    "longPunt": "124484",
+    "shortPunt": "124484",
+    "kickoff": "124484"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "102258",
+    "157492",
+    "156824",
+    "157494",
+    "156765",
+    "157497",
+    "156174",
+    "160237",
+    "153570",
+    "156745",
+    "153782",
+    "10433",
+    "126500",
+    "155322",
+    "142835",
+    "155325",
+    "153637",
+    "158359",
+    "152481",
+    "160215",
+    "157493",
+    "124484",
+    "157370",
+    "156643",
+    "158313",
+    "156685",
+    "157520",
+    "152610",
+    "157336",
+    "157409",
+    "156819",
+    "142279",
+    "155323",
+    "156224",
+    "152920",
+    "160251",
+    "158238",
+    "147851",
+    "143203",
+    "153004",
+    "160255",
+    "125898",
+    "156519",
+    "163572"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Wasps",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#191c19",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2053,
+       0.1411,
+       0.6012,
+       0.098
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d19f15",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1572,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156745",
+    "shortGK": "156745",
+    "longPunt": "142835",
+    "shortPunt": "142835",
+    "kickoff": "142835"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153637",
+    "156827",
+    "143411",
+    "152481",
+    "156765",
+    "156685",
+    "156174",
+    "155603",
+    "157493",
+    "156745",
+    "153782",
+    "156819",
+    "10433",
+    "155322",
+    "142835",
+    "155325",
+    "156512",
+    "160213",
+    "158238",
+    "142279",
+    "156224",
+    "156961",
+    "156643",
+    "102258",
+    "143933",
+    "142576",
+    "117861",
+    "124676",
+    "160363",
+    "160215",
+    "157336",
+    "157546",
+    "157511",
+    "155323",
+    "163573",
+    "160094",
+    "153004",
+    "157390",
+    "153570",
+    "160255",
+    "155332"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Wasps",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#191c19",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2053,
+       0.1411,
+       0.6012,
+       0.098
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d19f15",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1572,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "120135",
+    "shortGK": "120135",
+    "longPunt": "120135",
+    "shortPunt": "120135",
+    "kickoff": "120135"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157508",
+    "143407",
+    "160437",
+    "152481",
+    "117861",
+    "124676",
+    "157083",
+    "155603",
+    "157493",
+    "120135",
+    "152477",
+    "156819",
+    "158312",
+    "154031",
+    "156961",
+    "155325",
+    "156643",
+    "160213",
+    "158238",
+    "156685",
+    "156224",
+    "10433",
+    "157324",
+    "160363",
+    "157290",
+    "152351",
+    "143933",
+    "156512",
+    "158234",
+    "153782",
+    "155322",
+    "156551",
+    "160430",
+    "157084",
+    "142510",
+    "160427",
+    "160452",
+    "153004",
+    "143211",
+    "160357",
+    "157014",
+    "160294"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Wasps",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#191c19",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2053,
+       0.1411,
+       0.6012,
+       0.098
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d19f15",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1572,
+       0.6012,
+       0.05
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "120135",
+    "shortGK": "120135",
+    "longPunt": "120135",
+    "shortPunt": "120135",
+    "kickoff": "120135"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157508",
+    "143407",
+    "160437",
+    "143653",
+    "158229",
+    "124676",
+    "157083",
+    "155603",
+    "157493",
+    "120135",
+    "143788",
+    "154650",
+    "10433",
+    "153782",
+    "157307",
+    "155325",
+    "152855",
+    "156643",
+    "157290",
+    "152351",
+    "156224",
+    "152329",
+    "143278",
+    "156685",
+    "143933",
+    "155322",
+    "157448",
+    "156819",
+    "153002",
+    "158238",
+    "158234",
+    "156512",
+    "152481",
+    "143146",
+    "158312",
+    "160497",
+    "154031",
+    "160213",
+    "153021",
+    "152477"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

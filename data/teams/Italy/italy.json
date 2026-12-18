@@ -1844,7 +1844,6 @@
    "primaryStadium": "stadio_olimpico"
   },
   "2021": {
-   "enabled": false,
    "name": "Italy",
    "type": "international",
    "category": "International",
@@ -1937,7 +1936,8 @@
     "146461",
     "152833"
    ],
-   "primaryStadium": "stadio_olimpico"
+   "primaryStadium": "stadio_olimpico",
+   "noKit": true
   }
  }
 }

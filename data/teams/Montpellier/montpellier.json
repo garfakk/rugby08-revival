@@ -1572,7 +1572,162 @@
     "153472",
     "153469"
    ],
-   "enabled": false,
+   "primaryStadium": "30",
+   "noKit": true
+  },
+  "2014": {
+   "name": "Montpellier",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview.png",
+     "color": "#0b2951"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview.png",
+     "color": "#eaeaea"
+    }
+   },
+   "roles": {
+    "captain": "143926",
+    "viceCaptain": "",
+    "longGK": "153473",
+    "shortGK": "153473",
+    "longPunt": "149516",
+    "shortPunt": "149516",
+    "kickoff": "153473"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "miss",
+    "right": "pocket"
+   },
+   "players": [
+    "145106",
+    "153507",
+    "101381",
+    "118238",
+    "122741",
+    "163532",
+    "128442",
+    "153051",
+    "153813",
+    "153473",
+    "158519",
+    "143926",
+    "153055",
+    "154152",
+    "149516",
+    "142334",
+    "148068",
+    "160112",
+    "142764",
+    "153049",
+    "152425",
+    "153865",
+    "153282",
+    "153489",
+    "147169",
+    "158939",
+    "153498",
+    "153040",
+    "155046",
+    "153998",
+    "155403",
+    "144905",
+    "152860",
+    "147556",
+    "154337",
+    "153480",
+    "155414",
+    "143608",
+    "155437"
+   ],
+   "primaryStadium": "30"
+  },
+  "2013": {
+   "name": "Montpellier",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview.png",
+     "color": "#0b2951"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview.png",
+     "color": "#eaeaea"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "149516",
+    "shortGK": "149516",
+    "longPunt": "149516",
+    "shortPunt": "149516",
+    "kickoff": "149516"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "miss",
+    "right": "pocket"
+   },
+   "players": [
+    "145106",
+    "153507",
+    "160525",
+    "118238",
+    "153496",
+    "153174",
+    "153051",
+    "147556",
+    "156057",
+    "153473",
+    "149516",
+    "163244",
+    "156942",
+    "153055",
+    "154905",
+    "153497",
+    "160112",
+    "153489",
+    "153476",
+    "143608",
+    "152961",
+    "148068"
+   ],
    "primaryStadium": "30"
   }
  }

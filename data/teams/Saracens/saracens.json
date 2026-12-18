@@ -968,8 +968,8 @@
     "158244",
     "157516"
    ],
-   "enabled": false,
-   "primaryStadium": "79"
+   "primaryStadium": "79",
+   "noKit": true
   },
   "2020": {
    "name": "Saracens",
@@ -1064,8 +1064,8 @@
     "157883",
     "158327"
    ],
-   "enabled": false,
-   "primaryStadium": "barnet_copthall"
+   "primaryStadium": "barnet_copthall",
+   "noKit": true
   },
   "2021": {
    "name": "Saracens",
@@ -1157,8 +1157,8 @@
     "154259",
     "158002"
    ],
-   "enabled": false,
-   "primaryStadium": "barnet_copthall"
+   "primaryStadium": "barnet_copthall",
+   "noKit": true
   },
   "2016": {
    "name": "Saracens",
@@ -1249,8 +1249,724 @@
     "156616",
     "142273"
    ],
-   "enabled": false,
-   "primaryStadium": "barnet_copthall"
+   "primaryStadium": "barnet_copthall",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Saracens",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1b1e1a",
+     "shirtName": {
+      "enabled": false
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dcdeda",
+     "shirtName": {
+      "enabled": false
+     }
+    }
+   },
+   "roles": {
+    "captain": "124227",
+    "viceCaptain": "155586",
+    "longGK": "11006",
+    "shortGK": "11006",
+    "longPunt": "143112",
+    "shortPunt": "143112",
+    "kickoff": "143112"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153415",
+    "142740",
+    "156581",
+    "124227",
+    "156506",
+    "142870",
+    "155586",
+    "158242",
+    "156403",
+    "11006",
+    "156551",
+    "156907",
+    "143112",
+    "143949",
+    "143705",
+    "10719",
+    "143222",
+    "156495",
+    "156759",
+    "142769",
+    "156734",
+    "157517",
+    "157346",
+    "157516",
+    "158244",
+    "157460",
+    "156910",
+    "158241",
+    "156886",
+    "117922",
+    "158325",
+    "160038",
+    "156789",
+    "157518",
+    "160043",
+    "156671",
+    "152480",
+    "143711",
+    "160122",
+    "157348",
+    "157383"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Saracens",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1b1e1a",
+     "shirtName": {
+      "enabled": false
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dcdeda",
+     "shirtName": {
+      "enabled": false
+     }
+    }
+   },
+   "roles": {
+    "captain": "124227",
+    "viceCaptain": "155586",
+    "longGK": "11006",
+    "shortGK": "11006",
+    "longPunt": "143705",
+    "shortPunt": "11006",
+    "kickoff": "143705"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156495",
+    "142740",
+    "117922",
+    "124227",
+    "156506",
+    "142870",
+    "157516",
+    "158242",
+    "156734",
+    "11006",
+    "156551",
+    "157517",
+    "156907",
+    "143949",
+    "143705",
+    "10719",
+    "143222",
+    "152463",
+    "152480",
+    "155586",
+    "152490",
+    "158244",
+    "153415",
+    "156772",
+    "156759",
+    "118703",
+    "157460",
+    "160267",
+    "143368",
+    "153017",
+    "156910",
+    "156581",
+    "156403",
+    "160287",
+    "156886",
+    "158241",
+    "142769",
+    "156562"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Saracens",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1b1e1a",
+     "shirtName": {
+      "enabled": false
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dcdeda",
+     "shirtName": {
+      "enabled": false
+     }
+    }
+   },
+   "roles": {
+    "captain": "124227",
+    "viceCaptain": "155586",
+    "longGK": "118703",
+    "shortGK": "118703",
+    "longPunt": "143705",
+    "shortPunt": "118703",
+    "kickoff": "143705"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152463",
+    "142740",
+    "117922",
+    "124227",
+    "153416",
+    "142870",
+    "160267",
+    "155586",
+    "156734",
+    "118703",
+    "143949",
+    "156907",
+    "160287",
+    "141334",
+    "143705",
+    "156403",
+    "10719",
+    "156581",
+    "156495",
+    "143368",
+    "153017",
+    "143222",
+    "152480",
+    "158242",
+    "156506",
+    "156551",
+    "11006",
+    "158244",
+    "157516",
+    "156855",
+    "156886",
+    "156772",
+    "160334",
+    "157517",
+    "143112",
+    "160344",
+    "142769",
+    "155314",
+    "152490",
+    "157460",
+    "156671",
+    "160122",
+    "157009"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Saracens",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1b1e1a",
+     "shirtName": {
+      "enabled": false
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dcdeda",
+     "shirtName": {
+      "enabled": false
+     }
+    }
+   },
+   "roles": {
+    "captain": "124227",
+    "viceCaptain": "155586",
+    "longGK": "158244",
+    "shortGK": "158244",
+    "longPunt": "143705",
+    "shortPunt": "11006",
+    "kickoff": "143705"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152463",
+    "142740",
+    "117922",
+    "124227",
+    "153416",
+    "142769",
+    "155586",
+    "158242",
+    "156403",
+    "11006",
+    "143949",
+    "155455",
+    "156907",
+    "141334",
+    "143705",
+    "10719",
+    "156954",
+    "157031",
+    "156506",
+    "142870",
+    "156734",
+    "158244",
+    "160344",
+    "156581",
+    "118703",
+    "152480",
+    "142279",
+    "153017",
+    "157012",
+    "156495",
+    "156910",
+    "160287",
+    "160428",
+    "160334",
+    "160267",
+    "152490",
+    "156886",
+    "157460",
+    "156855",
+    "156671",
+    "156921",
+    "155314",
+    "158241",
+    "11773",
+    "145193",
+    "155638"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Saracens",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1b1e1a",
+     "shirtName": {
+      "enabled": false
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dcdeda",
+     "shirtName": {
+      "enabled": false
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "155586",
+    "longGK": "158244",
+    "shortGK": "158244",
+    "longPunt": "143705",
+    "shortPunt": "118703",
+    "kickoff": "143705"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152463",
+    "10719",
+    "156581",
+    "152480",
+    "153416",
+    "158242",
+    "142769",
+    "142279",
+    "156403",
+    "118703",
+    "143705",
+    "156907",
+    "155455",
+    "141334",
+    "158244",
+    "157031",
+    "156495",
+    "156734",
+    "145193",
+    "158296",
+    "11773",
+    "142764",
+    "156954",
+    "143949",
+    "142870",
+    "153017",
+    "155586",
+    "11006",
+    "160344",
+    "153282",
+    "152490",
+    "160428",
+    "156921",
+    "160267",
+    "156136",
+    "156506",
+    "142740",
+    "156886",
+    "158241",
+    "160482",
+    "156671",
+    "158602",
+    "148012",
+    "156258"
+   ],
+   "primaryStadium": "79",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2025": {
+   "name": "Saracens",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#151413",
+     "shirtName": {
+      "area": [
+       0.1067,
+       0.3157,
+       0.7867,
+       0.098
+      ],
+      "color": "#e6e7e6"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#1e2f3f",
+     "shirtName": {
+      "area": [
+       0.1104,
+       0.3097,
+       0.7793,
+       0.098
+      ],
+      "color": "#002488"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "11773",
+    "longGK": "10433",
+    "shortGK": "10433",
+    "longPunt": "10433",
+    "shortPunt": "10433",
+    "kickoff": "10433"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153031",
+    "10719",
+    "145117",
+    "11773",
+    "157869",
+    "146287",
+    "142273",
+    "152433",
+    "154058",
+    "152329",
+    "157648",
+    "145193",
+    "10433",
+    "160679",
+    "155800",
+    "145943",
+    "157709",
+    "144511",
+    "146674",
+    "160680",
+    "155815",
+    "158244",
+    "158084",
+    "160657",
+    "152465",
+    "145920",
+    "158083",
+    "160615",
+    "158079",
+    "160747",
+    "146820",
+    "156670",
+    "145018",
+    "160647",
+    "144926",
+    "160639",
+    "158199",
+    "157760",
+    "158086",
+    "155744",
+    "157883",
+    "158002",
+    "160685",
+    "153985",
+    "160746",
+    "157077",
+    "155340"
+   ],
+   "primaryStadium": "barnet_copthall",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2026": {
+   "name": "Saracens",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#151413",
+     "shirtName": {
+      "area": [
+       0.1067,
+       0.3157,
+       0.7867,
+       0.098
+      ],
+      "color": "#e6e7e6"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#1e2f3f",
+     "shirtName": {
+      "area": [
+       0.1104,
+       0.3097,
+       0.7793,
+       0.098
+      ],
+      "color": "#002488"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "11773",
+    "longGK": "11006",
+    "shortGK": "11006",
+    "longPunt": "11006",
+    "shortPunt": "11006",
+    "kickoff": "11006"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153031",
+    "10719",
+    "157683",
+    "152465",
+    "157869",
+    "152433",
+    "142273",
+    "153979",
+    "160657",
+    "11006",
+    "157648",
+    "145193",
+    "10433",
+    "161014",
+    "155800",
+    "145943",
+    "144511",
+    "145117",
+    "146674",
+    "160680",
+    "154058",
+    "11131",
+    "158199",
+    "145920",
+    "11773",
+    "158079",
+    "146287",
+    "146820",
+    "160679",
+    "157709",
+    "160937",
+    "152329",
+    "160747",
+    "155815",
+    "160746",
+    "154684",
+    "160647",
+    "160981",
+    "155744",
+    "157884",
+    "160639"
+   ],
+   "primaryStadium": "barnet_copthall",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

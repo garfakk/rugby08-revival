@@ -251,7 +251,97 @@
     "153334",
     "152961"
    ],
-   "enabled": false,
+   "primaryStadium": "22",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Bourgoin",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#70a9bd"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#603258"
+    }
+   },
+   "roles": {
+    "captain": "158420",
+    "viceCaptain": "",
+    "longGK": "157281",
+    "shortGK": "157281",
+    "longPunt": "153348",
+    "shortPunt": "157281",
+    "kickoff": "153348"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152961",
+    "158348",
+    "111538",
+    "158412",
+    "158414",
+    "160037",
+    "158409",
+    "158419",
+    "158350",
+    "157281",
+    "158349",
+    "158351",
+    "154006",
+    "158410",
+    "153348",
+    "160084",
+    "160159",
+    "153861",
+    "158415",
+    "153051",
+    "160082",
+    "158417",
+    "158421",
+    "158411",
+    "158442",
+    "147840",
+    "158338",
+    "153374",
+    "158407",
+    "158468",
+    "158420",
+    "158408",
+    "158416",
+    "158478",
+    "158427",
+    "153334",
+    "156075",
+    "154007",
+    "160129",
+    "160058",
+    "153801",
+    "160135",
+    "160136"
+   ],
    "primaryStadium": "22"
   }
  }

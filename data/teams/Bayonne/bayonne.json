@@ -1405,8 +1405,8 @@
     "152609",
     "152610"
    ],
-   "enabled": false,
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2010": {
    "name": "Bayonne",
@@ -1587,6 +1587,169 @@
     "148661",
     "148667",
     "148665"
+   ],
+   "primaryStadium": "30"
+  },
+  "2013": {
+   "name": "Bayonne",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#4eb5d5",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#171a15"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158347",
+    "shortGK": "158347",
+    "longPunt": "158347",
+    "shortPunt": "158347",
+    "kickoff": "158347"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "pivot",
+    "left": "pocket",
+    "right": "miss"
+   },
+   "players": [
+    "153474",
+    "153194",
+    "143309",
+    "142381",
+    "154523",
+    "152619",
+    "152614",
+    "158373",
+    "142893",
+    "158347",
+    "102125",
+    "156096",
+    "152633",
+    "142717",
+    "153062",
+    "152607",
+    "152608",
+    "152603",
+    "161105",
+    "152602",
+    "152851",
+    "109220",
+    "153195",
+    "153754",
+    "152617",
+    "152621",
+    "152620",
+    "153333",
+    "152622",
+    "152630",
+    "152631",
+    "143373",
+    "114893",
+    "152721",
+    "161106"
+   ],
+   "primaryStadium": "30"
+  },
+  "2014": {
+   "name": "Bayonne",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#4eb5d5",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#171a15"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "142717",
+    "shortGK": "142717",
+    "longPunt": "142717",
+    "shortPunt": "142717",
+    "kickoff": "142717"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "pivot",
+    "left": "pocket",
+    "right": "miss"
+   },
+   "players": [
+    "152607",
+    "152602",
+    "143309",
+    "142381",
+    "154523",
+    "152619",
+    "152614",
+    "158373",
+    "156269",
+    "155583",
+    "142717",
+    "152633",
+    "143373",
+    "114893",
+    "153062",
+    "152851",
+    "152608",
+    "161105",
+    "153754",
+    "152617",
+    "163482",
+    "152316",
+    "156152",
+    "154336",
+    "152621",
+    "158330",
+    "160105",
+    "152870"
    ],
    "primaryStadium": "30"
   }

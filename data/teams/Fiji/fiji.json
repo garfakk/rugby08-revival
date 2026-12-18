@@ -995,7 +995,6 @@
    "primaryStadium": "62"
   },
   "2012": {
-   "enabled": false,
    "name": "Fiji",
    "type": "international",
    "category": "International",
@@ -1090,10 +1089,11 @@
     "143112",
     "147496"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true,
+   "draft": true
   },
   "2014": {
-   "enabled": false,
    "name": "Fiji",
    "type": "international",
    "category": "International",
@@ -1174,10 +1174,11 @@
     "147501",
     "153602"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true,
+   "draft": true
   },
   "2017": {
-   "enabled": false,
    "name": "Fiji",
    "type": "international",
    "category": "International",
@@ -1267,10 +1268,10 @@
     "154153",
     "152976"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2021": {
-   "enabled": false,
    "name": "Fiji",
    "type": "international",
    "category": "International",
@@ -1347,7 +1348,8 @@
     "154173",
     "154102"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2025": {
    "enabled": false,
@@ -1525,6 +1527,268 @@
     "145255"
    ],
    "primaryStadium": "62"
+  },
+  "2011": {
+   "name": "Fiji",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#dbdbd8"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#323434",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156773",
+    "viceCaptain": "147450",
+    "longGK": "108942",
+    "shortGK": "108942",
+    "longPunt": "108942",
+    "shortPunt": "108942",
+    "kickoff": "108942"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "153382",
+    "153381",
+    "156773",
+    "142505",
+    "153390",
+    "147450",
+    "153379",
+    "143037",
+    "154157",
+    "147448",
+    "121726",
+    "108942",
+    "143373",
+    "154147",
+    "153370",
+    "161740",
+    "161741",
+    "153383",
+    "147454",
+    "144992",
+    "161742",
+    "161744",
+    "143436",
+    "153501",
+    "161743",
+    "154005",
+    "153380",
+    "147464",
+    "160297",
+    "161745",
+    "153389",
+    "156910",
+    "154152",
+    "152976"
+   ],
+   "primaryStadium": "62"
+  },
+  "2013": {
+   "name": "Fiji",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143436",
+    "longGK": "108942",
+    "shortGK": "108942",
+    "longPunt": "108942",
+    "shortPunt": "108942",
+    "kickoff": "108942"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "153382",
+    "153381",
+    "161741",
+    "144992",
+    "142505",
+    "147450",
+    "144943",
+    "143436",
+    "154157",
+    "162003",
+    "121726",
+    "147464",
+    "108942",
+    "154152",
+    "154154",
+    "145427",
+    "155508",
+    "154138",
+    "155616",
+    "161742",
+    "153376",
+    "154149",
+    "145255",
+    "153383",
+    "153390",
+    "153379",
+    "154145",
+    "143037",
+    "153501",
+    "154160",
+    "161996",
+    "161997",
+    "161998",
+    "161999",
+    "162000",
+    "162001",
+    "162002",
+    "162004",
+    "162005",
+    "162006",
+    "158484",
+    "153374",
+    "160403",
+    "153371",
+    "147468",
+    "160426"
+   ],
+   "primaryStadium": "62",
+   "noKit": true,
+   "draft": true
+  },
+  "2015": {
+   "name": "Fiji",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "143037",
+    "viceCaptain": "",
+    "longGK": "154159",
+    "shortGK": "154159",
+    "longPunt": "154159",
+    "shortPunt": "154159",
+    "kickoff": "154159"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "145255",
+    "147454",
+    "162292",
+    "144219",
+    "144992",
+    "161742",
+    "144943",
+    "143037",
+    "154157",
+    "154159",
+    "121726",
+    "143373",
+    "154149",
+    "154147",
+    "154154",
+    "153381",
+    "153382",
+    "154138",
+    "154141",
+    "153379",
+    "153376",
+    "144322",
+    "154136",
+    "162291",
+    "153383",
+    "154155",
+    "143436",
+    "153501",
+    "142321",
+    "154160",
+    "145699",
+    "153374",
+    "154152",
+    "152976"
+   ],
+   "primaryStadium": "62",
+   "noKit": true,
+   "draft": true
   }
  }
 }

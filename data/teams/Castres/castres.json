@@ -1586,7 +1586,185 @@
     "153044",
     "153038"
    ],
-   "enabled": false,
+   "primaryStadium": "23",
+   "noKit": true
+  },
+  "2013": {
+   "name": "Castres",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#101f34",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c6c7c8",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "152626",
+    "shortGK": "152626",
+    "longPunt": "152626",
+    "shortPunt": "152626",
+    "kickoff": "152626"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "miss",
+    "left": "miss_pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "154940",
+    "153038",
+    "153168",
+    "142465",
+    "153044",
+    "153461",
+    "155548",
+    "158356",
+    "149497",
+    "152626",
+    "101588",
+    "108942",
+    "143620",
+    "153191",
+    "144270",
+    "154904",
+    "154489",
+    "154967",
+    "153166",
+    "158430",
+    "153047",
+    "153460",
+    "153048",
+    "142368",
+    "153653",
+    "142350",
+    "153193",
+    "156054",
+    "153763",
+    "153465",
+    "152498",
+    "153186",
+    "157323",
+    "158446",
+    "152868"
+   ],
+   "primaryStadium": "23"
+  },
+  "2014": {
+   "name": "Castres",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#101f34",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c6c7c8",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156054",
+    "shortGK": "156054",
+    "longPunt": "156054",
+    "shortPunt": "156054",
+    "kickoff": "156054"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "miss",
+    "left": "miss_pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "154940",
+    "153038",
+    "153168",
+    "153044",
+    "161121",
+    "153461",
+    "155548",
+    "158356",
+    "142350",
+    "156054",
+    "153191",
+    "108942",
+    "143620",
+    "157323",
+    "144270",
+    "154904",
+    "154489",
+    "154967",
+    "163493",
+    "153166",
+    "158430",
+    "153047",
+    "142497",
+    "153048",
+    "142368",
+    "153653",
+    "153193",
+    "152622",
+    "153486",
+    "153763",
+    "153268",
+    "153465",
+    "152498",
+    "158446",
+    "152868",
+    "152500",
+    "145636"
+   ],
    "primaryStadium": "23"
   }
  }

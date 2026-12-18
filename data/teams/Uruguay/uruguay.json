@@ -1114,6 +1114,344 @@
     "154827"
    ],
    "primaryStadium": "43"
+  },
+  "2017": {
+   "name": "Uruguay",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2016/home_front.webp",
+     "backKitFile": "kits_2016/home_back.webp",
+     "previewFile": "kits_2016/home_preview.png",
+     "color": "#2179d9"
+    },
+    "away": {
+     "frontKitFile": "kits_2016/away_front.webp",
+     "backKitFile": "kits_2016/away_back.webp",
+     "previewFile": "kits_2016/away_preview.png",
+     "color": "#4a91df"
+    }
+   },
+   "roles": {
+    "captain": "144528",
+    "viceCaptain": "",
+    "longGK": "144528",
+    "shortGK": "144528",
+    "longPunt": "144528",
+    "shortPunt": "144528",
+    "kickoff": "144528"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "154790",
+    "154789",
+    "146353",
+    "154803",
+    "145088",
+    "154791",
+    "154802",
+    "145044",
+    "144211",
+    "144528",
+    "145337",
+    "145166",
+    "145586",
+    "154796",
+    "144609",
+    "154785",
+    "154799",
+    "154809",
+    "145119",
+    "144541",
+    "144598",
+    "154811",
+    "154787",
+    "145642",
+    "154808",
+    "154813",
+    "156390",
+    "154792",
+    "144462",
+    "145357",
+    "154812",
+    "154794",
+    "154793",
+    "154801",
+    "163056",
+    "163057",
+    "154797",
+    "154800",
+    "154814"
+   ],
+   "primaryStadium": "43"
+  },
+  "2013": {
+   "name": "Uruguay",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#4d8cba",
+     "model3d": {
+      "fit": "loose",
+      "collar": "open"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#1f2020",
+     "model3d": {
+      "fit": "loose",
+      "collar": "open"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154796",
+    "shortGK": "154796",
+    "longPunt": "154796",
+    "shortPunt": "154796",
+    "kickoff": "154796"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "154790",
+    "163268",
+    "163267",
+    "154787",
+    "163264",
+    "154813",
+    "156390",
+    "163263",
+    "163262",
+    "154793",
+    "154796",
+    "154795",
+    "154810",
+    "163259",
+    "163261",
+    "163265",
+    "163266",
+    "145119",
+    "163269",
+    "163270",
+    "163260",
+    "163271"
+   ],
+   "primaryStadium": "43"
+  },
+  "2014": {
+   "name": "Uruguay",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#4d8cba",
+     "model3d": {
+      "fit": "loose",
+      "collar": "open"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#1f2020",
+     "model3d": {
+      "fit": "loose",
+      "collar": "open"
+     }
+    }
+   },
+   "roles": {
+    "captain": "163268",
+    "viceCaptain": "",
+    "longGK": "163283",
+    "shortGK": "163283",
+    "longPunt": "163283",
+    "shortPunt": "163283",
+    "kickoff": "163283"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "163267",
+    "163268",
+    "145119",
+    "154787",
+    "163282",
+    "154813",
+    "163263",
+    "144462",
+    "163262",
+    "154795",
+    "163283",
+    "154810",
+    "163260",
+    "163284",
+    "144609",
+    "154799",
+    "163280",
+    "163281",
+    "163287",
+    "154812",
+    "163265",
+    "154785",
+    "154792",
+    "163285",
+    "163286",
+    "154800",
+    "154797"
+   ],
+   "primaryStadium": "43"
+  },
+  "2015": {
+   "name": "Uruguay",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#4d8cba",
+     "model3d": {
+      "fit": "loose",
+      "collar": "open"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#1f2020",
+     "model3d": {
+      "fit": "loose",
+      "collar": "open"
+     }
+    }
+   },
+   "roles": {
+    "captain": "163268",
+    "viceCaptain": "",
+    "longGK": "144528",
+    "shortGK": "144528",
+    "longPunt": "144528",
+    "shortPunt": "144528",
+    "kickoff": "144528"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "163267",
+    "163268",
+    "145119",
+    "154787",
+    "163282",
+    "154813",
+    "163263",
+    "144462",
+    "163262",
+    "144528",
+    "163284",
+    "154795",
+    "154810",
+    "154796",
+    "144609",
+    "154799",
+    "163280",
+    "154785",
+    "154790",
+    "144598",
+    "163281",
+    "163293",
+    "145642",
+    "163287",
+    "156390",
+    "163294",
+    "154792",
+    "154812",
+    "144211",
+    "163260",
+    "163265",
+    "163286",
+    "145586",
+    "154806",
+    "163296",
+    "163297",
+    "163295",
+    "145337"
+   ],
+   "primaryStadium": "43"
   }
  }
 }

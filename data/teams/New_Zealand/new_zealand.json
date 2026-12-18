@@ -913,7 +913,6 @@
    "primaryStadium": "eden_park"
   },
   "2007": {
-   "enabled": false,
    "name": "New Zealand",
    "type": "international",
    "category": "International",
@@ -1000,10 +999,11 @@
     "10820",
     "144034"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true,
+   "draft": true
   },
   "2011": {
-   "enabled": false,
    "name": "New Zealand",
    "type": "international",
    "category": "International",
@@ -1087,10 +1087,11 @@
     "143245",
     "153597"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true,
+   "draft": true
   },
   "2012": {
-   "enabled": false,
    "name": "New Zealand",
    "type": "international",
    "category": "International",
@@ -1181,10 +1182,11 @@
     "145054",
     "143325"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true,
+   "draft": true
   },
   "2013": {
-   "enabled": false,
    "name": "New Zealand",
    "type": "international",
    "category": "International",
@@ -1268,10 +1270,11 @@
     "147909",
     "144391"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true,
+   "draft": true
   },
   "2014": {
-   "enabled": false,
    "name": "New Zealand",
    "type": "international",
    "category": "International",
@@ -1359,10 +1362,11 @@
     "147912",
     "145017"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true,
+   "draft": true
   },
   "2015": {
-   "enabled": false,
    "name": "New Zealand",
    "type": "international",
    "category": "International",
@@ -1447,10 +1451,11 @@
     "147914",
     "145001"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true,
+   "draft": true
   },
   "2017": {
-   "enabled": false,
    "name": "New Zealand",
    "type": "international",
    "category": "International",
@@ -1539,7 +1544,9 @@
     "145632",
     "145312"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true,
+   "draft": true
   },
   "2020": {
    "name": "New Zealand",
@@ -1629,7 +1636,6 @@
    "primaryStadium": "eden_park"
   },
   "2021": {
-   "enabled": false,
    "name": "New Zealand",
    "type": "international",
    "category": "International",
@@ -1710,7 +1716,8 @@
     "153665",
     "153961"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2025": {
    "enabled": false,

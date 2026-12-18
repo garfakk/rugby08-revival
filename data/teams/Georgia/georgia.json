@@ -312,7 +312,6 @@
    "primaryStadium": "38"
   },
   "2010": {
-   "enabled": false,
    "name": "Georgia",
    "type": "international",
    "category": "International",
@@ -387,10 +386,11 @@
     "143601",
     "142425"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true,
+   "draft": true
   },
   "2012": {
-   "enabled": false,
    "name": "Georgia",
    "type": "international",
    "category": "International",
@@ -482,7 +482,9 @@
     "147593",
     "144983"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true,
+   "draft": true
   },
   "2016": {
    "enabled": true,
@@ -577,7 +579,6 @@
    "primaryStadium": "38"
   },
   "2017": {
-   "enabled": false,
    "name": "Georgia",
    "type": "international",
    "category": "International",
@@ -661,7 +662,9 @@
     "145190",
     "147608"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true,
+   "draft": true
   },
   "2018": {
    "name": "Georgia",
@@ -855,7 +858,6 @@
    "primaryStadium": "38"
   },
   "2021": {
-   "enabled": false,
    "name": "Georgia",
    "type": "international",
    "category": "International",
@@ -929,7 +931,9 @@
     "144977",
     "145733"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true,
+   "draft": true
   },
   "2023": {
    "name": "Georgia",
@@ -1373,6 +1377,343 @@
     "146419"
    ],
    "primaryStadium": "38"
+  },
+  "2011": {
+   "name": "Georgia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "147564",
+    "viceCaptain": "",
+    "longGK": "147550",
+    "shortGK": "147550",
+    "longPunt": "147550",
+    "shortPunt": "147550",
+    "kickoff": "147550"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "miss",
+    "right": "pocket"
+   },
+   "players": [
+    "161821",
+    "147560",
+    "118397",
+    "147555",
+    "155240",
+    "147551",
+    "154097",
+    "147559",
+    "147564",
+    "147550",
+    "147565",
+    "147547",
+    "161827",
+    "161825",
+    "144977",
+    "153631",
+    "152326",
+    "147553",
+    "155222",
+    "147562",
+    "155225",
+    "161822",
+    "161823",
+    "147556",
+    "158989",
+    "147567",
+    "155232",
+    "147548",
+    "144235",
+    "161826"
+   ],
+   "primaryStadium": "38",
+   "noKit": true,
+   "draft": true
+  },
+  "2013": {
+   "name": "Georgia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "147565",
+    "viceCaptain": "",
+    "longGK": "155232",
+    "shortGK": "155232",
+    "longPunt": "155232",
+    "shortPunt": "155232",
+    "kickoff": "155232"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "miss",
+    "right": "pocket"
+   },
+   "players": [
+    "161821",
+    "161913",
+    "118397",
+    "155225",
+    "161823",
+    "154097",
+    "147559",
+    "155238",
+    "155229",
+    "155232",
+    "144235",
+    "145125",
+    "161827",
+    "147565",
+    "144977",
+    "152326",
+    "154904",
+    "145749",
+    "161912",
+    "155222",
+    "147562",
+    "146052",
+    "144949",
+    "161822",
+    "155240",
+    "155230",
+    "155233",
+    "161915",
+    "161914",
+    "155236"
+   ],
+   "primaryStadium": "38",
+   "noKit": true,
+   "draft": true
+  },
+  "2015": {
+   "name": "Georgia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2016/home_front.webp",
+     "backKitFile": "kits_2016/home_back.webp",
+     "previewFile": "kits_2016/home_preview.png",
+     "color": "#4d0115"
+    },
+    "away": {
+     "frontKitFile": "kits_2016/away_front.webp",
+     "backKitFile": "kits_2016/away_back.webp",
+     "previewFile": "kits_2016/away_preview.png",
+     "color": "#d9dbd5"
+    }
+   },
+   "roles": {
+    "captain": "147556",
+    "viceCaptain": "147548",
+    "longGK": "155232",
+    "shortGK": "155232",
+    "longPunt": "155232",
+    "shortPunt": "155232",
+    "kickoff": "155232"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "miss",
+    "right": "pocket"
+   },
+   "players": [
+    "145106",
+    "155222",
+    "144949",
+    "155240",
+    "144923",
+    "155242",
+    "145591",
+    "147556",
+    "155229",
+    "155232",
+    "144235",
+    "145125",
+    "147548",
+    "161987",
+    "144977",
+    "145749",
+    "155224",
+    "155223",
+    "154904",
+    "153631",
+    "158640",
+    "145424",
+    "161913",
+    "118397",
+    "146052",
+    "147562",
+    "155225",
+    "155243",
+    "161986",
+    "161991",
+    "161995",
+    "154097",
+    "155239",
+    "147559",
+    "155238",
+    "158537",
+    "155230",
+    "145641",
+    "147567",
+    "147550",
+    "155233",
+    "161988",
+    "161989",
+    "161990",
+    "161915",
+    "161993",
+    "161994",
+    "155236"
+   ],
+   "primaryStadium": "38"
+  },
+  "2014": {
+   "name": "Georgia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "147565",
+    "viceCaptain": "",
+    "longGK": "147550",
+    "shortGK": "147550",
+    "longPunt": "147550",
+    "shortPunt": "147550",
+    "kickoff": "147550"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "miss",
+    "right": "pocket"
+   },
+   "players": [
+    "145106",
+    "145424",
+    "147562",
+    "155240",
+    "144923",
+    "154097",
+    "155242",
+    "147559",
+    "147567",
+    "147550",
+    "144235",
+    "147548",
+    "145125",
+    "147565",
+    "144977",
+    "153631",
+    "155224",
+    "161913",
+    "144949",
+    "161986",
+    "155225",
+    "161823",
+    "158989",
+    "155239",
+    "155229",
+    "155230",
+    "155232",
+    "155233",
+    "161915",
+    "162277",
+    "162278",
+    "162279",
+    "162280",
+    "161987",
+    "155236"
+   ],
+   "primaryStadium": "38",
+   "noKit": true,
+   "draft": true
   }
  }
 }

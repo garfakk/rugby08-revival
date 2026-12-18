@@ -87,6 +87,92 @@
    ],
    "enabled": true,
    "primaryStadium": "22"
+  },
+  "2013": {
+   "name": "Mont-de-Marsan",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#d5d7cd"
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#b4b4a9",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "163473",
+    "shortGK": "163473",
+    "longPunt": "163473",
+    "shortPunt": "163473",
+    "kickoff": "163473"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "163466",
+    "148217",
+    "158391",
+    "142505",
+    "142982",
+    "163468",
+    "156266",
+    "158392",
+    "154308",
+    "163473",
+    "158406",
+    "158431",
+    "163475",
+    "163477",
+    "158395",
+    "156249",
+    "153492",
+    "163467",
+    "153805",
+    "153484",
+    "147172",
+    "156602",
+    "154657",
+    "163469",
+    "163470",
+    "163471",
+    "163472",
+    "163480",
+    "163474",
+    "154451",
+    "163476",
+    "155233",
+    "147446",
+    "163478",
+    "154459",
+    "163479"
+   ],
+   "primaryStadium": "22"
   }
  }
 }

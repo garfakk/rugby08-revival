@@ -256,8 +256,8 @@
     "158500",
     "158501"
    ],
-   "enabled": false,
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2021": {
    "name": "Agen",
@@ -338,8 +338,8 @@
     "158500",
     "158501"
    ],
-   "enabled": false,
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2016": {
    "name": "Agen",
@@ -428,6 +428,267 @@
     "153468"
    ],
    "enabled": false,
+   "primaryStadium": "23"
+  },
+  "2011": {
+   "name": "Agen",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_3/ball_%.png",
+   "banners": "logos_3/banner_%.png",
+   "logos": {
+    "main": "logos_3/logo.png",
+    "frontend": "logos_3/logo_frontend.png",
+    "small": "logos_3/logo_small.png",
+    "left": "logos_3/logo_left.png",
+    "right": "logos_3/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#1d3459"
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#223159"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154534",
+    "shortGK": "154534",
+    "longPunt": "147087",
+    "shortPunt": "154534",
+    "kickoff": "147087"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160078",
+    "160079",
+    "160081",
+    "148233",
+    "156276",
+    "154336",
+    "160080",
+    "160139",
+    "160077",
+    "154534",
+    "160076",
+    "147087",
+    "155580",
+    "114893",
+    "144270",
+    "158430",
+    "152316",
+    "160142",
+    "154523",
+    "158480",
+    "145093",
+    "160105",
+    "155446",
+    "154329",
+    "158330",
+    "160158",
+    "158343",
+    "158403",
+    "158491",
+    "157458",
+    "152745",
+    "155546",
+    "153274",
+    "160131",
+    "153045",
+    "160098",
+    "160104",
+    "158490",
+    "160154"
+   ],
+   "primaryStadium": "23"
+  },
+  "2012": {
+   "name": "Agen",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_3/ball_%.png",
+   "banners": "logos_3/banner_%.png",
+   "logos": {
+    "main": "logos_3/logo.png",
+    "frontend": "logos_3/logo_frontend.png",
+    "small": "logos_3/logo_small.png",
+    "left": "logos_3/logo_left.png",
+    "right": "logos_3/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#1d3459"
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#223159"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154534",
+    "shortGK": "154534",
+    "longPunt": "154534",
+    "shortPunt": "154534",
+    "kickoff": "154534"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155570",
+    "160079",
+    "152316",
+    "154523",
+    "148233",
+    "154336",
+    "160080",
+    "160139",
+    "145093",
+    "154534",
+    "160076",
+    "155580",
+    "147087",
+    "114893",
+    "144270",
+    "160131",
+    "160142",
+    "160078",
+    "158491",
+    "158480",
+    "152745",
+    "160105",
+    "160084",
+    "153491",
+    "156067",
+    "153348",
+    "158330",
+    "158343",
+    "154329",
+    "158323",
+    "124722",
+    "155083",
+    "158490",
+    "160077",
+    "158489",
+    "156276",
+    "158349",
+    "153594",
+    "153045",
+    "160243"
+   ],
+   "primaryStadium": "23"
+  },
+  "2013": {
+   "name": "Agen",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_3/ball_%.png",
+   "banners": "logos_3/banner_%.png",
+   "logos": {
+    "main": "logos_3/logo.png",
+    "frontend": "logos_3/logo_frontend.png",
+    "small": "logos_3/logo_small.png",
+    "left": "logos_3/logo_left.png",
+    "right": "logos_3/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#1d3459"
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#223159"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154534",
+    "shortGK": "154534",
+    "longPunt": "154534",
+    "shortPunt": "154534",
+    "kickoff": "154534"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152316",
+    "160079",
+    "160142",
+    "148233",
+    "158491",
+    "154336",
+    "158480",
+    "160139",
+    "152745",
+    "154534",
+    "160076",
+    "155580",
+    "147087",
+    "160105",
+    "153348",
+    "160131",
+    "160078",
+    "155083",
+    "156067",
+    "153491",
+    "160077",
+    "154329",
+    "161122",
+    "160084",
+    "156276",
+    "152963",
+    "161121",
+    "154524",
+    "143211",
+    "153175",
+    "153568",
+    "158330",
+    "153594",
+    "153572",
+    "158343",
+    "158490",
+    "154311",
+    "158323",
+    "158349",
+    "161123",
+    "156740"
+   ],
    "primaryStadium": "23"
   }
  }

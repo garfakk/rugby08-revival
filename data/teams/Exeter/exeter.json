@@ -845,8 +845,8 @@
     "157821",
     "152462"
    ],
-   "enabled": false,
-   "primaryStadium": "sandy_park"
+   "primaryStadium": "sandy_park",
+   "noKit": true
   },
   "2021": {
    "name": "Exeter",
@@ -943,8 +943,8 @@
     "157738",
     "157943"
    ],
-   "enabled": false,
-   "primaryStadium": "sandy_park"
+   "primaryStadium": "sandy_park",
+   "noKit": true
   },
   "2016": {
    "name": "Exeter",
@@ -1034,8 +1034,660 @@
     "157113",
     "145686"
    ],
-   "enabled": false,
+   "primaryStadium": "sandy_park",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Exeter",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c7cbc9"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d3d5cc"
+    }
+   },
+   "roles": {
+    "captain": "156590",
+    "viceCaptain": "159009",
+    "longGK": "156590",
+    "shortGK": "156590",
+    "longPunt": "156590",
+    "shortPunt": "156590",
+    "kickoff": "156590"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "159004",
+    "158999",
+    "160148",
+    "159006",
+    "159007",
+    "158258",
+    "157542",
+    "159010",
+    "155287",
+    "156590",
+    "159018",
+    "153373",
+    "156104",
+    "159017",
+    "157461",
+    "158997",
+    "159001",
+    "152484",
+    "160141",
+    "159009",
+    "148057",
+    "155300",
+    "160048",
+    "157352",
+    "157370",
+    "153322",
+    "157559",
+    "159013",
+    "153236",
+    "160140",
+    "157373",
+    "156646",
+    "144029",
+    "154159",
+    "159012",
+    "159003",
+    "159005",
+    "158251"
+   ],
    "primaryStadium": "sandy_park"
+  },
+  "2012": {
+   "name": "Exeter",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c7cbc9"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d3d5cc"
+    }
+   },
+   "roles": {
+    "captain": "156590",
+    "viceCaptain": "159009",
+    "longGK": "153236",
+    "shortGK": "153236",
+    "longPunt": "143126",
+    "shortPunt": "143126",
+    "kickoff": "143126"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "159004",
+    "160048",
+    "156507",
+    "159006",
+    "159007",
+    "157420",
+    "157542",
+    "159010",
+    "155287",
+    "153236",
+    "159017",
+    "156104",
+    "159013",
+    "159018",
+    "157461",
+    "158999",
+    "153322",
+    "152484",
+    "155333",
+    "159009",
+    "160043",
+    "143126",
+    "156590",
+    "159001",
+    "153212",
+    "155300",
+    "153373",
+    "157352",
+    "156064",
+    "157539",
+    "158997",
+    "159005",
+    "155602",
+    "156646",
+    "156661",
+    "148057",
+    "157559"
+   ],
+   "primaryStadium": "sandy_park"
+  },
+  "2013": {
+   "name": "Exeter",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c7cbc9"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d3d5cc"
+    }
+   },
+   "roles": {
+    "captain": "156590",
+    "viceCaptain": "159009",
+    "longGK": "156590",
+    "shortGK": "156590",
+    "longPunt": "156590",
+    "shortPunt": "156590",
+    "kickoff": "156590"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "159004",
+    "160048",
+    "156984",
+    "143510",
+    "159007",
+    "157420",
+    "157542",
+    "159009",
+    "155287",
+    "156590",
+    "159017",
+    "156104",
+    "158293",
+    "144801",
+    "157461",
+    "156999",
+    "152484",
+    "153322",
+    "155333",
+    "157502",
+    "156828",
+    "155300",
+    "153236",
+    "160043",
+    "156646",
+    "153373",
+    "159006",
+    "158997",
+    "159010",
+    "153212",
+    "158999",
+    "158280",
+    "159001",
+    "143126",
+    "153860",
+    "10624",
+    "157352",
+    "156064",
+    "153602",
+    "157559"
+   ],
+   "primaryStadium": "sandy_park"
+  },
+  "2014": {
+   "name": "Exeter",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c7cbc9"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d3d5cc"
+    }
+   },
+   "roles": {
+    "captain": "156590",
+    "viceCaptain": "",
+    "longGK": "156590",
+    "shortGK": "156590",
+    "longPunt": "156590",
+    "shortPunt": "156590",
+    "kickoff": "156590"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152484",
+    "156999",
+    "153322",
+    "143510",
+    "158280",
+    "159010",
+    "157420",
+    "156646",
+    "157387",
+    "156590",
+    "159017",
+    "156920",
+    "158293",
+    "156106",
+    "157461",
+    "160048",
+    "153860",
+    "153212",
+    "157352",
+    "157502",
+    "155287",
+    "143360",
+    "10624",
+    "156984",
+    "156959",
+    "152347",
+    "156911",
+    "155300",
+    "159004",
+    "156104",
+    "157542",
+    "144801",
+    "159006",
+    "159007",
+    "156828",
+    "156983"
+   ],
+   "primaryStadium": "sandy_park"
+  },
+  "2015": {
+   "name": "Exeter",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c7cbc9"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d3d5cc"
+    }
+   },
+   "roles": {
+    "captain": "156590",
+    "viceCaptain": "",
+    "longGK": "156590",
+    "shortGK": "156590",
+    "longPunt": "156590",
+    "shortPunt": "156590",
+    "kickoff": "156590"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152484",
+    "156999",
+    "145532",
+    "143510",
+    "158280",
+    "156646",
+    "157420",
+    "155561",
+    "156828",
+    "156590",
+    "159017",
+    "156920",
+    "10624",
+    "144801",
+    "157461",
+    "157502",
+    "156984",
+    "144073",
+    "155287",
+    "153020",
+    "153860",
+    "156780",
+    "157387",
+    "158293",
+    "157185",
+    "152347",
+    "156959",
+    "156911",
+    "122646",
+    "154622",
+    "159004",
+    "159010",
+    "156983",
+    "156584",
+    "143360",
+    "160484",
+    "145460",
+    "157113",
+    "156106",
+    "155602",
+    "157035",
+    "145463"
+   ],
+   "primaryStadium": "sandy_park"
+  },
+  "2025": {
+   "name": "Exeter",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#252325",
+     "shirtName": {
+      "area": [
+       0.1385,
+       0.2684,
+       0.7348,
+       0.0842
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#dadbdb",
+     "shirtName": {
+      "area": [
+       0.1326,
+       0.2636,
+       0.7348,
+       0.0798
+      ],
+      "color": "#002382"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156999",
+    "viceCaptain": "146062",
+    "longGK": "10624",
+    "shortGK": "10624",
+    "longPunt": "157684",
+    "shortPunt": "157684",
+    "kickoff": "157684"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153087",
+    "156999",
+    "157683",
+    "157943",
+    "153135",
+    "156425",
+    "157820",
+    "158078",
+    "157001",
+    "157684",
+    "160735",
+    "154260",
+    "10624",
+    "158103",
+    "157876",
+    "158031",
+    "158018",
+    "157908",
+    "157666",
+    "157215",
+    "160621",
+    "160697",
+    "146038",
+    "157160",
+    "157604",
+    "146062",
+    "156455",
+    "155697",
+    "157948",
+    "157934",
+    "156844",
+    "152515",
+    "157100",
+    "158169",
+    "157879",
+    "158192",
+    "157923",
+    "157799",
+    "157821",
+    "158162",
+    "160753",
+    "160788",
+    "160707",
+    "158061",
+    "157590"
+   ],
+   "primaryStadium": "sandy_park",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2026": {
+   "name": "Exeter",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#252325",
+     "shirtName": {
+      "area": [
+       0.1385,
+       0.2684,
+       0.7348,
+       0.0842
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#dadbdb",
+     "shirtName": {
+      "area": [
+       0.1326,
+       0.2636,
+       0.7348,
+       0.0798
+      ],
+      "color": "#002382"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156999",
+    "viceCaptain": "146062",
+    "longGK": "10624",
+    "shortGK": "10624",
+    "longPunt": "157684",
+    "shortPunt": "157684",
+    "kickoff": "157684"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153087",
+    "153639",
+    "157666",
+    "146062",
+    "145973",
+    "145539",
+    "156425",
+    "158078",
+    "145480",
+    "157684",
+    "160902",
+    "144970",
+    "10624",
+    "152515",
+    "156844",
+    "158018",
+    "160908",
+    "157943",
+    "158031",
+    "160968",
+    "160707",
+    "156999",
+    "157737",
+    "160735",
+    "157215",
+    "156455",
+    "160621",
+    "158103",
+    "160697",
+    "146038",
+    "158061",
+    "157879",
+    "160903",
+    "155838",
+    "160788",
+    "157876",
+    "157820",
+    "158169",
+    "160753",
+    "157908",
+    "157934",
+    "155383",
+    "157272"
+   ],
+   "primaryStadium": "sandy_park",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

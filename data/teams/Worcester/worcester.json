@@ -769,8 +769,8 @@
     "157014",
     "158065"
    ],
-   "enabled": false,
-   "primaryStadium": "76"
+   "primaryStadium": "76",
+   "noKit": true
   },
   "2008": {
    "name": "Worcester",
@@ -856,8 +856,8 @@
     "157505",
     "157326"
    ],
-   "enabled": false,
-   "primaryStadium": "76"
+   "primaryStadium": "76",
+   "noKit": true
   },
   "2020": {
    "name": "Worcester",
@@ -944,8 +944,8 @@
     "157673",
     "155815"
    ],
-   "enabled": false,
-   "primaryStadium": "76"
+   "primaryStadium": "76",
+   "noKit": true
   },
   "2021": {
    "name": "Worcester",
@@ -1042,8 +1042,8 @@
     "155376",
     "156310"
    ],
-   "enabled": false,
-   "primaryStadium": "76"
+   "primaryStadium": "76",
+   "noKit": true
   },
   "2016": {
    "name": "Worcester",
@@ -1138,8 +1138,338 @@
     "156935",
     "155340"
    ],
-   "enabled": false,
-   "primaryStadium": "76"
+   "primaryStadium": "76",
+   "noKit": true
+  },
+  "2012": {
+   "name": "Worcester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#010f55",
+     "shirtName": {
+      "area": [
+       0.1347,
+       0.3252,
+       0.7306,
+       0.068
+      ],
+      "color": "#111111",
+      "outline": "#ffffff",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c90201",
+     "shirtName": {
+      "area": [
+       0.1402,
+       0.3516,
+       0.7273,
+       0.078
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "120135",
+    "shortGK": "120135",
+    "longPunt": "120135",
+    "shortPunt": "120135",
+    "kickoff": "120135"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157508",
+    "157448",
+    "156606",
+    "157365",
+    "160235",
+    "156654",
+    "158240",
+    "157502",
+    "146828",
+    "120135",
+    "157498",
+    "156783",
+    "153150",
+    "157323",
+    "160257",
+    "148223",
+    "154037",
+    "160275",
+    "157506",
+    "160273",
+    "157325",
+    "160297",
+    "156558",
+    "160258",
+    "160221",
+    "152335",
+    "157324",
+    "146922",
+    "157507",
+    "156917",
+    "156900",
+    "160214",
+    "155297",
+    "156526",
+    "160246",
+    "160280",
+    "157372",
+    "156164"
+   ],
+   "primaryStadium": "76",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Worcester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#010f55",
+     "shirtName": {
+      "area": [
+       0.1347,
+       0.3252,
+       0.7306,
+       0.068
+      ],
+      "color": "#111111",
+      "outline": "#ffffff",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c90201",
+     "shirtName": {
+      "area": [
+       0.1402,
+       0.3516,
+       0.7273,
+       0.078
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "120135",
+    "shortGK": "120135",
+    "longPunt": "120135",
+    "shortPunt": "120135",
+    "kickoff": "120135"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157508",
+    "157448",
+    "156507",
+    "157365",
+    "157506",
+    "156654",
+    "158240",
+    "156558",
+    "157325",
+    "120135",
+    "143113",
+    "153150",
+    "157544",
+    "156526",
+    "160257",
+    "148223",
+    "156900",
+    "142377",
+    "154540",
+    "146922",
+    "156407",
+    "154159",
+    "160369",
+    "152335",
+    "160221",
+    "157324",
+    "160280",
+    "160273",
+    "142516",
+    "158228",
+    "146828",
+    "158310",
+    "156917",
+    "160246",
+    "160370",
+    "160297",
+    "160214",
+    "156858",
+    "160258"
+   ],
+   "primaryStadium": "76",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Worcester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#010f55",
+     "shirtName": {
+      "area": [
+       0.1347,
+       0.3252,
+       0.7306,
+       0.068
+      ],
+      "color": "#111111",
+      "outline": "#ffffff",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c90201",
+     "shirtName": {
+      "area": [
+       0.1402,
+       0.3516,
+       0.7273,
+       0.078
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153236",
+    "shortGK": "153236",
+    "longPunt": "143113",
+    "shortPunt": "143113",
+    "kickoff": "143113"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160349",
+    "142598",
+    "142377",
+    "157365",
+    "153082",
+    "157081",
+    "160273",
+    "143231",
+    "157325",
+    "153236",
+    "143113",
+    "160297",
+    "153150",
+    "156526",
+    "152335",
+    "156407",
+    "157448",
+    "158228",
+    "160436",
+    "156858",
+    "141322",
+    "156507",
+    "160411",
+    "160369",
+    "154159",
+    "156654",
+    "157363",
+    "154540",
+    "153111",
+    "152969",
+    "157090",
+    "156857",
+    "160258",
+    "158240",
+    "160422",
+    "160443",
+    "160435",
+    "160423",
+    "160221",
+    "157544",
+    "160439",
+    "160370",
+    "163574"
+   ],
+   "primaryStadium": "76",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

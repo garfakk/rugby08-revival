@@ -1685,8 +1685,99 @@
     "156248",
     "104213"
    ],
-   "enabled": false,
-   "primaryStadium": "stade_jean-bouin"
+   "primaryStadium": "stade_jean-bouin",
+   "noKit": true
+  },
+  "2014": {
+   "name": "Paris",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "stadium": "",
+   "primaryStadium": "stade_jean-bouin",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#252942"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#7c9b9c"
+    }
+   },
+   "roles": {
+    "captain": "119314",
+    "viceCaptain": "",
+    "longGK": "142330",
+    "shortGK": "142330",
+    "longPunt": "142330",
+    "shortPunt": "142330",
+    "kickoff": "142330"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153628",
+    "110498",
+    "104213",
+    "109876",
+    "121416",
+    "114460",
+    "141868",
+    "119314",
+    "121457",
+    "142330",
+    "153250",
+    "144828",
+    "144585",
+    "155598",
+    "120675",
+    "114181",
+    "153631",
+    "153633",
+    "109261",
+    "155082",
+    "153637",
+    "129337",
+    "153636",
+    "102330",
+    "119187",
+    "142354",
+    "153281",
+    "161857",
+    "154527",
+    "156380",
+    "126362",
+    "101650",
+    "153630",
+    "153571",
+    "163399",
+    "145699",
+    "142283",
+    "144155",
+    "153635",
+    "106652",
+    "110004",
+    "100026",
+    "152501"
+   ]
   }
  }
 }

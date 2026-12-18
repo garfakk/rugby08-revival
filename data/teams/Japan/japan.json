@@ -523,7 +523,6 @@
    "primaryStadium": "japan_national_stadium"
   },
   "2010": {
-   "enabled": false,
    "name": "Japan",
    "type": "international",
    "category": "International",
@@ -592,10 +591,10 @@
     "154252",
     "154254"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   },
   "2012": {
-   "enabled": false,
    "name": "Japan",
    "type": "international",
    "category": "International",
@@ -674,10 +673,11 @@
     "147696",
     "147697"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true,
+   "draft": true
   },
   "2013": {
-   "enabled": false,
    "name": "Japan",
    "type": "international",
    "category": "International",
@@ -757,10 +757,11 @@
     "147717",
     "147697"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true,
+   "draft": true
   },
   "2014": {
-   "enabled": false,
    "name": "Japan",
    "type": "international",
    "category": "International",
@@ -841,10 +842,11 @@
     "147720",
     "145317"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true,
+   "draft": true
   },
   "2015": {
-   "enabled": false,
    "name": "Japan",
    "type": "international",
    "category": "International",
@@ -918,7 +920,9 @@
     "145348",
     "147703"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true,
+   "draft": true
   },
   "2016": {
    "enabled": true,
@@ -1008,7 +1012,6 @@
    "primaryStadium": "japan_national_stadium"
   },
   "2017": {
-   "enabled": false,
    "name": "Japan",
    "type": "international",
    "category": "International",
@@ -1101,7 +1104,9 @@
     "147672",
     "147723"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true,
+   "draft": true
   },
   "2018": {
    "enabled": true,
@@ -1288,7 +1293,6 @@
    "primaryStadium": "japan_national_stadium"
   },
   "2021": {
-   "enabled": false,
    "name": "Japan",
    "type": "international",
    "category": "International",
@@ -1369,7 +1373,8 @@
     "154595",
     "145348"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   },
   "2025": {
    "enabled": false,
@@ -1646,6 +1651,89 @@
     "154574"
    ],
    "primaryStadium": "japan_national_stadium"
+  },
+  "2011": {
+   "name": "Japan",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "154247",
+    "viceCaptain": "",
+    "longGK": "154255",
+    "shortGK": "154255",
+    "longPunt": "154255",
+    "shortPunt": "154255",
+    "kickoff": "154255"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "154256",
+    "145398",
+    "161937",
+    "147663",
+    "147672",
+    "154247",
+    "154253",
+    "145089",
+    "154246",
+    "154255",
+    "147666",
+    "154243",
+    "147650",
+    "163523",
+    "154245",
+    "154251",
+    "147683",
+    "161938",
+    "161944",
+    "154257",
+    "161939",
+    "160555",
+    "161946",
+    "161940",
+    "154244",
+    "154248",
+    "154250",
+    "154252",
+    "161943",
+    "147665",
+    "161945",
+    "161941",
+    "147652",
+    "161942",
+    "147667"
+   ],
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   }
  }
 }

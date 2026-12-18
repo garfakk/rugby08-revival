@@ -827,8 +827,8 @@
     "158273",
     "152932"
    ],
-   "enabled": false,
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2020": {
    "name": "Ospreys",
@@ -921,8 +921,8 @@
     "156835",
     "157643"
    ],
-   "enabled": false,
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2021": {
    "name": "Ospreys",
@@ -1015,8 +1015,8 @@
     "156544",
     "157652"
    ],
-   "enabled": false,
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2016": {
    "name": "Ospreys",
@@ -1110,7 +1110,663 @@
     "157644",
     "157652"
    ],
-   "enabled": false,
+   "primaryStadium": "swansea",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Ospreys",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#171a16",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d9d8d7"
+    }
+   },
+   "roles": {
+    "captain": "143927",
+    "viceCaptain": "142987",
+    "longGK": "142987",
+    "shortGK": "142987",
+    "longPunt": "142987",
+    "shortPunt": "142987",
+    "kickoff": "142987"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143365",
+    "143421",
+    "156893",
+    "143595",
+    "143536",
+    "157450",
+    "156735",
+    "143231",
+    "152933",
+    "142987",
+    "157464",
+    "158274",
+    "158215",
+    "130614",
+    "110002",
+    "156744",
+    "155304",
+    "153211",
+    "160054",
+    "152929",
+    "156861",
+    "142516",
+    "142779",
+    "156869",
+    "143441",
+    "147085",
+    "143927",
+    "142437",
+    "142785",
+    "153212",
+    "157454",
+    "142893",
+    "156807",
+    "143276",
+    "152920",
+    "156543",
+    "160059",
+    "158306",
+    "156559",
+    "156662",
+    "156732",
+    "160153",
+    "160063",
+    "160121",
+    "157455",
+    "156635",
+    "152932"
+   ],
+   "primaryStadium": "swansea"
+  },
+  "2012": {
+   "name": "Ospreys",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#171a16",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d9d8d7"
+    }
+   },
+   "roles": {
+    "captain": "143927",
+    "viceCaptain": "142987",
+    "longGK": "142987",
+    "shortGK": "142987",
+    "longPunt": "142987",
+    "shortPunt": "142987",
+    "kickoff": "142987"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143365",
+    "156869",
+    "156893",
+    "143595",
+    "143536",
+    "157450",
+    "152929",
+    "157467",
+    "152933",
+    "142987",
+    "156635",
+    "158274",
+    "143441",
+    "156559",
+    "157464",
+    "156662",
+    "156543",
+    "158215",
+    "154093",
+    "152932",
+    "155304",
+    "160121",
+    "154265",
+    "154660",
+    "143231",
+    "156744",
+    "147085",
+    "143927",
+    "142437",
+    "153211",
+    "156807",
+    "143276",
+    "130614",
+    "156860",
+    "157455",
+    "160213",
+    "143421",
+    "160282",
+    "156599",
+    "156598"
+   ],
+   "primaryStadium": "swansea"
+  },
+  "2013": {
+   "name": "Ospreys",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#171a16",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d9d8d7"
+    }
+   },
+   "roles": {
+    "captain": "143927",
+    "viceCaptain": "142987",
+    "longGK": "142987",
+    "shortGK": "142987",
+    "longPunt": "142987",
+    "shortPunt": "142987",
+    "kickoff": "142987"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155304",
+    "156869",
+    "157004",
+    "142437",
+    "143536",
+    "152929",
+    "156860",
+    "156543",
+    "154660",
+    "142987",
+    "156635",
+    "158274",
+    "158215",
+    "156559",
+    "156662",
+    "152932",
+    "154093",
+    "143365",
+    "156598",
+    "157467",
+    "152933",
+    "157464",
+    "160351",
+    "160282",
+    "156599",
+    "158301",
+    "143231",
+    "143441",
+    "154265",
+    "156859",
+    "156893",
+    "156574",
+    "160355",
+    "143595",
+    "160121",
+    "156990",
+    "160336",
+    "143927",
+    "156915",
+    "156951",
+    "156544",
+    "156241",
+    "156930"
+   ],
+   "primaryStadium": "swansea"
+  },
+  "2014": {
+   "name": "Ospreys",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#171a16",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d9d8d7"
+    }
+   },
+   "roles": {
+    "captain": "143927",
+    "viceCaptain": "142987",
+    "longGK": "142987",
+    "shortGK": "142987",
+    "longPunt": "142987",
+    "shortPunt": "142987",
+    "kickoff": "142987"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143365",
+    "152932",
+    "144120",
+    "142437",
+    "143536",
+    "145498",
+    "156860",
+    "156543",
+    "143565",
+    "142987",
+    "160426",
+    "158274",
+    "158301",
+    "153738",
+    "156662",
+    "160351",
+    "154093",
+    "156990",
+    "156598",
+    "157467",
+    "156859",
+    "156915",
+    "156599",
+    "156930",
+    "156991",
+    "157464",
+    "156559",
+    "152929",
+    "156574",
+    "156951",
+    "155304",
+    "143441",
+    "143927",
+    "156869",
+    "156635",
+    "152933",
+    "160121",
+    "145189",
+    "158215",
+    "157450",
+    "160336",
+    "160355",
+    "158988",
+    "160445"
+   ],
+   "primaryStadium": "swansea"
+  },
+  "2015": {
+   "name": "Ospreys",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#171a16",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d9d8d7"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "142987",
+    "longGK": "142987",
+    "shortGK": "142987",
+    "longPunt": "142987",
+    "shortPunt": "142987",
+    "kickoff": "142987"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145189",
+    "152932",
+    "157004",
+    "156598",
+    "157138",
+    "145498",
+    "156860",
+    "156543",
+    "152933",
+    "142987",
+    "156635",
+    "143441",
+    "158301",
+    "160355",
+    "158309",
+    "153434",
+    "156990",
+    "156893",
+    "142437",
+    "152929",
+    "156859",
+    "154159",
+    "156951",
+    "156599",
+    "156915",
+    "153220",
+    "143365",
+    "156559",
+    "154093",
+    "157042",
+    "142420",
+    "153738",
+    "157467",
+    "156991",
+    "158274",
+    "156574",
+    "156930",
+    "155304",
+    "160426",
+    "160356",
+    "157464",
+    "160351",
+    "146160",
+    "154141",
+    "157013",
+    "157146"
+   ],
+   "primaryStadium": "swansea"
+  },
+  "2025": {
+   "name": "Ospreys",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#111211"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#c4c4c4"
+    }
+   },
+   "roles": {
+    "captain": "152929",
+    "viceCaptain": "144145",
+    "longGK": "157992",
+    "shortGK": "157992",
+    "longPunt": "158190",
+    "shortPunt": "158190",
+    "kickoff": "158190"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146160",
+    "146065",
+    "157181",
+    "144145",
+    "158122",
+    "157595",
+    "146248",
+    "157774",
+    "157581",
+    "158190",
+    "157578",
+    "154261",
+    "158168",
+    "160625",
+    "157992",
+    "158205",
+    "158117",
+    "158044",
+    "156825",
+    "152929",
+    "153436",
+    "160692",
+    "158204",
+    "153434",
+    "157778",
+    "146459",
+    "152918",
+    "158123",
+    "158070",
+    "158203",
+    "157679",
+    "158110",
+    "158121",
+    "157870",
+    "157021",
+    "160689",
+    "156916",
+    "160728",
+    "157959",
+    "154258",
+    "156914",
+    "158132",
+    "158058",
+    "160743",
+    "157836",
+    "158191"
+   ],
+   "primaryStadium": "swansea"
+  },
+  "2026": {
+   "name": "Ospreys",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#111211"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#c4c4c4"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "157992",
+    "shortGK": "157992",
+    "longPunt": "158190",
+    "shortPunt": "158190",
+    "kickoff": "158190"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146160",
+    "153434",
+    "157181",
+    "154258",
+    "155836",
+    "157595",
+    "158123",
+    "152915",
+    "157581",
+    "158190",
+    "157578",
+    "154261",
+    "152918",
+    "160625",
+    "157992",
+    "158205",
+    "158132",
+    "157778",
+    "158044",
+    "158135",
+    "160692",
+    "160936",
+    "153436",
+    "157959",
+    "158122",
+    "158204",
+    "158058",
+    "158168",
+    "157774",
+    "158070",
+    "146065",
+    "156916",
+    "158110",
+    "146248",
+    "160998",
+    "158117",
+    "158159",
+    "157679",
+    "160689",
+    "158191",
+    "158203",
+    "158069",
+    "160909",
+    "157021",
+    "157836",
+    "160728"
+   ],
    "primaryStadium": "swansea"
   }
  }

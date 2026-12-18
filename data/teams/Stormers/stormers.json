@@ -79,8 +79,8 @@
     "156194",
     "156154"
    ],
-   "enabled": false,
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2010": {
    "name": "Stormers",
@@ -879,6 +879,773 @@
     "157626"
    ],
    "enabled": false,
+   "primaryStadium": "56"
+  },
+  "2011": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#031e3d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c4c7c3",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142879",
+    "viceCaptain": "143676",
+    "longGK": "143676",
+    "shortGK": "143676",
+    "longPunt": "143676",
+    "shortPunt": "143676",
+    "kickoff": "143676"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156083",
+    "155682",
+    "156183",
+    "152646",
+    "142390",
+    "143310",
+    "142879",
+    "143824",
+    "156155",
+    "143676",
+    "143000",
+    "143085",
+    "142750",
+    "156718",
+    "143631",
+    "158325",
+    "144550",
+    "148157",
+    "156207",
+    "153408",
+    "143652",
+    "153411",
+    "156059",
+    "153410",
+    "109876",
+    "160184",
+    "155489",
+    "158492",
+    "156184",
+    "156749",
+    "154079",
+    "145406",
+    "156601",
+    "156086",
+    "155478",
+    "156770"
+   ],
+   "primaryStadium": "56"
+  },
+  "2012": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#031e3d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c4c7c3",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142879",
+    "viceCaptain": "143676",
+    "longGK": "143676",
+    "shortGK": "143676",
+    "longPunt": "143676",
+    "shortPunt": "143676",
+    "kickoff": "143676"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145406",
+    "155682",
+    "156183",
+    "144501",
+    "142390",
+    "145407",
+    "156817",
+    "143824",
+    "156155",
+    "143676",
+    "156059",
+    "143085",
+    "153410",
+    "143000",
+    "156084",
+    "154079",
+    "153415",
+    "144550",
+    "152646",
+    "143310",
+    "156601",
+    "153411",
+    "156207",
+    "156049",
+    "154595",
+    "160292",
+    "156959",
+    "160184",
+    "163532",
+    "156718",
+    "142879",
+    "154717",
+    "152801",
+    "155314",
+    "153408",
+    "143631",
+    "142750",
+    "156083",
+    "156770",
+    "142740",
+    "109876"
+   ],
+   "primaryStadium": "56"
+  },
+  "2013": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#031e3d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c4c7c3",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143676",
+    "longGK": "156084",
+    "shortGK": "156084",
+    "longPunt": "143085",
+    "shortPunt": "143000",
+    "kickoff": "143085"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145406",
+    "160173",
+    "144550",
+    "156207",
+    "142390",
+    "143310",
+    "156959",
+    "143824",
+    "156155",
+    "154059",
+    "143000",
+    "143085",
+    "153410",
+    "153411",
+    "156084",
+    "155682",
+    "155618",
+    "156183",
+    "152646",
+    "145407",
+    "156601",
+    "154595",
+    "156817",
+    "144434",
+    "160184",
+    "156770",
+    "144501",
+    "154211",
+    "143676",
+    "155538",
+    "154079",
+    "158327",
+    "153415",
+    "160292",
+    "152801",
+    "160402",
+    "155492",
+    "160302",
+    "154615",
+    "156749",
+    "144785"
+   ],
+   "primaryStadium": "56"
+  },
+  "2014": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#031e3d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c4c7c3",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143676",
+    "longGK": "143676",
+    "shortGK": "143676",
+    "longPunt": "143676",
+    "shortPunt": "143676",
+    "kickoff": "143676"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145406",
+    "154079",
+    "144550",
+    "156960",
+    "156207",
+    "158327",
+    "156817",
+    "143824",
+    "156770",
+    "143676",
+    "143788",
+    "144434",
+    "153410",
+    "156976",
+    "157152",
+    "157147",
+    "153784",
+    "156183",
+    "152646",
+    "143310",
+    "156601",
+    "155538",
+    "145407",
+    "155618",
+    "157064",
+    "156797",
+    "143085",
+    "153411",
+    "156749",
+    "142879",
+    "144785",
+    "157151",
+    "157071",
+    "155682",
+    "160461",
+    "144764",
+    "160474",
+    "156238",
+    "154055",
+    "143000",
+    "144501",
+    "160184",
+    "156959",
+    "154595",
+    "160173",
+    "154211",
+    "160469",
+    "157142",
+    "156084",
+    "154615"
+   ],
+   "primaryStadium": "56"
+  },
+  "2015": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#031e3d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#c4c7c3",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143676",
+    "longGK": "144785",
+    "shortGK": "144785",
+    "longPunt": "144434",
+    "shortPunt": "144460",
+    "kickoff": "144434"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145406",
+    "154079",
+    "145637",
+    "144501",
+    "156238",
+    "145407",
+    "156817",
+    "143824",
+    "156770",
+    "156797",
+    "144460",
+    "144434",
+    "153410",
+    "144785",
+    "157051",
+    "144289",
+    "153784",
+    "157071",
+    "144764",
+    "142879",
+    "156601",
+    "157250",
+    "156749",
+    "144641",
+    "144550",
+    "156960",
+    "158327",
+    "156976",
+    "155538",
+    "154055",
+    "157151",
+    "154049",
+    "160548",
+    "152646",
+    "143788",
+    "156965",
+    "155618",
+    "153411",
+    "157057",
+    "155682",
+    "143676",
+    "157058",
+    "157064",
+    "157052",
+    "143310",
+    "157188",
+    "158627"
+   ],
+   "primaryStadium": "56"
+  },
+  "2017": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#0a41d9",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#231e1b",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158586",
+    "shortGK": "158586",
+    "longPunt": "157052",
+    "shortPunt": "144460",
+    "kickoff": "157052"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156152",
+    "144289",
+    "144550",
+    "144501",
+    "152646",
+    "144483",
+    "156817",
+    "157698",
+    "152318",
+    "157052",
+    "144460",
+    "157258",
+    "144434",
+    "144785",
+    "157193",
+    "158635",
+    "153784",
+    "145637",
+    "158599",
+    "145407",
+    "156155",
+    "158586",
+    "154055",
+    "156749",
+    "154049",
+    "158627",
+    "157071",
+    "158603",
+    "158967",
+    "153343",
+    "158642",
+    "155538",
+    "142879",
+    "157260",
+    "156770",
+    "157051",
+    "157713",
+    "154079",
+    "160179",
+    "144641",
+    "157045",
+    "157261",
+    "157188",
+    "158637",
+    "144764",
+    "153410",
+    "158683",
+    "144490"
+   ],
+   "primaryStadium": "56"
+  },
+  "2025": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "URC",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#09267a"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#372a2c"
+    }
+   },
+   "roles": {
+    "captain": "145090",
+    "viceCaptain": "156429",
+    "longGK": "156457",
+    "shortGK": "156457",
+    "longPunt": "156457",
+    "shortPunt": "156457",
+    "kickoff": "156457"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157071",
+    "153639",
+    "157626",
+    "154088",
+    "157719",
+    "143310",
+    "160766",
+    "154087",
+    "157053",
+    "156457",
+    "157260",
+    "157258",
+    "157080",
+    "158155",
+    "156980",
+    "158072",
+    "156183",
+    "157983",
+    "158603",
+    "158011",
+    "157811",
+    "153776",
+    "154076",
+    "160668",
+    "157809",
+    "156429",
+    "157734",
+    "144490",
+    "154083",
+    "144550",
+    "157058",
+    "145090",
+    "160703",
+    "156646",
+    "157976",
+    "158111",
+    "158010",
+    "157051",
+    "160767",
+    "158967",
+    "160654",
+    "160765",
+    "160667",
+    "158009",
+    "156155",
+    "157980",
+    "154079"
+   ],
+   "primaryStadium": "56"
+  },
+  "2026": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "URC",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#09267a"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#372a2c"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "156429",
+    "longGK": "156457",
+    "shortGK": "156457",
+    "longPunt": "156457",
+    "shortPunt": "156457",
+    "kickoff": "156457"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154090",
+    "158072",
+    "157626",
+    "157976",
+    "158603",
+    "160668",
+    "156429",
+    "154087",
+    "157053",
+    "156457",
+    "157260",
+    "157258",
+    "157080",
+    "161028",
+    "158155",
+    "158010",
+    "161002",
+    "157983",
+    "157719",
+    "158011",
+    "160873",
+    "144490",
+    "160703",
+    "160765",
+    "154083",
+    "153776",
+    "160654",
+    "154088",
+    "153784",
+    "144395",
+    "157601",
+    "160767",
+    "143310",
+    "156155",
+    "157051",
+    "157071",
+    "157710",
+    "157274",
+    "160962",
+    "158111",
+    "154079",
+    "160766",
+    "160963",
+    "160985",
+    "158587"
+   ],
    "primaryStadium": "56"
   }
  }

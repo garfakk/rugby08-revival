@@ -72,8 +72,8 @@
     "155481",
     "156139"
    ],
-   "enabled": false,
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2010": {
    "name": "Highlanders",
@@ -508,8 +508,8 @@
     "155481",
     "156139"
    ],
-   "enabled": false,
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2018": {
    "name": "Highlanders",
@@ -768,8 +768,8 @@
     "155752",
     "155750"
    ],
-   "enabled": false,
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2021": {
    "name": "Highlanders",
@@ -847,8 +847,8 @@
     "155752",
     "155750"
    ],
-   "enabled": false,
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2016": {
    "name": "Highlanders",
@@ -937,6 +937,744 @@
     "157744"
    ],
    "enabled": false,
+   "primaryStadium": "51"
+  },
+  "2011": {
+   "name": "Highlanders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1c2358",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#651520",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143138",
+    "viceCaptain": "142376",
+    "longGK": "145006",
+    "shortGK": "145006",
+    "longPunt": "143138",
+    "shortPunt": "143138",
+    "kickoff": "143138"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153584",
+    "156112",
+    "155609",
+    "155497",
+    "156108",
+    "155016",
+    "142376",
+    "155484",
+    "143138",
+    "145006",
+    "156117",
+    "155009",
+    "160179",
+    "152869",
+    "153669",
+    "142695",
+    "156113",
+    "160183",
+    "153992",
+    "156110",
+    "143263",
+    "155479",
+    "153293",
+    "154215",
+    "155485",
+    "160185",
+    "160163",
+    "160175",
+    "153597",
+    "155014",
+    "156623",
+    "155430",
+    "158993",
+    "156115",
+    "156116"
+   ],
+   "primaryStadium": "51"
+  },
+  "2012": {
+   "name": "Highlanders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1c2358",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#651520",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143138",
+    "viceCaptain": "142376",
+    "longGK": "160315",
+    "shortGK": "160315",
+    "longPunt": "153997",
+    "shortPunt": "153997",
+    "kickoff": "153997"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153584",
+    "142665",
+    "155609",
+    "156108",
+    "155497",
+    "124676",
+    "142376",
+    "155016",
+    "143263",
+    "160315",
+    "153997",
+    "155523",
+    "153994",
+    "152869",
+    "156614",
+    "156112",
+    "156113",
+    "153913",
+    "155496",
+    "155484",
+    "143138",
+    "153669",
+    "160313",
+    "153996",
+    "160179",
+    "160308",
+    "156115",
+    "153293",
+    "155009",
+    "153597",
+    "145006",
+    "156117",
+    "156805",
+    "155430",
+    "160309",
+    "154215",
+    "160175",
+    "155608"
+   ],
+   "primaryStadium": "51"
+  },
+  "2013": {
+   "name": "Highlanders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1c2358",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#651520",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143138",
+    "viceCaptain": "142376",
+    "longGK": "153597",
+    "shortGK": "153597",
+    "longPunt": "153997",
+    "shortPunt": "153997",
+    "kickoff": "153997"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143296",
+    "142665",
+    "155609",
+    "142857",
+    "156108",
+    "153293",
+    "142376",
+    "160393",
+    "143263",
+    "153597",
+    "153997",
+    "143721",
+    "155523",
+    "152869",
+    "158576",
+    "144950",
+    "153913",
+    "156113",
+    "155497",
+    "155430",
+    "154246",
+    "153669",
+    "154645",
+    "158558",
+    "145006",
+    "156115",
+    "163557",
+    "160179",
+    "153994",
+    "153584",
+    "160313",
+    "160392",
+    "160318",
+    "160175",
+    "155016",
+    "156112",
+    "153996",
+    "155484",
+    "155522",
+    "155009",
+    "143138",
+    "124676",
+    "155215",
+    "160314",
+    "156117"
+   ],
+   "primaryStadium": "51"
+  },
+  "2014": {
+   "name": "Highlanders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1c2358",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#651520",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "145006",
+    "shortGK": "145006",
+    "longPunt": "145006",
+    "shortPunt": "145006",
+    "kickoff": "145006"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153673",
+    "144950",
+    "155609",
+    "155497",
+    "163557",
+    "155430",
+    "160388",
+    "160393",
+    "143263",
+    "145006",
+    "154153",
+    "160179",
+    "144257",
+    "153669",
+    "158576",
+    "156052",
+    "156113",
+    "158940",
+    "156108",
+    "155016",
+    "154246",
+    "158561",
+    "158558",
+    "155523",
+    "146046",
+    "153913",
+    "153954",
+    "154645",
+    "155522",
+    "142857",
+    "153293",
+    "155527",
+    "160175",
+    "156614",
+    "153997",
+    "153994",
+    "152869",
+    "142665",
+    "160392",
+    "160170",
+    "160313",
+    "158663",
+    "154682"
+   ],
+   "primaryStadium": "51"
+  },
+  "2015": {
+   "name": "Highlanders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1c2358",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#651520",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "145006",
+    "shortGK": "145006",
+    "longPunt": "145006",
+    "shortPunt": "145006",
+    "kickoff": "145006"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160532",
+    "144950",
+    "155532",
+    "155527",
+    "163557",
+    "155430",
+    "153293",
+    "155016",
+    "143263",
+    "145006",
+    "154153",
+    "158561",
+    "144257",
+    "153668",
+    "153669",
+    "154246",
+    "158563",
+    "155634",
+    "155630",
+    "158662",
+    "153954",
+    "158576",
+    "155492",
+    "160180",
+    "160179",
+    "160530",
+    "158592",
+    "153673",
+    "155311",
+    "155651",
+    "155522",
+    "160388",
+    "156113",
+    "155523",
+    "158558",
+    "153913",
+    "156052",
+    "156614",
+    "158940",
+    "160541",
+    "160547",
+    "155497",
+    "157075",
+    "153951"
+   ],
+   "primaryStadium": "51"
+  },
+  "2017": {
+   "name": "Highlanders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#021c49",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#d5d9d0",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "155634",
+    "shortGK": "155634",
+    "longPunt": "144257",
+    "shortPunt": "143263",
+    "kickoff": "144257"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155630",
+    "144950",
+    "145473",
+    "158592",
+    "155527",
+    "155430",
+    "155651",
+    "145017",
+    "143263",
+    "155634",
+    "154153",
+    "158561",
+    "144257",
+    "153668",
+    "158576",
+    "158568",
+    "153893",
+    "154682",
+    "163557",
+    "153953",
+    "155528",
+    "153669",
+    "146633",
+    "156813",
+    "153954",
+    "158591",
+    "145006",
+    "158589",
+    "158563",
+    "153662",
+    "153951",
+    "155532",
+    "160583",
+    "158662",
+    "160180",
+    "160577",
+    "155625",
+    "155400",
+    "160595",
+    "160388",
+    "157393",
+    "146046",
+    "157012",
+    "160547",
+    "157075",
+    "155654"
+   ],
+   "primaryStadium": "51"
+  },
+  "2025": {
+   "name": "Highlanders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#12192b"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#550f17"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "155799",
+    "longGK": "155799",
+    "shortGK": "155799",
+    "longPunt": "155976",
+    "shortPunt": "155976",
+    "kickoff": "155976"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146095",
+    "155849",
+    "155819",
+    "155921",
+    "155668",
+    "155896",
+    "160798",
+    "155901",
+    "155759",
+    "155976",
+    "155724",
+    "155756",
+    "155965",
+    "155900",
+    "155913",
+    "156004",
+    "155701",
+    "155956",
+    "160820",
+    "155920",
+    "160801",
+    "155799",
+    "156036",
+    "160802",
+    "155918",
+    "155630",
+    "155922",
+    "155848",
+    "155684",
+    "156448",
+    "155958",
+    "155693",
+    "155882",
+    "160793",
+    "156003",
+    "155817",
+    "156021",
+    "160826",
+    "156031"
+   ],
+   "primaryStadium": "51"
+  },
+  "2026": {
+   "name": "Highlanders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#12192b"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#550f17"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "155918",
+    "shortGK": "155918",
+    "longPunt": "155976",
+    "shortPunt": "155976",
+    "kickoff": "155976"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146095",
+    "156004",
+    "155819",
+    "155668",
+    "142308",
+    "155958",
+    "155920",
+    "161077",
+    "155759",
+    "155918",
+    "155724",
+    "155756",
+    "155900",
+    "155684",
+    "155848",
+    "155849",
+    "153317",
+    "155956",
+    "160820",
+    "155896",
+    "160801",
+    "155976",
+    "160798",
+    "155826",
+    "155630",
+    "155882",
+    "155901",
+    "155913",
+    "156036",
+    "155693",
+    "156031",
+    "161071",
+    "155701",
+    "161067",
+    "161048",
+    "156003"
+   ],
    "primaryStadium": "51"
   }
  }

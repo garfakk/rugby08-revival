@@ -80,8 +80,8 @@
     "153599",
     "156162"
    ],
-   "enabled": false,
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2010": {
    "name": "Blues",
@@ -256,8 +256,8 @@
     "155725",
     "155950"
    ],
-   "enabled": false,
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2023": {
    "name": "Blues",
@@ -507,8 +507,8 @@
     "153599",
     "156162"
    ],
-   "enabled": false,
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2018": {
    "name": "Blues",
@@ -780,8 +780,8 @@
     "153959",
     "154668"
    ],
-   "enabled": false,
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2021": {
    "name": "Blues",
@@ -860,8 +860,8 @@
     "153959",
     "154668"
    ],
-   "enabled": false,
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2016": {
    "name": "Blues",
@@ -957,6 +957,743 @@
     "155648"
    ],
    "enabled": false,
+   "primaryStadium": "eden_park"
+  },
+  "2011": {
+   "name": "Blues",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#221f4d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142821",
+    "viceCaptain": "155583",
+    "longGK": "155583",
+    "shortGK": "155583",
+    "longPunt": "125043",
+    "shortPunt": "125043",
+    "kickoff": "125043"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143296",
+    "142821",
+    "142484",
+    "142475",
+    "142614",
+    "143160",
+    "160169",
+    "156543",
+    "154343",
+    "155583",
+    "142717",
+    "153990",
+    "125043",
+    "160177",
+    "156130",
+    "156123",
+    "156140",
+    "142848",
+    "156120",
+    "152892",
+    "155567",
+    "142622",
+    "153592",
+    "156162",
+    "156122",
+    "156129",
+    "153599",
+    "142457",
+    "158555",
+    "154671",
+    "154646",
+    "160170"
+   ],
+   "primaryStadium": "eden_park"
+  },
+  "2012": {
+   "name": "Blues",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#221f4d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142821",
+    "viceCaptain": "155583",
+    "longGK": "144573",
+    "shortGK": "144573",
+    "longPunt": "148817",
+    "shortPunt": "148817",
+    "kickoff": "148817"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143296",
+    "156123",
+    "142848",
+    "154671",
+    "142614",
+    "156122",
+    "158662",
+    "160316",
+    "154343",
+    "152921",
+    "142899",
+    "143721",
+    "153599",
+    "148817",
+    "144573",
+    "158562",
+    "156140",
+    "153317",
+    "160300",
+    "152892",
+    "143146",
+    "156142",
+    "153592",
+    "142457",
+    "160177",
+    "153990",
+    "156162",
+    "142821",
+    "145419",
+    "142315",
+    "158555",
+    "142475",
+    "143160",
+    "153779",
+    "142622",
+    "142717",
+    "125043",
+    "142484",
+    "155583",
+    "144285",
+    "156130",
+    "156543",
+    "160169",
+    "155567"
+   ],
+   "primaryStadium": "eden_park"
+  },
+  "2013": {
+   "name": "Blues",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#221f4d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142821",
+    "viceCaptain": "",
+    "longGK": "143146",
+    "shortGK": "143146",
+    "longPunt": "143146",
+    "shortPunt": "143146",
+    "kickoff": "143146"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153658",
+    "158562",
+    "145222",
+    "155496",
+    "142614",
+    "145419",
+    "156617",
+    "152892",
+    "143146",
+    "160315",
+    "153600",
+    "142315",
+    "153779",
+    "160394",
+    "144391",
+    "153320",
+    "153317",
+    "142848",
+    "142475",
+    "153592",
+    "10721",
+    "153990",
+    "155533",
+    "156147",
+    "142821",
+    "156123",
+    "160300",
+    "160386",
+    "158557",
+    "160387",
+    "142457",
+    "153668",
+    "156142",
+    "152921",
+    "155537",
+    "156122",
+    "156140",
+    "156812",
+    "155613",
+    "155619",
+    "154513",
+    "160177",
+    "156162"
+   ],
+   "primaryStadium": "eden_park"
+  },
+  "2014": {
+   "name": "Blues",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#221f4d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142821",
+    "viceCaptain": "",
+    "longGK": "155627",
+    "shortGK": "155627",
+    "longPunt": "144391",
+    "shortPunt": "143721",
+    "kickoff": "144391"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143296",
+    "142821",
+    "142848",
+    "153314",
+    "153992",
+    "145419",
+    "152892",
+    "153592",
+    "155613",
+    "155627",
+    "155619",
+    "143721",
+    "142315",
+    "153600",
+    "144391",
+    "153317",
+    "158562",
+    "158557",
+    "156617",
+    "156109",
+    "145222",
+    "160467",
+    "143146",
+    "143160",
+    "156147",
+    "160300",
+    "11273",
+    "153779",
+    "158589",
+    "144690",
+    "156123",
+    "160315",
+    "10721",
+    "155533",
+    "142614",
+    "142475",
+    "153990",
+    "160386",
+    "156812",
+    "160394",
+    "160466",
+    "145468",
+    "155496"
+   ],
+   "primaryStadium": "eden_park"
+  },
+  "2015": {
+   "name": "Blues",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#221f4d",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d1d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142821",
+    "viceCaptain": "",
+    "longGK": "144690",
+    "shortGK": "144690",
+    "longPunt": "144391",
+    "shortPunt": "143138",
+    "kickoff": "144391"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143296",
+    "158562",
+    "142848",
+    "156108",
+    "153314",
+    "145419",
+    "156617",
+    "143160",
+    "143138",
+    "144690",
+    "157089",
+    "142315",
+    "153779",
+    "153600",
+    "144391",
+    "10721",
+    "145222",
+    "155627",
+    "156109",
+    "158557",
+    "142821",
+    "153317",
+    "152892",
+    "155619",
+    "153315",
+    "158589",
+    "156107",
+    "160540",
+    "144285",
+    "155496",
+    "11273",
+    "160534",
+    "155648",
+    "160549",
+    "157078",
+    "160543",
+    "158565",
+    "153992",
+    "155613",
+    "144415",
+    "158568",
+    "155623",
+    "158673",
+    "153592",
+    "154994",
+    "155654",
+    "156147"
+   ],
+   "primaryStadium": "eden_park"
+  },
+  "2017": {
+   "name": "Blues",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#025dd1",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#dbddd7",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "152491",
+    "shortGK": "152491",
+    "longPunt": "145299",
+    "shortPunt": "152491",
+    "kickoff": "145299"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158555",
+    "158562",
+    "142848",
+    "158612",
+    "155624",
+    "145419",
+    "155648",
+    "153315",
+    "146308",
+    "152491",
+    "157089",
+    "153666",
+    "145299",
+    "153675",
+    "155619",
+    "157078",
+    "155623",
+    "145222",
+    "153314",
+    "158616",
+    "160468",
+    "157049",
+    "158557",
+    "155672",
+    "146645",
+    "142315",
+    "143160",
+    "144690",
+    "155615",
+    "158601",
+    "158604",
+    "153990",
+    "155674",
+    "153959",
+    "160580",
+    "156108",
+    "160549",
+    "158569",
+    "153320",
+    "160573",
+    "158673",
+    "153309"
+   ],
+   "primaryStadium": "eden_park"
+  },
+  "2025": {
+   "name": "Blues",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#05429c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#c2c3c2"
+    }
+   },
+   "roles": {
+    "captain": "153314",
+    "viceCaptain": "144468",
+    "longGK": "145054",
+    "shortGK": "145054",
+    "longPunt": "145054",
+    "shortPunt": "145054",
+    "kickoff": "145299"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155950",
+    "155664",
+    "155670",
+    "153314",
+    "155728",
+    "155902",
+    "144468",
+    "153312",
+    "144530",
+    "145054",
+    "144421",
+    "145299",
+    "155903",
+    "155818",
+    "155777",
+    "155671",
+    "153317",
+    "160812",
+    "155959",
+    "155770",
+    "155672",
+    "145130",
+    "155735",
+    "160815",
+    "155808",
+    "155906",
+    "160825",
+    "153309",
+    "144889",
+    "145222",
+    "155847",
+    "160809",
+    "160816",
+    "160835",
+    "160800",
+    "160818",
+    "155888"
+   ],
+   "primaryStadium": "eden_park"
+  },
+  "2026": {
+   "name": "Blues",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#05429c"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#c2c3c2"
+    }
+   },
+   "roles": {
+    "captain": "153314",
+    "viceCaptain": "144468",
+    "longGK": "145054",
+    "shortGK": "145054",
+    "longPunt": "145054",
+    "shortPunt": "145054",
+    "kickoff": "145054"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160812",
+    "155738",
+    "145222",
+    "155959",
+    "155846",
+    "161072",
+    "160818",
+    "161052",
+    "144530",
+    "145054",
+    "144421",
+    "11273",
+    "160825",
+    "155818",
+    "155777",
+    "160809",
+    "155670",
+    "160792",
+    "153314",
+    "155902",
+    "155906",
+    "155847",
+    "153312",
+    "161042",
+    "161055",
+    "153309",
+    "144468",
+    "155672",
+    "155671",
+    "155728",
+    "161069",
+    "160794",
+    "161070",
+    "161076",
+    "155950",
+    "155903",
+    "160816"
+   ],
    "primaryStadium": "eden_park"
   }
  }

@@ -89,7 +89,6 @@
    "primaryStadium": "20"
   },
   "2011": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Top 14",
@@ -169,10 +168,10 @@
     "154005",
     "154006"
    ],
-   "primaryStadium": "20"
+   "primaryStadium": "20",
+   "noKit": true
   },
   "2012": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Top 14",
@@ -261,10 +260,11 @@
     "144552",
     "151812"
    ],
-   "primaryStadium": "20"
+   "primaryStadium": "20",
+   "noKit": true,
+   "draft": true
   },
   "2015": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Top 14",
@@ -351,10 +351,11 @@
     "151826",
     "151593"
    ],
-   "primaryStadium": "20"
+   "primaryStadium": "20",
+   "noKit": true,
+   "draft": true
   },
   "2016": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Top 14",
@@ -449,7 +450,9 @@
     "149214",
     "144297"
    ],
-   "primaryStadium": "20"
+   "primaryStadium": "20",
+   "noKit": true,
+   "draft": true
   },
   "2017": {
    "name": "Racing 92",
@@ -729,7 +732,6 @@
    "primaryStadium": "la_defense_arena"
   },
   "2020": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Top 14",
@@ -814,10 +816,10 @@
     "153656",
     "144957"
    ],
-   "primaryStadium": "la_defense_arena"
+   "primaryStadium": "la_defense_arena",
+   "noKit": true
   },
   "2021": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Top 14",
@@ -901,7 +903,8 @@
     "153656",
     "146092"
    ],
-   "primaryStadium": "la_defense_arena"
+   "primaryStadium": "la_defense_arena",
+   "noKit": true
   },
   "2022": {
    "name": "Racing 92",
@@ -1179,7 +1182,6 @@
    "primaryStadium": "la_defense_arena"
   },
   "2025": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Top 14",
@@ -1272,10 +1274,11 @@
     "151856",
     "151858"
    ],
-   "primaryStadium": "la_defense_arena"
+   "primaryStadium": "la_defense_arena",
+   "noKit": true,
+   "draft": true
   },
   "2026": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Top 14",
@@ -1370,10 +1373,11 @@
     "151849",
     "144545"
    ],
-   "primaryStadium": "la_defense_arena"
+   "primaryStadium": "la_defense_arena",
+   "noKit": true,
+   "draft": true
   },
   "2009": {
-   "enabled": false,
    "name": "Racing 92",
    "type": "club",
    "category": "Pro D2",
@@ -1471,7 +1475,179 @@
     "153578",
     "153580"
    ],
-   "primaryStadium": "20"
+   "primaryStadium": "20",
+   "noKit": true
+  },
+  "2013": {
+   "name": "Racing 92",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "127813",
+    "viceCaptain": "",
+    "longGK": "127813",
+    "shortGK": "127813",
+    "longPunt": "127813",
+    "shortPunt": "127813",
+    "kickoff": "127813"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "dummy_switch",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "142386",
+    "118634",
+    "153559",
+    "143979",
+    "154002",
+    "154003",
+    "153565",
+    "153501",
+    "154004",
+    "127813",
+    "144757",
+    "143253",
+    "111462",
+    "127216",
+    "147468",
+    "153998",
+    "154000",
+    "153560",
+    "152447",
+    "153567",
+    "145093",
+    "104099",
+    "101364",
+    "153556",
+    "154098",
+    "147462",
+    "153569",
+    "102363",
+    "156269",
+    "153575",
+    "155100",
+    "154006",
+    "154005",
+    "152499",
+    "154007"
+   ],
+   "primaryStadium": "20",
+   "noKit": true,
+   "draft": true
+  },
+  "2014": {
+   "name": "Racing 92",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "127813",
+    "viceCaptain": "",
+    "longGK": "127813",
+    "shortGK": "127813",
+    "longPunt": "127813",
+    "shortPunt": "127813",
+    "kickoff": "127813"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "dummy_switch",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "153999",
+    "118634",
+    "158535",
+    "154002",
+    "152447",
+    "154003",
+    "154098",
+    "153501",
+    "145093",
+    "127813",
+    "144757",
+    "143253",
+    "154006",
+    "152499",
+    "101588",
+    "130080",
+    "101364",
+    "153649",
+    "154333",
+    "147462",
+    "163472",
+    "104099",
+    "161821",
+    "143953",
+    "148216",
+    "153799",
+    "144552",
+    "152451",
+    "142420",
+    "153569",
+    "142893",
+    "153575",
+    "155100",
+    "11409",
+    "143015",
+    "152408",
+    "153243",
+    "154545"
+   ],
+   "primaryStadium": "20",
+   "noKit": true,
+   "draft": true
   }
  }
 }

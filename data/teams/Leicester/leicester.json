@@ -1089,8 +1089,8 @@
     "157527",
     "157528"
    ],
-   "enabled": false,
-   "primaryStadium": "8"
+   "primaryStadium": "8",
+   "noKit": true
   },
   "2020": {
    "name": "Leicester",
@@ -1183,8 +1183,8 @@
     "156924",
     "157207"
    ],
-   "enabled": false,
-   "primaryStadium": "8"
+   "primaryStadium": "8",
+   "noKit": true
   },
   "2021": {
    "name": "Leicester",
@@ -1281,8 +1281,8 @@
     "157651",
     "157649"
    ],
-   "enabled": false,
-   "primaryStadium": "8"
+   "primaryStadium": "8",
+   "noKit": true
   },
   "2016": {
    "name": "Leicester",
@@ -1369,8 +1369,679 @@
     "157187",
     "144323"
    ],
-   "enabled": false,
-   "primaryStadium": "8"
+   "primaryStadium": "8",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Leicester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#11332b",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1459,
+       0.6012,
+       0.101
+      ],
+      "color": "#f5f5f5",
+      "outline": "#111111",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#a6abb6",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1411,
+       0.6012,
+       0.098
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "118337",
+    "viceCaptain": "",
+    "longGK": "156687",
+    "shortGK": "156687",
+    "longPunt": "12301",
+    "shortPunt": "143920",
+    "kickoff": "12301"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "142590",
+    "143168",
+    "156670",
+    "156627",
+    "156941",
+    "156809",
+    "127577",
+    "155561",
+    "12301",
+    "156687",
+    "143920",
+    "156873",
+    "119410",
+    "156865",
+    "143796",
+    "157374",
+    "146954",
+    "157355",
+    "145420",
+    "156891",
+    "157483",
+    "152332",
+    "125828",
+    "156391",
+    "157528",
+    "118337",
+    "155316",
+    "126969",
+    "160044",
+    "158311",
+    "143656",
+    "158232",
+    "156524",
+    "156400",
+    "10542",
+    "155298",
+    "157356",
+    "156747",
+    "156555",
+    "158231",
+    "158326",
+    "156541",
+    "157480"
+   ],
+   "primaryStadium": "8",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Leicester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#11332b",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1459,
+       0.6012,
+       0.101
+      ],
+      "color": "#f5f5f5",
+      "outline": "#111111",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#a6abb6",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1411,
+       0.6012,
+       0.098
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "118337",
+    "viceCaptain": "",
+    "longGK": "126969",
+    "shortGK": "126969",
+    "longPunt": "12301",
+    "shortPunt": "143920",
+    "kickoff": "12301"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "142590",
+    "143168",
+    "125828",
+    "156627",
+    "156941",
+    "155581",
+    "156891",
+    "155561",
+    "12301",
+    "126969",
+    "143920",
+    "152332",
+    "157528",
+    "156865",
+    "143796",
+    "157527",
+    "154642",
+    "146954",
+    "145420",
+    "127577",
+    "158232",
+    "118337",
+    "156687",
+    "157374",
+    "157326",
+    "157355",
+    "157483",
+    "156873",
+    "10542",
+    "157480",
+    "119410",
+    "158996",
+    "156809",
+    "156391",
+    "157305",
+    "160044",
+    "160216",
+    "156400",
+    "156541",
+    "157318",
+    "157356",
+    "152345",
+    "119169",
+    "155298",
+    "160212",
+    "156555",
+    "153787",
+    "158311"
+   ],
+   "primaryStadium": "8",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Leicester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#11332b",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1459,
+       0.6012,
+       0.101
+      ],
+      "color": "#f5f5f5",
+      "outline": "#111111",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#a6abb6",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1975,
+       0.1411,
+       0.6012,
+       0.098
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "118337",
+    "viceCaptain": "",
+    "longGK": "126969",
+    "shortGK": "126969",
+    "longPunt": "12301",
+    "shortPunt": "126969",
+    "kickoff": "12301"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154642",
+    "157527",
+    "125828",
+    "156400",
+    "157326",
+    "155581",
+    "127577",
+    "155316",
+    "12301",
+    "126969",
+    "157551",
+    "156873",
+    "119410",
+    "158996",
+    "118337",
+    "143168",
+    "156670",
+    "146954",
+    "156627",
+    "155561",
+    "158232",
+    "119169",
+    "10542",
+    "157528",
+    "157374",
+    "157480",
+    "145420",
+    "142590",
+    "154147",
+    "157357",
+    "156865",
+    "156107",
+    "157305",
+    "157355",
+    "160368",
+    "152345",
+    "157557",
+    "160332",
+    "160216",
+    "156892",
+    "156541",
+    "158995",
+    "157318"
+   ],
+   "primaryStadium": "8",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Leicester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#084944",
+     "shirtName": {
+      "area": [
+       0.1787,
+       0.2038,
+       0.6309,
+       0.078
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2017/away_front.webp",
+     "backKitFile": "kits_2017/away_back.webp",
+     "previewFile": "kits_2017/away_preview.png",
+     "color": "#b7e001",
+     "shirtName": {
+      "area": [
+       0.08,
+       0.4069,
+       0.84,
+       0.0931
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "157527",
+    "longGK": "108942",
+    "shortGK": "108942",
+    "longPunt": "108942",
+    "shortPunt": "12301",
+    "kickoff": "108942"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "142590",
+    "157527",
+    "125828",
+    "142857",
+    "157326",
+    "156573",
+    "127577",
+    "155316",
+    "12301",
+    "156190",
+    "154147",
+    "108942",
+    "157528",
+    "157551",
+    "156961",
+    "142882",
+    "156670",
+    "156839",
+    "156602",
+    "155581",
+    "158232",
+    "119169",
+    "152314",
+    "156867",
+    "154642",
+    "146459",
+    "157480",
+    "157498",
+    "154720",
+    "158996",
+    "157190",
+    "156873",
+    "157509",
+    "152756",
+    "143300",
+    "155326",
+    "156982",
+    "160493",
+    "157202",
+    "158667",
+    "157187",
+    "119410",
+    "156627",
+    "160514",
+    "160518",
+    "163569",
+    "152338",
+    "144614"
+   ],
+   "primaryStadium": "8",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2025": {
+   "name": "Leicester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#28a849",
+     "shirtName": {
+      "enabled": false
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#1e1e1e",
+     "shirtName": {
+      "enabled": false
+     }
+    }
+   },
+   "roles": {
+    "captain": "156257",
+    "viceCaptain": "12301",
+    "longGK": "144824",
+    "shortGK": "144824",
+    "longPunt": "144824",
+    "shortPunt": "144824",
+    "kickoff": "144824"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145189",
+    "144794",
+    "125828",
+    "146019",
+    "11888",
+    "157146",
+    "145574",
+    "156257",
+    "152340",
+    "144824",
+    "157733",
+    "145404",
+    "146199",
+    "152478",
+    "11907",
+    "157207",
+    "152461",
+    "153080",
+    "160622",
+    "158145",
+    "12301",
+    "157592",
+    "158034",
+    "160656",
+    "152338",
+    "152336",
+    "156441",
+    "152477",
+    "144322",
+    "157612",
+    "142272",
+    "152487",
+    "146232",
+    "160698",
+    "152436",
+    "156310",
+    "160641",
+    "155362",
+    "158082",
+    "158146",
+    "160640"
+   ],
+   "primaryStadium": "8",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2026": {
+   "name": "Leicester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#28a849",
+     "shirtName": {
+      "enabled": false
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#1e1e1e",
+     "shirtName": {
+      "enabled": false
+     }
+    }
+   },
+   "roles": {
+    "captain": "156257",
+    "viceCaptain": "",
+    "longGK": "11907",
+    "shortGK": "11907",
+    "longPunt": "11907",
+    "shortPunt": "155415",
+    "kickoff": "11907"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145189",
+    "152429",
+    "152461",
+    "146019",
+    "11888",
+    "156257",
+    "145574",
+    "160919",
+    "152340",
+    "155415",
+    "157733",
+    "158001",
+    "160698",
+    "152478",
+    "11907",
+    "156441",
+    "157207",
+    "160893",
+    "155362",
+    "158081",
+    "160878",
+    "145404",
+    "146199",
+    "157146",
+    "152338",
+    "142635",
+    "157944",
+    "155916",
+    "160656",
+    "158145",
+    "160948",
+    "142272",
+    "160947",
+    "144668",
+    "158082",
+    "160965",
+    "160875",
+    "158133",
+    "160641",
+    "160969"
+   ],
+   "primaryStadium": "8",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

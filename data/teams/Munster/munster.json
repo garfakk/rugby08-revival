@@ -888,8 +888,8 @@
     "158308",
     "158320"
    ],
-   "enabled": false,
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2020": {
    "name": "Munster",
@@ -985,8 +985,8 @@
     "142292",
     "157986"
    ],
-   "enabled": false,
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2021": {
    "name": "Munster",
@@ -1083,8 +1083,8 @@
     "158023",
     "145133"
    ],
-   "enabled": false,
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2016": {
    "name": "Munster",
@@ -1178,8 +1178,8 @@
     "157249",
     "157690"
    ],
-   "enabled": false,
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2013": {
    "name": "Munster",
@@ -1282,6 +1282,615 @@
     "10292"
    ],
    "enabled": true,
+   "primaryStadium": "thomond_park"
+  },
+  "2011": {
+   "name": "Munster",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#be1817",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d2d2cf",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "106202",
+    "viceCaptain": "130188",
+    "longGK": "141322",
+    "shortGK": "141322",
+    "longPunt": "141322",
+    "shortPunt": "141322",
+    "kickoff": "141322"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153413",
+    "131418",
+    "100170",
+    "103737",
+    "101264",
+    "153397",
+    "158218",
+    "158262",
+    "130188",
+    "141322",
+    "156944",
+    "157457",
+    "156806",
+    "157525",
+    "158250",
+    "156568",
+    "156542",
+    "107882",
+    "140333",
+    "10773",
+    "10292",
+    "142852",
+    "157459",
+    "117192",
+    "106202",
+    "109313",
+    "143722",
+    "156505",
+    "156576",
+    "158267",
+    "115084",
+    "104940",
+    "153656",
+    "125620",
+    "160068",
+    "158308",
+    "156902",
+    "156943",
+    "110195",
+    "156176",
+    "158285",
+    "160101",
+    "160069",
+    "160115",
+    "158320",
+    "108166",
+    "151160",
+    "160073",
+    "153587",
+    "144454"
+   ],
+   "primaryStadium": "thomond_park"
+  },
+  "2012": {
+   "name": "Munster",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#be1817",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d2d2cf",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "106202",
+    "viceCaptain": "130188",
+    "longGK": "153078",
+    "shortGK": "153078",
+    "longPunt": "142852",
+    "shortPunt": "142852",
+    "kickoff": "142852"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153413",
+    "131418",
+    "142979",
+    "158267",
+    "101264",
+    "153397",
+    "158218",
+    "151160",
+    "125620",
+    "153078",
+    "153656",
+    "157457",
+    "160068",
+    "142852",
+    "156505",
+    "156943",
+    "156542",
+    "107882",
+    "140333",
+    "10773",
+    "158308",
+    "157525",
+    "100170",
+    "156576",
+    "158262",
+    "156944",
+    "156568",
+    "103737",
+    "156593",
+    "158250",
+    "160284",
+    "10292",
+    "115084",
+    "106202",
+    "158285",
+    "153587",
+    "110195",
+    "130188",
+    "155487",
+    "153349",
+    "160115",
+    "144454",
+    "109313",
+    "160101",
+    "155525",
+    "104940",
+    "160069"
+   ],
+   "primaryStadium": "thomond_park"
+  },
+  "2014": {
+   "name": "Munster",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2013/home_front.webp",
+     "backKitFile": "kits_2013/home_back.webp",
+     "previewFile": "kits_2013/home_preview.png",
+     "color": "#720d15",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2013/away_front.webp",
+     "backKitFile": "kits_2013/away_back.webp",
+     "previewFile": "kits_2013/away_preview.png",
+     "color": "#0f1214",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153078",
+    "shortGK": "153078",
+    "longPunt": "153078",
+    "shortPunt": "153078",
+    "kickoff": "153078"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144454",
+    "131418",
+    "156542",
+    "103737",
+    "153587",
+    "152798",
+    "153590",
+    "158262",
+    "158308",
+    "153078",
+    "157525",
+    "157549",
+    "155559",
+    "152668",
+    "158250",
+    "156229",
+    "153080",
+    "153349",
+    "158267",
+    "160372",
+    "142979",
+    "160408",
+    "153320",
+    "156944",
+    "153656",
+    "160115",
+    "153397",
+    "115084",
+    "154595",
+    "157096",
+    "110195",
+    "151160",
+    "156568",
+    "157043",
+    "10292",
+    "140333",
+    "10773",
+    "156593",
+    "160448",
+    "160429",
+    "160447",
+    "156576",
+    "158218",
+    "160420",
+    "157044",
+    "152662",
+    "160284"
+   ],
+   "primaryStadium": "thomond_park"
+  },
+  "2015": {
+   "name": "Munster",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2013/home_front.webp",
+     "backKitFile": "kits_2013/home_back.webp",
+     "previewFile": "kits_2013/home_preview.png",
+     "color": "#720d15",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2013/away_front.webp",
+     "backKitFile": "kits_2013/away_back.webp",
+     "previewFile": "kits_2013/away_preview.png",
+     "color": "#0f1214",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153078",
+    "shortGK": "153078",
+    "longPunt": "153078",
+    "shortPunt": "153078",
+    "kickoff": "153078"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153349",
+    "157096",
+    "142979",
+    "103737",
+    "158267",
+    "10773",
+    "160420",
+    "151160",
+    "158308",
+    "153078",
+    "153656",
+    "155509",
+    "160115",
+    "156944",
+    "158250",
+    "147140",
+    "156542",
+    "144454",
+    "110195",
+    "153397",
+    "157220",
+    "152668",
+    "152798",
+    "156229",
+    "157043",
+    "153394",
+    "156985",
+    "115084",
+    "10292",
+    "153590",
+    "156593",
+    "156981",
+    "157525",
+    "153080",
+    "140333",
+    "156965",
+    "153587",
+    "152662",
+    "154595",
+    "160408",
+    "160429",
+    "153079",
+    "160478",
+    "160372",
+    "160284",
+    "155150",
+    "131418"
+   ],
+   "primaryStadium": "thomond_park"
+  },
+  "2025": {
+   "name": "Munster",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#ce0b0b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2023/away_front.webp",
+     "backKitFile": "kits_2023/away_back.webp",
+     "previewFile": "kits_2023/away_preview.png",
+     "color": "#20446b",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "10773",
+    "viceCaptain": "146252",
+    "longGK": "146252",
+    "shortGK": "146252",
+    "longPunt": "146252",
+    "shortPunt": "146252",
+    "kickoff": "146252"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146241",
+    "152662",
+    "155692",
+    "144764",
+    "142292",
+    "153394",
+    "152542",
+    "142303",
+    "144337",
+    "146252",
+    "152797",
+    "155675",
+    "157047",
+    "152540",
+    "153398",
+    "153349",
+    "152530",
+    "156542",
+    "157907",
+    "158131",
+    "152526",
+    "10292",
+    "158163",
+    "157711",
+    "157860",
+    "157865",
+    "153079",
+    "144895",
+    "157887",
+    "152796",
+    "158129",
+    "10773",
+    "158196",
+    "160712",
+    "158104",
+    "158000",
+    "158209",
+    "158195",
+    "160687",
+    "158037",
+    "158128",
+    "157884",
+    "160740",
+    "144454",
+    "158023",
+    "160748",
+    "160749"
+   ],
+   "primaryStadium": "thomond_park"
+  },
+  "2026": {
+   "name": "Munster",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#ce0b0b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2023/away_front.webp",
+     "backKitFile": "kits_2023/away_back.webp",
+     "previewFile": "kits_2023/away_preview.png",
+     "color": "#20446b",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "146252",
+    "longGK": "156229",
+    "shortGK": "156229",
+    "longPunt": "157047",
+    "shortPunt": "156229",
+    "kickoff": "157047"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146241",
+    "157860",
+    "155692",
+    "144764",
+    "157711",
+    "153394",
+    "152542",
+    "142303",
+    "144337",
+    "156229",
+    "144895",
+    "155675",
+    "157047",
+    "152540",
+    "153398",
+    "158148",
+    "145023",
+    "157887",
+    "158161",
+    "152530",
+    "157907",
+    "152797",
+    "152336",
+    "158196",
+    "158129",
+    "153349",
+    "152526",
+    "152525",
+    "152662",
+    "146252",
+    "157865",
+    "142292",
+    "158163",
+    "158037",
+    "158131",
+    "158209",
+    "158000",
+    "160979",
+    "161004",
+    "160687",
+    "160939",
+    "160749",
+    "160995",
+    "158128",
+    "158195"
+   ],
    "primaryStadium": "thomond_park"
   }
  }

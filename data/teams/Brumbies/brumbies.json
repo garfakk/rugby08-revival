@@ -76,8 +76,8 @@
     "156173",
     "156181"
    ],
-   "enabled": false,
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2010": {
    "name": "Brumbies",
@@ -487,8 +487,8 @@
     "156173",
     "156181"
    ],
-   "enabled": false,
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2018": {
    "name": "Brumbies",
@@ -738,8 +738,8 @@
     "155632",
     "144970"
    ],
-   "enabled": false,
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2021": {
    "name": "Brumbies",
@@ -816,8 +816,8 @@
     "155632",
     "144970"
    ],
-   "enabled": false,
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2016": {
    "name": "Brumbies",
@@ -901,6 +901,660 @@
     "158654"
    ],
    "enabled": false,
+   "primaryStadium": "4"
+  },
+  "2011": {
+   "name": "Brumbies",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#172030"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d5d7d2"
+    }
+   },
+   "roles": {
+    "captain": "142950",
+    "viceCaptain": "142608",
+    "longGK": "142608",
+    "shortGK": "142608",
+    "longPunt": "142608",
+    "shortPunt": "142608",
+    "kickoff": "144057"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143228",
+    "143511",
+    "156145",
+    "156071",
+    "142381",
+    "155581",
+    "145069",
+    "160191",
+    "142449",
+    "144057",
+    "153098",
+    "142608",
+    "147244",
+    "155483",
+    "155598",
+    "160197",
+    "153247",
+    "160178",
+    "153252",
+    "153949",
+    "155602",
+    "155509",
+    "160168",
+    "155529",
+    "144029",
+    "153251",
+    "153255",
+    "155508",
+    "156181",
+    "160201",
+    "142950",
+    "145194",
+    "143878",
+    "155550"
+   ],
+   "primaryStadium": "4"
+  },
+  "2012": {
+   "name": "Brumbies",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#172030"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d5d7d2"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144057",
+    "shortGK": "144057",
+    "longPunt": "144057",
+    "shortPunt": "144057",
+    "kickoff": "144057"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143228",
+    "143511",
+    "156145",
+    "155550",
+    "144029",
+    "153595",
+    "156948",
+    "160191",
+    "145194",
+    "144057",
+    "155051",
+    "155509",
+    "153092",
+    "155483",
+    "153098",
+    "160197",
+    "159003",
+    "153087",
+    "160311",
+    "145069",
+    "155531",
+    "153604",
+    "145738",
+    "160168",
+    "154499",
+    "153255",
+    "160325",
+    "156071",
+    "153949"
+   ],
+   "primaryStadium": "4"
+  },
+  "2013": {
+   "name": "Brumbies",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#172030"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d5d7d2"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144057",
+    "shortGK": "144057",
+    "longPunt": "144057",
+    "shortPunt": "144057",
+    "kickoff": "144057"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143228",
+    "143511",
+    "156145",
+    "155550",
+    "144029",
+    "153595",
+    "156948",
+    "154499",
+    "145194",
+    "153255",
+    "155051",
+    "153092",
+    "160168",
+    "153098",
+    "153604",
+    "160385",
+    "153087",
+    "159003",
+    "160311",
+    "143081",
+    "155531",
+    "144057",
+    "153949",
+    "155556",
+    "155483",
+    "155509",
+    "145738",
+    "160398",
+    "155617",
+    "143404",
+    "153807",
+    "160197",
+    "160165",
+    "160191",
+    "158575"
+   ],
+   "primaryStadium": "4"
+  },
+  "2014": {
+   "name": "Brumbies",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#172030"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d5d7d2"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144057",
+    "shortGK": "144057",
+    "longPunt": "144057",
+    "shortPunt": "144057",
+    "kickoff": "144057"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153087",
+    "143511",
+    "155617",
+    "155550",
+    "158667",
+    "160398",
+    "156948",
+    "156777",
+    "145194",
+    "153255",
+    "153098",
+    "160168",
+    "153092",
+    "153604",
+    "155483",
+    "160385",
+    "143228",
+    "159003",
+    "160311",
+    "153595",
+    "160205",
+    "144057",
+    "155509",
+    "158575",
+    "155655",
+    "155051",
+    "154499",
+    "157149",
+    "155489",
+    "155556",
+    "160471",
+    "144029",
+    "143081",
+    "153949",
+    "143404",
+    "145585",
+    "160165",
+    "154648",
+    "156068"
+   ],
+   "primaryStadium": "4"
+  },
+  "2015": {
+   "name": "Brumbies",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#172030"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d5d7d2"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144057",
+    "shortGK": "144057",
+    "longPunt": "144057",
+    "shortPunt": "144057",
+    "kickoff": "144057"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153087",
+    "143511",
+    "155617",
+    "158970",
+    "155550",
+    "160398",
+    "156948",
+    "160191",
+    "145194",
+    "153255",
+    "155051",
+    "153092",
+    "160168",
+    "153098",
+    "158578",
+    "158575",
+    "143228",
+    "159003",
+    "153105",
+    "143404",
+    "157149",
+    "144057",
+    "156777",
+    "154648",
+    "144138",
+    "146630",
+    "153604",
+    "158614",
+    "160311",
+    "153595",
+    "155483",
+    "160471",
+    "144811",
+    "154499",
+    "155556",
+    "160419"
+   ],
+   "primaryStadium": "4"
+  },
+  "2017": {
+   "name": "Brumbies",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#cfd2c7"
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#0c132b"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "158600",
+    "shortGK": "158600",
+    "longPunt": "144908",
+    "shortPunt": "158600",
+    "kickoff": "144908"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153087",
+    "158575",
+    "144138",
+    "158970",
+    "155550",
+    "156948",
+    "155515",
+    "160398",
+    "144811",
+    "158600",
+    "158578",
+    "144908",
+    "153092",
+    "153098",
+    "158560",
+    "160593",
+    "155509",
+    "153105",
+    "158593",
+    "158579",
+    "145585",
+    "143228",
+    "158565",
+    "156777",
+    "153975",
+    "146630",
+    "158606",
+    "158639",
+    "145514",
+    "153255",
+    "144057",
+    "155617",
+    "158705",
+    "158614",
+    "142853",
+    "155657",
+    "160574",
+    "158649",
+    "143404",
+    "158580"
+   ],
+   "primaryStadium": "4"
+  },
+  "2025": {
+   "name": "Brumbies",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#091624"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#0c1725"
+    }
+   },
+   "roles": {
+    "captain": "144138",
+    "viceCaptain": "144830",
+    "longGK": "145176",
+    "shortGK": "145176",
+    "longPunt": "145176",
+    "shortPunt": "145176",
+    "kickoff": "145176"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144830",
+    "154012",
+    "144138",
+    "145167",
+    "155829",
+    "145539",
+    "155869",
+    "145345",
+    "155713",
+    "145176",
+    "155982",
+    "155984",
+    "144970",
+    "155657",
+    "155981",
+    "153982",
+    "144539",
+    "155854",
+    "160804",
+    "155868",
+    "155716",
+    "145610",
+    "155806",
+    "154009",
+    "146466",
+    "155639",
+    "160832",
+    "155864",
+    "155980",
+    "155999",
+    "160831",
+    "160803",
+    "156040"
+   ],
+   "primaryStadium": "4"
+  },
+  "2026": {
+   "name": "Brumbies",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#091624"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#0c1725"
+    }
+   },
+   "roles": {
+    "captain": "144138",
+    "viceCaptain": "144830",
+    "longGK": "155713",
+    "shortGK": "155713",
+    "longPunt": "155981",
+    "shortPunt": "155981",
+    "kickoff": "155981"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144830",
+    "154012",
+    "144138",
+    "160804",
+    "154009",
+    "155869",
+    "155868",
+    "145345",
+    "155713",
+    "155857",
+    "155982",
+    "155984",
+    "161085",
+    "155657",
+    "155981",
+    "156040",
+    "146466",
+    "161084",
+    "145167",
+    "155980",
+    "155999",
+    "155806",
+    "161088",
+    "155864",
+    "155854",
+    "153982",
+    "145610",
+    "161041",
+    "155829",
+    "161086",
+    "160803",
+    "160832"
+   ],
    "primaryStadium": "4"
   }
  }

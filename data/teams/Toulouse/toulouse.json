@@ -1565,6 +1565,177 @@
     "102125",
     "104686"
    ]
+  },
+  "2013": {
+   "name": "Toulouse",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "stadium": "",
+   "primaryStadium": "73",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1d1817"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#991110"
+    }
+   },
+   "roles": {
+    "captain": "125333",
+    "viceCaptain": "125043",
+    "longGK": "125043",
+    "shortGK": "125043",
+    "longPunt": "125043",
+    "shortPunt": "125043",
+    "kickoff": "125043"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "131172",
+    "113712",
+    "124596",
+    "113877",
+    "103959",
+    "100175",
+    "128423",
+    "126946",
+    "105945",
+    "125043",
+    "107479",
+    "125333",
+    "152327",
+    "152325",
+    "104686",
+    "144410",
+    "107905",
+    "10224",
+    "148690",
+    "154324",
+    "142312",
+    "106617",
+    "156154",
+    "152326",
+    "128053",
+    "155222",
+    "153036",
+    "152323",
+    "112654",
+    "10336",
+    "163526",
+    "156382",
+    "142954",
+    "101650",
+    "152317",
+    "114310",
+    "154328",
+    "10541",
+    "116337",
+    "107491",
+    "152311",
+    "11695"
+   ]
+  },
+  "2014": {
+   "name": "Toulouse",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "stadium": "",
+   "primaryStadium": "73",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1d1817"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#991110"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "125043",
+    "longGK": "125043",
+    "shortGK": "125043",
+    "longPunt": "125043",
+    "shortPunt": "125043",
+    "kickoff": "125043"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "131172",
+    "144410",
+    "112654",
+    "113877",
+    "103959",
+    "100175",
+    "145723",
+    "126946",
+    "105945",
+    "152762",
+    "107479",
+    "125043",
+    "152327",
+    "152325",
+    "104686",
+    "155222",
+    "107905",
+    "156154",
+    "148690",
+    "154324",
+    "106617",
+    "152326",
+    "153548",
+    "152323",
+    "142465",
+    "154323",
+    "142954",
+    "152317",
+    "114310",
+    "10541",
+    "116337",
+    "106559",
+    "107491"
+   ]
   }
  }
 }

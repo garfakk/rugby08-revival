@@ -857,8 +857,8 @@
     "158280",
     "153219"
    ],
-   "enabled": false,
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2020": {
    "name": "Cardiff",
@@ -949,8 +949,8 @@
     "157897",
     "157898"
    ],
-   "enabled": false,
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2021": {
    "name": "Cardiff",
@@ -1047,8 +1047,8 @@
     "146704",
     "157836"
    ],
-   "enabled": false,
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2016": {
    "name": "Cardiff",
@@ -1141,7 +1141,681 @@
     "157021",
     "157195"
    ],
-   "enabled": false,
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Cardiff",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#6596c0",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1c1b2f",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156775",
+    "viceCaptain": "156389",
+    "longGK": "143360",
+    "shortGK": "143360",
+    "longPunt": "143360",
+    "shortPunt": "143360",
+    "kickoff": "143360"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143278",
+    "156827",
+    "142919",
+    "143653",
+    "156775",
+    "143056",
+    "156389",
+    "156675",
+    "153217",
+    "143360",
+    "156911",
+    "158272",
+    "155559",
+    "157419",
+    "153222",
+    "158319",
+    "158220",
+    "153213",
+    "156575",
+    "153219",
+    "156393",
+    "156876",
+    "160090",
+    "156055",
+    "143021",
+    "156565",
+    "144126",
+    "160062",
+    "156597",
+    "156496",
+    "143890",
+    "143015",
+    "142676",
+    "157420",
+    "156740",
+    "160075",
+    "160120",
+    "160066",
+    "158305",
+    "156634",
+    "160156",
+    "143158",
+    "160124",
+    "147098"
+   ],
+   "primaryStadium": "cardiff_arms_park"
+  },
+  "2012": {
+   "name": "Cardiff",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#6596c0",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1c1b2f",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156775",
+    "viceCaptain": "156389",
+    "longGK": "143360",
+    "shortGK": "143360",
+    "longPunt": "143360",
+    "shortPunt": "143360",
+    "kickoff": "143360"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "143278",
+    "156827",
+    "142919",
+    "143653",
+    "156775",
+    "143056",
+    "156389",
+    "156675",
+    "153217",
+    "143360",
+    "156911",
+    "158272",
+    "155559",
+    "144160",
+    "156740",
+    "158273",
+    "153219",
+    "160066",
+    "156055",
+    "156669",
+    "156694",
+    "153222",
+    "160253",
+    "158319",
+    "158220",
+    "156876",
+    "143021",
+    "152923",
+    "157419",
+    "155504",
+    "156575",
+    "158305",
+    "152925",
+    "153213",
+    "143711",
+    "147098",
+    "160047",
+    "153002",
+    "144126",
+    "143890",
+    "146521",
+    "156634",
+    "156565",
+    "156597",
+    "156496",
+    "143015",
+    "154240",
+    "152917",
+    "152930",
+    "156856"
+   ],
+   "primaryStadium": "cardiff_arms_park"
+  },
+  "2013": {
+   "name": "Cardiff",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#6596c0",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1c1b2f",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153221",
+    "shortGK": "153221",
+    "longPunt": "146459",
+    "shortPunt": "146459",
+    "kickoff": "146459"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153219",
+    "158220",
+    "142919",
+    "143653",
+    "158305",
+    "152923",
+    "156496",
+    "156981",
+    "156694",
+    "152917",
+    "147098",
+    "158272",
+    "156876",
+    "156911",
+    "156939",
+    "158273",
+    "153223",
+    "158319",
+    "157408",
+    "156669",
+    "160047",
+    "146459",
+    "153221",
+    "143360",
+    "156634",
+    "146521",
+    "156575",
+    "160366",
+    "156565",
+    "156055",
+    "160066",
+    "143015",
+    "158317",
+    "156597",
+    "144126",
+    "160354",
+    "156929",
+    "144160",
+    "153382",
+    "154671",
+    "157344",
+    "153002",
+    "153222",
+    "157466",
+    "160340",
+    "156856",
+    "160253"
+   ],
+   "primaryStadium": "cardiff_arms_park"
+  },
+  "2014": {
+   "name": "Cardiff",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#6596c0",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1c1b2f",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144160",
+    "shortGK": "144160",
+    "longPunt": "144160",
+    "shortPunt": "156597",
+    "kickoff": "144160"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158319",
+    "156634",
+    "142919",
+    "143653",
+    "154671",
+    "156669",
+    "156496",
+    "156981",
+    "156575",
+    "160444",
+    "147098",
+    "158272",
+    "156856",
+    "144160",
+    "156597",
+    "158220",
+    "156929",
+    "153219",
+    "158305",
+    "152923",
+    "160047",
+    "153222",
+    "156694",
+    "152930",
+    "153223",
+    "156876",
+    "143890",
+    "143192",
+    "157408",
+    "160432",
+    "160405",
+    "160366",
+    "152917",
+    "160354",
+    "156939",
+    "156565",
+    "144126",
+    "158273",
+    "146459",
+    "146521",
+    "145606",
+    "156546",
+    "157063",
+    "153002",
+    "157095",
+    "158317"
+   ],
+   "primaryStadium": "cardiff_arms_park"
+  },
+  "2015": {
+   "name": "Cardiff",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#6596c0",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1c1b2f",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144160",
+    "shortGK": "144160",
+    "longPunt": "144160",
+    "shortPunt": "152917",
+    "kickoff": "144160"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158319",
+    "156634",
+    "144120",
+    "155497",
+    "154671",
+    "152923",
+    "156496",
+    "142914",
+    "156575",
+    "152917",
+    "158326",
+    "156876",
+    "156856",
+    "144160",
+    "144573",
+    "158220",
+    "142919",
+    "156929",
+    "152914",
+    "156669",
+    "160047",
+    "153116",
+    "153216",
+    "153219",
+    "143192",
+    "163562",
+    "156694",
+    "160354",
+    "152930",
+    "158215",
+    "143890",
+    "157408",
+    "156597",
+    "157121",
+    "160511",
+    "160405",
+    "153212",
+    "160501",
+    "157063",
+    "158272",
+    "157095",
+    "160366",
+    "160444"
+   ],
+   "primaryStadium": "cardiff_arms_park"
+  },
+  "2025": {
+   "name": "Cardiff",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#121313"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#131313"
+    }
+   },
+   "roles": {
+    "captain": "157262",
+    "viceCaptain": "",
+    "longGK": "153437",
+    "shortGK": "153437",
+    "longPunt": "153437",
+    "shortPunt": "153437",
+    "kickoff": "153437"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157880",
+    "157218",
+    "156414",
+    "152472",
+    "146704",
+    "157780",
+    "157800",
+    "145526",
+    "152916",
+    "153437",
+    "157944",
+    "157577",
+    "154649",
+    "144918",
+    "156453",
+    "156460",
+    "155313",
+    "158143",
+    "157138",
+    "153002",
+    "160708",
+    "154239",
+    "154109",
+    "146009",
+    "156442",
+    "156450",
+    "153435",
+    "157575",
+    "152912",
+    "157262",
+    "152795",
+    "145061",
+    "158160",
+    "158135",
+    "156469",
+    "158120",
+    "157882",
+    "158019",
+    "160726",
+    "160664",
+    "152758"
+   ],
+   "primaryStadium": "cardiff_arms_park"
+  },
+  "2026": {
+   "name": "Cardiff",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#121313"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#131313"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153437",
+    "shortGK": "153437",
+    "longPunt": "153437",
+    "shortPunt": "153437",
+    "kickoff": "153437"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158160",
+    "157218",
+    "146270",
+    "152472",
+    "157225",
+    "153435",
+    "157800",
+    "145526",
+    "160708",
+    "153437",
+    "160726",
+    "157577",
+    "145061",
+    "144918",
+    "158120",
+    "157575",
+    "155313",
+    "157880",
+    "157138",
+    "145501",
+    "156442",
+    "154239",
+    "156453",
+    "156460",
+    "155374",
+    "154259",
+    "156414",
+    "152916",
+    "156450",
+    "154109",
+    "160921",
+    "146009",
+    "157780",
+    "160970",
+    "158019",
+    "157982",
+    "146704",
+    "144126",
+    "160888",
+    "158206",
+    "160971",
+    "160889",
+    "160927",
+    "163563"
+   ],
    "primaryStadium": "cardiff_arms_park"
   }
  }

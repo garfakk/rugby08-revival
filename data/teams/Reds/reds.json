@@ -80,8 +80,8 @@
     "156196",
     "144314"
    ],
-   "enabled": false,
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2010": {
    "name": "Reds",
@@ -497,8 +497,8 @@
     "156196",
     "144314"
    ],
-   "enabled": false,
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2018": {
    "name": "Reds",
@@ -744,8 +744,8 @@
     "144326",
     "144539"
    ],
-   "enabled": false,
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2021": {
    "name": "Reds",
@@ -824,8 +824,8 @@
     "144326",
     "144539"
    ],
-   "enabled": false,
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2016": {
    "name": "Reds",
@@ -906,6 +906,673 @@
     "158646"
    ],
    "enabled": false,
+   "primaryStadium": "2"
+  },
+  "2011": {
+   "name": "Reds",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#ad191e"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#5e292a"
+    }
+   },
+   "roles": {
+    "captain": "142385",
+    "viceCaptain": "142792",
+    "longGK": "142385",
+    "shortGK": "142385",
+    "longPunt": "142385",
+    "shortPunt": "142385",
+    "kickoff": "142385"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155526",
+    "142853",
+    "143941",
+    "142307",
+    "143784",
+    "153144",
+    "160193",
+    "152896",
+    "142792",
+    "142385",
+    "153250",
+    "144314",
+    "156079",
+    "156165",
+    "153256",
+    "155501",
+    "144830",
+    "147230",
+    "155557",
+    "155500",
+    "155601",
+    "155487",
+    "160202",
+    "155531",
+    "153811",
+    "160203",
+    "154292",
+    "155599",
+    "158556",
+    "156604",
+    "147248",
+    "160200",
+    "158560",
+    "154681"
+   ],
+   "primaryStadium": "2"
+  },
+  "2012": {
+   "name": "Reds",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#ad191e"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#5e292a"
+    }
+   },
+   "roles": {
+    "captain": "142385",
+    "viceCaptain": "142792",
+    "longGK": "154292",
+    "shortGK": "154292",
+    "longPunt": "142792",
+    "shortPunt": "142792",
+    "kickoff": "142792"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155526",
+    "155501",
+    "143941",
+    "142307",
+    "143784",
+    "153144",
+    "160193",
+    "153811",
+    "142792",
+    "154292",
+    "153250",
+    "156079",
+    "144314",
+    "160203",
+    "153256",
+    "142853",
+    "144830",
+    "147230",
+    "155557",
+    "158556",
+    "155601",
+    "156165",
+    "156250",
+    "160202",
+    "155500",
+    "155599",
+    "154681",
+    "156604",
+    "142385",
+    "160317",
+    "155612",
+    "160328",
+    "155487",
+    "160327",
+    "158560",
+    "153105"
+   ],
+   "primaryStadium": "2"
+  },
+  "2013": {
+   "name": "Reds",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#ad191e"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#5e292a"
+    }
+   },
+   "roles": {
+    "captain": "142385",
+    "viceCaptain": "142792",
+    "longGK": "142385",
+    "shortGK": "142385",
+    "longPunt": "142792",
+    "shortPunt": "142792",
+    "kickoff": "142792"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "147230",
+    "142853",
+    "144830",
+    "142307",
+    "143784",
+    "153811",
+    "158556",
+    "156777",
+    "142792",
+    "142385",
+    "153250",
+    "144314",
+    "156079",
+    "160203",
+    "153256",
+    "155501",
+    "155526",
+    "154681",
+    "157409",
+    "155500",
+    "155601",
+    "156604",
+    "154292",
+    "156250",
+    "155612",
+    "160202",
+    "156165",
+    "160193",
+    "155557",
+    "158560",
+    "153329",
+    "146630"
+   ],
+   "primaryStadium": "2"
+  },
+  "2014": {
+   "name": "Reds",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#ad191e"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#5e292a"
+    }
+   },
+   "roles": {
+    "captain": "142385",
+    "viceCaptain": "142792",
+    "longGK": "142385",
+    "shortGK": "142385",
+    "longPunt": "142792",
+    "shortPunt": "142792",
+    "kickoff": "142792"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144830",
+    "155501",
+    "147230",
+    "142307",
+    "143784",
+    "153811",
+    "158556",
+    "155500",
+    "142792",
+    "142385",
+    "160203",
+    "144314",
+    "156079",
+    "156165",
+    "158560",
+    "142853",
+    "160178",
+    "154681",
+    "157409",
+    "160193",
+    "155601",
+    "154292",
+    "156250",
+    "155526",
+    "155612",
+    "153329",
+    "154659",
+    "142615",
+    "160473",
+    "155557",
+    "160462",
+    "145405",
+    "154346",
+    "155622",
+    "154692"
+   ],
+   "primaryStadium": "2"
+  },
+  "2015": {
+   "name": "Reds",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#ad191e"
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#5e292a"
+    }
+   },
+   "roles": {
+    "captain": "142385",
+    "viceCaptain": "142792",
+    "longGK": "142635",
+    "shortGK": "142635",
+    "longPunt": "142792",
+    "shortPunt": "142792",
+    "kickoff": "142792"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144830",
+    "155501",
+    "147230",
+    "142307",
+    "143784",
+    "153811",
+    "142376",
+    "155500",
+    "142792",
+    "142385",
+    "142615",
+    "156079",
+    "145405",
+    "160546",
+    "142635",
+    "142853",
+    "154692",
+    "155526",
+    "158506",
+    "153329",
+    "156250",
+    "155612",
+    "144314",
+    "154011",
+    "160462",
+    "155622",
+    "156223",
+    "160473",
+    "158677",
+    "160545",
+    "157409",
+    "160193",
+    "152784",
+    "154659",
+    "158608",
+    "155210",
+    "158606",
+    "144787",
+    "155601",
+    "156165",
+    "154681",
+    "154579",
+    "160550",
+    "153975",
+    "144467"
+   ],
+   "primaryStadium": "2"
+  },
+  "2017": {
+   "name": "Reds",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#b41120"
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#191b16"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "142385",
+    "shortGK": "142385",
+    "longPunt": "145405",
+    "shortPunt": "144467",
+    "kickoff": "145405"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154692",
+    "143511",
+    "145597",
+    "142307",
+    "143679",
+    "154579",
+    "143081",
+    "152896",
+    "156250",
+    "142385",
+    "160546",
+    "152902",
+    "144467",
+    "160604",
+    "144787",
+    "155622",
+    "154011",
+    "160596",
+    "153088",
+    "153144",
+    "155658",
+    "145405",
+    "156223",
+    "158608",
+    "155678",
+    "153096",
+    "146199",
+    "144830",
+    "158677",
+    "155715",
+    "160590",
+    "153811",
+    "147230",
+    "154009",
+    "153329",
+    "154666",
+    "160581",
+    "160586",
+    "154171",
+    "154987",
+    "152719",
+    "156079"
+   ],
+   "primaryStadium": "2"
+  },
+  "2025": {
+   "name": "Reds",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#782327"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#7a262a"
+    }
+   },
+   "roles": {
+    "captain": "145560",
+    "viceCaptain": "153103",
+    "longGK": "155937",
+    "shortGK": "155937",
+    "longPunt": "155937",
+    "shortPunt": "155937",
+    "kickoff": "155937"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154692",
+    "155745",
+    "145743",
+    "155944",
+    "155836",
+    "153979",
+    "144551",
+    "156022",
+    "145560",
+    "155937",
+    "160807",
+    "153980",
+    "160813",
+    "153981",
+    "155839",
+    "155827",
+    "153659",
+    "160806",
+    "155828",
+    "156013",
+    "155865",
+    "154010",
+    "155742",
+    "156023",
+    "155934",
+    "155908",
+    "153096",
+    "153959",
+    "146365",
+    "155835",
+    "160836",
+    "153103",
+    "155946",
+    "156015"
+   ],
+   "primaryStadium": "2"
+  },
+  "2026": {
+   "name": "Reds",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#782327"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#7a262a"
+    }
+   },
+   "roles": {
+    "captain": "145560",
+    "viceCaptain": "",
+    "longGK": "144363",
+    "shortGK": "144363",
+    "longPunt": "144363",
+    "shortPunt": "144363",
+    "kickoff": "144363"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155666",
+    "155827",
+    "145743",
+    "155828",
+    "153096",
+    "156013",
+    "144551",
+    "153979",
+    "155865",
+    "144363",
+    "160807",
+    "153980",
+    "155835",
+    "153981",
+    "154010",
+    "161099",
+    "153659",
+    "161092",
+    "161093",
+    "155934",
+    "156015",
+    "144322",
+    "155745",
+    "146365",
+    "156023",
+    "155839",
+    "160836",
+    "155944",
+    "155872",
+    "160806",
+    "145560",
+    "156022",
+    "155937"
+   ],
    "primaryStadium": "2"
   }
  }

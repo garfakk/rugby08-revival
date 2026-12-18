@@ -78,8 +78,8 @@
     "156091",
     "156198"
    ],
-   "enabled": false,
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2010": {
    "name": "Lions",
@@ -515,8 +515,8 @@
     "156091",
     "156198"
    ],
-   "enabled": false,
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2018": {
    "name": "Lions",
@@ -781,8 +781,8 @@
     "157161",
     "145587"
    ],
-   "enabled": false,
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2016": {
    "name": "Lions",
@@ -873,6 +873,721 @@
     "154063"
    ],
    "enabled": false,
+   "primaryStadium": "57"
+  },
+  "2011": {
+   "name": "Lions",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#aa140c",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d6d9d4",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156089",
+    "viceCaptain": "152318",
+    "longGK": "154059",
+    "shortGK": "154059",
+    "longPunt": "154059",
+    "shortPunt": "154059",
+    "kickoff": "154059"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156152",
+    "153419",
+    "158572",
+    "156089",
+    "156100",
+    "148173",
+    "155472",
+    "154073",
+    "152318",
+    "154059",
+    "156193",
+    "156179",
+    "156085",
+    "160160",
+    "156049",
+    "160172",
+    "155618",
+    "153321",
+    "155539",
+    "153286",
+    "142350",
+    "155589",
+    "154075",
+    "155538",
+    "156088",
+    "160173",
+    "158327",
+    "156146",
+    "160209",
+    "143361",
+    "148165",
+    "156588",
+    "160174",
+    "158331",
+    "156620"
+   ],
+   "primaryStadium": "57"
+  },
+  "2012": {
+   "name": "Lions",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#aa140c",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d6d9d4",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156089",
+    "viceCaptain": "",
+    "longGK": "154059",
+    "shortGK": "154059",
+    "longPunt": "154059",
+    "shortPunt": "154059",
+    "kickoff": "154059"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156152",
+    "160312",
+    "158572",
+    "160302",
+    "156089",
+    "153286",
+    "155472",
+    "154073",
+    "156612",
+    "154059",
+    "154206",
+    "160209",
+    "155538",
+    "156963",
+    "156193",
+    "160173",
+    "155618",
+    "148157",
+    "158574",
+    "156088",
+    "154064",
+    "156179",
+    "156956",
+    "160160",
+    "156620",
+    "143361",
+    "154075",
+    "160174",
+    "153808",
+    "156955",
+    "156960",
+    "156085",
+    "154070",
+    "153807",
+    "160303",
+    "155589",
+    "148173",
+    "11318"
+   ],
+   "primaryStadium": "57"
+  },
+  "2014": {
+   "name": "Lions",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#aa140c",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d6d9d4",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156497",
+    "shortGK": "156497",
+    "longPunt": "154622",
+    "shortPunt": "145678",
+    "kickoff": "154622"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160470",
+    "158584",
+    "160456",
+    "144554",
+    "156089",
+    "157150",
+    "156620",
+    "154073",
+    "145678",
+    "156497",
+    "154063",
+    "160453",
+    "154075",
+    "154206",
+    "154622",
+    "156087",
+    "154070",
+    "156798",
+    "160457",
+    "155472",
+    "154064",
+    "156179",
+    "154059",
+    "160459",
+    "158583",
+    "156195",
+    "160458",
+    "157072",
+    "156194",
+    "160209",
+    "160475",
+    "154047",
+    "156963",
+    "156956",
+    "145095",
+    "157155"
+   ],
+   "primaryStadium": "57"
+  },
+  "2015": {
+   "name": "Lions",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#aa140c",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d6d9d4",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154059",
+    "shortGK": "154059",
+    "longPunt": "154059",
+    "shortPunt": "145678",
+    "kickoff": "154059"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160470",
+    "158584",
+    "160456",
+    "156194",
+    "144554",
+    "156620",
+    "160459",
+    "154073",
+    "145678",
+    "154059",
+    "154063",
+    "157182",
+    "154075",
+    "154206",
+    "156956",
+    "154047",
+    "154070",
+    "156180",
+    "156798",
+    "157069",
+    "156497",
+    "154064",
+    "157072",
+    "155472",
+    "156949",
+    "160209",
+    "160527",
+    "153790",
+    "160536",
+    "145095",
+    "156963",
+    "160457",
+    "144928",
+    "156089",
+    "157183",
+    "158618",
+    "156179",
+    "157252"
+   ],
+   "primaryStadium": "57"
+  },
+  "2017": {
+   "name": "Lions",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#de0101",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#cecec7",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "154059",
+    "shortGK": "154059",
+    "longPunt": "154059",
+    "shortPunt": "154059",
+    "kickoff": "154059"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157072",
+    "145095",
+    "146480",
+    "156949",
+    "144554",
+    "157150",
+    "156620",
+    "157601",
+    "145678",
+    "154059",
+    "154063",
+    "157067",
+    "154075",
+    "154206",
+    "156956",
+    "154047",
+    "154070",
+    "156798",
+    "158633",
+    "154073",
+    "154064",
+    "153790",
+    "158628",
+    "157396",
+    "155064",
+    "158618",
+    "157182",
+    "144928",
+    "157456",
+    "157161",
+    "145127",
+    "158584",
+    "156963",
+    "157069",
+    "160456",
+    "160459",
+    "158587",
+    "156180",
+    "158641",
+    "156194",
+    "158636"
+   ],
+   "primaryStadium": "57"
+  },
+  "2013": {
+   "name": "Lions",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#aa140c",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d6d9d4",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156089",
+    "viceCaptain": "",
+    "longGK": "154059",
+    "shortGK": "154059",
+    "longPunt": "154059",
+    "shortPunt": "154059",
+    "kickoff": "154059"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156152",
+    "160312",
+    "158572",
+    "153808",
+    "156960",
+    "153286",
+    "155472",
+    "160174",
+    "160613",
+    "154059",
+    "156963",
+    "155589",
+    "154075",
+    "154206",
+    "160160",
+    "160173",
+    "154070",
+    "158574",
+    "156620",
+    "154064",
+    "143361",
+    "153807",
+    "156089"
+   ],
+   "primaryStadium": "57"
+  },
+  "2025": {
+   "name": "Lions",
+   "type": "club",
+   "category": "URC",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#c81c1f"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#131413"
+    }
+   },
+   "roles": {
+    "captain": "157622",
+    "viceCaptain": "157968",
+    "longGK": "157791",
+    "shortGK": "157791",
+    "longPunt": "157791",
+    "shortPunt": "157791",
+    "kickoff": "157791"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156799",
+    "158014",
+    "157964",
+    "157968",
+    "158016",
+    "160658",
+    "158141",
+    "157965",
+    "157916",
+    "157791",
+    "157911",
+    "157622",
+    "155260",
+    "158053",
+    "158137",
+    "160768",
+    "158138",
+    "158181",
+    "160773",
+    "157107",
+    "160617",
+    "156975",
+    "160736",
+    "158175",
+    "158064",
+    "157918",
+    "157936",
+    "160624",
+    "160626",
+    "158008",
+    "154082",
+    "157716",
+    "157915",
+    "158048",
+    "157718",
+    "158057",
+    "153807",
+    "160769",
+    "160772",
+    "160777",
+    "160715",
+    "160770",
+    "160771",
+    "160629",
+    "158049",
+    "158056"
+   ],
+   "primaryStadium": "57"
+  },
+  "2026": {
+   "name": "Lions",
+   "type": "club",
+   "category": "URC",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#c81c1f"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#131413"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "157968",
+    "longGK": "157926",
+    "shortGK": "157926",
+    "longPunt": "157926",
+    "shortPunt": "157926",
+    "kickoff": "157926"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160773",
+    "158014",
+    "157964",
+    "153807",
+    "157915",
+    "161031",
+    "158141",
+    "157965",
+    "157916",
+    "157926",
+    "158009",
+    "155260",
+    "157936",
+    "158053",
+    "158137",
+    "158056",
+    "160768",
+    "161026",
+    "158016",
+    "160736",
+    "161016",
+    "157699",
+    "157716",
+    "158138",
+    "156975",
+    "160771",
+    "160958",
+    "160772",
+    "160658",
+    "158181",
+    "160617",
+    "160881",
+    "158175",
+    "157968",
+    "158064",
+    "157791",
+    "160910",
+    "158048",
+    "160769",
+    "160777",
+    "157718",
+    "157918",
+    "160770",
+    "160626",
+    "157980",
+    "160715"
+   ],
    "primaryStadium": "57"
   }
  }

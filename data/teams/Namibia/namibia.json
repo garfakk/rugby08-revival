@@ -865,7 +865,6 @@
    "primaryStadium": "37"
   },
   "2021": {
-   "enabled": false,
    "name": "Namibia",
    "type": "international",
    "category": "International",
@@ -940,7 +939,8 @@
     "154620",
     "155255"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2018": {
    "enabled": true,
@@ -1122,6 +1122,507 @@
     "146766",
     "146346",
     "154623"
+   ],
+   "primaryStadium": "37"
+  },
+  "2011": {
+   "name": "Namibia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010_2/home_front.webp",
+     "backKitFile": "kits_2010_2/home_back.webp",
+     "previewFile": "kits_2010_2/home_preview.png",
+     "color": "#1e3485",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010_2/away_front.webp",
+     "backKitFile": "kits_2010_2/away_back.webp",
+     "previewFile": "kits_2010_2/away_preview.png",
+     "color": "#d2d4d0",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142769",
+    "viceCaptain": "",
+    "longGK": "147879",
+    "shortGK": "147879",
+    "longPunt": "147879",
+    "shortPunt": "147879",
+    "kickoff": "147879"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "147853",
+    "147846",
+    "147847",
+    "162359",
+    "162360",
+    "142769",
+    "147850",
+    "147851",
+    "147856",
+    "147879",
+    "162366",
+    "147840",
+    "162364",
+    "162367",
+    "147838",
+    "162370",
+    "163522",
+    "162357",
+    "162369",
+    "162356",
+    "162374",
+    "147854",
+    "162371",
+    "162358",
+    "162361",
+    "162376",
+    "154615",
+    "162362",
+    "162363",
+    "162372",
+    "154618",
+    "162365",
+    "162373",
+    "162368",
+    "162375",
+    "154622"
+   ],
+   "primaryStadium": "37"
+  },
+  "2017": {
+   "name": "Namibia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2016/home_front.webp",
+     "backKitFile": "kits_2016/home_back.webp",
+     "previewFile": "kits_2016/home_preview.png",
+     "color": "#0c26d2",
+     "model3d": {
+      "fit": "loose",
+      "collar": "open"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2016/away_front.webp",
+     "backKitFile": "kits_2016/away_back.webp",
+     "previewFile": "kits_2016/away_preview.png",
+     "color": "#d5d7d1",
+     "model3d": {
+      "fit": "loose",
+      "collar": "open"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144377",
+    "shortGK": "144377",
+    "longPunt": "144868",
+    "shortPunt": "144377",
+    "kickoff": "144868"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "146541",
+    "154612",
+    "144252",
+    "146520",
+    "145598",
+    "146285",
+    "145670",
+    "144815",
+    "144482",
+    "144377",
+    "154621",
+    "144722",
+    "144868",
+    "162527",
+    "154622",
+    "154613",
+    "162528",
+    "154611",
+    "152861",
+    "154616",
+    "162526",
+    "145225",
+    "154617",
+    "147856",
+    "162363",
+    "154618",
+    "162364",
+    "154619"
+   ],
+   "primaryStadium": "37"
+  },
+  "2026": {
+   "name": "Namibia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2023/home_front.webp",
+     "backKitFile": "kits_2023/home_back.webp",
+     "previewFile": "kits_2023/home_preview.png",
+     "color": "#0b37a5"
+    },
+    "away": {
+     "frontKitFile": "kits_2023/away_front.webp",
+     "backKitFile": "kits_2023/away_back.webp",
+     "previewFile": "kits_2023/away_preview.png",
+     "color": "#0c359d"
+    }
+   },
+   "roles": {
+    "captain": "144722",
+    "viceCaptain": "",
+    "longGK": "144377",
+    "shortGK": "144377",
+    "longPunt": "144377",
+    "shortPunt": "144377",
+    "kickoff": "144377"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "154613",
+    "154612",
+    "146767",
+    "146768",
+    "146518",
+    "144815",
+    "144150",
+    "145076",
+    "146771",
+    "144377",
+    "162584",
+    "144722",
+    "146773",
+    "144475",
+    "162585",
+    "162578",
+    "162580",
+    "162579",
+    "154611",
+    "145225",
+    "145670",
+    "162582",
+    "162581",
+    "162583",
+    "145614",
+    "146772",
+    "144868",
+    "163529"
+   ],
+   "primaryStadium": "37"
+  },
+  "2014": {
+   "name": "Namibia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e3485",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d2d4d0",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142769",
+    "viceCaptain": "",
+    "longGK": "162592",
+    "shortGK": "162592",
+    "longPunt": "162592",
+    "shortPunt": "162592",
+    "kickoff": "162592"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "156177",
+    "162586",
+    "163531",
+    "162371",
+    "162589",
+    "142769",
+    "154615",
+    "147851",
+    "162363",
+    "162592",
+    "162368",
+    "154618",
+    "162364",
+    "154622",
+    "162593",
+    "146541",
+    "162528",
+    "162587",
+    "162588",
+    "154612",
+    "160548",
+    "145598",
+    "162590",
+    "154624",
+    "162591",
+    "162362",
+    "144722",
+    "144868"
+   ],
+   "primaryStadium": "37"
+  },
+  "2015": {
+   "name": "Namibia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e3485",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d2d4d0",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142769",
+    "viceCaptain": "",
+    "longGK": "144722",
+    "shortGK": "144722",
+    "longPunt": "144722",
+    "shortPunt": "144722",
+    "kickoff": "144722"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "146541",
+    "154612",
+    "144252",
+    "145598",
+    "162590",
+    "142769",
+    "146285",
+    "147851",
+    "144482",
+    "162592",
+    "154627",
+    "144722",
+    "144868",
+    "162527",
+    "154622",
+    "154611",
+    "147853",
+    "154613",
+    "145670",
+    "147856",
+    "154618",
+    "156177",
+    "163522",
+    "162357",
+    "152861",
+    "154615",
+    "154616",
+    "154624",
+    "162363",
+    "162591",
+    "162364",
+    "162365",
+    "162586",
+    "162642",
+    "162593"
+   ],
+   "primaryStadium": "37"
+  },
+  "2025": {
+   "name": "Namibia",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2023/home_front.webp",
+     "backKitFile": "kits_2023/home_back.webp",
+     "previewFile": "kits_2023/home_preview.png",
+     "color": "#0b37a5"
+    },
+    "away": {
+     "frontKitFile": "kits_2023/away_front.webp",
+     "backKitFile": "kits_2023/away_back.webp",
+     "previewFile": "kits_2023/away_preview.png",
+     "color": "#0c359d"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "145293",
+    "longGK": "144377",
+    "shortGK": "144377",
+    "longPunt": "144377",
+    "shortPunt": "144377",
+    "kickoff": "144377"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "154613",
+    "154611",
+    "146767",
+    "146520",
+    "146768",
+    "144815",
+    "145293",
+    "144150",
+    "146771",
+    "144377",
+    "162584",
+    "146511",
+    "146773",
+    "162585",
+    "162578",
+    "162580",
+    "162579",
+    "146766",
+    "146518",
+    "145076",
+    "145225",
+    "145670",
+    "162582",
+    "162581",
+    "162583",
+    "146770",
+    "145587",
+    "146772",
+    "163529",
+    "146774",
+    "163102",
+    "163103"
    ],
    "primaryStadium": "37"
   }

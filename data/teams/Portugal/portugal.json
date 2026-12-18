@@ -414,7 +414,6 @@
    "primaryStadium": "40"
   },
   "2010": {
-   "enabled": false,
    "name": "Portugal",
    "type": "international",
    "category": "International",
@@ -443,13 +442,13 @@
     }
    },
    "roles": {
-    "captain": "115944",
-    "viceCaptain": "115944",
-    "longGK": "115944",
-    "shortGK": "115944",
-    "longPunt": "115944",
-    "shortPunt": "115944",
-    "kickoff": "115944"
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "147932",
+    "shortGK": "147932",
+    "longPunt": "147932",
+    "shortPunt": "147932",
+    "kickoff": "147932"
    },
    "setPlays": {
     "up": "classic",
@@ -458,12 +457,34 @@
     "right": "loop"
    },
    "players": [
-    "115944"
+    "146801",
+    "147948",
+    "147944",
+    "147943",
+    "147956",
+    "147958",
+    "155047",
+    "147939",
+    "147938",
+    "147932",
+    "161749",
+    "161746",
+    "161747",
+    "147954",
+    "146719",
+    "146800",
+    "147941",
+    "147952",
+    "161748",
+    "145807",
+    "161752",
+    "161753"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2021": {
-   "enabled": false,
    "name": "Portugal",
    "type": "international",
    "category": "International",
@@ -538,7 +559,9 @@
     "145828",
     "145829"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2025": {
    "enabled": false,
@@ -732,7 +755,6 @@
    "primaryStadium": "40"
   },
   "2016": {
-   "enabled": false,
    "name": "Portugal",
    "type": "international",
    "category": "International",
@@ -807,7 +829,9 @@
     "145828",
     "145829"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2018": {
    "name": "Portugal",
@@ -886,7 +910,6 @@
    "primaryStadium": "40"
   },
   "2019": {
-   "enabled": false,
    "name": "Portugal",
    "type": "international",
    "category": "International",
@@ -961,10 +984,11 @@
     "145828",
     "145829"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2020": {
-   "enabled": false,
    "name": "Portugal",
    "type": "international",
    "category": "International",
@@ -1039,10 +1063,11 @@
     "145828",
     "145829"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2022": {
-   "enabled": false,
    "name": "Portugal",
    "type": "international",
    "category": "International",
@@ -1117,7 +1142,232 @@
     "145828",
     "145829"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
+  },
+  "2013": {
+   "name": "Portugal",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "147932",
+    "shortGK": "147932",
+    "longPunt": "147932",
+    "shortPunt": "147932",
+    "kickoff": "147932"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "158971",
+    "147948",
+    "162079",
+    "147943",
+    "145811",
+    "155047",
+    "162078",
+    "147939",
+    "162077",
+    "147932",
+    "158984",
+    "146671",
+    "162074",
+    "162075",
+    "162076",
+    "162080",
+    "158972",
+    "162087",
+    "162081",
+    "162083",
+    "161753",
+    "162085",
+    "162086",
+    "162088"
+   ],
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
+  },
+  "2017": {
+   "name": "Portugal",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "145805",
+    "viceCaptain": "",
+    "longGK": "162752",
+    "shortGK": "162752",
+    "longPunt": "162752",
+    "shortPunt": "162752",
+    "kickoff": "162752"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "158971",
+    "146406",
+    "146802",
+    "145811",
+    "147943",
+    "145812",
+    "146532",
+    "162751",
+    "158979",
+    "162752",
+    "158984",
+    "145805",
+    "162077",
+    "147962",
+    "162755",
+    "162748",
+    "162747",
+    "162746",
+    "162749",
+    "158974",
+    "155245",
+    "158977",
+    "162750",
+    "162088",
+    "158982",
+    "155247",
+    "162753",
+    "162084",
+    "155246",
+    "162754"
+   ],
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
+  },
+  "2012": {
+   "name": "Portugal",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "147932",
+    "shortGK": "147932",
+    "longPunt": "147932",
+    "shortPunt": "147932",
+    "kickoff": "147932"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "cross_kick",
+    "left": "dummy_switch",
+    "right": "loop"
+   },
+   "players": [
+    "146801",
+    "147948",
+    "162748",
+    "147943",
+    "163252",
+    "147958",
+    "158976",
+    "161748",
+    "145824",
+    "147932",
+    "163257",
+    "163250",
+    "145807",
+    "162088",
+    "146719",
+    "145821",
+    "162079",
+    "162081",
+    "162086",
+    "162077",
+    "155047",
+    "147939"
+   ],
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   }
  }
 }

@@ -1109,7 +1109,6 @@
    "primaryStadium": "estadio_jose_amalfitani"
   },
   "2012": {
-   "enabled": false,
    "name": "Argentina",
    "type": "international",
    "category": "International",
@@ -1204,10 +1203,11 @@
     "145186",
     "142753"
    ],
-   "primaryStadium": "estadio_jose_amalfitani"
+   "primaryStadium": "estadio_jose_amalfitani",
+   "noKit": true,
+   "draft": true
   },
   "2014": {
-   "enabled": false,
    "name": "Argentina",
    "type": "international",
    "category": "International",
@@ -1302,10 +1302,11 @@
     "147178",
     "145103"
    ],
-   "primaryStadium": "estadio_jose_amalfitani"
+   "primaryStadium": "estadio_jose_amalfitani",
+   "noKit": true,
+   "draft": true
   },
   "2015": {
-   "enabled": false,
    "name": "Argentina",
    "type": "international",
    "category": "International",
@@ -1385,10 +1386,11 @@
     "147185",
     "145103"
    ],
-   "primaryStadium": "estadio_jose_amalfitani"
+   "primaryStadium": "estadio_jose_amalfitani",
+   "noKit": true,
+   "draft": true
   },
   "2017": {
-   "enabled": false,
    "name": "Argentina",
    "type": "international",
    "category": "International",
@@ -1471,10 +1473,11 @@
     "147161",
     "147193"
    ],
-   "primaryStadium": "estadio_jose_amalfitani"
+   "primaryStadium": "estadio_jose_amalfitani",
+   "noKit": true,
+   "draft": true
   },
   "2021": {
-   "enabled": false,
    "name": "Argentina",
    "type": "international",
    "category": "International",
@@ -1563,7 +1566,8 @@
     "153117",
     "146092"
    ],
-   "primaryStadium": "estadio_jose_amalfitani"
+   "primaryStadium": "estadio_jose_amalfitani",
+   "noKit": true
   },
   "2026": {
    "enabled": false,
@@ -1659,6 +1663,72 @@
     "147221",
     "147222",
     "147223"
+   ],
+   "primaryStadium": "estadio_jose_amalfitani"
+  },
+  "2011": {
+   "name": "Argentina",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#7e9db3"
+    }
+   },
+   "roles": {
+    "captain": "120945",
+    "viceCaptain": "",
+    "longGK": "120945",
+    "shortGK": "120945",
+    "longPunt": "120945",
+    "shortPunt": "120945",
+    "kickoff": "120945"
+   },
+   "setPlays": {
+    "up": "miss_pivot",
+    "down": "pivot",
+    "left": "classic",
+    "right": "pocket"
+   },
+   "players": [
+    "100182",
+    "113716",
+    "124722",
+    "103959",
+    "153082",
+    "153278",
+    "147134",
+    "153274",
+    "131923",
+    "120945",
+    "143433",
+    "155455",
+    "161739",
+    "143796",
+    "100074",
+    "142598",
+    "142590",
+    "153282",
+    "147147",
+    "153269",
+    "153268",
+    "147169",
+    "153270",
+    "153111",
+    "153280"
    ],
    "primaryStadium": "estadio_jose_amalfitani"
   }

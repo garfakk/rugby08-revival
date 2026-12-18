@@ -973,8 +973,8 @@
     "157335",
     "157339"
    ],
-   "enabled": false,
-   "primaryStadium": "75"
+   "primaryStadium": "75",
+   "noKit": true
   },
   "2020": {
    "name": "Sale",
@@ -1154,8 +1154,8 @@
     "157235",
     "157492"
    ],
-   "enabled": false,
-   "primaryStadium": "salford_city_stadium"
+   "primaryStadium": "salford_city_stadium",
+   "noKit": true
   },
   "2016": {
    "name": "Sale",
@@ -1240,8 +1240,829 @@
     "155297",
     "145806"
    ],
-   "enabled": false,
-   "primaryStadium": "salford_city_stadium"
+   "primaryStadium": "salford_city_stadium",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Sale",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d3d4c9",
+     "shirtName": {
+      "enabled": true,
+      "outline": "#0b1f4b",
+      "color": "#ffffff",
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.0879
+      ],
+      "outlineWidth": 3,
+      "size": 26
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dbddda",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "size": 28,
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.082
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 3,
+      "color": "#111111"
+     }
+    }
+   },
+   "roles": {
+    "captain": "118703",
+    "viceCaptain": "147450",
+    "longGK": "118703",
+    "shortGK": "118703",
+    "longPunt": "118703",
+    "shortPunt": "118703",
+    "kickoff": "118703"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160046",
+    "157509",
+    "156884",
+    "142505",
+    "158229",
+    "156654",
+    "156853",
+    "153812",
+    "143797",
+    "118703",
+    "156693",
+    "156841",
+    "156819",
+    "156625",
+    "156894",
+    "157515",
+    "154967",
+    "157534",
+    "157510",
+    "147450",
+    "157334",
+    "157307",
+    "158230",
+    "144664",
+    "110004",
+    "160138",
+    "160157",
+    "156774",
+    "128476",
+    "120222",
+    "160041",
+    "156643",
+    "157519",
+    "160119",
+    "157512",
+    "160106",
+    "160036",
+    "153395",
+    "119169",
+    "160147",
+    "160056",
+    "156644"
+   ],
+   "primaryStadium": "75",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Sale",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d3d4c9",
+     "shirtName": {
+      "enabled": true,
+      "outline": "#0b1f4b",
+      "color": "#ffffff",
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.0879
+      ],
+      "outlineWidth": 3,
+      "size": 26
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dbddda",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "size": 28,
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.082
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 3,
+      "color": "#111111"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156894",
+    "shortGK": "156894",
+    "longPunt": "143797",
+    "shortPunt": "143797",
+    "kickoff": "143797"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "120222",
+    "157515",
+    "144664",
+    "156502",
+    "157290",
+    "158265",
+    "157519",
+    "143573",
+    "143797",
+    "153116",
+    "128476",
+    "156806",
+    "156105",
+    "156625",
+    "156894",
+    "152358",
+    "153081",
+    "117192",
+    "158229",
+    "153152",
+    "157416",
+    "157307",
+    "160290",
+    "153395",
+    "13651",
+    "152348",
+    "160046",
+    "147033",
+    "157373",
+    "157364",
+    "156513",
+    "156922",
+    "155575",
+    "157509",
+    "157534",
+    "157334",
+    "156903",
+    "156788",
+    "156118",
+    "142505",
+    "160217",
+    "156961",
+    "108880",
+    "160119"
+   ],
+   "primaryStadium": "75",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Sale",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d3d4c9",
+     "shirtName": {
+      "enabled": true,
+      "outline": "#0b1f4b",
+      "color": "#ffffff",
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.0879
+      ],
+      "outlineWidth": 3,
+      "size": 26
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dbddda",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "size": 28,
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.082
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 3,
+      "color": "#111111"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156894",
+    "shortGK": "156894",
+    "longPunt": "143797",
+    "shortPunt": "143797",
+    "kickoff": "143797"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156903",
+    "152358",
+    "157512",
+    "142497",
+    "157290",
+    "142457",
+    "157519",
+    "153152",
+    "143797",
+    "113608",
+    "128476",
+    "156806",
+    "156105",
+    "156625",
+    "156894",
+    "157515",
+    "144664",
+    "117192",
+    "158229",
+    "143573",
+    "156912",
+    "157307",
+    "153081",
+    "156502",
+    "153395",
+    "157334",
+    "157364",
+    "142563",
+    "157416",
+    "147033",
+    "13651",
+    "160290",
+    "156095",
+    "158265",
+    "157534",
+    "156922",
+    "156919",
+    "160361",
+    "160217",
+    "157041",
+    "153398",
+    "157000",
+    "157010"
+   ],
+   "primaryStadium": "75",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Sale",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d3d4c9",
+     "shirtName": {
+      "enabled": true,
+      "outline": "#0b1f4b",
+      "color": "#ffffff",
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.0879
+      ],
+      "outlineWidth": 3,
+      "size": 26
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dbddda",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "size": 28,
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.082
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 3,
+      "color": "#111111"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "113608",
+    "shortGK": "113608",
+    "longPunt": "143797",
+    "shortPunt": "143797",
+    "kickoff": "143797"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153081",
+    "152358",
+    "157512",
+    "156895",
+    "156055",
+    "142457",
+    "157519",
+    "157046",
+    "143797",
+    "113608",
+    "128476",
+    "156806",
+    "156105",
+    "156625",
+    "156894",
+    "157515",
+    "156903",
+    "144664",
+    "158229",
+    "158265",
+    "157334",
+    "155297",
+    "156553",
+    "153171",
+    "157307",
+    "156922",
+    "156541",
+    "156919",
+    "160451",
+    "160413",
+    "117192",
+    "156912",
+    "157010",
+    "153395",
+    "157534",
+    "157000",
+    "160290"
+   ],
+   "primaryStadium": "75",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Sale",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#d3d4c9",
+     "shirtName": {
+      "enabled": true,
+      "outline": "#0b1f4b",
+      "color": "#ffffff",
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.0879
+      ],
+      "outlineWidth": 3,
+      "size": 26
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dbddda",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "size": 28,
+      "area": [
+       0.1994,
+       0.1761,
+       0.6012,
+       0.082
+      ],
+      "outline": "#ffffff",
+      "outlineWidth": 3,
+      "color": "#111111"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "113608",
+    "shortGK": "113608",
+    "longPunt": "113608",
+    "shortPunt": "113608",
+    "kickoff": "113608"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153081",
+    "157515",
+    "157512",
+    "156895",
+    "108075",
+    "142457",
+    "157519",
+    "157046",
+    "142562",
+    "113608",
+    "155297",
+    "156806",
+    "156105",
+    "156625",
+    "153398",
+    "152358",
+    "156903",
+    "156909",
+    "157010",
+    "157170",
+    "157334",
+    "156553",
+    "155450",
+    "158265",
+    "156541",
+    "128476",
+    "156919",
+    "156055",
+    "153395",
+    "156922",
+    "143080",
+    "145424",
+    "156894",
+    "157224",
+    "154645",
+    "157000",
+    "160521"
+   ],
+   "primaryStadium": "75",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2025": {
+   "name": "Sale",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#192e56",
+     "shirtName": {
+      "area": [
+       0.1311,
+       0.2584,
+       0.7496,
+       0.078
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#0594b0",
+     "shirtName": {
+      "area": [
+       0.1311,
+       0.2604,
+       0.7496,
+       0.068
+      ],
+      "color": "#f5f5f5"
+     }
+    }
+   },
+   "roles": {
+    "captain": "10542",
+    "viceCaptain": "152347",
+    "longGK": "10542",
+    "shortGK": "10542",
+    "longPunt": "10542",
+    "shortPunt": "10542",
+    "kickoff": "10542"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145993",
+    "152347",
+    "158062",
+    "152344",
+    "158101",
+    "152330",
+    "157912",
+    "157257",
+    "157830",
+    "10542",
+    "156416",
+    "158080",
+    "155349",
+    "152517",
+    "157727",
+    "157721",
+    "152504",
+    "156643",
+    "157010",
+    "11625",
+    "158099",
+    "157052",
+    "154053",
+    "152514",
+    "157827",
+    "153032",
+    "157644",
+    "157268",
+    "152509",
+    "153395",
+    "158097",
+    "158100",
+    "145699",
+    "160676",
+    "157829",
+    "157826",
+    "157670",
+    "160678",
+    "160757",
+    "156903"
+   ],
+   "primaryStadium": "salford_city_stadium",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2026": {
+   "name": "Sale",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#192e56",
+     "shirtName": {
+      "area": [
+       0.1311,
+       0.2584,
+       0.7496,
+       0.078
+      ],
+      "color": "#f5f5f5"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#0594b0",
+     "shirtName": {
+      "area": [
+       0.1311,
+       0.2604,
+       0.7496,
+       0.068
+      ],
+      "color": "#f5f5f5"
+     }
+    }
+   },
+   "roles": {
+    "captain": "10542",
+    "viceCaptain": "152347",
+    "longGK": "10542",
+    "shortGK": "10542",
+    "longPunt": "10542",
+    "shortPunt": "10542",
+    "kickoff": "10542"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "145993",
+    "158076",
+    "158062",
+    "158101",
+    "157268",
+    "160955",
+    "157912",
+    "157257",
+    "157830",
+    "10542",
+    "157644",
+    "158080",
+    "157622",
+    "152517",
+    "160951",
+    "158097",
+    "152504",
+    "156643",
+    "160757",
+    "157160",
+    "160953",
+    "157052",
+    "160882",
+    "157827",
+    "152514",
+    "152509",
+    "156416",
+    "160676",
+    "152347",
+    "11625",
+    "160890",
+    "160904",
+    "160952",
+    "153032",
+    "160887",
+    "158100",
+    "157727",
+    "160859",
+    "160956",
+    "160964",
+    "152330",
+    "160954",
+    "160897",
+    "155349",
+    "160664",
+    "160950",
+    "157829"
+   ],
+   "primaryStadium": "salford_city_stadium",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

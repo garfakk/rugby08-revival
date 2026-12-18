@@ -74,8 +74,8 @@
     "158365",
     "158422"
    ],
-   "enabled": false,
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2009": {
    "name": "Dax",

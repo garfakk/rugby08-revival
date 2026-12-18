@@ -927,7 +927,6 @@
    }
   },
   "2008": {
-   "enabled": false,
    "name": "Bath",
    "type": "club",
    "category": "Premiership",
@@ -1011,7 +1010,8 @@
     "157541",
     "157392"
    ],
-   "primaryStadium": "9"
+   "primaryStadium": "9",
+   "noKit": true
   },
   "2020": {
    "name": "Bath",
@@ -1102,8 +1102,8 @@
     "157832",
     "157833"
    ],
-   "enabled": false,
-   "primaryStadium": "9"
+   "primaryStadium": "9",
+   "noKit": true
   },
   "2021": {
    "name": "Bath",
@@ -1198,8 +1198,8 @@
     "157767",
     "157931"
    ],
-   "enabled": false,
-   "primaryStadium": "9"
+   "primaryStadium": "9",
+   "noKit": true
   },
   "2016": {
    "name": "Bath",
@@ -1296,8 +1296,820 @@
     "142275",
     "157455"
    ],
-   "enabled": false,
-   "primaryStadium": "9"
+   "primaryStadium": "9",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Bath",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e201e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2014,
+       0.2351,
+       0.6012,
+       0.1224
+      ],
+      "color": "#f5f5f5",
+      "outline": "#0b1f4b",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#302951",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1994,
+       0.6012,
+       0.0879
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156814",
+    "viceCaptain": "143361",
+    "longGK": "157529",
+    "shortGK": "157529",
+    "longPunt": "143306",
+    "shortPunt": "144070",
+    "kickoff": "143306"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156708",
+    "132707",
+    "156665",
+    "157540",
+    "156649",
+    "157375",
+    "129815",
+    "156905",
+    "156814",
+    "143306",
+    "156935",
+    "157529",
+    "160050",
+    "160053",
+    "144070",
+    "157535",
+    "158233",
+    "116704",
+    "143770",
+    "126173",
+    "157421",
+    "156942",
+    "157541",
+    "160145",
+    "156552",
+    "142669",
+    "106493",
+    "143361",
+    "118805",
+    "157538",
+    "153482",
+    "156632",
+    "154093",
+    "157539",
+    "158304",
+    "160052",
+    "156711",
+    "155357",
+    "158475"
+   ],
+   "primaryStadium": "9",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Bath",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e201e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2014,
+       0.2351,
+       0.6012,
+       0.1224
+      ],
+      "color": "#f5f5f5",
+      "outline": "#0b1f4b",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#302951",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1994,
+       0.6012,
+       0.0879
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156814",
+    "viceCaptain": "",
+    "longGK": "157529",
+    "shortGK": "157529",
+    "longPunt": "143306",
+    "shortPunt": "144070",
+    "kickoff": "143306"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158233",
+    "132707",
+    "116704",
+    "142470",
+    "122646",
+    "153408",
+    "156552",
+    "156905",
+    "156814",
+    "143306",
+    "156935",
+    "157529",
+    "156942",
+    "106493",
+    "144070",
+    "156632",
+    "157312",
+    "156665",
+    "157540",
+    "126173",
+    "157421",
+    "157541",
+    "155357",
+    "156837",
+    "156844",
+    "156708",
+    "143656",
+    "157535",
+    "153812",
+    "154268",
+    "156711",
+    "157375",
+    "160145",
+    "143917",
+    "160050",
+    "156825",
+    "160052",
+    "156908",
+    "160279",
+    "158304",
+    "160053",
+    "160296",
+    "129815"
+   ],
+   "primaryStadium": "9",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Bath",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e201e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2014,
+       0.2351,
+       0.6012,
+       0.1224
+      ],
+      "color": "#f5f5f5",
+      "outline": "#0b1f4b",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#302951",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1994,
+       0.6012,
+       0.0879
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "156814",
+    "viceCaptain": "",
+    "longGK": "143917",
+    "shortGK": "143917",
+    "longPunt": "143917",
+    "shortPunt": "144070",
+    "kickoff": "143917"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153211",
+    "132707",
+    "116704",
+    "157406",
+    "142470",
+    "153408",
+    "156552",
+    "156905",
+    "156814",
+    "143917",
+    "156935",
+    "143656",
+    "156908",
+    "106493",
+    "144070",
+    "156632",
+    "154268",
+    "158233",
+    "157540",
+    "160343",
+    "157421",
+    "157541",
+    "156837",
+    "156711",
+    "143796",
+    "153812",
+    "126173",
+    "152352",
+    "130188",
+    "152356",
+    "160242",
+    "157492",
+    "157312",
+    "156825",
+    "160050",
+    "157529",
+    "160145",
+    "143306",
+    "156059",
+    "158296",
+    "152479",
+    "122646",
+    "155357",
+    "147140",
+    "156844"
+   ],
+   "primaryStadium": "9",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Bath",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e201e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2014,
+       0.2351,
+       0.6012,
+       0.1224
+      ],
+      "color": "#f5f5f5",
+      "outline": "#0b1f4b",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#302951",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1994,
+       0.6012,
+       0.0879
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "10542",
+    "shortGK": "10542",
+    "longPunt": "130188",
+    "shortPunt": "10542",
+    "kickoff": "130188"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153211",
+    "157492",
+    "116704",
+    "157540",
+    "142470",
+    "153408",
+    "156552",
+    "152896",
+    "130188",
+    "10542",
+    "106493",
+    "156908",
+    "152483",
+    "152356",
+    "144070",
+    "156632",
+    "154268",
+    "156711",
+    "158297",
+    "153812",
+    "153220",
+    "152436",
+    "157406",
+    "156837",
+    "158233",
+    "143711",
+    "154271",
+    "153559",
+    "152352",
+    "143796",
+    "157305",
+    "147140",
+    "152479",
+    "156935",
+    "122646",
+    "156825",
+    "160242",
+    "160050",
+    "160343",
+    "157312"
+   ],
+   "primaryStadium": "9",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Bath",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e201e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.2014,
+       0.2351,
+       0.6012,
+       0.1224
+      ],
+      "color": "#f5f5f5",
+      "outline": "#0b1f4b",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#302951",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1994,
+       0.6012,
+       0.0879
+      ],
+      "color": "#000000"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "10542",
+    "shortGK": "10542",
+    "longPunt": "10542",
+    "shortPunt": "10542",
+    "kickoff": "10542"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153211",
+    "157492",
+    "116704",
+    "157540",
+    "157406",
+    "153408",
+    "156552",
+    "152896",
+    "155357",
+    "10542",
+    "106493",
+    "156908",
+    "152483",
+    "152356",
+    "155300",
+    "156632",
+    "156855",
+    "156711",
+    "158297",
+    "153812",
+    "157305",
+    "152436",
+    "142470",
+    "154109",
+    "152352",
+    "144664",
+    "154271",
+    "152355",
+    "156844",
+    "130188",
+    "158248",
+    "155354",
+    "152479",
+    "143711",
+    "143796",
+    "145624",
+    "152464",
+    "158233",
+    "155375",
+    "152331",
+    "157122",
+    "157196"
+   ],
+   "primaryStadium": "9",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2025": {
+   "name": "Bath",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024_2/home_front.webp",
+     "backKitFile": "kits_2024_2/home_back.webp",
+     "previewFile": "kits_2024_2/home_preview.png",
+     "color": "#053c7d",
+     "shirtName": {
+      "color": "#ffffff",
+      "area": [
+       0.1512,
+       0.2412,
+       0.6977,
+       0.126
+      ]
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024_2/away_front.webp",
+     "backKitFile": "kits_2024_2/away_back.webp",
+     "previewFile": "kits_2024_2/away_preview.png",
+     "color": "#cbb74e",
+     "shirtName": {
+      "area": [
+       0.1512,
+       0.2497,
+       0.6977,
+       0.126
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "152490",
+    "viceCaptain": "152479",
+    "longGK": "145217",
+    "shortGK": "145217",
+    "longPunt": "145217",
+    "shortPunt": "145217",
+    "kickoff": "145217"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152331",
+    "152479",
+    "11859",
+    "152801",
+    "152464",
+    "152357",
+    "157807",
+    "157698",
+    "152490",
+    "145217",
+    "152516",
+    "152476",
+    "144394",
+    "157833",
+    "157832",
+    "156592",
+    "157154",
+    "154048",
+    "157127",
+    "152508",
+    "158096",
+    "152342",
+    "156601",
+    "152793",
+    "157892",
+    "158001",
+    "11581",
+    "145216",
+    "157657",
+    "160646",
+    "156447",
+    "158043",
+    "158028",
+    "160781",
+    "160734",
+    "160661",
+    "160659",
+    "160696",
+    "157843",
+    "157947",
+    "160643",
+    "160645",
+    "160660",
+    "158152",
+    "155066"
+   ],
+   "primaryStadium": "9",
+   "shirtNames": {
+    "enabled": true,
+    "size": 43
+   }
+  },
+  "2026": {
+   "name": "Bath",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024_2/home_front.webp",
+     "backKitFile": "kits_2024_2/home_back.webp",
+     "previewFile": "kits_2024_2/home_preview.png",
+     "color": "#053c7d",
+     "shirtName": {
+      "color": "#ffffff",
+      "area": [
+       0.1512,
+       0.2412,
+       0.6977,
+       0.126
+      ]
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024_2/away_front.webp",
+     "backKitFile": "kits_2024_2/away_back.webp",
+     "previewFile": "kits_2024_2/away_preview.png",
+     "color": "#cbb74e",
+     "shirtName": {
+      "area": [
+       0.1512,
+       0.2497,
+       0.6977,
+       0.126
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "152490",
+    "viceCaptain": "152479",
+    "longGK": "145217",
+    "shortGK": "145217",
+    "longPunt": "145217",
+    "shortPunt": "145217",
+    "kickoff": "145217"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152331",
+    "152479",
+    "160696",
+    "152801",
+    "152464",
+    "152793",
+    "157807",
+    "157892",
+    "152490",
+    "145217",
+    "152342",
+    "152476",
+    "145216",
+    "152516",
+    "142280",
+    "160781",
+    "154048",
+    "157154",
+    "157127",
+    "152508",
+    "158096",
+    "157832",
+    "152357",
+    "11581",
+    "144394",
+    "145367",
+    "157604",
+    "156447",
+    "158043",
+    "160661",
+    "144366",
+    "160630",
+    "157833",
+    "160659",
+    "158028",
+    "11859",
+    "160879",
+    "160646",
+    "160990",
+    "160925",
+    "157843",
+    "160660"
+   ],
+   "primaryStadium": "9",
+   "shirtNames": {
+    "enabled": true,
+    "size": 43
+   }
   }
  }
 }

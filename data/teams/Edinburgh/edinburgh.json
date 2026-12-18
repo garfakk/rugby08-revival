@@ -830,8 +830,8 @@
     "157430",
     "158226"
    ],
-   "enabled": false,
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2020": {
    "name": "Edinburgh",
@@ -920,8 +920,8 @@
     "157139",
     "153792"
    ],
-   "enabled": false,
-   "primaryStadium": "edinburgh"
+   "primaryStadium": "edinburgh",
+   "noKit": true
   },
   "2021": {
    "name": "Edinburgh",
@@ -1016,8 +1016,8 @@
     "146498",
     "156440"
    ],
-   "enabled": false,
-   "primaryStadium": "edinburgh"
+   "primaryStadium": "edinburgh",
+   "noKit": true
   },
   "2016": {
    "name": "Edinburgh",
@@ -1108,8 +1108,8 @@
     "154031",
     "157141"
    ],
-   "enabled": false,
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2014": {
    "name": "Edinburgh",
@@ -1203,6 +1203,581 @@
     "156547"
    ],
    "primaryStadium": "29"
+  },
+  "2011": {
+   "name": "Edinburgh",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#17181f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d7d7d3",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142864",
+    "viceCaptain": "",
+    "longGK": "157431",
+    "shortGK": "157431",
+    "longPunt": "144097",
+    "shortPunt": "144097",
+    "kickoff": "144097"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153148",
+    "157429",
+    "157560",
+    "143624",
+    "156502",
+    "157432",
+    "160130",
+    "143436",
+    "153029",
+    "157431",
+    "157488",
+    "160108",
+    "144097",
+    "153019",
+    "153151",
+    "160128",
+    "143781",
+    "160061",
+    "157430",
+    "153154",
+    "143687",
+    "156582",
+    "156808",
+    "143799",
+    "158314",
+    "142776",
+    "143211",
+    "158225",
+    "142990",
+    "153153",
+    "143410",
+    "153150",
+    "153012",
+    "153149",
+    "153026",
+    "142524",
+    "153155",
+    "156503",
+    "142864",
+    "160114",
+    "156699",
+    "157449",
+    "157428",
+    "144591"
+   ],
+   "primaryStadium": "29"
+  },
+  "2012": {
+   "name": "Edinburgh",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#17181f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d7d7d3",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142864",
+    "viceCaptain": "",
+    "longGK": "153029",
+    "shortGK": "153029",
+    "longPunt": "142864",
+    "shortPunt": "142864",
+    "kickoff": "142864"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153148",
+    "143410",
+    "160229",
+    "144591",
+    "157510",
+    "153154",
+    "144668",
+    "153012",
+    "153029",
+    "142864",
+    "157488",
+    "156820",
+    "142524",
+    "153019",
+    "156582",
+    "153026",
+    "143781",
+    "156699",
+    "143211",
+    "143436",
+    "158230",
+    "153151",
+    "160061",
+    "160128",
+    "157429",
+    "158314",
+    "160233",
+    "142776",
+    "158991",
+    "157426",
+    "157430",
+    "158992",
+    "160108",
+    "158225",
+    "153153",
+    "142990",
+    "153149",
+    "143687",
+    "160283",
+    "143799",
+    "153018",
+    "156700",
+    "160130",
+    "156925",
+    "144023",
+    "155860",
+    "157428"
+   ],
+   "primaryStadium": "29"
+  },
+  "2013": {
+   "name": "Edinburgh",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#17181f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d7d7d3",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153029",
+    "shortGK": "153029",
+    "longPunt": "158992",
+    "shortPunt": "158992",
+    "kickoff": "158992"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "142990",
+    "143410",
+    "142421",
+    "144591",
+    "157510",
+    "153154",
+    "144668",
+    "143436",
+    "153029",
+    "158992",
+    "157488",
+    "158993",
+    "156820",
+    "153019",
+    "156547",
+    "153026",
+    "143278",
+    "143781",
+    "158988",
+    "153012",
+    "158230",
+    "152491",
+    "156788",
+    "156700",
+    "156699",
+    "156582",
+    "153217",
+    "153018",
+    "142524",
+    "157426",
+    "158225",
+    "153153",
+    "158989",
+    "158991",
+    "160061",
+    "160108",
+    "155474",
+    "160283",
+    "160128",
+    "153289",
+    "144097",
+    "160233",
+    "157428"
+   ],
+   "primaryStadium": "29"
+  },
+  "2015": {
+   "name": "Edinburgh",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#9b181d"
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#b40000",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143410",
+    "longGK": "156837",
+    "shortGK": "156837",
+    "longPunt": "163675",
+    "shortPunt": "163675",
+    "kickoff": "163675"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "147033",
+    "143410",
+    "142421",
+    "153774",
+    "153010",
+    "156618",
+    "144668",
+    "153012",
+    "153013",
+    "156837",
+    "157488",
+    "157076",
+    "155523",
+    "153018",
+    "157541",
+    "163675",
+    "156507",
+    "145341",
+    "156502",
+    "153272",
+    "156141",
+    "156547",
+    "157084",
+    "154705",
+    "156548",
+    "156977",
+    "153154",
+    "144347",
+    "160507",
+    "153026",
+    "156582",
+    "156701",
+    "156912",
+    "156820",
+    "160496",
+    "153006",
+    "158926",
+    "144591",
+    "160489",
+    "153789",
+    "152785",
+    "144621",
+    "158990",
+    "152792",
+    "144816",
+    "153291"
+   ],
+   "primaryStadium": "29"
+  },
+  "2025": {
+   "name": "Edinburgh",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#151d26"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#aaa7ab"
+    }
+   },
+   "roles": {
+    "captain": "144591",
+    "viceCaptain": "144816",
+    "longGK": "156438",
+    "shortGK": "156438",
+    "longPunt": "144491",
+    "shortPunt": "156438",
+    "kickoff": "144491"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146479",
+    "146088",
+    "145623",
+    "153795",
+    "144591",
+    "144816",
+    "144668",
+    "152785",
+    "144216",
+    "152787",
+    "144491",
+    "153015",
+    "156438",
+    "144444",
+    "155650",
+    "157928",
+    "145984",
+    "156440",
+    "152790",
+    "146270",
+    "153786",
+    "158166",
+    "155926",
+    "145463",
+    "158067",
+    "153793",
+    "152354",
+    "144141",
+    "144953",
+    "160710",
+    "156443",
+    "156820",
+    "153792",
+    "156699",
+    "147077",
+    "157647",
+    "160785",
+    "152783",
+    "158950",
+    "157859",
+    "160635",
+    "160783",
+    "160787",
+    "160673",
+    "146092"
+   ],
+   "primaryStadium": "edinburgh"
+  },
+  "2026": {
+   "name": "Edinburgh",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#151d26"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#aaa7ab"
+    }
+   },
+   "roles": {
+    "captain": "144591",
+    "viceCaptain": "",
+    "longGK": "152787",
+    "shortGK": "152787",
+    "longPunt": "144491",
+    "shortPunt": "152787",
+    "kickoff": "144491"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146479",
+    "146088",
+    "160993",
+    "153795",
+    "152790",
+    "158950",
+    "157647",
+    "160787",
+    "153793",
+    "152787",
+    "144491",
+    "155341",
+    "156438",
+    "144444",
+    "158166",
+    "156423",
+    "152354",
+    "157928",
+    "157573",
+    "152785",
+    "153786",
+    "153015",
+    "155650",
+    "160785",
+    "147077",
+    "160915",
+    "144591",
+    "156443",
+    "160635",
+    "158067",
+    "160946",
+    "145623",
+    "155926",
+    "158034",
+    "158004",
+    "160997",
+    "160906",
+    "160783",
+    "156440",
+    "160900",
+    "145463",
+    "160710",
+    "160984",
+    "161000",
+    "144953",
+    "157859",
+    "161024"
+   ],
+   "primaryStadium": "edinburgh"
   }
  }
 }

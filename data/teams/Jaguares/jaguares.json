@@ -255,8 +255,8 @@
     "153106",
     "145392"
    ],
-   "enabled": false,
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2024": {
    "name": "Jaguares",
@@ -338,8 +338,8 @@
     "158747",
     "153971"
    ],
-   "enabled": false,
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2017": {
    "name": "Jaguares",
@@ -422,6 +422,91 @@
     "153713"
    ],
    "enabled": false,
+   "primaryStadium": "43"
+  },
+  "2016": {
+   "name": "Jaguares",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_2/ball_%.png",
+   "banners": "logos_2/banner_%.png",
+   "logos": {
+    "main": "logos_2/logo.png",
+    "frontend": "logos_2/logo_frontend.png",
+    "small": "logos_2/logo_small.png",
+    "left": "logos_2/logo_left.png",
+    "right": "logos_2/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#181813"
+    },
+    "away": {
+     "frontKitFile": "kits_2017/away_front.webp",
+     "backKitFile": "kits_2017/away_back.webp",
+     "previewFile": "kits_2017/away_preview.png",
+     "color": "#dac704"
+    }
+   },
+   "roles": {
+    "captain": "142598",
+    "viceCaptain": "144571",
+    "longGK": "146092",
+    "shortGK": "146092",
+    "longPunt": "146092",
+    "shortPunt": "145186",
+    "kickoff": "146092"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156408",
+    "142598",
+    "145200",
+    "144615",
+    "142308",
+    "144571",
+    "147165",
+    "153111",
+    "153112",
+    "145186",
+    "158326",
+    "145103",
+    "153114",
+    "153124",
+    "146092",
+    "144794",
+    "153123",
+    "144542",
+    "145024",
+    "144544",
+    "144576",
+    "127813",
+    "153116",
+    "158660",
+    "160557",
+    "153119",
+    "144719",
+    "147134",
+    "157165",
+    "153109",
+    "153117",
+    "153110",
+    "144529",
+    "158941",
+    "153964",
+    "153125",
+    "160556",
+    "153118"
+   ],
    "primaryStadium": "43"
   }
  }

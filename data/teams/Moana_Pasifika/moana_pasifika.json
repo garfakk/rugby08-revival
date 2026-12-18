@@ -274,6 +274,184 @@
    ],
    "enabled": true,
    "primaryStadium": "49"
+  },
+  "2025": {
+   "name": "Moana Pasifika",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#0a1436"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#d78a46"
+    }
+   },
+   "roles": {
+    "captain": "155560",
+    "viceCaptain": "",
+    "longGK": "146717",
+    "shortGK": "146717",
+    "longPunt": "146717",
+    "shortPunt": "146717",
+    "kickoff": "146717"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160819",
+    "160796",
+    "160814",
+    "155968",
+    "156016",
+    "146366",
+    "155726",
+    "146617",
+    "144836",
+    "156462",
+    "146352",
+    "146082",
+    "155774",
+    "158643",
+    "146717",
+    "146201",
+    "155707",
+    "155881",
+    "155560",
+    "144741",
+    "145096",
+    "155640",
+    "160810",
+    "146602",
+    "160799",
+    "155662",
+    "154345",
+    "144866",
+    "155623",
+    "146125",
+    "146778",
+    "160823",
+    "154689",
+    "146659",
+    "155121",
+    "156034",
+    "160829",
+    "145233",
+    "144204",
+    "155813"
+   ],
+   "primaryStadium": "49"
+  },
+  "2026": {
+   "name": "Moana Pasifika",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#0a1436"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#d78a46"
+    }
+   },
+   "roles": {
+    "captain": "155560",
+    "viceCaptain": "",
+    "longGK": "146717",
+    "shortGK": "146717",
+    "longPunt": "146717",
+    "shortPunt": "146717",
+    "kickoff": "146717"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155881",
+    "160796",
+    "146777",
+    "155560",
+    "155968",
+    "146366",
+    "155941",
+    "160810",
+    "146308",
+    "156462",
+    "155831",
+    "161078",
+    "161047",
+    "158643",
+    "146717",
+    "156430",
+    "153957",
+    "161061",
+    "146778",
+    "161057",
+    "155760",
+    "161097",
+    "146602",
+    "161049",
+    "156016",
+    "155640",
+    "146712",
+    "155707",
+    "160829",
+    "160799",
+    "155774",
+    "155615",
+    "145096",
+    "144836",
+    "153665",
+    "160819",
+    "161051",
+    "161064",
+    "161058",
+    "160814",
+    "161101",
+    "161100",
+    "161043",
+    "154345"
+   ],
+   "primaryStadium": "49"
   }
  }
 }

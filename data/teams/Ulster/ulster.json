@@ -80,8 +80,8 @@
     "157411",
     "158294"
    ],
-   "enabled": false,
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2009": {
    "name": "Ulster",
@@ -629,8 +629,8 @@
     "157813",
     "157973"
    ],
-   "enabled": false,
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2021": {
    "name": "Ulster",
@@ -725,8 +725,8 @@
     "142277",
     "152532"
    ],
-   "enabled": false,
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2022": {
    "name": "Ulster",
@@ -1082,8 +1082,8 @@
     "152531",
     "157123"
    ],
-   "enabled": false,
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2013": {
    "name": "Ulster",
@@ -1173,6 +1173,597 @@
     "156945"
    ],
    "enabled": true,
+   "primaryStadium": "ravenhill_stadium"
+  },
+  "2011": {
+   "name": "Ulster",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#d3d6d2",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1b1617",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "157354",
+    "viceCaptain": "105071",
+    "longGK": "157354",
+    "shortGK": "157354",
+    "longPunt": "157354",
+    "shortPunt": "157354",
+    "kickoff": "157354"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156626",
+    "105071",
+    "123967",
+    "143355",
+    "157423",
+    "125184",
+    "158287",
+    "157415",
+    "143639",
+    "157354",
+    "143577",
+    "160072",
+    "158293",
+    "156676",
+    "160087",
+    "157344",
+    "156847",
+    "160116",
+    "155309",
+    "155548",
+    "158290",
+    "108526",
+    "142744",
+    "158294",
+    "160065",
+    "157413",
+    "119932",
+    "157414",
+    "160096",
+    "142979",
+    "153022",
+    "156653",
+    "122646",
+    "157412",
+    "160132",
+    "157411",
+    "156522",
+    "156566",
+    "160107",
+    "143203",
+    "156945",
+    "145239"
+   ],
+   "primaryStadium": "ravenhill_stadium"
+  },
+  "2012": {
+   "name": "Ulster",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#d3d6d2",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1b1617",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "157354",
+    "viceCaptain": "105071",
+    "longGK": "157354",
+    "shortGK": "157354",
+    "longPunt": "157354",
+    "shortPunt": "157354",
+    "kickoff": "157354"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156626",
+    "157344",
+    "123967",
+    "156518",
+    "155309",
+    "125184",
+    "155548",
+    "157415",
+    "158290",
+    "157354",
+    "156676",
+    "158293",
+    "160072",
+    "143577",
+    "160087",
+    "157413",
+    "142484",
+    "160248",
+    "157423",
+    "158287",
+    "160065",
+    "157414",
+    "145239",
+    "157327",
+    "156499",
+    "158294",
+    "143639",
+    "155536",
+    "143355",
+    "108526",
+    "119932",
+    "156847",
+    "160116",
+    "156522",
+    "160220",
+    "105071",
+    "156653",
+    "156130",
+    "160286",
+    "160222",
+    "145245",
+    "156904",
+    "10645",
+    "160132",
+    "144352",
+    "156592",
+    "160244",
+    "156842",
+    "156716",
+    "156906"
+   ],
+   "primaryStadium": "ravenhill_stadium"
+  },
+  "2014": {
+   "name": "Ulster",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2013/home_front.webp",
+     "backKitFile": "kits_2013/home_back.webp",
+     "previewFile": "kits_2013/home_preview.png",
+     "color": "#bcbfb8",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1b1617",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "105071",
+    "longGK": "145239",
+    "shortGK": "145239",
+    "longPunt": "119932",
+    "shortPunt": "145239",
+    "kickoff": "119932"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157327",
+    "142299",
+    "123967",
+    "143355",
+    "10645",
+    "125184",
+    "160419",
+    "157415",
+    "158290",
+    "145239",
+    "156904",
+    "156653",
+    "157414",
+    "156676",
+    "156130",
+    "156592",
+    "142484",
+    "156989",
+    "156518",
+    "156833",
+    "156579",
+    "119932",
+    "160222",
+    "156499",
+    "160248",
+    "156863",
+    "155309",
+    "160368",
+    "158287",
+    "130614",
+    "143639",
+    "160096",
+    "156847",
+    "157032",
+    "156522",
+    "157024",
+    "142304",
+    "105071",
+    "160065",
+    "145245",
+    "156842",
+    "160416",
+    "160438",
+    "144352",
+    "156906",
+    "157110",
+    "108526"
+   ],
+   "primaryStadium": "ravenhill_stadium"
+  },
+  "2015": {
+   "name": "Ulster",
+   "type": "club",
+   "category": "Pro12",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2013/home_front.webp",
+     "backKitFile": "kits_2013/home_back.webp",
+     "previewFile": "kits_2013/home_preview.png",
+     "color": "#bcbfb8",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#1b1617",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "105071",
+    "longGK": "145239",
+    "shortGK": "145239",
+    "longPunt": "143639",
+    "shortPunt": "145239",
+    "kickoff": "143639"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157327",
+    "105071",
+    "156847",
+    "155309",
+    "156089",
+    "157191",
+    "158287",
+    "157415",
+    "143639",
+    "145239",
+    "156676",
+    "156906",
+    "157414",
+    "130614",
+    "155593",
+    "142299",
+    "155471",
+    "157032",
+    "156518",
+    "156833",
+    "158290",
+    "157354",
+    "160438",
+    "156579",
+    "157029",
+    "156863",
+    "142304",
+    "156904",
+    "145245",
+    "10645",
+    "156130",
+    "156968",
+    "157074",
+    "156653",
+    "119932",
+    "156499",
+    "157024",
+    "156522",
+    "159003",
+    "156989",
+    "160368",
+    "160516",
+    "157239",
+    "156842"
+   ],
+   "primaryStadium": "ravenhill_stadium"
+  },
+  "2025": {
+   "name": "Ulster",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#e6e6e5"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#0a4f8a"
+    }
+   },
+   "roles": {
+    "captain": "10645",
+    "viceCaptain": "152531",
+    "longGK": "152532",
+    "shortGK": "152532",
+    "longPunt": "142304",
+    "shortPunt": "152667",
+    "kickoff": "142304"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157032",
+    "142299",
+    "142295",
+    "156968",
+    "142301",
+    "160714",
+    "157901",
+    "152531",
+    "152532",
+    "155914",
+    "157655",
+    "152541",
+    "142304",
+    "160632",
+    "157861",
+    "152520",
+    "158210",
+    "158039",
+    "158179",
+    "157689",
+    "157110",
+    "160699",
+    "152667",
+    "152802",
+    "157029",
+    "160620",
+    "158154",
+    "152527",
+    "160751",
+    "157848",
+    "10645",
+    "160700",
+    "157900",
+    "157973",
+    "157785",
+    "160725",
+    "152665",
+    "160750",
+    "157986",
+    "157773",
+    "158035",
+    "152669",
+    "157617",
+    "160631",
+    "158193",
+    "160752"
+   ],
+   "primaryStadium": "ravenhill_stadium"
+  },
+  "2026": {
+   "name": "Ulster",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#e6e6e5"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#0a4f8a"
+    }
+   },
+   "roles": {
+    "captain": "10645",
+    "viceCaptain": "152531",
+    "longGK": "152532",
+    "shortGK": "152532",
+    "longPunt": "142304",
+    "shortPunt": "160751",
+    "kickoff": "142304"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157883",
+    "152520",
+    "142295",
+    "10645",
+    "152527",
+    "152531",
+    "157901",
+    "157697",
+    "152532",
+    "160751",
+    "160632",
+    "142304",
+    "152665",
+    "157655",
+    "157861",
+    "160700",
+    "158210",
+    "157848",
+    "158179",
+    "160941",
+    "160899",
+    "152541",
+    "157986",
+    "158154",
+    "144147",
+    "142299",
+    "160940",
+    "152667",
+    "160905",
+    "157973",
+    "157785",
+    "160699",
+    "152669",
+    "157773",
+    "157900",
+    "157110",
+    "160986",
+    "158039",
+    "160907",
+    "160631",
+    "160725",
+    "157029",
+    "158035",
+    "160752",
+    "161030",
+    "160982",
+    "160691",
+    "160711"
+   ],
    "primaryStadium": "ravenhill_stadium"
   }
  }

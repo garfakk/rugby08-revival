@@ -78,8 +78,8 @@
     "156056",
     "156176"
    ],
-   "enabled": false,
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2010": {
    "name": "Crusaders",
@@ -252,8 +252,8 @@
     "155955",
     "155820"
    ],
-   "enabled": false,
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2023": {
    "name": "Crusaders",
@@ -519,8 +519,8 @@
     "156056",
     "156176"
    ],
-   "enabled": false,
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2018": {
    "name": "Crusaders",
@@ -799,8 +799,8 @@
     "155800",
     "156425"
    ],
-   "enabled": false,
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2021": {
    "name": "Crusaders",
@@ -885,8 +885,8 @@
     "155800",
     "156425"
    ],
-   "enabled": false,
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2016": {
    "name": "Crusaders",
@@ -980,6 +980,710 @@
     "155702"
    ],
    "enabled": false,
+   "primaryStadium": "48"
+  },
+  "2011": {
+   "name": "Crusaders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#161715",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#7e868d",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143122",
+    "viceCaptain": "143541",
+    "longGK": "143425",
+    "shortGK": "143425",
+    "longPunt": "143425",
+    "shortPunt": "143425",
+    "kickoff": "143425"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "147906",
+    "152312",
+    "142499",
+    "142857",
+    "143182",
+    "143841",
+    "153663",
+    "143541",
+    "142547",
+    "143425",
+    "155480",
+    "153666",
+    "155553",
+    "152794",
+    "153670",
+    "153320",
+    "156174",
+    "155565",
+    "153661",
+    "152361",
+    "153987",
+    "156596",
+    "156058",
+    "142845",
+    "154660",
+    "153664",
+    "153580",
+    "143122",
+    "163557",
+    "160167",
+    "160204",
+    "156690"
+   ],
+   "primaryStadium": "48"
+  },
+  "2012": {
+   "name": "Crusaders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#161715",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#7e868d",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143122",
+    "viceCaptain": "143541",
+    "longGK": "143425",
+    "shortGK": "143425",
+    "longPunt": "143425",
+    "shortPunt": "143425",
+    "kickoff": "143425"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "147906",
+    "152312",
+    "142499",
+    "153661",
+    "142845",
+    "143841",
+    "143122",
+    "145017",
+    "142547",
+    "143425",
+    "155480",
+    "153664",
+    "155553",
+    "152794",
+    "153670",
+    "153320",
+    "153987",
+    "153992",
+    "153663",
+    "152361",
+    "156596",
+    "143541",
+    "145594",
+    "154153",
+    "156058",
+    "156690",
+    "155554",
+    "142857",
+    "156617",
+    "160305",
+    "155565",
+    "154660"
+   ],
+   "primaryStadium": "48"
+  },
+  "2013": {
+   "name": "Crusaders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#161715",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#7e868d",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143122",
+    "viceCaptain": "143541",
+    "longGK": "143425",
+    "shortGK": "143425",
+    "longPunt": "143425",
+    "shortPunt": "143425",
+    "kickoff": "143425"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "147906",
+    "152312",
+    "142499",
+    "153661",
+    "142845",
+    "143841",
+    "153663",
+    "143541",
+    "142547",
+    "143425",
+    "155480",
+    "153664",
+    "155553",
+    "156596",
+    "153670",
+    "152361",
+    "153671",
+    "145017",
+    "155554",
+    "156058",
+    "153652",
+    "145594",
+    "144835",
+    "156690",
+    "153992",
+    "143122",
+    "153034",
+    "144406",
+    "152794",
+    "154215",
+    "142363",
+    "160388",
+    "155615"
+   ],
+   "primaryStadium": "48"
+  },
+  "2014": {
+   "name": "Crusaders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#161715",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#7e868d",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143122",
+    "viceCaptain": "143541",
+    "longGK": "153670",
+    "shortGK": "153670",
+    "longPunt": "153597",
+    "shortPunt": "153597",
+    "kickoff": "153597"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "147906",
+    "152312",
+    "142499",
+    "153652",
+    "142845",
+    "143841",
+    "153663",
+    "143541",
+    "142547",
+    "153597",
+    "153374",
+    "153664",
+    "154649",
+    "153034",
+    "153670",
+    "155554",
+    "142363",
+    "153658",
+    "155615",
+    "145017",
+    "152361",
+    "156690",
+    "144835",
+    "145594",
+    "153661",
+    "155005",
+    "143122",
+    "154653",
+    "156058",
+    "143425",
+    "153671",
+    "155480",
+    "158591",
+    "155630",
+    "154215",
+    "144406",
+    "153955"
+   ],
+   "primaryStadium": "48"
+  },
+  "2015": {
+   "name": "Crusaders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#161715",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#7e868d",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143122",
+    "viceCaptain": "143541",
+    "longGK": "143425",
+    "shortGK": "143425",
+    "longPunt": "153597",
+    "shortPunt": "153597",
+    "kickoff": "153597"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "147906",
+    "155554",
+    "142499",
+    "153661",
+    "142845",
+    "144835",
+    "143122",
+    "145017",
+    "142547",
+    "153597",
+    "153374",
+    "153664",
+    "154653",
+    "155005",
+    "153670",
+    "144406",
+    "142363",
+    "153671",
+    "155615",
+    "153663",
+    "153955",
+    "143425",
+    "143541",
+    "145594",
+    "153959",
+    "144446",
+    "153652",
+    "153034",
+    "145362",
+    "155553",
+    "152312",
+    "160538",
+    "152361",
+    "160468",
+    "160544",
+    "153658"
+   ],
+   "primaryStadium": "48"
+  },
+  "2017": {
+   "name": "Crusaders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#a80001",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#1a1c15",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144367",
+    "shortGK": "144367",
+    "longPunt": "144367",
+    "shortPunt": "144367",
+    "kickoff": "144367"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153671",
+    "144406",
+    "142499",
+    "145362",
+    "142845",
+    "144835",
+    "145257",
+    "153663",
+    "153955",
+    "144367",
+    "144579",
+    "153664",
+    "144738",
+    "154173",
+    "153670",
+    "155554",
+    "145023",
+    "155692",
+    "153661",
+    "143541",
+    "155613",
+    "152904",
+    "144446",
+    "155663",
+    "147906",
+    "155594",
+    "157091",
+    "158597",
+    "158668",
+    "155704",
+    "156812",
+    "142547",
+    "154653",
+    "155703",
+    "153374",
+    "153034",
+    "153250",
+    "160538",
+    "158609",
+    "153658",
+    "154997",
+    "155668",
+    "144500"
+   ],
+   "primaryStadium": "48"
+  },
+  "2025": {
+   "name": "Crusaders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_2/ball_%.png",
+   "banners": "logos_2/banner_%.png",
+   "logos": {
+    "main": "logos_2/logo.png",
+    "frontend": "logos_2/logo_frontend.png",
+    "small": "logos_2/logo_small.png",
+    "left": "logos_2/logo_left.png",
+    "right": "logos_2/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#ca1a23"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#810f14"
+    }
+   },
+   "roles": {
+    "captain": "145362",
+    "viceCaptain": "",
+    "longGK": "155967",
+    "shortGK": "155967",
+    "longPunt": "155844",
+    "shortPunt": "144446",
+    "kickoff": "145692"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146703",
+    "144406",
+    "146129",
+    "145362",
+    "155804",
+    "146091",
+    "155739",
+    "153960",
+    "155925",
+    "155967",
+    "155917",
+    "153310",
+    "144446",
+    "153034",
+    "155844",
+    "155957",
+    "153313",
+    "155955",
+    "156019",
+    "155883",
+    "160817",
+    "153307",
+    "145692",
+    "142635",
+    "155893",
+    "155801",
+    "155802",
+    "155660",
+    "156005",
+    "153955",
+    "155969",
+    "156006",
+    "155704",
+    "160821",
+    "160792",
+    "157078",
+    "156038",
+    "160833",
+    "155970"
+   ],
+   "primaryStadium": "48"
+  },
+  "2026": {
+   "name": "Crusaders",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_2/ball_%.png",
+   "banners": "logos_2/banner_%.png",
+   "logos": {
+    "main": "logos_2/logo.png",
+    "frontend": "logos_2/logo_frontend.png",
+    "small": "logos_2/logo_small.png",
+    "left": "logos_2/logo_left.png",
+    "right": "logos_2/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#ca1a23"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#810f14"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "155967",
+    "shortGK": "155967",
+    "longPunt": "155844",
+    "shortPunt": "144446",
+    "kickoff": "144959"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153313",
+    "144406",
+    "146129",
+    "155804",
+    "156005",
+    "146091",
+    "161087",
+    "155883",
+    "155925",
+    "155967",
+    "153034",
+    "144959",
+    "153310",
+    "155917",
+    "155844",
+    "160833",
+    "155955",
+    "161054",
+    "156019",
+    "155893",
+    "160817",
+    "144446",
+    "155801",
+    "155802",
+    "155894",
+    "156006",
+    "155892",
+    "153307",
+    "145692",
+    "161044",
+    "161079",
+    "160821",
+    "146703",
+    "161075",
+    "155771",
+    "161068",
+    "161074",
+    "161080",
+    "153955",
+    "155969"
+   ],
    "primaryStadium": "48"
   }
  }

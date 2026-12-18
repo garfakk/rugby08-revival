@@ -84,7 +84,6 @@
    "primaryStadium": "40"
   },
   "2021": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -159,10 +158,11 @@
     "145884",
     "145885"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2025": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -237,7 +237,9 @@
     "146752",
     "146755"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2009": {
    "name": "Spain",
@@ -323,7 +325,6 @@
    "primaryStadium": "40"
   },
   "2016": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -398,10 +399,11 @@
     "145884",
     "145885"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2018": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -476,10 +478,11 @@
     "145884",
     "145885"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2019": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -554,10 +557,11 @@
     "145884",
     "145885"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2020": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -632,10 +636,11 @@
     "145884",
     "145885"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2022": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -710,10 +715,11 @@
     "145884",
     "145885"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2023": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -788,10 +794,11 @@
     "145884",
     "145885"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   },
   "2024": {
-   "enabled": false,
    "name": "Spain",
    "type": "international",
    "category": "International",
@@ -866,7 +873,445 @@
     "146752",
     "146755"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
+  },
+  "2014": {
+   "name": "Spain",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "162535",
+    "shortGK": "162535",
+    "longPunt": "162535",
+    "shortPunt": "162535",
+    "kickoff": "162535"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "162460",
+    "158957",
+    "143812",
+    "162463",
+    "162462",
+    "161127",
+    "162466",
+    "162467",
+    "162468",
+    "153337",
+    "162471",
+    "162470",
+    "162477",
+    "162472",
+    "162474",
+    "153478",
+    "162459",
+    "162461",
+    "162478",
+    "162464",
+    "162476",
+    "162535",
+    "162473",
+    "162458",
+    "162465",
+    "163524",
+    "162475",
+    "162479",
+    "162480",
+    "162481",
+    "162482",
+    "162484"
+   ],
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
+  },
+  "2015": {
+   "name": "Spain",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "162498",
+    "shortGK": "162498",
+    "longPunt": "162498",
+    "shortPunt": "162498",
+    "kickoff": "162498"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "162488",
+    "158957",
+    "158521",
+    "162490",
+    "162489",
+    "161127",
+    "162494",
+    "162491",
+    "162492",
+    "162498",
+    "162495",
+    "162477",
+    "162493",
+    "162496",
+    "162497",
+    "162487",
+    "155083",
+    "162460",
+    "162486",
+    "162462",
+    "153553",
+    "153337",
+    "162499",
+    "116925",
+    "162484",
+    "162500",
+    "162501",
+    "162502",
+    "162463",
+    "162504",
+    "162459",
+    "162506",
+    "162507",
+    "162529",
+    "162509",
+    "162510",
+    "162476",
+    "162535",
+    "162514",
+    "162465",
+    "162516",
+    "162517",
+    "162519",
+    "162520",
+    "162521",
+    "162522"
+   ],
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
+  },
+  "2017": {
+   "name": "Spain",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "162498",
+    "shortGK": "162498",
+    "longPunt": "162498",
+    "shortPunt": "162498",
+    "kickoff": "162498"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "162488",
+    "162486",
+    "162544",
+    "162489",
+    "162529",
+    "161127",
+    "162532",
+    "162541",
+    "145797",
+    "162498",
+    "162535",
+    "162477",
+    "162470",
+    "162537",
+    "162539",
+    "162543",
+    "154830",
+    "162542",
+    "162531",
+    "162536",
+    "162492",
+    "162533",
+    "162530",
+    "156269",
+    "162534",
+    "162474",
+    "162538",
+    "162491",
+    "162547",
+    "162548",
+    "162517",
+    "162550",
+    "162476"
+   ],
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
+  },
+  "2013": {
+   "name": "Spain",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "142965",
+    "shortGK": "142965",
+    "longPunt": "142965",
+    "shortPunt": "142965",
+    "kickoff": "142965"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "162460",
+    "158957",
+    "143812",
+    "162463",
+    "162462",
+    "161127",
+    "162466",
+    "162467",
+    "143181",
+    "142965",
+    "162471",
+    "163528",
+    "143452",
+    "162472",
+    "162473",
+    "162459",
+    "162461",
+    "162458",
+    "154416",
+    "153478",
+    "162489",
+    "162464",
+    "162465",
+    "162468",
+    "162555",
+    "162535",
+    "153337",
+    "162470",
+    "162556",
+    "162501",
+    "162558",
+    "162559",
+    "162477",
+    "162479",
+    "162561"
+   ],
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
+  },
+  "2026": {
+   "name": "Spain",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "162533",
+    "shortGK": "162533",
+    "longPunt": "162533",
+    "shortPunt": "162533",
+    "kickoff": "162533"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "loop",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "154196",
+    "163133",
+    "154830",
+    "162530",
+    "163140",
+    "163146",
+    "155408",
+    "163145",
+    "163151",
+    "162533",
+    "163161",
+    "162534",
+    "163157",
+    "163160",
+    "163164",
+    "163137",
+    "163135",
+    "163134",
+    "163138",
+    "163136",
+    "163132",
+    "163142",
+    "163141",
+    "163139",
+    "153551",
+    "163144",
+    "163143",
+    "163149",
+    "163148",
+    "163150",
+    "163147",
+    "155410",
+    "163152",
+    "163153",
+    "163154",
+    "163155",
+    "163156",
+    "163158",
+    "163166",
+    "163168",
+    "163159",
+    "163162",
+    "163163",
+    "163167",
+    "163165"
+   ],
+   "primaryStadium": "40",
+   "noKit": true,
+   "draft": true
   }
  }
 }

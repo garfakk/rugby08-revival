@@ -505,8 +505,8 @@
     "158613",
     "152891"
    ],
-   "enabled": false,
-   "primaryStadium": "melbourne"
+   "primaryStadium": "melbourne",
+   "noKit": true
   },
   "2021": {
    "name": "Rebels",
@@ -582,8 +582,8 @@
     "158613",
     "152891"
    ],
-   "enabled": false,
-   "primaryStadium": "melbourne"
+   "primaryStadium": "melbourne",
+   "noKit": true
   },
   "2014": {
    "name": "Rebels",
@@ -673,6 +673,564 @@
     "158677"
    ],
    "enabled": false,
+   "primaryStadium": "melbourne"
+  },
+  "2011": {
+   "name": "Rebels",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#0e2042",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#070e36",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "113608",
+    "shortGK": "113608",
+    "longPunt": "113608",
+    "shortPunt": "113608",
+    "kickoff": "113608"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155558",
+    "156052",
+    "156078",
+    "153471",
+    "154199",
+    "160187",
+    "156397",
+    "156401",
+    "153097",
+    "113608",
+    "155007",
+    "143848",
+    "143650",
+    "157496",
+    "147247",
+    "160189",
+    "147897",
+    "152604",
+    "156077",
+    "160194",
+    "153254",
+    "147224",
+    "154100",
+    "154532",
+    "142738",
+    "160188",
+    "156805",
+    "147234",
+    "156191",
+    "142674",
+    "156068",
+    "152891",
+    "163532"
+   ],
+   "primaryStadium": "melbourne"
+  },
+  "2012": {
+   "name": "Rebels",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#0e2042",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#070e36",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "113608",
+    "shortGK": "113608",
+    "longPunt": "113608",
+    "shortPunt": "113608",
+    "kickoff": "113608"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155558",
+    "142674",
+    "156078",
+    "154199",
+    "153471",
+    "160187",
+    "156191",
+    "160194",
+    "153097",
+    "113608",
+    "155007",
+    "153340",
+    "147224",
+    "157496",
+    "142635",
+    "152891",
+    "152604",
+    "160178",
+    "154009",
+    "156401",
+    "153254",
+    "153091",
+    "147247",
+    "160188",
+    "156052",
+    "155338",
+    "158815",
+    "156397",
+    "143848",
+    "156068",
+    "160186",
+    "160329",
+    "156077"
+   ],
+   "primaryStadium": "melbourne"
+  },
+  "2013": {
+   "name": "Rebels",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#0e2042",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#070e36",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "142635",
+    "shortGK": "142635",
+    "longPunt": "142635",
+    "shortPunt": "142635",
+    "kickoff": "142635"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155558",
+    "156052",
+    "156078",
+    "154199",
+    "154009",
+    "160187",
+    "160309",
+    "156401",
+    "153097",
+    "160397",
+    "157496",
+    "153340",
+    "158585",
+    "155007",
+    "152494",
+    "152891",
+    "142335",
+    "160178",
+    "160186",
+    "153144",
+    "155488",
+    "142635",
+    "155338",
+    "145398",
+    "157040",
+    "160384",
+    "153254",
+    "160188",
+    "153091",
+    "155620",
+    "160194",
+    "160403",
+    "143848",
+    "147224",
+    "147247",
+    "153471",
+    "152604",
+    "156543",
+    "142674",
+    "158815",
+    "107267",
+    "160329"
+   ],
+   "primaryStadium": "melbourne"
+  },
+  "2015": {
+   "name": "Rebels",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#0e2042",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#070e36",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "155639",
+    "viceCaptain": "",
+    "longGK": "154292",
+    "shortGK": "154292",
+    "longPunt": "155639",
+    "shortPunt": "155639",
+    "kickoff": "155639"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155506",
+    "160526",
+    "142335",
+    "145014",
+    "154009",
+    "153095",
+    "160309",
+    "153949",
+    "155338",
+    "155639",
+    "160203",
+    "158585",
+    "153340",
+    "142358",
+    "154346",
+    "152891",
+    "156603",
+    "160529",
+    "154199",
+    "153144",
+    "107267",
+    "153994",
+    "154292",
+    "155620",
+    "160125",
+    "157040",
+    "156078",
+    "155312",
+    "154215",
+    "157048",
+    "160325",
+    "156185",
+    "145398",
+    "145374",
+    "160198",
+    "160403",
+    "155557",
+    "144961",
+    "144913"
+   ],
+   "primaryStadium": "melbourne"
+  },
+  "2016": {
+   "name": "Rebels",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#0e2042",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#070e36",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "155639",
+    "viceCaptain": "",
+    "longGK": "145353",
+    "shortGK": "145353",
+    "longPunt": "155639",
+    "shortPunt": "155639",
+    "kickoff": "155639"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155506",
+    "155501",
+    "156078",
+    "145014",
+    "145374",
+    "157040",
+    "142376",
+    "153095",
+    "155338",
+    "155639",
+    "160203",
+    "158585",
+    "153340",
+    "144921",
+    "145353",
+    "152891",
+    "156603",
+    "158275",
+    "155496",
+    "155312",
+    "157048",
+    "153994",
+    "160526",
+    "160554",
+    "154346",
+    "142358",
+    "160325",
+    "153949",
+    "160309",
+    "154292",
+    "146622",
+    "160529",
+    "160395",
+    "160565",
+    "160385"
+   ],
+   "primaryStadium": "melbourne"
+  },
+  "2017": {
+   "name": "Rebels",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2014/home_front.webp",
+     "backKitFile": "kits_2014/home_back.webp",
+     "previewFile": "kits_2014/home_preview.png",
+     "color": "#0e2042",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#070e36",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "155639",
+    "viceCaptain": "",
+    "longGK": "145353",
+    "shortGK": "145353",
+    "longPunt": "155639",
+    "shortPunt": "155639",
+    "kickoff": "155639"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155506",
+    "155501",
+    "156078",
+    "155496",
+    "145374",
+    "157040",
+    "142376",
+    "154559",
+    "155338",
+    "155639",
+    "145457",
+    "158585",
+    "146622",
+    "142358",
+    "145353",
+    "160385",
+    "160565",
+    "145557",
+    "145014",
+    "153949",
+    "157048",
+    "154292",
+    "145303",
+    "144322",
+    "160526",
+    "155640",
+    "153340",
+    "158613",
+    "156603",
+    "155686",
+    "155500",
+    "157406",
+    "154346",
+    "153095",
+    "158611",
+    "144780",
+    "160395",
+    "158684",
+    "157337",
+    "155716",
+    "152891",
+    "155312",
+    "158275",
+    "160309",
+    "155860",
+    "144848"
+   ],
    "primaryStadium": "melbourne"
   }
  }

@@ -1012,7 +1012,6 @@
    "primaryStadium": "38"
   },
   "2021": {
-   "enabled": false,
    "name": "Romania",
    "type": "international",
    "category": "International",
@@ -1107,7 +1106,8 @@
     "146590",
     "146183"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2017": {
    "enabled": false,
@@ -1181,6 +1181,502 @@
     "154928",
     "154934",
     "154936"
+   ],
+   "primaryStadium": "38"
+  },
+  "2013": {
+   "name": "Romania",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#bca929",
+     "model3d": {
+      "fit": "loose"
+     }
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "145675",
+    "viceCaptain": "",
+    "longGK": "148037",
+    "shortGK": "148037",
+    "longPunt": "148037",
+    "shortPunt": "148037",
+    "kickoff": "148011"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "154940",
+    "154923",
+    "161916",
+    "148034",
+    "154941",
+    "154942",
+    "142907",
+    "145675",
+    "144562",
+    "148037",
+    "148012",
+    "148013",
+    "144569",
+    "161924",
+    "148011",
+    "155161",
+    "145967",
+    "154926",
+    "145963",
+    "154922",
+    "154924",
+    "154929",
+    "161917",
+    "161918",
+    "155158",
+    "154930",
+    "148028",
+    "161919",
+    "161920",
+    "161921",
+    "154938",
+    "161923",
+    "161922"
+   ],
+   "primaryStadium": "38"
+  },
+  "2011": {
+   "name": "Romania",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#bca929",
+     "model3d": {
+      "fit": "loose"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview_2.png",
+     "color": "#00225b"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "148011",
+    "shortGK": "148031",
+    "longPunt": "148031",
+    "shortPunt": "148031",
+    "kickoff": "148031"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "154940",
+    "148024",
+    "148026",
+    "148021",
+    "148034",
+    "161980",
+    "142907",
+    "145675",
+    "148017",
+    "148031",
+    "148030",
+    "148013",
+    "144569",
+    "148036",
+    "148011",
+    "161978",
+    "161916",
+    "161979",
+    "161977",
+    "154929",
+    "154941",
+    "161981",
+    "148028",
+    "144562",
+    "148016",
+    "161982",
+    "161983",
+    "161984",
+    "161985"
+   ],
+   "primaryStadium": "38"
+  },
+  "2015": {
+   "name": "Romania",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2016/home_front.webp",
+     "backKitFile": "kits_2016/home_back.webp",
+     "previewFile": "kits_2016/home_preview.png",
+     "color": "#abadae"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#362329"
+    }
+   },
+   "roles": {
+    "captain": "145675",
+    "viceCaptain": "148034",
+    "longGK": "148031",
+    "shortGK": "148031",
+    "longPunt": "148031",
+    "shortPunt": "148031",
+    "kickoff": "148031"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "154940",
+    "154924",
+    "145967",
+    "148034",
+    "144853",
+    "154930",
+    "154931",
+    "145675",
+    "148028",
+    "148031",
+    "148012",
+    "144569",
+    "148013",
+    "162010",
+    "154939",
+    "145963",
+    "161916",
+    "155161",
+    "154922",
+    "154923",
+    "154929",
+    "154927",
+    "154941",
+    "162008",
+    "161981",
+    "144562",
+    "154932",
+    "162009",
+    "154935",
+    "161985",
+    "161984",
+    "161923"
+   ],
+   "primaryStadium": "38"
+  },
+  "2014": {
+   "name": "Romania",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#bca929",
+     "model3d": {
+      "fit": "loose"
+     }
+    },
+    "away": {
+     "frontKitFile": "",
+     "backKitFile": "",
+     "previewFile": "",
+     "color": ""
+    }
+   },
+   "roles": {
+    "captain": "145675",
+    "viceCaptain": "",
+    "longGK": "148037",
+    "shortGK": "148037",
+    "longPunt": "148037",
+    "shortPunt": "148037",
+    "kickoff": "148037"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "154940",
+    "154923",
+    "161916",
+    "148034",
+    "154941",
+    "154942",
+    "142907",
+    "145675",
+    "144562",
+    "148037",
+    "148012",
+    "148013",
+    "144569",
+    "161985",
+    "145319",
+    "155161",
+    "145967",
+    "154926",
+    "154924",
+    "154929",
+    "161917",
+    "154927",
+    "161981",
+    "154931",
+    "148028",
+    "162282",
+    "162283",
+    "161924",
+    "162010",
+    "161984",
+    "161923"
+   ],
+   "primaryStadium": "38"
+  },
+  "2025": {
+   "name": "Romania",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#eabf09"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#362329"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "146789",
+    "shortGK": "146789",
+    "longPunt": "146789",
+    "shortPunt": "146789",
+    "kickoff": "146789"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "144225",
+    "145203",
+    "146706",
+    "153915",
+    "154927",
+    "146786",
+    "144477",
+    "156483",
+    "146788",
+    "146789",
+    "144227",
+    "146793",
+    "146133",
+    "146442",
+    "146183",
+    "155166",
+    "146145",
+    "163070",
+    "146779",
+    "155160",
+    "163069",
+    "155159",
+    "146781",
+    "163073",
+    "163071",
+    "163072",
+    "163075",
+    "163074",
+    "145651",
+    "144341",
+    "146159",
+    "163076",
+    "163077",
+    "156467",
+    "146791",
+    "145917",
+    "163078",
+    "155164",
+    "163079"
+   ],
+   "primaryStadium": "38"
+  },
+  "2026": {
+   "name": "Romania",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#eabf09"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#362329"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144469",
+    "shortGK": "144469",
+    "longPunt": "144469",
+    "shortPunt": "144469",
+    "kickoff": "144469"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "144225",
+    "155160",
+    "155159",
+    "153915",
+    "146784",
+    "146786",
+    "157888",
+    "163075",
+    "146788",
+    "144469",
+    "144227",
+    "146133",
+    "156467",
+    "146442",
+    "146405",
+    "155166",
+    "146145",
+    "163070",
+    "163109",
+    "163108",
+    "144203",
+    "163073",
+    "163110",
+    "157781",
+    "163113",
+    "163115",
+    "163112",
+    "163111",
+    "163114",
+    "146159",
+    "163116",
+    "163117",
+    "163118",
+    "146791",
+    "163119",
+    "145917",
+    "146790",
+    "163078",
+    "163120",
+    "163079",
+    "163121"
    ],
    "primaryStadium": "38"
   }

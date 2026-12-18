@@ -1005,8 +1005,8 @@
     "157387",
     "157391"
    ],
-   "enabled": false,
-   "primaryStadium": "kingsholm"
+   "primaryStadium": "kingsholm",
+   "noKit": true
   },
   "2020": {
    "name": "Gloucester",
@@ -1092,8 +1092,8 @@
     "157675",
     "145480"
    ],
-   "enabled": false,
-   "primaryStadium": "kingsholm"
+   "primaryStadium": "kingsholm",
+   "noKit": true
   },
   "2021": {
    "name": "Gloucester",
@@ -1282,8 +1282,828 @@
     "155325",
     "157105"
    ],
-   "enabled": false,
-   "primaryStadium": "kingsholm"
+   "primaryStadium": "kingsholm",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Gloucester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c20604",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1764,
+       0.6012,
+       0.0818
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#081632",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1549,
+       0.1165,
+       0.6902,
+       0.0985
+      ],
+      "color": "#0b1594",
+      "outline": "#ffffff",
+      "outlineWidth": 4
+     }
+    }
+   },
+   "roles": {
+    "captain": "116085",
+    "viceCaptain": "156745",
+    "longGK": "156745",
+    "shortGK": "156745",
+    "longPunt": "148056",
+    "shortPunt": "148056",
+    "kickoff": "148056"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157558",
+    "143028",
+    "156523",
+    "142764",
+    "156787",
+    "147034",
+    "156785",
+    "111447",
+    "142796",
+    "156745",
+    "156764",
+    "148056",
+    "156517",
+    "157385",
+    "156877",
+    "160057",
+    "156621",
+    "157387",
+    "147033",
+    "158268",
+    "156190",
+    "156570",
+    "155328",
+    "142470",
+    "157357",
+    "157391",
+    "143922",
+    "143037",
+    "156736",
+    "157561",
+    "157402",
+    "156405",
+    "142274",
+    "116085",
+    "156514",
+    "157320",
+    "144474",
+    "156726"
+   ],
+   "primaryStadium": "kingsholm",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Gloucester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c20604",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1764,
+       0.6012,
+       0.0818
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#081632",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1549,
+       0.1165,
+       0.6902,
+       0.0985
+      ],
+      "color": "#0b1594",
+      "outline": "#ffffff",
+      "outlineWidth": 4
+     }
+    }
+   },
+   "roles": {
+    "captain": "116085",
+    "viceCaptain": "",
+    "longGK": "148056",
+    "shortGK": "148056",
+    "longPunt": "148056",
+    "shortPunt": "148056",
+    "kickoff": "148056"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157558",
+    "156514",
+    "160057",
+    "143922",
+    "142764",
+    "157561",
+    "143037",
+    "111447",
+    "142796",
+    "156190",
+    "156764",
+    "148056",
+    "116085",
+    "157385",
+    "142274",
+    "157550",
+    "157387",
+    "158292",
+    "156570",
+    "156529",
+    "156726",
+    "152600",
+    "144474",
+    "155560",
+    "157320",
+    "157391",
+    "156736",
+    "143028",
+    "156877",
+    "156787",
+    "147034",
+    "160289",
+    "157357",
+    "156517",
+    "156405",
+    "153954",
+    "155328",
+    "160295",
+    "155513",
+    "156785",
+    "156277"
+   ],
+   "primaryStadium": "kingsholm",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Gloucester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c20604",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1764,
+       0.6012,
+       0.0818
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#081632",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1549,
+       0.1165,
+       0.6902,
+       0.0985
+      ],
+      "color": "#0b1594",
+      "outline": "#ffffff",
+      "outlineWidth": 4
+     }
+    }
+   },
+   "roles": {
+    "captain": "116085",
+    "viceCaptain": "",
+    "longGK": "116085",
+    "shortGK": "116085",
+    "longPunt": "116085",
+    "shortPunt": "116085",
+    "kickoff": "116085"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157558",
+    "156514",
+    "160057",
+    "155560",
+    "143922",
+    "157320",
+    "143037",
+    "154019",
+    "144474",
+    "156190",
+    "142274",
+    "152332",
+    "116085",
+    "157385",
+    "160371",
+    "157550",
+    "158302",
+    "157387",
+    "160346",
+    "157561",
+    "158292",
+    "156529",
+    "155529",
+    "157391",
+    "160070",
+    "156651",
+    "142764",
+    "156785",
+    "143138",
+    "156517",
+    "160347",
+    "156764",
+    "156726",
+    "155328",
+    "158256",
+    "153954",
+    "156787",
+    "156570",
+    "152915"
+   ],
+   "primaryStadium": "kingsholm",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Gloucester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c20604",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1764,
+       0.6012,
+       0.0818
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#081632",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1549,
+       0.1165,
+       0.6902,
+       0.0985
+      ],
+      "color": "#0b1594",
+      "outline": "#ffffff",
+      "outlineWidth": 4
+     }
+    }
+   },
+   "roles": {
+    "captain": "116085",
+    "viceCaptain": "",
+    "longGK": "116085",
+    "shortGK": "116085",
+    "longPunt": "116085",
+    "shortPunt": "116085",
+    "kickoff": "116085"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157558",
+    "156514",
+    "156529",
+    "156253",
+    "157378",
+    "154019",
+    "156558",
+    "156651",
+    "143138",
+    "156190",
+    "142274",
+    "152332",
+    "116085",
+    "157385",
+    "160371",
+    "155328",
+    "144474",
+    "143922",
+    "155529",
+    "157550",
+    "160057",
+    "158302",
+    "153954",
+    "157391",
+    "155560",
+    "153605",
+    "157320",
+    "160070",
+    "156726",
+    "156764",
+    "153216",
+    "143037",
+    "160421",
+    "160346",
+    "160347",
+    "152796",
+    "163568",
+    "153100",
+    "152915",
+    "160442",
+    "156785"
+   ],
+   "primaryStadium": "kingsholm",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Gloucester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#c20604",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1994,
+       0.1764,
+       0.6012,
+       0.0818
+      ],
+      "color": "#ffffff",
+      "outline": "#111111",
+      "outlineWidth": 3
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#081632",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     },
+     "shirtName": {
+      "area": [
+       0.1549,
+       0.1165,
+       0.6902,
+       0.0985
+      ],
+      "color": "#0b1594",
+      "outline": "#ffffff",
+      "outlineWidth": 4
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "153029",
+    "shortGK": "153029",
+    "longPunt": "142785",
+    "shortPunt": "142785",
+    "kickoff": "142785"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157558",
+    "156869",
+    "142484",
+    "155560",
+    "117861",
+    "154019",
+    "156558",
+    "156651",
+    "153029",
+    "142785",
+    "142274",
+    "152332",
+    "153100",
+    "157385",
+    "160371",
+    "155328",
+    "144474",
+    "153605",
+    "156514",
+    "152915",
+    "156253",
+    "152349",
+    "157378",
+    "155359",
+    "153954",
+    "152796",
+    "157550",
+    "160508",
+    "152758",
+    "148223",
+    "156529",
+    "156530",
+    "157391",
+    "153082",
+    "155313",
+    "155008",
+    "160442",
+    "160477",
+    "163568",
+    "152346",
+    "160070",
+    "157105",
+    "11581"
+   ],
+   "primaryStadium": "kingsholm",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2025": {
+   "name": "Gloucester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#b7121f",
+     "shirtName": {
+      "area": [
+       0.1475,
+       0.3477,
+       0.7051,
+       0.0879
+      ],
+      "color": "#002478"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e2e1e0",
+     "shirtName": {
+      "area": [
+       0.1475,
+       0.3467,
+       0.7051,
+       0.0879
+      ],
+      "color": "#002474"
+     }
+    }
+   },
+   "roles": {
+    "captain": "152346",
+    "viceCaptain": "157601",
+    "longGK": "145367",
+    "shortGK": "145367",
+    "longPunt": "144366",
+    "shortPunt": "145367",
+    "kickoff": "144366"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152341",
+    "144827",
+    "157676",
+    "152505",
+    "158029",
+    "152346",
+    "158089",
+    "157834",
+    "145606",
+    "152510",
+    "158167",
+    "152511",
+    "144366",
+    "153782",
+    "144573",
+    "158091",
+    "160675",
+    "157757",
+    "157631",
+    "157601",
+    "157953",
+    "145367",
+    "157810",
+    "144238",
+    "156419",
+    "152430",
+    "157946",
+    "145024",
+    "145139",
+    "155070",
+    "157735",
+    "157669",
+    "160780",
+    "152353",
+    "157737",
+    "158090",
+    "160733",
+    "160702",
+    "155402",
+    "155367"
+   ],
+   "primaryStadium": "kingsholm",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2026": {
+   "name": "Gloucester",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#b7121f",
+     "shirtName": {
+      "area": [
+       0.1475,
+       0.3477,
+       0.7051,
+       0.0879
+      ],
+      "color": "#002478"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e2e1e0",
+     "shirtName": {
+      "area": [
+       0.1475,
+       0.3467,
+       0.7051,
+       0.0879
+      ],
+      "color": "#002474"
+     }
+    }
+   },
+   "roles": {
+    "captain": "152346",
+    "viceCaptain": "",
+    "longGK": "157946",
+    "shortGK": "157946",
+    "longPunt": "156419",
+    "shortPunt": "152510",
+    "kickoff": "156419"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152430",
+    "158091",
+    "160675",
+    "158029",
+    "145024",
+    "160733",
+    "158077",
+    "157834",
+    "145606",
+    "152510",
+    "152353",
+    "152511",
+    "156419",
+    "157734",
+    "158194",
+    "157100",
+    "157676",
+    "158104",
+    "157810",
+    "152346",
+    "160898",
+    "152467",
+    "157946",
+    "160967",
+    "157953",
+    "160924",
+    "157790",
+    "152505",
+    "142297",
+    "157730",
+    "142363",
+    "158167",
+    "160780",
+    "161023",
+    "160880",
+    "158089",
+    "160871",
+    "160690",
+    "157669",
+    "160858",
+    "158073",
+    "152341",
+    "157757",
+    "160864",
+    "160895",
+    "161017",
+    "157735"
+   ],
+   "primaryStadium": "kingsholm",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

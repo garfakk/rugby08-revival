@@ -74,8 +74,8 @@
     "155616",
     "155553"
    ],
-   "enabled": false,
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2010": {
    "name": "Hurricanes",
@@ -967,6 +967,706 @@
     "155699"
    ],
    "enabled": false,
+   "primaryStadium": "50"
+  },
+  "2011": {
+   "name": "Hurricanes",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e1e1f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#8a929a",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "152967",
+    "viceCaptain": "143215",
+    "longGK": "153672",
+    "shortGK": "153672",
+    "longPunt": "143540",
+    "shortPunt": "143540",
+    "kickoff": "143540"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155570",
+    "142665",
+    "143309",
+    "156050",
+    "155502",
+    "154661",
+    "144768",
+    "152967",
+    "160166",
+    "153672",
+    "153997",
+    "143721",
+    "143215",
+    "154345",
+    "143540",
+    "142708",
+    "154268",
+    "156615",
+    "153993",
+    "160180",
+    "156056",
+    "154650",
+    "152833",
+    "145054",
+    "155503",
+    "156054",
+    "156051",
+    "143146",
+    "153818",
+    "158561",
+    "155608",
+    "143206"
+   ],
+   "primaryStadium": "50"
+  },
+  "2012": {
+   "name": "Hurricanes",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e1e1f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#8a929a",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "152967",
+    "viceCaptain": "143215",
+    "longGK": "145054",
+    "shortGK": "145054",
+    "longPunt": "143540",
+    "shortPunt": "143540",
+    "kickoff": "143540"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153659",
+    "142708",
+    "155596",
+    "156050",
+    "153993",
+    "154661",
+    "144768",
+    "152967",
+    "153316",
+    "145054",
+    "154345",
+    "155594",
+    "143215",
+    "155503",
+    "143540",
+    "154641",
+    "156615",
+    "158942",
+    "155502",
+    "152485",
+    "160166",
+    "153818",
+    "154504",
+    "156054",
+    "154650",
+    "156132",
+    "152833",
+    "160180",
+    "160298",
+    "160314",
+    "158561",
+    "156618"
+   ],
+   "primaryStadium": "50"
+  },
+  "2013": {
+   "name": "Hurricanes",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e1e1f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#8a929a",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "152967",
+    "viceCaptain": "143215",
+    "longGK": "145054",
+    "shortGK": "145054",
+    "longPunt": "143215",
+    "shortPunt": "145054",
+    "kickoff": "143215"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153987",
+    "142708",
+    "155596",
+    "156050",
+    "153993",
+    "152485",
+    "156132",
+    "144741",
+    "153316",
+    "145054",
+    "154345",
+    "155594",
+    "143215",
+    "155503",
+    "143540",
+    "158563",
+    "158942",
+    "153659",
+    "155502",
+    "152967",
+    "155567",
+    "154650",
+    "154504",
+    "154661",
+    "154649",
+    "160180",
+    "154641",
+    "144768",
+    "156498",
+    "153952",
+    "160166",
+    "155570"
+   ],
+   "primaryStadium": "50"
+  },
+  "2014": {
+   "name": "Hurricanes",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e1e1f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#8a929a",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "152967",
+    "viceCaptain": "143215",
+    "longGK": "145054",
+    "shortGK": "145054",
+    "longPunt": "143215",
+    "shortPunt": "145054",
+    "kickoff": "143215"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153987",
+    "142708",
+    "155596",
+    "156050",
+    "155502",
+    "154661",
+    "144768",
+    "144741",
+    "153316",
+    "145054",
+    "154345",
+    "154650",
+    "143215",
+    "155503",
+    "143540",
+    "154641",
+    "153659",
+    "158596",
+    "158669",
+    "152967",
+    "155567",
+    "153952",
+    "158942",
+    "153404",
+    "155594",
+    "156498",
+    "155570",
+    "160180",
+    "155634",
+    "158563",
+    "152485",
+    "152921",
+    "160468",
+    "160460",
+    "156132",
+    "154695"
+   ],
+   "primaryStadium": "50"
+  },
+  "2015": {
+   "name": "Hurricanes",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#1e1e1f",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#8a929a",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "152967",
+    "viceCaptain": "143215",
+    "longGK": "145054",
+    "shortGK": "145054",
+    "longPunt": "143215",
+    "shortPunt": "145054",
+    "kickoff": "143215"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158942",
+    "142708",
+    "155596",
+    "156050",
+    "155502",
+    "152485",
+    "144768",
+    "144741",
+    "153316",
+    "145054",
+    "154345",
+    "143721",
+    "143215",
+    "153667",
+    "143540",
+    "160175",
+    "153987",
+    "158596",
+    "158669",
+    "152967",
+    "155567",
+    "156498",
+    "153659",
+    "154649",
+    "153952",
+    "153404",
+    "156624",
+    "154641",
+    "160460",
+    "158674",
+    "152494",
+    "160314",
+    "153438",
+    "145632",
+    "152921",
+    "155594",
+    "155020"
+   ],
+   "primaryStadium": "50"
+  },
+  "2017": {
+   "name": "Hurricanes",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#e0ab32",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#d7bc09",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "145312",
+    "shortGK": "145312",
+    "longPunt": "145312",
+    "shortPunt": "145054",
+    "kickoff": "145312"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153659",
+    "155664",
+    "155596",
+    "156804",
+    "158669",
+    "145632",
+    "156624",
+    "144741",
+    "153316",
+    "145054",
+    "154345",
+    "153665",
+    "158594",
+    "153952",
+    "143540",
+    "155649",
+    "160576",
+    "158596",
+    "145418",
+    "152485",
+    "153950",
+    "145312",
+    "152967",
+    "158674",
+    "155659",
+    "154095",
+    "142708",
+    "155650",
+    "155665",
+    "156498",
+    "153438",
+    "152494",
+    "144285",
+    "10721",
+    "158942",
+    "153667",
+    "155567",
+    "153404",
+    "154725",
+    "145535",
+    "11273",
+    "155693"
+   ],
+   "primaryStadium": "50"
+  },
+  "2025": {
+   "name": "Hurricanes",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#e3a80a"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#161616"
+    }
+   },
+   "roles": {
+    "captain": "153956",
+    "viceCaptain": "",
+    "longGK": "155966",
+    "shortGK": "155966",
+    "longPunt": "155966",
+    "shortPunt": "155966",
+    "kickoff": "155966"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155762",
+    "153674",
+    "145557",
+    "155889",
+    "155699",
+    "152485",
+    "155722",
+    "155736",
+    "146030",
+    "155809",
+    "155820",
+    "153961",
+    "155721",
+    "160811",
+    "155966",
+    "155945",
+    "155776",
+    "155719",
+    "155771",
+    "155962",
+    "144500",
+    "155752",
+    "155845",
+    "155783",
+    "155973",
+    "160822",
+    "155720",
+    "155909",
+    "155733",
+    "155954",
+    "153956",
+    "155758",
+    "160794",
+    "155971",
+    "156032",
+    "155924",
+    "155964"
+   ],
+   "primaryStadium": "50"
+  },
+  "2026": {
+   "name": "Hurricanes",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#e3a80a"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#161616"
+    }
+   },
+   "roles": {
+    "captain": "153956",
+    "viceCaptain": "",
+    "longGK": "145312",
+    "shortGK": "145312",
+    "longPunt": "145312",
+    "shortPunt": "145312",
+    "kickoff": "145312"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155762",
+    "153674",
+    "155964",
+    "155889",
+    "146715",
+    "155758",
+    "155722",
+    "155736",
+    "146030",
+    "155899",
+    "160811",
+    "145312",
+    "155733",
+    "155820",
+    "155845",
+    "155720",
+    "155776",
+    "155783",
+    "155699",
+    "155962",
+    "144500",
+    "155807",
+    "160822",
+    "155971",
+    "152485",
+    "155721",
+    "155719",
+    "155945",
+    "155973",
+    "145557",
+    "156032",
+    "155752",
+    "161060",
+    "161050",
+    "161073",
+    "161081",
+    "153956",
+    "155731",
+    "156448",
+    "155954"
+   ],
    "primaryStadium": "50"
   }
  }

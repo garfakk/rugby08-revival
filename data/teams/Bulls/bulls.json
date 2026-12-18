@@ -74,8 +74,8 @@
     "155592",
     "156072"
    ],
-   "enabled": false,
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2010": {
    "name": "Bulls",
@@ -497,8 +497,8 @@
     "155592",
     "156072"
    ],
-   "enabled": false,
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2018": {
    "name": "Bulls",
@@ -771,8 +771,8 @@
     "158620",
     "157818"
    ],
-   "enabled": false,
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2016": {
    "name": "Bulls",
@@ -864,6 +864,733 @@
     "158333"
    ],
    "enabled": false,
+   "primaryStadium": "55"
+  },
+  "2011": {
+   "name": "Bulls",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#101a2b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#121b2c",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "142408",
+    "viceCaptain": "143638",
+    "longGK": "143638",
+    "shortGK": "143638",
+    "longPunt": "143638",
+    "shortPunt": "143638",
+    "kickoff": "143638"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160206",
+    "153406",
+    "156048",
+    "143955",
+    "142408",
+    "156047",
+    "155482",
+    "143173",
+    "143067",
+    "143638",
+    "153343",
+    "143926",
+    "155572",
+    "154595",
+    "142645",
+    "156577",
+    "158333",
+    "153418",
+    "156046",
+    "143852",
+    "128053",
+    "155475",
+    "154071",
+    "107905",
+    "143221",
+    "155541",
+    "160161",
+    "160181",
+    "154333"
+   ],
+   "primaryStadium": "55"
+  },
+  "2012": {
+   "name": "Bulls",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#101a2b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#121b2c",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143638",
+    "longGK": "143638",
+    "shortGK": "143638",
+    "longPunt": "143638",
+    "shortPunt": "143638",
+    "kickoff": "143638"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160206",
+    "153406",
+    "156048",
+    "153418",
+    "154333",
+    "152798",
+    "155482",
+    "143173",
+    "154071",
+    "143638",
+    "153343",
+    "143926",
+    "158492",
+    "143221",
+    "142645",
+    "156087",
+    "156072",
+    "109261",
+    "154350",
+    "153848",
+    "152318",
+    "156811",
+    "155588",
+    "158661",
+    "144289",
+    "154069",
+    "156047",
+    "160307",
+    "158332",
+    "160161"
+   ],
+   "primaryStadium": "55"
+  },
+  "2013": {
+   "name": "Bulls",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#101a2b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#121b2c",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143638",
+    "longGK": "143638",
+    "shortGK": "143638",
+    "longPunt": "143638",
+    "shortPunt": "143638",
+    "kickoff": "143638"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160396",
+    "153406",
+    "156048",
+    "153418",
+    "154333",
+    "156047",
+    "155482",
+    "143173",
+    "154071",
+    "143638",
+    "153343",
+    "143926",
+    "158661",
+    "143221",
+    "142645",
+    "156811",
+    "156087",
+    "156072",
+    "152318",
+    "158574",
+    "153848",
+    "154350",
+    "154069",
+    "154075",
+    "144823",
+    "160390",
+    "160206",
+    "155588",
+    "11318",
+    "160312",
+    "154068",
+    "156979",
+    "160161",
+    "152798",
+    "157009",
+    "158587"
+   ],
+   "primaryStadium": "55"
+  },
+  "2014": {
+   "name": "Bulls",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#101a2b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#121b2c",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "143638",
+    "longGK": "156096",
+    "shortGK": "156096",
+    "longPunt": "143221",
+    "shortPunt": "156096",
+    "kickoff": "143221"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160206",
+    "160312",
+    "156048",
+    "153418",
+    "142408",
+    "157009",
+    "155482",
+    "160463",
+    "154071",
+    "144824",
+    "153343",
+    "156096",
+    "144823",
+    "143221",
+    "160390",
+    "144289",
+    "160396",
+    "154331",
+    "158574",
+    "155066",
+    "156252",
+    "158661",
+    "156979",
+    "11318",
+    "156047",
+    "156072",
+    "156971",
+    "154068",
+    "154555",
+    "153406",
+    "143638",
+    "142645",
+    "156811",
+    "152318",
+    "154069",
+    "143173",
+    "153419",
+    "153798"
+   ],
+   "primaryStadium": "55"
+  },
+  "2015": {
+   "name": "Bulls",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#101a2b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#121b2c",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144824",
+    "shortGK": "144824",
+    "longPunt": "144824",
+    "shortPunt": "144824",
+    "kickoff": "144824"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160206",
+    "143177",
+    "145565",
+    "142408",
+    "158574",
+    "155066",
+    "156047",
+    "143173",
+    "154068",
+    "144824",
+    "153343",
+    "144823",
+    "158661",
+    "158582",
+    "160390",
+    "160312",
+    "154331",
+    "160396",
+    "153418",
+    "154586",
+    "154071",
+    "144766",
+    "156257",
+    "156252",
+    "152898",
+    "156096",
+    "157178",
+    "153848",
+    "156048",
+    "157107",
+    "158590",
+    "154081",
+    "11318",
+    "160463",
+    "157009",
+    "143221",
+    "156971",
+    "157163",
+    "146398",
+    "153419",
+    "156979"
+   ],
+   "primaryStadium": "55"
+  },
+  "2017": {
+   "name": "Bulls",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#1f66d8",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#050b34",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144824",
+    "shortGK": "144824",
+    "longPunt": "144824",
+    "shortPunt": "144824",
+    "kickoff": "144824"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146479",
+    "143177",
+    "145565",
+    "154050",
+    "154065",
+    "158666",
+    "157159",
+    "158602",
+    "154068",
+    "144824",
+    "158676",
+    "157178",
+    "144823",
+    "158582",
+    "158333",
+    "157107",
+    "154077",
+    "158572",
+    "157059",
+    "156257",
+    "156252",
+    "144766",
+    "152898",
+    "160172",
+    "153776",
+    "145133",
+    "154616",
+    "157061",
+    "154350",
+    "153848",
+    "160579",
+    "157716",
+    "154058",
+    "154586",
+    "146398",
+    "154331",
+    "156048",
+    "157064",
+    "158617",
+    "158679",
+    "153419",
+    "160578",
+    "158574",
+    "158607",
+    "158685",
+    "158590",
+    "157718",
+    "158571",
+    "156967",
+    "156979"
+   ],
+   "primaryStadium": "55"
+  },
+  "2025": {
+   "name": "Bulls",
+   "type": "club",
+   "category": "URC",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#74b2dd"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#9dc4e1"
+    }
+   },
+   "roles": {
+    "captain": "154091",
+    "viceCaptain": "154078",
+    "longGK": "155055",
+    "shortGK": "155055",
+    "longPunt": "155055",
+    "shortPunt": "155055",
+    "kickoff": "155055"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156434",
+    "156421",
+    "154049",
+    "157713",
+    "158186",
+    "154078",
+    "156817",
+    "158173",
+    "154057",
+    "155055",
+    "157038",
+    "157182",
+    "157981",
+    "158040",
+    "154062",
+    "154047",
+    "157795",
+    "158690",
+    "154091",
+    "154074",
+    "157978",
+    "158007",
+    "158006",
+    "157906",
+    "146024",
+    "157152",
+    "157059",
+    "157917",
+    "158054",
+    "156428",
+    "157971",
+    "157969",
+    "157818",
+    "154060",
+    "154089",
+    "160623",
+    "157913",
+    "144935",
+    "157941",
+    "157636",
+    "157456",
+    "155052",
+    "153790",
+    "160630",
+    "157982",
+    "158015"
+   ],
+   "primaryStadium": "55"
+  },
+  "2026": {
+   "name": "Bulls",
+   "type": "club",
+   "category": "URC",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#74b2dd"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#9dc4e1"
+    }
+   },
+   "roles": {
+    "captain": "154091",
+    "viceCaptain": "154078",
+    "longGK": "144824",
+    "shortGK": "144824",
+    "longPunt": "144824",
+    "shortPunt": "144824",
+    "kickoff": "144824"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156428",
+    "156421",
+    "154049",
+    "157713",
+    "154091",
+    "154078",
+    "154089",
+    "158712",
+    "154057",
+    "144824",
+    "144935",
+    "157182",
+    "157981",
+    "158040",
+    "154062",
+    "154074",
+    "156434",
+    "158007",
+    "157811",
+    "158690",
+    "157795",
+    "157969",
+    "156817",
+    "157917",
+    "160623",
+    "146024",
+    "158054",
+    "157906",
+    "158006",
+    "158173",
+    "157152",
+    "161007",
+    "157978",
+    "158186",
+    "154047",
+    "160980",
+    "157038",
+    "160926",
+    "157913",
+    "157793",
+    "154081",
+    "144823",
+    "157058",
+    "160624",
+    "157636"
+   ],
    "primaryStadium": "55"
   }
  }

@@ -1645,6 +1645,92 @@
     "154512"
    ],
    "primaryStadium": "68"
+  },
+  "2014": {
+   "name": "Toulon",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "ball_1/ball_%.png",
+   "banners": "banners_1/banner_%.png",
+   "logos": {
+    "main": "logos_3/logo.png",
+    "frontend": "logos_3/logo_frontend.png",
+    "small": "logos_3/logo_small.png",
+    "left": "logos_3/logo_left.png",
+    "right": "logos_3/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview.png",
+     "color": "#b80a14"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview.png",
+     "color": "#c2bbbe"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "124648",
+    "shortGK": "124648",
+    "longPunt": "124648",
+    "shortPunt": "124648",
+    "kickoff": "124648"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "120222",
+    "153556",
+    "143529",
+    "154332",
+    "153407",
+    "153591",
+    "142800",
+    "143852",
+    "153233",
+    "124648",
+    "142899",
+    "127663",
+    "156246",
+    "108313",
+    "104313",
+    "156205",
+    "145719",
+    "153632",
+    "154335",
+    "110021",
+    "156814",
+    "114008",
+    "146954",
+    "152957",
+    "154515",
+    "144949",
+    "154521",
+    "143878",
+    "153810",
+    "143399",
+    "143341",
+    "153270",
+    "163405",
+    "153179",
+    "153121",
+    "144782",
+    "155049",
+    "111840",
+    "143530"
+   ],
+   "primaryStadium": "68"
   }
  }
 }

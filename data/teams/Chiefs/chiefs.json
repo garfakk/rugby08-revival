@@ -75,8 +75,8 @@
     "156161",
     "156138"
    ],
-   "enabled": false,
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2010": {
    "name": "Chiefs",
@@ -254,8 +254,8 @@
     "155948",
     "155956"
    ],
-   "enabled": false,
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2023": {
    "name": "Chiefs",
@@ -506,8 +506,8 @@
     "156161",
     "156138"
    ],
-   "enabled": false,
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2018": {
    "name": "Chiefs",
@@ -784,8 +784,8 @@
     "155730",
     "155803"
    ],
-   "enabled": false,
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2021": {
    "name": "Chiefs",
@@ -867,8 +867,8 @@
     "155730",
     "155803"
    ],
-   "enabled": false,
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2016": {
    "name": "Chiefs",
@@ -1054,6 +1054,644 @@
     "156186"
    ],
    "enabled": true,
+   "primaryStadium": "52"
+  },
+  "2011": {
+   "name": "Chiefs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#202120",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d0d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "143917",
+    "viceCaptain": "156125",
+    "longGK": "143917",
+    "shortGK": "143917",
+    "longPunt": "143917",
+    "shortPunt": "143917",
+    "kickoff": "143917"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155506",
+    "153319",
+    "155495",
+    "156125",
+    "155505",
+    "142760",
+    "145366",
+    "142956",
+    "143200",
+    "143917",
+    "103753",
+    "142856",
+    "156147",
+    "155610",
+    "143135",
+    "129337",
+    "156124",
+    "155596",
+    "155496",
+    "142311",
+    "145547",
+    "143265",
+    "152746",
+    "153996",
+    "155611",
+    "143923",
+    "155477",
+    "156226",
+    "155525",
+    "156119",
+    "156109",
+    "160176",
+    "154664",
+    "156111",
+    "156149"
+   ],
+   "primaryStadium": "52"
+  },
+  "2012": {
+   "name": "Chiefs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#202120",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d0d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "156125",
+    "longGK": "153672",
+    "shortGK": "153672",
+    "longPunt": "143265",
+    "shortPunt": "153672",
+    "kickoff": "143265"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156124",
+    "142695",
+    "144313",
+    "156125",
+    "144302",
+    "156619",
+    "142760",
+    "142956",
+    "145547",
+    "153672",
+    "152746",
+    "153666",
+    "142856",
+    "143265",
+    "160306",
+    "153319",
+    "155532",
+    "155506",
+    "142644",
+    "145366",
+    "146308",
+    "155479",
+    "156147",
+    "160318",
+    "154149",
+    "143200",
+    "160310",
+    "155477",
+    "155611",
+    "142311",
+    "160304",
+    "155505",
+    "158569"
+   ],
+   "primaryStadium": "52"
+  },
+  "2014": {
+   "name": "Chiefs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2013/home_front.webp",
+     "backKitFile": "kits_2013/home_back.webp",
+     "previewFile": "kits_2013/home_preview.png",
+     "color": "#232320",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d0d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "156125",
+    "longGK": "144573",
+    "shortGK": "144573",
+    "longPunt": "144573",
+    "shortPunt": "153672",
+    "kickoff": "144573"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158555",
+    "142695",
+    "144313",
+    "144302",
+    "157073",
+    "156619",
+    "142760",
+    "142956",
+    "145547",
+    "153672",
+    "152746",
+    "154149",
+    "152546",
+    "155610",
+    "156596",
+    "153657",
+    "155532",
+    "153584",
+    "142644",
+    "153662",
+    "142340",
+    "160306",
+    "144573",
+    "146308",
+    "145366",
+    "155614",
+    "153818",
+    "10769",
+    "143135",
+    "153308",
+    "160454",
+    "160176",
+    "153319",
+    "156125",
+    "155553",
+    "152610",
+    "155479",
+    "155477",
+    "155506",
+    "143265",
+    "155484",
+    "160472"
+   ],
+   "primaryStadium": "52"
+  },
+  "2015": {
+   "name": "Chiefs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2013/home_front.webp",
+     "backKitFile": "kits_2013/home_back.webp",
+     "previewFile": "kits_2013/home_preview.png",
+     "color": "#232320",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#d0d3cf",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "10769",
+    "shortGK": "10769",
+    "longPunt": "10769",
+    "shortPunt": "153672",
+    "kickoff": "10769"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158555",
+    "153319",
+    "144313",
+    "157073",
+    "158598",
+    "156619",
+    "145366",
+    "142956",
+    "142340",
+    "153672",
+    "152746",
+    "153666",
+    "153818",
+    "153997",
+    "10769",
+    "153320",
+    "145473",
+    "153584",
+    "152856",
+    "145089",
+    "146308",
+    "154357",
+    "156596",
+    "160306",
+    "144463",
+    "153050",
+    "144302",
+    "156812",
+    "160539",
+    "153308",
+    "153662",
+    "152904",
+    "160454",
+    "155614",
+    "145547",
+    "154149",
+    "142695",
+    "142760",
+    "152546",
+    "144573",
+    "160531",
+    "160552",
+    "152610",
+    "155610",
+    "153657",
+    "145589",
+    "160537",
+    "160169",
+    "155528"
+   ],
+   "primaryStadium": "52"
+  },
+  "2017": {
+   "name": "Chiefs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2018/home_front.webp",
+     "backKitFile": "kits_2018/home_back.webp",
+     "previewFile": "kits_2018/home_preview.png",
+     "color": "#302e2a",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2018/away_front.webp",
+     "backKitFile": "kits_2018/away_back.webp",
+     "previewFile": "kits_2018/away_preview.png",
+     "color": "#f0f0ef",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144463",
+    "shortGK": "144463",
+    "longPunt": "144463",
+    "shortPunt": "143917",
+    "kickoff": "144463"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "153673",
+    "153319",
+    "155701",
+    "153652",
+    "144302",
+    "155637",
+    "145366",
+    "142956",
+    "145547",
+    "153672",
+    "155632",
+    "153308",
+    "160588",
+    "158643",
+    "10769",
+    "153657",
+    "142363",
+    "145384",
+    "158598",
+    "146687",
+    "144836",
+    "143917",
+    "144463",
+    "155673",
+    "153957",
+    "158605",
+    "144530",
+    "145089",
+    "155646",
+    "152746",
+    "158621",
+    "160175",
+    "142340",
+    "158625",
+    "155675",
+    "153818",
+    "160582",
+    "160612",
+    "160454",
+    "152856",
+    "158624",
+    "155666",
+    "145470",
+    "155641",
+    "160306"
+   ],
+   "primaryStadium": "52"
+  },
+  "2025": {
+   "name": "Chiefs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#171515"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#dddcdb"
+    }
+   },
+   "roles": {
+    "captain": "144971",
+    "viceCaptain": "144463",
+    "longGK": "144463",
+    "shortGK": "144463",
+    "longPunt": "144463",
+    "shortPunt": "144463",
+    "kickoff": "144463"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155803",
+    "145470",
+    "155885",
+    "155812",
+    "145600",
+    "155816",
+    "155810",
+    "144971",
+    "155886",
+    "144463",
+    "160791",
+    "153318",
+    "155891",
+    "146040",
+    "155673",
+    "155676",
+    "155923",
+    "155765",
+    "155666",
+    "155878",
+    "155749",
+    "155679",
+    "155805",
+    "153962",
+    "155972",
+    "155738",
+    "155727",
+    "153308",
+    "155718",
+    "155615",
+    "155767",
+    "155905",
+    "154173",
+    "155748",
+    "153950",
+    "155753",
+    "155916"
+   ],
+   "primaryStadium": "52"
+  },
+  "2026": {
+   "name": "Chiefs",
+   "type": "club",
+   "category": "Super Rugby",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#171515"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#dddcdb"
+    }
+   },
+   "roles": {
+    "captain": "144971",
+    "viceCaptain": "144463",
+    "longGK": "144463",
+    "shortGK": "144463",
+    "longPunt": "144463",
+    "shortPunt": "144463",
+    "kickoff": "144463"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "155803",
+    "145470",
+    "155885",
+    "153962",
+    "145600",
+    "155805",
+    "144971",
+    "155972",
+    "155886",
+    "144463",
+    "146352",
+    "153318",
+    "161062",
+    "146040",
+    "155884",
+    "155812",
+    "155749",
+    "155923",
+    "155679",
+    "161046",
+    "155765",
+    "144961",
+    "155887",
+    "155816",
+    "160791",
+    "155810",
+    "155727",
+    "155905",
+    "155676",
+    "155891",
+    "161066",
+    "153950",
+    "161045",
+    "161065",
+    "155767",
+    "155924",
+    "161056",
+    "160802"
+   ],
    "primaryStadium": "52"
   }
  }

@@ -701,7 +701,6 @@
    }
   },
   "2008": {
-   "enabled": false,
    "name": "Bristol",
    "type": "club",
    "category": "Premiership",
@@ -791,7 +790,8 @@
     "155267",
     "155295"
    ],
-   "primaryStadium": "6"
+   "primaryStadium": "6",
+   "noKit": true
   },
   "2018": {
    "enabled": false,
@@ -884,7 +884,6 @@
    "primaryStadium": "ashton_gate"
   },
   "2020": {
-   "enabled": false,
    "name": "Bristol",
    "type": "club",
    "category": "Premiership",
@@ -968,10 +967,10 @@
     "155343",
     "155330"
    ],
-   "primaryStadium": "ashton_gate"
+   "primaryStadium": "ashton_gate",
+   "noKit": true
   },
   "2021": {
-   "enabled": false,
    "name": "Bristol",
    "type": "club",
    "category": "Premiership",
@@ -1065,7 +1064,8 @@
     "155269",
     "155266"
    ],
-   "primaryStadium": "ashton_gate"
+   "primaryStadium": "ashton_gate",
+   "noKit": true
   },
   "2010": {
    "name": "Bristol",
@@ -1165,7 +1165,6 @@
    "primaryStadium": "6"
   },
   "2016": {
-   "enabled": false,
    "name": "Bristol",
    "type": "club",
    "category": "Premiership",
@@ -1258,7 +1257,235 @@
     "155240",
     "155339"
    ],
-   "primaryStadium": "ashton_gate"
+   "primaryStadium": "ashton_gate",
+   "noKit": true
+  },
+  "2025": {
+   "name": "Bristol",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#16274e",
+     "shirtName": {
+      "color": "#ffffff",
+      "area": [
+       0.1551,
+       0.1987,
+       0.6977,
+       0.1069
+      ],
+      "size": 32,
+      "outline": "#0b1f4b",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#212120",
+     "shirtName": {
+      "area": [
+       0.1512,
+       0.2011,
+       0.6977,
+       0.0974
+      ],
+      "size": 32
+     }
+    }
+   },
+   "roles": {
+    "captain": "145419",
+    "viceCaptain": "144505",
+    "longGK": "144253",
+    "shortGK": "144253",
+    "longPunt": "144253",
+    "shortPunt": "144253",
+    "kickoff": "144253"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144505",
+    "152471",
+    "155354",
+    "155310",
+    "155379",
+    "155355",
+    "145419",
+    "145647",
+    "152337",
+    "144253",
+    "155067",
+    "146303",
+    "155373",
+    "155358",
+    "155375",
+    "155326",
+    "155329",
+    "155370",
+    "155378",
+    "155360",
+    "153075",
+    "155382",
+    "155391",
+    "160693",
+    "155328",
+    "158178",
+    "145392",
+    "157902",
+    "152663",
+    "155336",
+    "160681",
+    "155352",
+    "155385",
+    "160682",
+    "155384",
+    "11131",
+    "155389",
+    "155388",
+    "155381",
+    "155350",
+    "155372"
+   ],
+   "primaryStadium": "ashton_gate",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2026": {
+   "name": "Bristol",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#16274e",
+     "shirtName": {
+      "color": "#ffffff",
+      "area": [
+       0.1551,
+       0.1987,
+       0.6977,
+       0.1069
+      ],
+      "size": 32,
+      "outline": "#0b1f4b",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#212120",
+     "shirtName": {
+      "area": [
+       0.1512,
+       0.2011,
+       0.6977,
+       0.0974
+      ],
+      "size": 32
+     }
+    }
+   },
+   "roles": {
+    "captain": "145419",
+    "viceCaptain": "144505",
+    "longGK": "157902",
+    "shortGK": "157902",
+    "longPunt": "156452",
+    "shortPunt": "156452",
+    "kickoff": "156452"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "144505",
+    "152471",
+    "155370",
+    "155310",
+    "155379",
+    "155355",
+    "155360",
+    "145647",
+    "152337",
+    "155382",
+    "154237",
+    "146303",
+    "157902",
+    "155067",
+    "156452",
+    "155326",
+    "155329",
+    "155388",
+    "160867",
+    "155391",
+    "153075",
+    "155385",
+    "155354",
+    "160681",
+    "145392",
+    "145103",
+    "146478",
+    "146451",
+    "160896",
+    "160682",
+    "145419",
+    "160869",
+    "155375",
+    "155373",
+    "161005",
+    "155381",
+    "155387",
+    "160693",
+    "160706",
+    "158178",
+    "155372",
+    "144253",
+    "155350",
+    "155390"
+   ],
+   "primaryStadium": "ashton_gate",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

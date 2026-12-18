@@ -1509,6 +1509,177 @@
    ],
    "enabled": false,
    "primaryStadium": "45"
+  },
+  "2011": {
+   "name": "USA",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview.png",
+     "color": "#d6d5d5"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview.png",
+     "color": "#15203a"
+    }
+   },
+   "roles": {
+    "captain": "142699",
+    "viceCaptain": "",
+    "longGK": "161861",
+    "shortGK": "161861",
+    "longPunt": "161861",
+    "shortPunt": "161861",
+    "kickoff": "161861"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "dummy_switch",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "143434",
+    "160296",
+    "161872",
+    "143328",
+    "158241",
+    "148302",
+    "142699",
+    "161859",
+    "161860",
+    "161861",
+    "143166",
+    "160452",
+    "161863",
+    "161864",
+    "143203",
+    "161855",
+    "144023",
+    "161856",
+    "161857",
+    "148307",
+    "161865",
+    "161862",
+    "154707",
+    "161854",
+    "161858",
+    "148327",
+    "161866",
+    "161867",
+    "161869",
+    "161870",
+    "161871",
+    "155485",
+    "154720",
+    "160158",
+    "161868",
+    "143705"
+   ],
+   "primaryStadium": "45"
+  },
+  "2013": {
+   "name": "USA",
+   "type": "international",
+   "category": "International",
+   "group": "international",
+   "ball": "ball/ball_%.png",
+   "banners": "banners/banner_%.png",
+   "logos": {
+    "main": "logos/logo.png",
+    "frontend": "logos/logo_frontend.png",
+    "small": "logos/logo_small.png",
+    "left": "logos/logo_left.png",
+    "right": "logos/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2022/home_front.webp",
+     "backKitFile": "kits_2022/home_back.webp",
+     "previewFile": "kits_2022/home_preview.png",
+     "color": "#d6d5d5"
+    },
+    "away": {
+     "frontKitFile": "kits_2022/away_front.webp",
+     "backKitFile": "kits_2022/away_back.webp",
+     "previewFile": "kits_2022/away_preview.png",
+     "color": "#15203a"
+    }
+   },
+   "roles": {
+    "captain": "142699",
+    "viceCaptain": "148307",
+    "longGK": "162255",
+    "shortGK": "162255",
+    "longPunt": "162255",
+    "shortPunt": "162255",
+    "kickoff": "162255"
+   },
+   "setPlays": {
+    "up": "miss",
+    "down": "dummy_switch",
+    "left": "pivot",
+    "right": "pocket"
+   },
+   "players": [
+    "161856",
+    "160296",
+    "145552",
+    "161857",
+    "162260",
+    "148302",
+    "142699",
+    "148307",
+    "162254",
+    "162255",
+    "143166",
+    "160452",
+    "162257",
+    "155485",
+    "143705",
+    "154707",
+    "162246",
+    "162248",
+    "154708",
+    "161855",
+    "162245",
+    "162261",
+    "154334",
+    "162250",
+    "162249",
+    "162251",
+    "148327",
+    "162252",
+    "154712",
+    "145599",
+    "162253",
+    "154723",
+    "162256",
+    "160433",
+    "154748",
+    "161870",
+    "162262",
+    "162263",
+    "154720",
+    "162258",
+    "162259"
+   ],
+   "primaryStadium": "45"
   }
  }
 }

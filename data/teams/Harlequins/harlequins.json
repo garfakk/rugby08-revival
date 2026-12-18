@@ -984,8 +984,8 @@
     "157362",
     "157358"
    ],
-   "enabled": false,
-   "primaryStadium": "twickenham_stoop"
+   "primaryStadium": "twickenham_stoop",
+   "noKit": true
   },
   "2020": {
    "name": "Harlequins",
@@ -1076,8 +1076,8 @@
     "152513",
     "157868"
    ],
-   "enabled": false,
-   "primaryStadium": "twickenham_stoop"
+   "primaryStadium": "twickenham_stoop",
+   "noKit": true
   },
   "2021": {
    "name": "Harlequins",
@@ -1174,8 +1174,8 @@
     "157788",
     "157839"
    ],
-   "enabled": false,
-   "primaryStadium": "twickenham_stoop"
+   "primaryStadium": "twickenham_stoop",
+   "noKit": true
   },
   "2016": {
    "name": "Harlequins",
@@ -1263,8 +1263,962 @@
     "153015",
     "157550"
    ],
-   "enabled": false,
-   "primaryStadium": "twickenham_stoop"
+   "primaryStadium": "twickenham_stoop",
+   "noKit": true
+  },
+  "2011": {
+   "name": "Harlequins",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#211f1e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1777,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "size": 29,
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcd8",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1738,
+       0.6012,
+       0.0879
+      ],
+      "size": 29,
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "152488",
+    "viceCaptain": "156889",
+    "longGK": "144034",
+    "shortGK": "144034",
+    "longPunt": "144034",
+    "shortPunt": "144034",
+    "kickoff": "144034"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "10777",
+    "152343",
+    "156954",
+    "157532",
+    "157531",
+    "152488",
+    "156889",
+    "128070",
+    "107949",
+    "144034",
+    "102625",
+    "157533",
+    "156508",
+    "157530",
+    "152487",
+    "158217",
+    "157478",
+    "157363",
+    "158291",
+    "156900",
+    "160100",
+    "158269",
+    "156545",
+    "143126",
+    "156936",
+    "153330",
+    "156784",
+    "156234",
+    "156507",
+    "156560",
+    "142323",
+    "160074",
+    "158260",
+    "152360",
+    "160055",
+    "156586",
+    "156561"
+   ],
+   "primaryStadium": "twickenham_stoop",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2012": {
+   "name": "Harlequins",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#211f1e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1777,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "size": 29,
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcd8",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1738,
+       0.6012,
+       0.0879
+      ],
+      "size": 29,
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "152488",
+    "viceCaptain": "156889",
+    "longGK": "144034",
+    "shortGK": "144034",
+    "longPunt": "144034",
+    "shortPunt": "144034",
+    "kickoff": "144034"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "10777",
+    "152343",
+    "156954",
+    "157532",
+    "157531",
+    "152488",
+    "156561",
+    "128070",
+    "107949",
+    "144034",
+    "156520",
+    "157533",
+    "156508",
+    "157530",
+    "152487",
+    "157478",
+    "158217",
+    "158291",
+    "160256",
+    "156545",
+    "157363",
+    "156586",
+    "155405",
+    "102625",
+    "153330",
+    "153339",
+    "156936",
+    "156053",
+    "156560",
+    "156889",
+    "157358",
+    "158260",
+    "152360",
+    "160074",
+    "10947",
+    "160234",
+    "142323",
+    "158269",
+    "158565",
+    "156835",
+    "156836"
+   ],
+   "primaryStadium": "twickenham_stoop",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2013": {
+   "name": "Harlequins",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#211f1e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1777,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "size": 29,
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcd8",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1738,
+       0.6012,
+       0.0879
+      ],
+      "size": 29,
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "152488",
+    "viceCaptain": "",
+    "longGK": "144034",
+    "shortGK": "144034",
+    "longPunt": "144034",
+    "shortPunt": "144034",
+    "kickoff": "144034"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "10777",
+    "152343",
+    "156954",
+    "157532",
+    "157531",
+    "156936",
+    "152488",
+    "128070",
+    "107949",
+    "144034",
+    "102625",
+    "157533",
+    "153339",
+    "157530",
+    "152487",
+    "152360",
+    "156586",
+    "155405",
+    "156545",
+    "153145",
+    "158217",
+    "156835",
+    "157478",
+    "153330",
+    "156508",
+    "156561",
+    "156560",
+    "156520",
+    "160074",
+    "157358",
+    "160055",
+    "160375",
+    "160234",
+    "156779",
+    "158257",
+    "10947",
+    "158269",
+    "152339"
+   ],
+   "primaryStadium": "twickenham_stoop",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2014": {
+   "name": "Harlequins",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#211f1e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1777,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "size": 29,
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcd8",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1738,
+       0.6012,
+       0.0879
+      ],
+      "size": 29,
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "152488",
+    "viceCaptain": "",
+    "longGK": "144034",
+    "shortGK": "144034",
+    "longPunt": "144034",
+    "shortPunt": "144034",
+    "kickoff": "144034"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "10777",
+    "158257",
+    "156523",
+    "155405",
+    "157531",
+    "152488",
+    "156561",
+    "128070",
+    "107949",
+    "144034",
+    "102625",
+    "157533",
+    "156517",
+    "157530",
+    "152487",
+    "156586",
+    "152360",
+    "158217",
+    "124488",
+    "156936",
+    "156545",
+    "153145",
+    "156918",
+    "10947",
+    "156520",
+    "153330",
+    "160055",
+    "153339",
+    "160074",
+    "160234",
+    "156836",
+    "152343",
+    "154105",
+    "156835",
+    "113330",
+    "156508",
+    "160412",
+    "155301",
+    "160425",
+    "156560",
+    "158565",
+    "152339",
+    "156992",
+    "156779",
+    "160375",
+    "157102"
+   ],
+   "primaryStadium": "twickenham_stoop",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2015": {
+   "name": "Harlequins",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2010/home_front.webp",
+     "backKitFile": "kits_2010/home_back.webp",
+     "previewFile": "kits_2010/home_preview.png",
+     "color": "#211f1e",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1777,
+       0.6012,
+       0.0879
+      ],
+      "color": "#ffffff",
+      "size": 29,
+      "outline": "#111111",
+      "outlineWidth": 2
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2010/away_front.webp",
+     "backKitFile": "kits_2010/away_back.webp",
+     "previewFile": "kits_2010/away_preview.png",
+     "color": "#dadcd8",
+     "model3d": {
+      "collar": "stand"
+     },
+     "shirtName": {
+      "enabled": true,
+      "area": [
+       0.1994,
+       0.1738,
+       0.6012,
+       0.0879
+      ],
+      "size": 29,
+      "outline": "#ffffff",
+      "outlineWidth": 2
+     }
+    }
+   },
+   "roles": {
+    "captain": "152488",
+    "viceCaptain": "",
+    "longGK": "144034",
+    "shortGK": "144034",
+    "longPunt": "144034",
+    "shortPunt": "144034",
+    "kickoff": "144034"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158217",
+    "158257",
+    "10947",
+    "155405",
+    "157531",
+    "156561",
+    "152488",
+    "128070",
+    "107949",
+    "144034",
+    "156836",
+    "156992",
+    "153339",
+    "152350",
+    "152487",
+    "156545",
+    "156586",
+    "156835",
+    "153145",
+    "156779",
+    "160234",
+    "152360",
+    "160055",
+    "152339",
+    "102625",
+    "152343",
+    "10777",
+    "143436",
+    "154149",
+    "156508",
+    "160074",
+    "157253",
+    "156560",
+    "157077",
+    "157533",
+    "154105",
+    "160517",
+    "157102",
+    "157530",
+    "160425",
+    "142276",
+    "156918",
+    "160375",
+    "143565"
+   ],
+   "primaryStadium": "twickenham_stoop",
+   "shirtNames": {
+    "enabled": true
+   }
+  },
+  "2025": {
+   "name": "Harlequins",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#23201d",
+     "shirtName": {
+      "area": [
+       0.1105,
+       0.293,
+       0.7867,
+       0.1172
+      ]
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#dbdbda",
+     "shirtName": {
+      "area": [
+       0.118,
+       0.2969,
+       0.7719,
+       0.1172
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "153003",
+    "viceCaptain": "152481",
+    "longGK": "11168",
+    "shortGK": "11168",
+    "longPunt": "11168",
+    "shortPunt": "11168",
+    "kickoff": "11168"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152502",
+    "142275",
+    "145552",
+    "157056",
+    "157088",
+    "152474",
+    "157610",
+    "152431",
+    "157674",
+    "11168",
+    "152435",
+    "152513",
+    "152512",
+    "157723",
+    "157909",
+    "107949",
+    "152481",
+    "152928",
+    "157939",
+    "157993",
+    "158076",
+    "153003",
+    "160637",
+    "152507",
+    "157102",
+    "146821",
+    "146066",
+    "157867",
+    "157173",
+    "160684",
+    "157677",
+    "144126",
+    "144459",
+    "157839",
+    "160655",
+    "163676",
+    "160638",
+    "10777",
+    "160754",
+    "152467",
+    "160674",
+    "157755",
+    "160704"
+   ],
+   "primaryStadium": "twickenham_stoop",
+   "shirtNames": {
+    "enabled": true,
+    "size": 40
+   }
+  },
+  "2026": {
+   "name": "Harlequins",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#23201d",
+     "shirtName": {
+      "area": [
+       0.1105,
+       0.293,
+       0.7867,
+       0.1172
+      ]
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#dbdbda",
+     "shirtName": {
+      "area": [
+       0.118,
+       0.2969,
+       0.7719,
+       0.1172
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "153003",
+    "viceCaptain": "152481",
+    "longGK": "11168",
+    "shortGK": "11168",
+    "longPunt": "11168",
+    "shortPunt": "11168",
+    "kickoff": "11168"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160862",
+    "142275",
+    "144669",
+    "144615",
+    "142301",
+    "152507",
+    "157610",
+    "160877",
+    "157674",
+    "11168",
+    "152435",
+    "160863",
+    "152513",
+    "146821",
+    "157723",
+    "157939",
+    "158949",
+    "160884",
+    "160674",
+    "152474",
+    "160944",
+    "160637",
+    "152431",
+    "144621",
+    "160754",
+    "153003",
+    "163676",
+    "157909",
+    "161006",
+    "152512",
+    "157173",
+    "160638",
+    "157001",
+    "160704",
+    "152502",
+    "157088",
+    "152481",
+    "157677",
+    "160943",
+    "157589",
+    "157728",
+    "157235",
+    "160684",
+    "145552",
+    "155856",
+    "160894",
+    "160942",
+    "160945",
+    "157993"
+   ],
+   "primaryStadium": "twickenham_stoop",
+   "shirtNames": {
+    "enabled": true,
+    "size": 40
+   }
+  },
+  "2027": {
+   "name": "Harlequins",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#23201d",
+     "shirtName": {
+      "area": [
+       0.1105,
+       0.293,
+       0.7867,
+       0.1172
+      ]
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#dbdbda",
+     "shirtName": {
+      "area": [
+       0.118,
+       0.2969,
+       0.7719,
+       0.1172
+      ]
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "11168",
+    "shortGK": "11168",
+    "longPunt": "11168",
+    "shortPunt": "11168",
+    "kickoff": "11168"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160862",
+    "142275",
+    "144669",
+    "144615",
+    "142301",
+    "152507",
+    "157610",
+    "160877",
+    "157674",
+    "11168",
+    "152435",
+    "160863",
+    "152513",
+    "146821",
+    "157723",
+    "158949",
+    "160884",
+    "160754",
+    "152502",
+    "160942",
+    "153977",
+    "165725",
+    "157939",
+    "157728",
+    "160945",
+    "157173",
+    "145552",
+    "161006",
+    "160894",
+    "152474",
+    "152431",
+    "155355",
+    "157102",
+    "165726",
+    "160943",
+    "160944",
+    "157001",
+    "153015",
+    "165727",
+    "165728",
+    "152512",
+    "160704",
+    "160684",
+    "165729",
+    "160638",
+    "165730",
+    "165731",
+    "163676",
+    "157909",
+    "152469"
+   ],
+   "primaryStadium": "twickenham_stoop",
+   "shirtNames": {
+    "enabled": true,
+    "size": 40
+   }
   }
  }
 }
