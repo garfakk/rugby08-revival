@@ -129,6 +129,8 @@ The starting XV (shirts 1-15), the 7 replacements (16-22) and the extra players,
 
 **A team can be saved with errors** (a squad under 22 or with empty shirts, a player the files lack, no kit…). A season with errors is marked `DRAFT` and the mod does not use it, nor offer it anywhere (quick match, tournaments…), until it has no error and is saved again. The editor still lists it.
 
+**A season can have its squad before its kit.** A season saved with no kit picture is marked `NO KIT` (`"noKit": true` in the team file). The mod leaves it out until it has a kit, unless *Settings › Advanced › Seasons Without Kits* is on: it is then played in the kit (and, when its own are blank, the crest, ball and banners) of the team's nearest earlier season that has one, or the nearest later one. The borrowed kit is never written into the season. Adding a kit and saving removes the tag.
+
 *Squad and roles:*  
 ![squad](img/team_squad.png)
 
@@ -153,6 +155,28 @@ The list also has the game's own competitions (Six Nations 2024, Top 14...): ope
 - `LOOK`: description, the game's presentation, the look of a competition (ball, logos, pitch logo, boards), competition squads and kits, the trophy lift
 
 A running tournament has a `Rules` tab listing what it is played under: the laws (50/22, 22m, 80' penalty touch: the edition's, or the wizard's), points and bonuses, how a drawn knockout is decided, bans and the tie-breakers (how teams on the same points are split), with a line on what each law means.
+
+## Original game rosters (`Tools > Game roster`)
+
+Moves players between the mod and the original Rugby 08's rosters: a `.ros` the game saved (`Documents\EA SPORTS(TM) Rugby 08\<Name>.ros\`, listed by name), a raw `.rdf`, or the original game's own roster.
+
+`IMPORT`: pick the roster and the season the players go to, tick players (`Team` / `Show` filters, `ALL` ticks what the list shows, `NONE`). Each row says what happens to it:
+
+- `NEW`: a new player
+- `UPDATE <name>`: the same person in the mod gets the file's ratings, positions, size and kit for that season. His names, birth date, head, skin, tattoos and boots picture stay
+- `REPLACE <name>`: `CHOOSE PLAYER…` picked another person: a new player is made and takes that player's places (shirt, roles) in every squad of the season. The other player is kept
+
+`CHOOSE PLAYER…` lists the best matches first, then everyone (search); a player already taken by another ticked row can't be picked twice. `UNDO` takes the last import back; it is also in `My edits`. A new player whose head isn't one of the game's gets an anonymous stock head of his skin tone.
+
+`EXPORT`: pick the season (whose stats are written), the roster to start from, tick players (2000 at most, the game's limit). Each one goes, unless you `CHOOSE SLOT…`:
+
+1. over himself if he is already in that roster (`UPDATES`): he keeps his id, so portrait and team places stay
+2. else over a team-mate of his team in the game, same position first (`REPLACES`). Never over a player who is also in another nation's squad
+3. else an empty slot, then a player in no team, then a player of a minor team (`EMPTY SLOT` / `REPLACES`)
+
+`SAVE TO GAME` writes `<Name>.ros` (8 letters/digits) where the game looks for it; load it in the game with `My Rugby > Load/Save > Load`, `ROSTER` tab. `SAVE AS FILE…` writes a `.ros` or a `.rdf`. The mod's own matches never read these rosters.
+
+What the original game can't hold is replaced by its nearest stock value: names longer than 15 letters are cut (accents dropped); custom heads become the player's stock head, a stock head named like him, or an anonymous head of his skin tone; skin pictures become the nearest of the 4 skin tones; custom boots the nearest stock boot colour; glove pictures plain gloves; tattoos, baselayers, straps and the mod's star / kick style / voice are dropped; a nation the game doesn't have leaves the nationality blank; new commentary names are silent. A different person written over a slot gets a new id, so the game shows no wrong portrait.
 
 ## Send your work to be added to the mod
 When you are happy with your edits, open `Tools > My edits`. It lists everything you changed (`NEW` for what you created, `EDITED`, `DELETED`, and `CONFLICT` if a new release changed the same thing as you).

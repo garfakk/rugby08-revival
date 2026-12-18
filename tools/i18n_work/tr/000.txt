@@ -1,0 +1,150 @@
+0¦\nCapitaine {0}  ·  combinaisons ¦\nCapitano {0}  ·  schemi ¦\nCapitán {0}  ·  jugadas
+1¦\nIgnorés (fichiers non utilisés par le mod) : {0}¦\nIgnorati (file non usati dalla mod): {0}¦\nIgnorados (archivos que el mod no usa): {0}
+2¦\nInstallateur : {0}¦\nInstaller: {0}¦\nInstalador: {0}
+3¦\nLa modification gardée de ce {0} est remplacée par ce que vous enregistrez.¦\nLa modifica conservata di questo {0} viene sostituita da ciò che salvi.¦\nEl cambio guardado de este {0} se sustituye por lo que guardes.
+4¦(dernier)¦(ultimo)¦(último)
+5¦#{0} · non titulaire¦#{0} · non titolare¦#{0} · no titular
+6¦(+{0} autres)¦(+{0} altri)¦(+{0} más)
+7¦(non importé)¦(non importato)¦(no importado)
+8¦(le dernier est utilisé)¦(viene usato l'ultimo)¦(se usa el último)
+9¦Pas encore de nouvelles.¦Ancora nessuna notizia.¦Aún no hay noticias.
+10¦saisi à la main¦inserito a mano¦introducido a mano
+11¦simulé¦simulato¦simulado
+12¦·  OUTILS › MISES À JOUR¦·  STRUMENTI › AGGIORNAMENTI¦·  HERRAMIENTAS › ACTUALIZACIONES
+13¦· joueur supplémentaire¦· giocatore in più¦· jugador extra
+14¦· hors effectif¦· fuori rosa¦· fuera de la plantilla
+15¦… et {0} autres¦… e altri {0}¦… y {0} más
+16¦(+1 avec {0} = {1})¦(+1 con {0} = {1})¦(+1 con {0} = {1})
+17¦(+1 à moins de {0})¦(+1 entro {0})¦(+1 a menos de {0})
+18¦(environ {0} Mo)¦(circa {0} MB)¦(unos {0} MB)
+19¦(toutes saisons)¦(tutte le stagioni)¦(todas las temporadas)
+20¦(joueur supplémentaire)¦(giocatore in più)¦(jugador extra)
+21¦(fichier {0})¦(file {0})¦(archivo {0})
+22¦(forfait)¦(forfait)¦(incomparecencia)
+23¦(sur les essais)¦(sulle mete)¦(en ensayos)
+24¦(remplaçant)¦(sostituto)¦(suplente)
+25¦(désactivez le mode réalité, ou TIRAGE DE L'ÉDITION)¦(disattiva la modalità realtà, o SORTEGGIO DELL'EDIZIONE)¦(desactiva el modo realidad, o SORTEO DE LA EDICIÓN)
+26¦({0} images manquaient)¦(mancavano {0} immagini)¦(faltaban {0} imágenes)
+27¦(effectif {0})¦(rosa {0})¦(plantilla {0})
+28¦({0}-{1} coups de pied)¦({0}-{1} calci)¦({0}-{1} patadas)
+29¦+ {0} meilleurs¦+ {0} migliori¦+ {0} mejores
+30¦+ {0} meilleurs {1}¦+ {0} migliori {1}¦+ {0} mejores {1}
+31¦Présent dans {0} effectif(s) : ¦Presente in {0} rosa/e: ¦En {0} plantilla(s):
+32¦Résolution et Format d'image reviennent à ceux de cet écran.¦Risoluzione e Formato immagine tornano a quelli di questo schermo.¦La resolución y la proporción de pantalla vuelven a las de esta pantalla.
+33¦Saisons d'effectif sans notes : {0}.¦Stagioni della rosa senza valutazioni: {0}.¦Temporadas de plantilla sin valoraciones: {0}.
+34¦et retiré de {0} fichier(s) d'équipe¦e rimosso da {0} file squadra¦y quitado de {0} archivo(s) de equipo
+35¦et {0} autres¦e altri {0}¦y {0} más
+36¦avant {0}¦prima di {0}¦antes de {0}
+37¦vide¦vuoto¦vacío
+38¦depuis {0}¦da {0}¦desde {0}
+39¦a¦ha¦tiene
+40¦ont¦hanno¦tienen
+41¦match de suspension¦giornata di squalifica¦partido de sanción
+42¦matchs d'absence¦partite di assenza¦partidos de baja
+43¦min¦min¦min
+44¦pas d'effectif complet¦rosa incompleta¦sin plantilla completa
+45¦star¦stella¦estrella
+46¦sera supprimé.¦sarà eliminato.¦se eliminará.
+47¦avec le n°{0}¦con il n°{0}¦con el n.º {0}
+48¦avec {0} (n°{1})¦con {0} (n°{1})¦con {0} (n.º {1})
+49¦{0} d'entre eux sont retirés de leurs effectifs.¦{0} di loro vengono tolti dalle loro rose.¦{0} de ellos se quitan de sus plantillas.
+50¦{0} utiliseront les notes d'une autre saison.¦{0} useranno le valutazioni di un'altra stagione.¦{0} usarán las valoraciones de otra temporada.
+51¦{0} en conflit sont laissés de côté.¦{0} in conflitto vengono esclusi.¦{0} con conflictos se dejan fuera.
+52¦· REMPLAÇANT¦· SOSTITUTO¦· SUPLENTE
+53¦· DÉSACTIVÉ¦· DISATTIVATO¦· DESACTIVADO
+54¦· les meilleures têtes de série reçoivent¦· le teste di serie migliori ospitano¦· los mejores cabezas de serie son locales
+55¦· candidat¦· candidato¦· candidato
+56¦· neutre¦· neutro¦· neutral
+57¦· non ajouté à l'équipe : elle n'a pas d'effectif cette saison¦· non aggiunto alla squadra: non ha una rosa in quella stagione¦· no añadido al equipo: no tiene plantilla esa temporada
+58¦· remplaçant¦· sostituto¦· suplente
+59¦· désactivé¦· disattivato¦· desactivado
+60¦· {0} entrées¦· {0} voci¦· {0} entradas
+61¦· {0} à régler¦· {0} da risolvere¦· {0} por resolver
+62¦· {0} inchangés¦· {0} invariati¦· {0} sin cambios
+63¦· {0} en conflit à régler¦· {0} in conflitto da risolvere¦· {0} con conflictos por resolver
+64¦— vouliez-vous dire {0} ?¦— intendevi {0}?¦— ¿quisiste decir {0}?
+65¦« Dans l'ordre » ne s'applique qu'au tirage d'une coupe¦"Come elencato" vale solo per il sorteggio di una coppa¦"Como en la lista" solo se aplica al sorteo de una copa
+66¦"Bureau"¦"Desktop"¦"Escritorio"
+67¦Les champs « Au choix du joueur » sont choisis avant le coup d'envoi, à partir de la valeur ci-dessus. Un maillot imposé est affiché mais ne peut pas être changé.¦I campi "A scelta del giocatore" si scelgono prima del calcio d'inizio, partendo dal valore sopra. Una divisa fissa è mostrata ma non si può cambiare.¦Los campos "A elección del jugador" se eligen antes del saque inicial, partiendo del valor de arriba. Una equipación fija se muestra pero no se puede cambiar.
+68¦=
+69¦'{0}' n'est ni un numéro de style ni une image¦'{0}' non è né un numero di stile né un'immagine¦'{0}' no es ni un número de estilo ni una imagen
+70¦'{0}' n'est ni oui/vide ni une image — le jeu affiche une peau provisoire¦'{0}' non è né sì/vuoto né un'immagine — il gioco mostra una pelle segnaposto¦'{0}' no es ni sí/vacío ni una imagen — el juego muestra una piel provisional
+71¦'{0}' n'est pas une date AAAA/MM/JJ¦'{0}' non è una data AAAA/MM/GG¦'{0}' no es una fecha AAAA/MM/DD
+72¦'{0}' n'est pas un nombre¦'{0}' non è un numero¦'{0}' no es un número
+73¦'{0}' n'est pas un nombre — lu comme 0¦'{0}' non è un numero — letto come 0¦'{0}' no es un número — se lee como 0
+74¦'{0}' n'est pas une note entre 0 et 99¦'{0}' non è una valutazione tra 0 e 99¦'{0}' no es una valoración entre 0 y 99
+75¦'{0}' n'est pas un poste de l'effectif, le jeu lit 0{1}¦'{0}' non è un ruolo della rosa, il gioco legge 0{1}¦'{0}' no es una posición de la plantilla, el juego lee 0{1}
+76¦'{0}' n'est pas une couleur de peau — peau claire par défaut¦'{0}' non è un tono di pelle — si usa chiaro¦'{0}' no es un tono de piel — se usa claro
+77¦'{0}' n'est pas une valeur de strap¦'{0}' non è un valore di nastro¦'{0}' no es un valor de cinta
+78¦'{0}' n'est pas une tendance (0-10)¦'{0}' non è una tendenza (0-10)¦'{0}' no es una tendencia (0-10)
+79¦'{0}' n'est pas un fichier image¦'{0}' non è un file immagine¦'{0}' no es un archivo de imagen
+80¦'{0}' n'est ni club, ni international, ni spécial (inutilisé par le jeu)¦'{0}' non è né club, né nazionale, né speciale (non usato dal gioco)¦'{0}' no es ni club, ni internacional, ni especial (el juego no lo usa)
+81¦'{0}' ne se lit ni gauche ni droite¦'{0}' non si legge né sinistra né destra¦'{0}' no se lee ni izquierda ni derecha
+82¦(nouveau)¦(nuovo)¦(nuevo)
+83¦(sans nom)¦(senza nome)¦(sin nombre)
+84¦(tapez un nouvel id ci-dessous)¦(scrivi un nuovo id qui sotto)¦(escribe un nuevo id abajo)
+85¦({0} pts)¦({0} pt)¦({0} pts)
+86¦+  AJOUTER UN CALQUE¦+  AGGIUNGI LIVELLO¦+  AÑADIR CAPA
+87¦+ AJOUTER¦+ AGGIUNGI¦+ AÑADIR
+88¦+ AJOUTER UN STADE¦+ AGGIUNGI UNO STADIO¦+ AÑADIR UN ESTADIO
+89¦+ AJOUTER UN DÉPARTAGE¦+ AGGIUNGI UNO SPAREGGIO¦+ AÑADIR UN DESEMPATE
+90¦+ AJOUTER UN ÉVÉNEMENT¦+ AGGIUNGI EVENTO¦+ AÑADIR EVENTO
+91¦+ AJOUTER DES ÉQUIPES¦+ AGGIUNGI SQUADRE¦+ AÑADIR EQUIPOS
+92¦+ AJOUTER À UNE ÉQUIPE…¦+ AGGIUNGI A UNA SQUADRA…¦+ AÑADIR A UN EQUIPO…
+93¦+ CARTON¦+ CARTELLINO¦+ TARJETA
+94¦+ OBJECTIF DE DÉFI¦+ OBIETTIVO SFIDA¦+ OBJETIVO DE DESAFÍO
+95¦+ NOUVEAU¦+ NUOVO¦+ NUEVO
+96¦+ NOUVEAU JOUEUR¦+ NUOVO GIOCATORE¦+ NUEVO JUGADOR
+97¦+ NOUVELLE ÉQUIPE¦+ NUOVA SQUADRA¦+ NUEVO EQUIPO
+98¦+ NOUVEAU {0}¦+ NUOVO {0}¦+ NUEVO {0}
+99¦+ Nouveau joueur « {0} »…¦+ Nuovo giocatore "{0}"…¦+ Nuevo jugador "{0}"…
+100¦+ Nouveau joueur…¦+ Nuovo giocatore…¦+ Nuevo jugador…
+101¦+ OBJECTIF¦+ OBIETTIVO¦+ OBJETIVO
+102¦+ PARAMÈTRE¦+ PARAMETRO¦+ PARÁMETRO
+103¦+ POSITION DE REPRISE¦+ POSIZIONE DI RIPRESA¦+ POSICIÓN DE REANUDACIÓN
+104¦+ RÉCOMPENSE¦+ PREMIO¦+ RECOMPENSA
+105¦+ ÉVÉNEMENT DE SCORE¦+ EVENTO DI PUNTEGGIO¦+ EVENTO DE PUNTUACIÓN
+106¦+ meilleurs¦+ migliori¦+ mejores
+107¦+ meilleurs {0}¦+ migliori {0}¦+ mejores {0}
+108¦+ {0} DE PLUS · VOIR LE CALENDRIER¦+ ALTRE {0} · VEDI CALENDARIO¦+ {0} MÁS · VER CALENDARIO
+109¦+{0} pour avoir gagné tous les matchs¦+{0} per aver vinto ogni partita¦+{0} por ganar todos los partidos
+110¦, avec vos {0} autre(s) fiche(s) modifiée(s).¦, con i tuoi altri {0} record modificati.¦, con tus otros {0} registros editados.
+111¦. Les maillots suivants remontent et les rôles du joueur sont effacés.¦. Le maglie successive salgono e i ruoli del giocatore vengono azzerati.¦. Los dorsales siguientes suben y se borran los roles del jugador.
+112¦0/{0} fichiers¦0/{0} file¦0/{0} archivos
+113¦1  Fichier et options¦1  File e opzioni¦1  Archivo y opciones
+114¦1 match¦1 partita¦1 partido
+115¦12 clubs, aller-retour, phases finales¦12 club, andata e ritorno, play-off¦12 clubes, ida y vuelta, play-offs
+116¦12 clubs, aller-retour, puis demi-finales (1c4, 2c3) et une finale à Twickenham.¦12 club, andata e ritorno, poi semifinali (1-4, 2-3) e una finale a Twickenham.¦12 clubes, ida y vuelta, luego semifinales (1-4, 2-3) y una final en Twickenham.
+117¦2  Équipes¦2  Squadre¦2  Equipos
+118¦2 matchs¦2 partite¦2 partidos
+119¦20 équipes, 4 poules, quarts de finale¦20 squadre, 4 gironi, quarti di finale¦20 equipos, 4 grupos, cuartos de final
+120¦=
+121¦3  Joueurs¦3  Giocatori¦3  Jugadores
+122¦3 essais de plus¦3 mete in più¦3 ensayos más
+123¦3 essais de plus¦3 mete in più¦3 ensayos más
+124¦Aperçu 3D des joueurs¦Anteprima 3D giocatori¦Vista previa 3D de jugadores
+125¦Aperçu 3D indisponible\n(aucun pilote graphique utilisable){0}¦Anteprima 3D non disponibile\n(nessun driver grafico utilizzabile){0}¦Vista previa 3D no disponible\n(ningún controlador gráfico utilizable){0}
+126¦aperçu 3D¦anteprima 3D¦vista previa 3D
+127¦4  Décisions¦4  Decisioni¦4  Decisiones
+128¦4 essais¦4 mete¦4 ensayos
+129¦4-2-0, sans points de bonus¦4-2-0, senza punti bonus¦4-2-0, sin puntos bonus
+130¦5  Vérification¦5  Riepilogo¦5  Revisión
+131¦5 poules de 4, 3 meilleurs deuxièmes¦5 gironi da 4, 3 migliori seconde¦5 grupos de 4, 3 mejores segundos
+132¦6 nations, points de bonus¦6 nazioni, punti bonus¦6 naciones, puntos bonus
+133¦8 équipes, têtes de série¦8 squadre, teste di serie¦8 equipos, cabezas de serie
+134¦Touche sur pénalité à la 80e¦Touche su punizione all'80'¦Touch de castigo en el 80'
+135¦touche sur pénalité à la 80e¦touche su punizione all'80'¦touch de castigo en el 80'
+136¦; {0} fichier(s) existant(s) gardé(s)¦; {0} file esistenti conservati¦; {0} archivo(s) existente(s) conservado(s)
+137¦; {0} ignoré(s) (déjà dans vos modifications)¦; {0} saltati (già nelle tue modifiche)¦; {0} omitido(s) (ya en tus cambios)
+138¦=
+139¦<b>Dans le fichier</b></td><td style='padding-left:24px'><b>Joueur du mod {0} (saison {1})</b>¦<b>Nel file</b></td><td style='padding-left:24px'><b>Giocatore della mod {0} (stagione {1})</b>¦<b>En el archivo</b></td><td style='padding-left:24px'><b>Jugador del mod {0} (temporada {1})</b>
+140¦<b>Dans le fichier</b></td><td>¦<b>Nel file</b></td><td>¦<b>En el archivo</b></td><td>
+141¦=
+142¦<p style='color:{0}'><b>Import terminé.</b></p><p>{1} joueurs créés, {2} mis à jour · {3} équipes créées, {4} mises à jour.</p><p>Fichiers écrits :<br>{5}</p>¦<p style='color:{0}'><b>Importazione completata.</b></p><p>{1} giocatori creati, {2} aggiornati · {3} squadre create, {4} aggiornate.</p><p>File scritti:<br>{5}</p>¦<p style='color:{0}'><b>Importación completada.</b></p><p>{1} jugadores creados, {2} actualizados · {3} equipos creados, {4} actualizados.</p><p>Archivos escritos:<br>{5}</p>
+143¦=
+144¦<p><b>Saison {0}</b> · années de naissance +{1} · import : {2}</p><p><b>Joueurs</b> : {3} nouveaux, {4} mis à jour, {5} ignorés</p>¦<p><b>Stagione {0}</b> · anni di nascita +{1} · importazione: {2}</p><p><b>Giocatori</b>: {3} nuovi, {4} aggiornati, {5} saltati</p>¦<p><b>Temporada {0}</b> · años de nacimiento +{1} · importando: {2}</p><p><b>Jugadores</b>: {3} nuevos, {4} actualizados, {5} omitidos</p>
+145¦<p><b>Équipes</b> : {0} nouvelles, {1} mises à jour{2}</p><p><b>Fichiers écrits</b> (les originaux sont sauvegardés en .bak au premier enregistrement) :<br>{3}</p>¦<p><b>Squadre</b>: {0} nuove, {1} aggiornate{2}</p><p><b>File scritti</b> (gli originali vengono salvati come .bak al primo salvataggio):<br>{3}</p>¦<p><b>Equipos</b>: {0} nuevos, {1} actualizados{2}</p><p><b>Archivos escritos</b> (los originales se guardan como .bak al primer guardado):<br>{3}</p>
+146¦<p><b>Vos décisions</b><br>{0}</p>¦<p><b>Le tue decisioni</b><br>{0}</p>¦<p><b>Tus decisiones</b><br>{0}</p>
+147¦=
+148¦=
+149¦=

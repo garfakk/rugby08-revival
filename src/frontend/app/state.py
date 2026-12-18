@@ -87,7 +87,7 @@ class DataStore:
         (self.teams, self.players, self.teams_folder_path, self.teams_file_path,
          self.players_file_path, self.players_sources, self.team_json_ids,
          self.stadiums, self.tournaments, self.tournaments_folder_path,
-         self.edits, self.team_drafts) = raw or self.read_files()
+         self.edits, self.team_drafts, self.team_no_kit) = raw or self.read_files()
         # saves go to the user's edits (or, maintainer, to the pack files)
         G.set_edit_store(self.edits, into_pack=config.save_edits_to == "mod")
         # every stadium (the stadium editor) and the ones played: a stadium
@@ -103,7 +103,8 @@ class DataStore:
     def read_files():
         """Every data file parsed; touches no Qt object, so it can run on a
         worker thread."""
-        loader = TeamDataLoader(config.directory_teams, config.directory_players)
+        loader = TeamDataLoader(config.directory_teams, config.directory_players,
+                                show_no_kit=user_prefs.show_no_kit)
         teams = loader.load_teams()
         players = loader.load_players()
         edits = EditStore(config.directory_user_edits, config.mod_data_directory,
@@ -115,7 +116,7 @@ class DataStore:
             _apply_edits(loader, teams, players, edits)
         # older squad variants could carry kits: they now live in the kit;
         # edits made before the kits were packed name the old .png files
-        for registry in (teams, loader.team_drafts):
+        for registry in (teams, loader.team_drafts, loader.team_no_kit):
             for tid, seasons in registry.items():
                 for info in seasons.values():
                     V.migrate_season(info)
@@ -129,7 +130,7 @@ class DataStore:
         return (teams, players, loader.teams_folder_path, loader.teams_file_path,
                 loader.players_file_path, loader.players_sources, loader.team_json_ids,
                 stadiums, tournaments, tournament_loader.tournaments_folder_path, edits,
-                loader.team_drafts)
+                loader.team_drafts, loader.team_no_kit)
 
     def sync_stadiums(self):
         """ds.stadiums again from all_stadiums: the ones switched on (same
@@ -236,16 +237,15 @@ class DataStore:
         path = self.teams_file_path.get(rid) or self.edits.pack.abspath(home)
         record = (self.edits.effective(kind, rid) if env else
                   self.edits.pack.record(self.edits.pack.relpath(path), rid))
-        live = TeamDataLoader.enabled_seasons(record or {})
-        drafts = TeamDataLoader.draft_seasons(record or {})
-        if not live and not drafts:
-            if rid in self.teams or rid in self.team_drafts:
+        live, drafts, hidden = TeamDataLoader.split(record or {}, user_prefs.show_no_kit)
+        if not live and not drafts and not hidden:
+            if rid in self.teams or rid in self.team_drafts or rid in self.team_no_kit:
                 self.unregister_team(rid)
             return
-        for info in [*live.values(), *drafts.values()]:
+        for info in [*live.values(), *drafts.values(), *hidden.values()]:
             V.migrate_season(info)
             kit_files.migrate_kit_files(info, os.path.dirname(path))
-        self.register_team(rid, {**live, **drafts}, os.path.dirname(path), path)
+        self.register_team(rid, record, os.path.dirname(path), path)
 
     # ── registry updates made by the editors ──────────────────────────────
     def players_files(self) -> list:
@@ -257,23 +257,27 @@ class DataStore:
     def set_team_seasons(self, tid, seasons):
         """A team's seasons as the editor holds them: the ones with no
         errors are the mod's, the drafts (saved with errors) stay with the
-        editor only."""
-        live = TeamDataLoader.enabled_seasons(seasons)
-        drafts = TeamDataLoader.draft_seasons(seasons)
-        for registry, found in ((self.teams, live), (self.team_drafts, drafts)):
+        editor only, and so do the seasons waiting for a kit unless
+        Settings › Seasons Without Kits dresses them in another season's."""
+        seasons = {s: G.strip_borrowed(info) for s, info in (seasons or {}).items()}
+        live, drafts, hidden = TeamDataLoader.split(seasons, user_prefs.show_no_kit)
+        for registry, found in ((self.teams, live), (self.team_drafts, drafts),
+                                (self.team_no_kit, hidden)):
             if found:
                 registry[tid] = found
             else:
                 registry.pop(tid, None)
 
     def team_seasons(self, tid) -> dict:
-        """Every season of a team the editor shows: the mod's and the drafts."""
-        merged = {**(self.teams.get(tid) or {}), **(self.team_drafts.get(tid) or {})}
-        return dict(sorted(merged.items()))
+        """Every season of a team the editor shows, as stored: the mod's,
+        the drafts and the ones waiting for a kit (never in a borrowed kit)."""
+        merged = {**(self.teams.get(tid) or {}), **(self.team_drafts.get(tid) or {}),
+                  **(self.team_no_kit.get(tid) or {})}
+        return {s: G.strip_borrowed(info) for s, info in sorted(merged.items())}
 
     def team_ids(self) -> list:
-        """Every team the editor lists, drafts included."""
-        return list(dict.fromkeys([*self.teams, *self.team_drafts]))
+        """Every team the editor lists, drafts and kitless ones included."""
+        return list(dict.fromkeys([*self.teams, *self.team_drafts, *self.team_no_kit]))
 
     @staticmethod
     def _forget_crests(tid):
@@ -297,6 +301,7 @@ class DataStore:
         path = self.teams_file_path.pop(tid, None)
         self.teams.pop(tid, None)
         self.team_drafts.pop(tid, None)
+        self.team_no_kit.pop(tid, None)
         self.teams_folder_path.pop(tid, None)
         if path:
             self.team_json_ids.pop(path, None)

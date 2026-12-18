@@ -1,0 +1,200 @@
+540¦Supprimer le défi ?¦Eliminare la sfida?¦¿Eliminar el desafío?
+541¦Échec de la suppression : {0}¦Eliminazione non riuscita: {0}¦Falló la eliminación: {0}
+542¦Supprimer la composition ?¦Eliminare la formazione?¦¿Eliminar la alineación?
+543¦Supprimer la saison¦Elimina stagione¦Eliminar temporada
+544¦Supprimer la saison {0} ?¦Eliminare la stagione {0}?¦¿Eliminar la temporada {0}?
+545¦Supprimer l'équipe {0} ?¦Eliminare la squadra {0}?¦¿Eliminar el equipo {0}?
+546¦Supprimer le maillot {0} ?¦Eliminare la divisa {0}?¦¿Eliminar la equipación {0}?
+547¦Supprimer cette saison…¦Elimina questa stagione…¦Eliminar esta temporada…
+548¦Supprimer ce tournoi¦Elimina questo torneo¦Eliminar este torneo
+549¦Supprimer ce tournoi ?¦Eliminare questo torneo?¦¿Eliminar este torneo?
+550¦Supprimer cette variante…¦Elimina questa variante…¦Eliminar esta variante…
+551¦Supprimer le tournoi ?¦Eliminare il torneo?¦¿Eliminar el torneo?
+552¦Supprimer la variante {0} ?¦Eliminare la variante {0}?¦¿Eliminar la variante {0}?
+553¦Supprimer votre modification de {0} ?¦Eliminare la tua modifica di {0}?¦¿Eliminar tu cambio de {0}?
+554¦Supprimer {0} du maillot {1} ?¦Eliminare {0} dalla divisa {1}?¦¿Eliminar {0} de la equipación {1}?
+555¦Supprimer {0} joueur(s) ?¦Eliminare {0} giocatore/i?¦¿Eliminar {0} jugador(es)?
+556¦Supprimer {0} ?¦Eliminare {0}?¦¿Eliminar {0}?
+557¦Supprimé¦Eliminato¦Eliminado
+558¦Votre modification de {0} est supprimée¦Eliminata la tua modifica di {0}¦Eliminado tu cambio de {0}
+559¦{0} supprimé¦{0} eliminato¦{0} eliminado
+560¦{0} joueur(s) supprimé(s)¦{0} giocatore/i eliminato/i¦{0} jugador(es) eliminado(s)
+561¦{0} supprimé : {1}¦{0} eliminato: {1}¦{0} eliminado: {1}
+562¦Densité¦Densità¦Densidad
+563¦Déploiement des patchs de fenêtrage¦Installazione delle patch per le finestre¦Instalando parches de ventana
+564¦Bureau¦Desktop¦Escritorio
+565¦Diamant¦Diamante¦Diamante
+566¦Difficulté¦Difficoltà¦Dificultad
+567¦Difficulté : {0}¦Difficoltà: {0}¦Dificultad: {0}
+568¦Abandonner les changements ?¦Scartare le modifiche?¦¿Descartar los cambios?
+569¦Discipline¦Disciplina¦Disciplina
+570¦Affichage¦Schermo¦Pantalla
+571¦Taille des points¦Dimensione dei punti¦Tamaño de los puntos
+572¦Points¦Punti¦Puntos
+573¦Dégradé pointillé¦Sfumatura a punti¦Degradado de puntos
+574¦Flèche bas¦Freccia giù¦Flecha abajo
+575¦Téléchargement… {0} sur {1}¦Download… {0} di {1}¦Descargando… {0} de {1}
+576¦Glissez le cadre pour le déplacer, les poignées pour le redimensionner. Les flèches le déplacent, Alt+flèches le redimensionnent.¦Trascina il riquadro per spostarlo, le maniglie per ridimensionarlo. Le frecce lo spostano, Alt+frecce lo ridimensionano.¦Arrastra el cuadro para moverlo y los tiradores para cambiar su tamaño. Las flechas lo mueven, Alt+flechas cambian el tamaño.
+577¦Faites glisser le joueur pour le voir sous tous les angles.¦Trascina il giocatore per vederlo da ogni lato.¦Arrastra al jugador para verlo desde todos los lados.
+578¦Glissez pour le déplacer (sur un autre bras ou jambe aussi). Carré : taille. Point : rotation. Molette : taille.¦Trascina per spostarlo (anche su un altro braccio o gamba). Quadrato: dimensione. Punto: rotazione. Rotellina: dimensione.¦Arrastra para moverlo (también a otro brazo o pierna). Cuadrado: tamaño. Punto: girar. Rueda: tamaño.
+579¦Glissez pour tourner, molette pour zoomer.¦Trascina per ruotare, rotellina per lo zoom.¦Arrastra para girar, rueda para hacer zoom.
+580¦Nul¦Pareggio¦Empate
+581¦Tirage au sort¦Sorteggio¦Sorteo
+582¦Élimination par tirage¦Eliminazione con sorteggio¦Eliminatoria por sorteo
+583¦Habillage¦Allestimento¦Decoración
+584¦Supprimer l'espace après l'initiale d'abord  (A.Dupontelon)¦Togli prima lo spazio dopo l'iniziale  (A.Dupontelon)¦Quitar primero el espacio tras la inicial  (A.Dupontelon)
+585¦Drops¦Drop¦Drops
+586¦Sec¦Asciutto¦Seco
+587¦Feinte de passe croisée¦Finta di incrocio¦Amago de cruce
+588¦Dupliquer le maillot¦Duplica divisa¦Duplicar equipación
+589¦Dupliquer le joueur¦Duplica giocatore¦Duplicar jugador
+590¦Dupliquer la saison¦Duplica stagione¦Duplicar temporada
+591¦Dupliquer l'équipe¦Duplica squadra¦Duplicar equipo
+592¦Dupliquer cette saison…¦Duplica questa stagione…¦Duplicar esta temporada…
+593¦=
+594¦=
+595¦=
+596¦=
+597¦=
+598¦=
+599¦MODIFIER L'ÉTAT DE LA MISSION…¦MODIFICA STATO MISSIONE…¦EDITAR ESTADO DE LA MISIÓN…
+600¦MODIFIER LE JOUEUR¦MODIFICA GIOCATORE¦EDITAR JUGADOR
+601¦MODIFIER L'EFFECTIF¦MODIFICA ROSA¦EDITAR PLANTILLA
+602¦MODIFIER LES TATOUAGES…¦MODIFICA TATUAGGI…¦EDITAR TATUAJES…
+603¦MODIFIER L'EFFECTIF {0}¦MODIFICA ROSA {0}¦EDITAR PLANTILLA {0}
+604¦MODIFIÉ¦MODIFICATO¦EDITADO
+605¦TIRAGE DE L'ÉDITION¦SORTEGGIO DELL'EDIZIONE¦SORTEO DE LA EDICIÓN
+606¦VIDE¦VUOTO¦VACÍO
+607¦ENVIRONNEMENT¦AMBIENTE¦ENTORNO
+608¦ERREUR¦ERRORE¦ERROR
+609¦ÉVÉNEMENT¦EVENTO¦EVENTO
+610¦ÉVÉNEMENTS¦EVENTI¦EVENTOS
+611¦QUITTER¦ESCI¦SALIR
+612¦EXPERT¦ESPERTO¦EXPERTO
+613¦EXPORTER MES MODIFICATIONS…¦ESPORTA LE MIE MODIFICHE…¦EXPORTAR MIS CAMBIOS…
+614¦JOUEUR SUPPLÉMENTAIRE¦GIOCATORE IN PIÙ¦JUGADOR EXTRA
+615¦Tatouages précédents¦Tatuaggi precedenti¦Tatuajes anteriores
+616¦Profondeur du bord¦Profondità del bordo¦Profundidad del borde
+617¦Répétitions du bord¦Ripetizioni del bordo¦Repeticiones del borde
+618¦Export de modifications (manifest.json *.zip)¦Esportazione modifiche (manifest.json *.zip)¦Exportación de cambios (manifest.json *.zip)
+619¦=
+620¦Élite¦Élite¦Élite
+621¦Vide¦Vuoto¦Vacío
+622¦Bout¦Punta¦Punta
+623¦Extrémités¦Estremità¦Extremos
+624¦Angleterre¦Inghilterra¦Inglaterra
+625¦Angleterre (avec des matchs à Cardiff), 18 septembre – 31 octobre 2015. Le vrai tirage, le vrai calendrier et les vrais stades, joués avec l'effectif de la saison 2016 de chaque nation. Quatre poules de cinq, des quarts à la finale à Twickenham.¦Inghilterra (con partite a Cardiff), 18 settembre – 31 ottobre 2015. Il vero sorteggio, calendario e stadi, giocati con la rosa della stagione 2016 di ogni nazione. Quattro gironi da cinque, dai quarti alla finale a Twickenham.¦Inglaterra (con partidos en Cardiff), 18 de septiembre – 31 de octubre de 2015. El sorteo, el calendario y las sedes reales, jugados con la plantilla de la temporada 2016 de cada selección. Cuatro grupos de cinco, de cuartos a la final en Twickenham.
+626¦Angleterre 15 - 16 Afrique du Sud. L'essai de RG Snyman, la transformation de Pollard et une pénalité tardive du milieu de terrain - exactement comme à Paris. En route pour la finale.¦Inghilterra 15 - 16 Sudafrica. La meta di RG Snyman, la trasformazione di Pollard e una punizione nel finale da metà campo - esattamente come a Parigi. Avanti verso la finale.¦Inglaterra 15 - 16 Sudáfrica. El ensayo de RG Snyman, la conversión de Pollard y un castigo final desde el centro del campo - exactamente como pasó en París. A la final.
+627¦L'Angleterre passe. Dans la réalité, les Springboks sont revenus pour gagner 16-15 - réessayez.¦L'Inghilterra passa. Nella realtà gli Springboks rimontarono vincendo 16-15 - riprova.¦Inglaterra pasa. En la realidad los Springboks remontaron para ganar 16-15 - inténtalo de nuevo.
+628¦L'Angleterre remporte la coupe. Dans la réalité, les Springboks ont gagné cette finale 15-6 - réessayez.¦L'Inghilterra vince la coppa. Nella realtà gli Springboks vinsero questa finale 15-6 - riprova.¦Inglaterra se lleva la copa. En la realidad los Springboks ganaron esta final 15-6 - inténtalo de nuevo.
+629¦=
+630¦Environnements¦Ambienti¦Entornos
+631¦=
+632¦Coupe d'Europe¦Coppa Europea¦Copa de Europa
+633¦Coupe d'Europe¦Coppa Europea¦Copa de Europa
+634¦Tous les conflits réglés sur {0}. APPLIQUER MES CHOIX pour enregistrer.¦Tutti i conflitti impostati su {0}. APPLICA LE MIE SCELTE per salvare.¦Todos los conflictos puestos en {0}. APLICAR MIS ELECCIONES para guardar.
+635¦Chaque match avant votre finale ou votre match pour le titre est simulé, le vôtre compris. En jouant pour le titre, votre équipe gagne chacun de ses matchs en chemin.¦Ogni partita prima della tua finale o dello scontro per il titolo viene simulata, compresa la tua. Giocando per il titolo, la tua squadra vince ogni partita lungo la strada.¦Cada partido antes de tu final o partido por el título se simula, el tuyo incluido. Jugando por el título, tu equipo gana cada uno de sus partidos por el camino.
+636¦Chaque poule doit avoir une équipe à la place d'où sont pris les meilleurs des autres¦Ogni girone deve avere una squadra nella posizione da cui si prendono le migliori delle altre¦Cada grupo necesita un equipo en el puesto del que se toman los mejores del resto
+637¦Tous les matchs restants seront simulés.¦Tutte le partite rimanenti saranno simulate.¦Todos los partidos restantes se simularán.
+638¦Tous les matchs restants, le vôtre compris, seront simulés.¦Tutte le partite rimanenti, compresa la tua, saranno simulate.¦Todos los partidos restantes, el tuyo incluido, se simularán.
+639¦Chaque réglage de cet onglet revient à sa valeur par défaut.¦Ogni impostazione di questa scheda torna al valore predefinito.¦Cada ajuste de esta pestaña vuelve a su valor por defecto.
+640¦Toutes les équipes¦Tutte le squadre¦Todos los equipos
+641¦Toutes les équipes avec un effectif y sont déjà¦Tutte le squadre con una rosa sono già dentro¦Todos los equipos con plantilla ya están
+642¦Tous les clubs {0}¦Tutti i club {0}¦Todos los clubes de {0}
+643¦Tous les clubs {0} jouent, une édition par saison.¦Giocano tutti i club {0}, un'edizione per stagione.¦Juegan todos los clubes de {0}, una edición por temporada.
+644¦Tout le contenu du fichier correspond au mod.¦Tutto nel file corrisponde alla mod.¦Todo lo del archivo encaja con el mod.
+645¦Existant : {0}¦Esistente: {0}¦Existente: {0}
+646¦Expert · jouer mais forcer le résultat¦Esperto · gioca ma forza il risultato¦Experto · jugar pero forzar el resultado
+647¦Expert · jouer à partir d'une minute donnée¦Esperto · gioca da un minuto dato¦Experto · jugar desde un minuto dado
+648¦Expert · simuler jusqu'à la fin ?¦Esperto · simulare fino alla fine?¦Experto · ¿simular hasta el final?
+649¦Expert · simuler jusqu'à votre match pour le titre ?¦Esperto · simulare fino alla tua partita per il titolo?¦Experto · ¿simular hasta tu partido por el título?
+650¦Expert · simuler votre match¦Esperto · simula la tua partita¦Experto · simular tu partido
+651¦Expert · annuler votre dernier match ?¦Esperto · annullare la tua ultima partita?¦Experto · ¿deshacer tu último partido?
+652¦On réexplique la ligne de hors-jeu…¦Spieghiamo di nuovo la linea del fuorigioco…¦Explicando otra vez la línea de fuera de juego…
+653¦Échec de l'export : {0}¦Esportazione non riuscita: {0}¦Falló la exportación: {0}
+654¦Exporter mes modifications vers…¦Esporta le mie modifiche in…¦Exportar mis cambios a…
+655¦{0} fiche(s) et {1} fichier(s) image exportés dans {2}¦{0} record e {1} file immagine esportati in {2}¦{0} registro(s) y {1} archivo(s) de imagen exportados a {2}
+656¦Extras — charge, défense des intervalles, tendance, compétences spéciales¦Extra — crash ball, difesa dei varchi, tendenza, abilità speciali¦Extras — crash ball, defensa de huecos, tendencia, habilidades especiales
+657¦VISAGE\n{0}¦VOLTO\n{0}¦CARA\n{0}
+658¦FAMILLE¦FAMIGLIA¦FAMILIA
+659¦AR¦ES¦ZG
+660¦MOINS D'OPTIONS¦MENO OPZIONI¦MENOS OPCIONES
+661¦DO¦MA¦AP
+662¦FICHIERS¦FILE¦ARCHIVOS
+663¦REMPLIR¦RIEMPI¦RELLENAR
+664¦FILTRES ▴¦FILTRI ▴¦FILTROS ▴
+665¦FILTRES ▾¦FILTRI ▾¦FILTROS ▾
+666¦CORRIGER LE POSTE GÉNÉRIQUE¦CORREGGI RUOLO GENERICO¦CORREGIR POSICIÓN GENÉRICA
+667¦3L¦FL¦FL
+668¦PLAT¦PIATTO¦PLANO
+669¦POUR LE MAILLOT¦PER LA MAGLIA¦POR LA CAMISETA
+670¦FORFAIT¦FORFAIT¦INCOMPARECENCIA
+671¦AVANT¦AVANTI¦DELANTERO
+672¦DEPUIS UN FICHIER¦DA UN FILE¦DESDE UN ARCHIVO
+673¦VU DU DESSUS¦DALL'ALTO¦DESDE ARRIBA
+674¦AVANT¦DAVANTI¦DELANTE
+675¦PREMIÈRE LIGNE¦PRIMA LINEA¦PRIMERA LÍNEA
+676¦CLASSEMENT COMPLET  →¦CLASSIFICA COMPLETA  →¦CLASIFICACIÓN COMPLETA  →
+677¦FIN DU MATCH¦FINE PARTITA¦FINAL DEL PARTIDO
+678¦PLEIN ÉCRAN¦SCHERMO INTERO¦PANTALLA COMPLETA
+679¦Numéro de visage qui n'est pas un visage connu du jeu¦Numero di volto che non è un volto noto del gioco¦Número de cara que no es una cara conocida del juego
+680¦Bande en dégradé¦Fascia sfumata¦Banda degradada
+681¦Lignes estompées¦Linee sbiadite¦Líneas difuminadas
+682¦Fatigue¦Fatica¦Fatiga
+683¦Plume¦Piuma¦Pluma
+684¦Février¦Febbraio¦Febrero
+685¦Le moins de cartons¦Meno cartellini¦Menos tarjetas
+686¦Terrain¦Campo¦Campo
+687¦Champs appliqués depuis la recherche en ligne¦Campi applicati dalla ricerca online¦Campos aplicados desde la búsqueda en línea
+688¦Fidji¦Figi¦Fiyi
+689¦Les Fidji l'emportent de peu. Dans la réalité, le Portugal a gagné 24-23 - réessayez.¦Le Figi la spuntano. Nella realtà vinse il Portogallo 24-23 - riprova.¦Fiyi gana por poco. En la realidad ganó Portugal 24-23 - inténtalo de nuevo.
+690¦Fichier¦File¦Archivo
+691¦Fichiers ({0})¦File ({0})¦Archivos ({0})
+692¦On remplit les gourdes…¦Riempiamo le borracce…¦Llenando las botellas de agua…
+693¦Finale¦Finale¦Final
+694¦Finale : {0} {1}¦Finale: {0} {1}¦Final: {0} {1}
+695¦On cherche la bombe de froid du kiné…¦Cerchiamo lo spray ghiaccio del fisioterapista…¦Buscando el spray de frío del fisio…
+696¦Strap aux doigts¦Nastro sulle dita¦Cinta en los dedos
+697¦Prénom¦Nome¦Nombre
+698¦Condition physique¦Forma fisica¦Forma física
+699¦Ne correspond à aucun maillot titulaire. Vérifiez les postes.¦Non corrisponde a nessuna maglia da titolare. Controlla i ruoli.¦No encaja en ningún dorsal titular. Revisa las posiciones.
+700¦Correspond au maillot{0}¦Adatto alla maglia{0}¦Encaja en el dorsal{0}
+701¦Calendrier¦Calendario¦Calendario
+702¦Manchette de flammes¦Manica di fiamme¦Manga de llamas
+703¦Troisième ligne aile¦Flanker¦Flanker
+704¦Demi d'ouverture¦Mediano d'apertura¦Apertura
+705¦Police « {0} » introuvable, {1} utilisée.¦Font "{0}" non trovato, si usa {1}.¦Fuente "{0}" no encontrada, se usa {1}.
+706¦Forcer le niveau de détail¦Forza livello di dettaglio¦Forzar nivel de detalle
+707¦Manchette d'avant-bras¦Manica dell'avambraccio¦Manga del antebrazo
+708¦Forme¦Forma¦Forma
+709¦Format¦Formato¦Formato
+710¦Jeu d'avants¦Gioco degli avanti¦Juego de delanteros
+711¦France¦Francia¦Francia
+712¦France (avec des matchs à Cardiff et Édimbourg), 7 septembre – 20 octobre 2007. Le vrai tirage, le vrai calendrier et les vrais stades, joués avec l'effectif de la saison 2008 de chaque nation (les effectifs d'origine de Rugby 08). Quatre poules de cinq, des quarts à la finale au Stade de France.¦Francia (con partite a Cardiff ed Edimburgo), 7 settembre – 20 ottobre 2007. Il vero sorteggio, calendario e stadi, giocati con la rosa della stagione 2008 di ogni nazione (le rose originali di Rugby 08). Quattro gironi da cinque, dai quarti alla finale allo Stade de France.¦Francia (con partidos en Cardiff y Edimburgo), 7 de septiembre – 20 de octubre de 2007. El sorteo, el calendario y las sedes reales, jugados con la plantilla de la temporada 2008 de cada selección (las plantillas originales de Rugby 08). Cuatro grupos de cinco, de cuartos a la final en el Stade de France.
+713¦France 20 - 18 Nouvelle-Zélande. Les essais de Dusautoir et Jauzion, et le plus grand exploit de l'histoire de la Coupe du monde - exactement comme à Cardiff.¦Francia 20 - 18 Nuova Zelanda. Le mete di Dusautoir e Jauzion, e la più grande sorpresa della storia della Coppa del Mondo - esattamente come a Cardiff.¦Francia 20 - 18 Nueva Zelanda. Los ensayos de Dusautoir y Jauzion, y la mayor sorpresa de la historia del Mundial - exactamente como pasó en Cardiff.
+714¦France, 8 septembre – 28 octobre 2023. Le vrai tirage, le vrai calendrier et les vrais stades, joués avec l'effectif de la saison 2024 de chaque nation (son effectif de Coupe du monde quand les données l'ont). Quatre poules de cinq, des quarts à la finale au Stade de France.¦Francia, 8 settembre – 28 ottobre 2023. Il vero sorteggio, calendario e stadi, giocati con la rosa della stagione 2024 di ogni nazione (la sua rosa mondiale quando i dati ce l'hanno). Quattro gironi da cinque, dai quarti alla finale allo Stade de France.¦Francia, 8 de septiembre – 28 de octubre de 2023. El sorteo, el calendario y las sedes reales, jugados con la plantilla de la temporada 2024 de cada selección (su plantilla mundialista cuando los datos la tienen). Cuatro grupos de cinco, de cuartos a la final en el Stade de France.
+715¦=
+716¦Taches de rousseur¦Lentiggini¦Pecas
+717¦Bonus français (3 essais de plus, défaite de 5 points ou moins)¦Bonus francese (3 mete in più, sconfitta di 5 o meno)¦Bonus francés (3 ensayos más, perder por 5 o menos)
+718¦Vu du dessus¦Dall'alto¦Desde arriba
+719¦De {0}¦Da {0}¦De {0}
+720¦Gel¦Gelo¦Helada
+721¦Complet¦Completo¦Completo
+722¦Jambe entière¦Gamba intera¦Pierna entera
+723¦Manche complète (bras)¦Manica completa (braccio)¦Manga completa (brazo)
+724¦Fin du match¦Fine partita¦Final del partido
+725¦Arrière¦Estremo¦Zaguero
+726¦Entièrement tatoué¦Completamente tatuato¦Totalmente tatuado
+727¦=
+728¦JEU¦GIOCO¦JUEGO
+729¦MODES DE JEU¦MODALITÀ DI GIOCO¦MODOS DE JUEGO
+730¦MANETTE 1¦CONTROLLER 1¦MANDO 1
+731¦MANETTE 2¦CONTROLLER 2¦MANDO 2
+732¦MANETTE 3¦CONTROLLER 3¦MANDO 3
+733¦JOUABILITÉ¦GIOCO¦JUGABILIDAD
+734¦DÉFENSE DES INTERVALLES¦DIFESA DEI VARCHI¦DEFENSA DE HUECOS
+735¦GÉNÉRIQUE¦GENERICO¦GENÉRICO
+736¦BUTEUR¦CALCI PIAZZATI¦PATEO A PALOS
+737¦Aide du jeu¦Guida del gioco¦Ayuda del juego
+738¦Le jeu se lance dans sa propre fenêtre.¦Il gioco si avvia in una finestra propria.¦El juego se abre en su propia ventana.
+739¦Le jeu tourne dans sa propre fenêtre.¦Il gioco è in esecuzione in una finestra propria.¦El juego se ejecuta en su propia ventana.

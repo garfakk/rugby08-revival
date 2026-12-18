@@ -1,0 +1,200 @@
+1740¦Le fichier contient un mois ou un jour qui n'existe pas.¦Il file contiene un mese o un giorno che non esiste.¦El archivo tiene un mes o un día que no existe.
+1741¦Le premier Nations Championship, tel qu'il s'est joué : les équipes des Six Nations (Nord) affrontent une fois chaque équipe de l'autre conférence (Sud : les équipes du Rugby Championship, les Fidji et le Japon), trois matchs en juillet dans le Sud et trois en novembre dans le Nord, vraies dates et vrais stades. Le week-end des finales à Twickenham oppose les équipes des conférences par place : 1er c. 1er pour le titre, 2e c. 2e pour la troisième place, jusqu'au 6e c. 6e. Points : 4 pour une victoire, 2 pour un nul, un bonus pour 4 essais et pour une défaite de 7 points ou moins.¦Il primo Nations Championship, come fu giocato: le squadre del Sei Nazioni (Nord) affrontano una volta ogni squadra dell'altra conference (Sud: le squadre del Rugby Championship, Figi e Giappone), tre a luglio al sud e tre a novembre al nord, date e stadi reali. Il weekend delle finali a Twickenham accoppia le squadre delle conference per posizione: 1ª contro 1ª per il titolo, 2ª contro 2ª per il terzo posto, fino a 6ª contro 6ª. Punti: 4 per una vittoria, 2 per un pareggio, un bonus per 4 mete e per una sconfitta di 7 o meno.¦El primer Nations Championship, tal como se jugó: las selecciones del Seis Naciones (Norte) juegan una vez contra cada equipo de la otra conferencia (Sur: las selecciones del Rugby Championship, Fiyi y Japón), tres en julio en el sur y tres en noviembre en el norte, fechas y estadios reales. El fin de semana de finales en Twickenham enfrenta a los equipos de las conferencias por puesto: 1.º contra 1.º por el título, 2.º contra 2.º por el tercer puesto, hasta 6.º contra 6.º. Puntos: 4 por victoria, 2 por empate, un bonus por 4 ensayos y por perder por 7 o menos.
+1742¦Le jeu coupe les noms en jeu à 14 octets.¦Il gioco taglia i nomi in gioco a 14 byte.¦El juego corta los nombres en el juego a 14 bytes.
+1743¦Le dossier du jeu n'est pas défini.¦La cartella del gioco non è impostata.¦La carpeta del juego no está definida.
+1744¦Le jeu s'ouvre dans sa propre fenêtre.\n(Installez xdotool pour l'intégrer ici.)¦Il gioco si apre in una finestra propria.\n(Installa xdotool per integrarlo qui.)¦El juego se abre en su propia ventana.\n(Instala xdotool para integrarlo aquí.)
+1745¦Le modèle de logo du jeu est introuvable : le dossier du jeu est-il défini dans les Réglages ?¦Il modello del logo del gioco non si trova: la cartella del gioco è impostata nelle Impostazioni?¦No se encuentra el modelo del logo del juego: ¿está la carpeta del juego definida en Ajustes?
+1746¦L'écriture de l'effectif du jeu échoue sous 151 cm.¦La scrittura della rosa del gioco non riesce sotto i 151 cm.¦La escritura de la plantilla del juego falla por debajo de 151 cm.
+1747¦Celui de l'équipe à domicile¦Quello della squadra di casa¦El del equipo local
+1748¦Le championnat¦Il campionato¦La liga
+1749¦Les logos, logos de terrain, ballon et habillage de stade d'une vraie compétition : cliquez sur l'un pour l'utiliser.¦Loghi, loghi del campo, pallone e allestimento dello stadio di una competizione reale: clicca per usarne uno.¦Los logos, logos del campo, balón y decoración del estadio de una competición real: haz clic en uno para usarlo.
+1750¦Le match a été quitté avant la fin.¦La partita è stata abbandonata prima della fine.¦Se abandonó el partido antes del final.
+1751¦Le morceau du menu « {0} » est¦Il brano del menu "{0}" è¦La pista del menú "{0}" está
+1752¦Le mod garde une nationalité par joueur ; le fichier en donne plusieurs.¦La mod conserva una nazionalità per giocatore; il file ne elenca di più.¦El mod guarda una nacionalidad por jugador; el archivo da varias.
+1753¦Le mod va se fermer, se mettre à jour et se rouvrir. Vos données, réglages et tournois sont conservés.¦La mod si chiuderà, si aggiornerà e si riaprirà. Dati, impostazioni e tornei vengono conservati.¦El mod se cerrará, se actualizará y se volverá a abrir. Tus datos, ajustes y torneos se conservan.
+1754¦Le nom correspond mais les indices sont faibles ou contradictoires. Vérifiez.¦Il nome corrisponde ma gli indizi sono deboli o contrastanti. Controlla.¦El nombre encaja pero las pruebas son débiles o contradictorias. Compruébalo.
+1755¦Le nom chevauche un logo. Déplacez le cadre ailleurs.¦Il nome si sovrappone a un logo. Trascina il riquadro altrove.¦El nombre se solapa con un logo. Arrastra el cuadro a otro sitio.
+1756¦Les autres matchs décident de votre prochain adversaire.¦Le altre partite decidono il tuo prossimo avversario.¦Los otros partidos deciden tu próximo rival.
+1757¦Les autres équipes jouent d'abord.¦Prima giocano le altre squadre.¦Los otros equipos juegan primero.
+1758¦Le vrai tirage 2007-08 : 24 clubs en six poules de quatre, aller-retour ; les six premiers de poule et les deux meilleurs deuxièmes en quarts classés 1-8 (1 c. 8, 2 c. 7, 3 c. 6, 4 c. 5, chez le mieux classé), demi-finales selon le tirage de l'année (chez l'équipe tirée) et la finale au Millennium Stadium de Cardiff. Les clubs absents des données sont laissés de côté.¦Il vero sorteggio 2007-08: 24 club in sei gironi da quattro, andata e ritorno; le sei prime e le due migliori seconde ai quarti con teste di serie 1-8 (1-8, 2-7, 3-6, 4-5, in casa della migliore), semifinali come sorteggiate quell'anno (in casa della squadra sorteggiata) e finale al Millennium Stadium di Cardiff. I club assenti dai dati vengono esclusi.¦El sorteo real 2007-08: 24 clubes en seis grupos de cuatro, ida y vuelta; los seis primeros de grupo y los dos mejores segundos a cuartos con cabezas de serie 1-8 (1-8, 2-7, 3-6, 4-5, en casa del mejor), semifinales según el sorteo de ese año (en casa del equipo sorteado) y la final en el Millennium Stadium de Cardiff. Los clubes que faltan en los datos se dejan fuera.
+1759¦Le vrai tirage 2008-09 : 24 clubs en six poules de quatre, aller-retour ; les six premiers de poule et les deux meilleurs deuxièmes en quarts classés 1-8 (1 c. 8, 2 c. 7, 3 c. 6, 4 c. 5, chez le mieux classé), demi-finales selon le tirage de l'année (chez l'équipe tirée) et la finale à Murrayfield, Édimbourg. Les clubs absents des données sont laissés de côté.¦Il vero sorteggio 2008-09: 24 club in sei gironi da quattro, andata e ritorno; le sei prime e le due migliori seconde ai quarti con teste di serie 1-8 (1-8, 2-7, 3-6, 4-5, in casa della migliore), semifinali come sorteggiate quell'anno (in casa della squadra sorteggiata) e finale a Murrayfield, Edimburgo. I club assenti dai dati vengono esclusi.¦El sorteo real 2008-09: 24 clubes en seis grupos de cuatro, ida y vuelta; los seis primeros de grupo y los dos mejores segundos a cuartos con cabezas de serie 1-8 (1-8, 2-7, 3-6, 4-5, en casa del mejor), semifinales según el sorteo de ese año (en casa del equipo sorteado) y la final en Murrayfield, Edimburgo. Los clubes que faltan en los datos se dejan fuera.
+1760¦Le vrai tirage 2009-10 : 24 clubs en six poules de quatre, aller-retour ; les six premiers de poule et les deux meilleurs deuxièmes en quarts classés 1-8 (1 c. 8, 2 c. 7, 3 c. 6, 4 c. 5, chez le mieux classé), demi-finales selon le tirage de l'année (chez l'équipe tirée) et la finale au Stade de France, Saint-Denis. Les clubs absents des données sont laissés de côté.¦Il vero sorteggio 2009-10: 24 club in sei gironi da quattro, andata e ritorno; le sei prime e le due migliori seconde ai quarti con teste di serie 1-8 (1-8, 2-7, 3-6, 4-5, in casa della migliore), semifinali come sorteggiate quell'anno (in casa della squadra sorteggiata) e finale allo Stade de France, Saint-Denis. I club assenti dai dati vengono esclusi.¦El sorteo real 2009-10: 24 clubes en seis grupos de cuatro, ida y vuelta; los seis primeros de grupo y los dos mejores segundos a cuartos con cabezas de serie 1-8 (1-8, 2-7, 3-6, 4-5, en casa del mejor), semifinales según el sorteo de ese año (en casa del equipo sorteado) y la final en el Stade de France, Saint-Denis. Los clubes que faltan en los datos se dejan fuera.
+1761¦Le vrai tirage 2023-24 : 24 clubs en quatre poules de six (chacun joue une fois les cinq autres), les quatre premiers de chaque poule en huitièmes classés comme dans la vraie compétition, quarts, demi-finales et la finale sur terrain neutre. Les clubs absents des données sont laissés de côté.¦Il vero sorteggio 2023-24: 24 club in quattro gironi da sei (ognuno gioca una volta contro le altre cinque), le prime quattro di ogni girone agli ottavi con teste di serie come nella competizione reale, quarti, semifinali e finale in campo neutro. I club assenti dai dati vengono esclusi.¦El sorteo real 2023-24: 24 clubes en cuatro grupos de seis (cada uno juega una vez contra los otros cinco), los cuatro primeros de cada grupo a octavos con cabezas de serie como en la competición real, cuartos, semifinales y la final en campo neutral. Los clubes que faltan en los datos se dejan fuera.
+1762¦Le terrain propre au stade¦Il campo dello stadio¦El campo propio del estadio
+1763¦L'équipe est retirée dans vos modifications. Le pack de données ne change pas et vous pouvez la restaurer depuis Outils › Mes modifications.¦La squadra viene rimossa nelle tue modifiche. Il pacchetto dati non cambia e puoi ripristinarla da Strumenti › Le mie modifiche.¦El equipo se quita en tus cambios. El paquete de datos no cambia y puedes restaurarlo desde Herramientas › Mis cambios.
+1764¦Les douze franchises du Super Rugby Pacific, en aller-retour, puis les huit premières : quarts, demies et finale.¦Le dodici franchigie del Super Rugby Pacific, andata e ritorno, poi le prime otto: quarti, semifinali e finale.¦Las doce franquicias del Super Rugby Pacific, ida y vuelta, luego las ocho primeras: cuartos, semifinales y final.
+1765¦Le trophée habituel est soulevé à la fin.¦Alla fine si alza il trofeo abituale.¦Al final se levanta el trofeo habitual.
+1766¦Le maillot {0} avec un petit changement pour une compétition (un patch, un logo). Nommé d'après un tournoi (rwc_2023, six_nations_2024…) ou une compétition (world_cup). Les fichiers non modifiés viennent du maillot uni.¦La divisa {0} con una piccola modifica per una competizione (una patch, un logo). Prende il nome da un torneo (rwc_2023, six_nations_2024…) o da una competizione (world_cup). I file che non cambi vengono dalla divisa semplice.¦La equipación {0} con un pequeño cambio para una competición (un parche, un logo). Lleva el nombre de un torneo (rwc_2023, six_nations_2024…) o de una competición (world_cup). Los archivos que no cambies vienen de la equipación lisa.
+1767¦Le maillot {0} avec le patch Coupe du monde : id {1}, libellé « {2} ». Les fichiers non modifiés viennent du maillot uni.¦La divisa {0} con la patch della Coppa del Mondo: id {1}, etichetta "{2}". I file che non cambi vengono dalla divisa semplice.¦La equipación {0} con el parche del Mundial: id {1}, etiqueta "{2}". Los archivos que no cambies vienen de la equipación lisa.
+1768¦Puis phase finale¦Poi eliminazione¦Luego eliminatorias
+1769¦Cuisse¦Coscia¦Muslo
+1770¦Strap à la cuisse¦Nastro sulla coscia¦Cinta en el muslo
+1771¦Troisième¦Terzo¦Tercero
+1772¦Ce défi a des changements non enregistrés.¦Questa sfida ha modifiche non salvate.¦Este desafío tiene cambios sin guardar.
+1773¦Cette compétition n'a pas de phase finale.¦Questa competizione non ha una fase a eliminazione.¦Esta competición no tiene eliminatorias.
+1774¦Cette compétition n'a pas de classement.¦Questa competizione non ha una classifica.¦Esta competición no tiene tabla de clasificación.
+1775¦Cette image ne peut pas être utilisée¦Questa immagine non si può usare¦Esta imagen no se puede usar
+1776¦La scène 3D de ce stade est introuvable : le dossier du jeu est-il défini dans les Réglages ?¦La scena 3D di questo stadio non si trova: la cartella del gioco è impostata nelle Impostazioni?¦No se encuentra la escena 3D de este estadio: ¿está la carpeta del juego definida en Ajustes?
+1777¦Ce tournoi¦Questo torneo¦Este torneo
+1778¦Chardon¦Cardo¦Cardo
+1779¦Bande d'épines¦Fascia di spine¦Banda de espinas
+1780¦Épines¦Spine¦Espinas
+1781¦Trois plumes¦Tre piume¦Tres plumas
+1782¦Cocher tous les joueurs de la liste¦Spunta tutti i giocatori della lista¦Marcar todos los jugadores de la lista
+1783¦Cochez des joueurs dans la liste¦Spunta i giocatori nella lista¦Marca jugadores en la lista
+1784¦Départages¦Spareggi¦Desempates
+1785¦Pilier droit¦Pilone destro¦Pilier derecho
+1786¦Inclinaison¦Inclinazione¦Inclinación
+1787¦Plaq¦Plac¦Plac
+1788¦Tonga¦Tonga¦Tonga
+1789¦Outils¦Strumenti¦Herramientas
+1790¦Bord supérieur¦Bordo superiore¦Borde superior
+1791¦Meilleurs réalisateurs¦Migliori realizzatori¦Máximos anotadores
+1792¦Meilleur réalisateur : {0} ({1})¦Miglior realizzatore: {0} ({1})¦Máximo anotador: {0} ({1})
+1793¦Meilleurs plaqueurs : {0}¦Migliori placcatori: {0}¦Mejores placadores: {0}
+1794¦Meilleurs marqueurs d'essais¦Migliori marcatori di mete¦Máximos ensayistas
+1795¦Meilleur marqueur d'essais : {0} ({1})¦Miglior marcatore di mete: {0} ({1})¦Máximo ensayista: {0} ({1})
+1796¦Tournoi¦Torneo¦Torneo
+1797¦Tournoi terminé¦Torneo completato¦Torneo completado
+1798¦Éditeur de tournois¦Editor tornei¦Editor de torneos
+1799¦Logo du tournoi¦Logo del torneo¦Logo del torneo
+1800¦Traduire les textes du jeu¦Traduci i testi del gioco¦Traducir los textos del juego
+1801¦Tri-Nations¦Tri Nations¦Tri Naciones
+1802¦Tribal¦Tribale¦Tribal
+1803¦Bande tribale¦Fascia tribale¦Banda tribal
+1804¦Croix tribale¦Croce tribale¦Cruz tribal
+1805¦Emblème tribal¦Emblema tribale¦Emblema tribal
+1806¦Flamme tribale¦Fiamma tribale¦Llama tribal
+1807¦Forme tribale¦Forma tribale¦Forma tribal
+1808¦Manche tribale¦Manica tribale¦Manga tribal
+1809¦Pointe de lance tribale¦Punta di lancia tribale¦Punta de lanza tribal
+1810¦Étoile tribale¦Stella tribale¦Estrella tribal
+1811¦Soleil tribal¦Sole tribale¦Sol tribal
+1812¦Ailes tribales¦Ali tribali¦Alas tribales
+1813¦Essais¦Mete¦Ensayos
+1814¦Différence d'essais¦Differenza mete¦Diferencia de ensayos
+1815¦Essais marqués¦Mete segnate¦Ensayos anotados
+1816¦Trilinéaire¦Trilineare¦Trilineal
+1817¦Triple koru¦Triplo koru¦Triple koru
+1818¦Triquetra¦Triquetra¦Triquetra
+1819¦Triskèle¦Triscele¦Trisquel
+1820¦Bulldozer¦Bulldozer¦Apisonadora
+1821¦Essayez un nom¦Prova un nome¦Prueba un nombre
+1822¦Bonus offensif¦Bonus mete¦Bonus ofensivo
+1823¦Marqueur d'essai¦Marcatore di meta¦Ensayista
+1824¦Rose Tudor¦Rosa Tudor¦Rosa Tudor
+1825¦=
+1826¦Tourner¦Ruota¦Girar
+1827¦Torsades¦Torsioni¦Torsiones
+1828¦Deux entrées du fichier pointent vers un même joueur existant.¦Due voci del file puntano a uno stesso giocatore esistente.¦Dos entradas del archivo apuntan a un mismo jugador existente.
+1829¦Type¦Tipo¦Tipo
+1830¦Tapez le numéro, puis Entrée.¦Scrivi il numero, poi Invio.¦Escribe el número y pulsa Intro.
+1831¦NON ATTRIBUÉ¦NON ASSEGNATO¦SIN ASIGNAR
+1832¦ANNULER¦ANNULLA¦DESHACER
+1833¦ANNULER LA DERNIÈRE MISE À JOUR…¦ANNULLA L'ULTIMO AGGIORNAMENTO…¦DESHACER LA ÚLTIMA ACTUALIZACIÓN…
+1834¦ANNULER les ramène.¦ANNULLA li riporta indietro.¦DESHACER los recupera.
+1835¦DÉBLOQUÉ : {0}¦SBLOCCATO: {0}¦DESBLOQUEADO: {0}
+1836¦ILLISIBLE¦ILLEGGIBILE¦ILEGIBLE
+1837¦INUTILISÉ¦NON USATO¦SIN USAR
+1838¦MISE À JOUR DISPONIBLE¦AGGIORNAMENTO DISPONIBILE¦ACTUALIZACIÓN DISPONIBLE
+1839¦MISE À JOUR DISPONIBLE  ·  OUTILS › MISES À JOUR¦AGGIORNAMENTO DISPONIBILE  ·  STRUMENTI › AGGIORNAMENTI¦ACTUALIZACIÓN DISPONIBLE  ·  HERRAMIENTAS › ACTUALIZACIONES
+1840¦METTRE À JOUR LES DONNÉES¦AGGIORNA DATI¦ACTUALIZAR DATOS
+1841¦MISES À JOUR¦AGGIORNAMENTI¦ACTUALIZACIONES
+1842¦SURPRISE¦SORPRESA¦SORPRESA
+1843¦États-Unis¦USA¦EE. UU.
+1844¦UTILISER L'EFFECTIF DE L'ÉQUIPE¦USA LA ROSA DELLA SQUADRA¦USAR LA PLANTILLA DEL EQUIPO
+1845¦=
+1846¦=
+1847¦Changement de {0} annulé¦Annullata la modifica a {0}¦Deshecho el cambio de {0}
+1848¦{0} annulé¦{0} annullato¦{0} deshecho
+1849¦Échec de l'annulation : {0}¦Annullamento non riuscito: {0}¦Falló deshacer: {0}
+1850¦Annuler votre dernier match¦Annulla la tua ultima partita¦Deshacer tu último partido
+1851¦Annuler {0} {1} ?¦Annullare {0} {1}?¦¿Deshacer {0} {1}?
+1852¦{0} désinstallé.¦{0} disinstallato.¦{0} desinstalado.
+1853¦Inconnu¦Sconosciuto¦Desconocido
+1854¦Joueur inconnu {0}¦Giocatore sconosciuto {0}¦Jugador desconocido {0}
+1855¦Fichier illisible.¦File illeggibile.¦Archivo ilegible.
+1856¦Changements non enregistrés¦Modifiche non salvate¦Cambios sin guardar
+1857¦Flèche haut¦Freccia su¦Flecha arriba
+1858¦À jour.¦Aggiornato.¦Al día.
+1859¦Mise à jour¦Aggiornamento¦Actualización
+1860¦Mise à jour (*.zip update.json)¦Aggiornamento (*.zip update.json)¦Actualización (*.zip update.json)
+1861¦Échec de la mise à jour : {0}¦Aggiornamento non riuscito: {0}¦Falló la actualización: {0}
+1862¦{0} mis à jour¦{0} aggiornato¦{0} actualizado
+1863¦Mises à jour¦Aggiornamenti¦Actualizaciones
+1864¦Uruguay¦Uruguay¦Uruguay
+1865¦Utiliser dgVoodoo2¦Usa dgVoodoo2¦Usar dgVoodoo2
+1866¦Utiliser mes modifications¦Usa le mie modifiche¦Usar mis cambios
+1867¦Utiliser le premier de la liste¦Usa il primo dell'elenco¦Usar el primero de la lista
+1868¦Utiliser l'année avec 01/01¦Usa l'anno con 01/01¦Usar el año con 01/01
+1869¦VARIANTE ▾¦VARIANTE ▾¦VARIANTE ▾
+1870¦VC¦VC¦VC
+1871¦VIDÉO¦VIDEO¦VÍDEO
+1872¦CONTRE¦CONTRO¦CONTRA
+1873¦Variante¦Variante¦Variante
+1874¦Variante {0} ajoutée, copiée de celle par défaut¦Variante {0} aggiunta, copiata dalla predefinita¦Variante {0} añadida, copiada de la de por defecto
+1875¦Lieu¦Sede¦Sede
+1876¦Version  {0}¦Versione  {0}¦Versión  {0}
+1877¦Version {0}¦Versione {0}¦Versión {0}
+1878¦Très boueux¦Molto fangoso¦Muy embarrado
+1879¦Très bas¦Molto basso¦Muy bajo
+1880¦Vice-capitaine¦Vicecapitano¦Vicecapitán
+1881¦L :¦L:¦A:
+1882¦ATTENTION¦ATTENZIONE¦AVISO
+1883¦MÉTÉO¦METEO¦TIEMPO
+1884¦AIL¦ALA¦ALA
+1885¦VICTOIRE¦VITTORIA¦VICTORIA
+1886¦VENT¦VENTO¦VIENTO
+1887¦VENT {0} · {1}¦VENTO {0} · {1}¦VIENTO {0} · {1}
+1888¦ÉCRIRE¦SCRIVI¦ESCRIBIR
+1889¦TOUT ÉCRIRE DANS LE PACK DE DONNÉES…¦SCRIVI TUTTO NEL PACCHETTO DATI…¦ESCRIBIR TODO EN EL PAQUETE DE DATOS…
+1890¦ÉCRIRE DANS LE PACK DE DONNÉES¦SCRIVI NEL PACCHETTO DATI¦ESCRIBIR EN EL PAQUETE DE DATOS
+1891¦On réveille la première ligne…¦Svegliamo la prima linea…¦Despertando a la primera línea…
+1892¦Pays de Galles¦Galles¦Gales
+1893¦Chaleur¦Calore¦Calidez
+1894¦Attention : tous les fichiers non d'origine seront supprimés de {0}.\nVeuillez confirmer¦Attenzione: tutti i file non originali verranno eliminati da {0}.\nConferma¦Aviso: se eliminarán todos los archivos no originales de {0}.\nConfirma
+1895¦Vague¦Onda¦Ola
+1896¦Bande de volutes¦Fascia a volute¦Banda de volutas
+1897¦Vagues¦Onde¦Olas
+1898¦Météo et terrain¦Meteo e campo¦Tiempo y campo
+1899¦Météo : {0}¦Meteo: {0}¦Tiempo: {0}
+1900¦Poids¦Peso¦Peso
+1901¦Ce qu'il apporte¦Cosa porta¦Lo que aporta
+1902¦Quand¦Quando¦Cuándo
+1903¦Où¦Dove¦Dónde
+1904¦Pourquoi¦Perché¦Por qué
+1905¦Large¦Larga¦Amplia
+1906¦Largeur (px)¦Larghezza (px)¦Ancho (px)
+1907¦=
+1908¦Victoire¦Vittoria¦Victoria
+1909¦Gagner de {0} points ou plus¦Vincere di {0} punti o più¦Ganar por {0} puntos o más
+1910¦Gagner le match¦Vinci la partita¦Ganar el partido
+1911¦Vent¦Vento¦Viento
+1912¦Mode fenêtré¦Modalità finestra¦Modo ventana
+1913¦Bureau Wine¦Desktop di Wine¦Escritorio de Wine
+1914¦Remplacement de dll Wine d3d8=native,builtin défini pour {0}¦Override dll di Wine d3d8=native,builtin impostato per {0}¦Anulación de dll de Wine d3d8=native,builtin definida para {0}
+1915¦Bureau virtuel Wine désactivé (global)¦Desktop virtuale di Wine disattivato (globale)¦Escritorio virtual de Wine desactivado (global)
+1916¦Aile¦Ala¦Ala
+1917¦Ailier¦Ala¦Ala
+1918¦Ailes¦Ali¦Alas
+1919¦Vainqueur¦Vincitore¦Ganador
+1920¦Coupe du monde¦Coppa del Mondo¦Mundial
+1921¦Classe mondiale¦Classe mondiale¦Clase mundial
+1922¦Manchette au poignet¦Polsino¦Muñequera
+1923¦Strap au poignet¦Nastro al polso¦Cinta en la muñeca
+1924¦Écrire les modifications dans le pack de données ?¦Scrivere le modifiche nel pacchetto dati?¦¿Escribir los cambios en el paquete de datos?
+1925¦Écrire le numéro quand même¦Scrivi comunque il numero¦Escribir el número de todos modos
+1926¦Échec de l'écriture dans le pack de données : {0}¦Scrittura nel pacchetto dati non riuscita: {0}¦Falló la escritura en el paquete de datos: {0}
+1927¦Écriture de l'effectif et des visages¦Scrittura della rosa e dei volti¦Escribiendo plantilla y caras
+1928¦Écriture des noms d'équipes¦Scrittura dei nomi delle squadre¦Escribiendo nombres de equipos
+1929¦{0} fiche(s) écrite(s) dans le pack de données¦{0} record scritti nel pacchetto dati¦{0} registro(s) escrito(s) en el paquete de datos
+1930¦=
+1931¦=
+1932¦=
+1933¦CARTONS JAUNES¦CARTELLINI GIALLI¦TARJETAS AMARILLAS
+1934¦VOUS¦TU¦TÚ
+1935¦VOUS AVEZ PERDU LE TIRAGE AU SORT¦HAI PERSO IL LANCIO DELLA MONETA¦HAS PERDIDO EL SORTEO
+1936¦VOUS JOUEZ {0}¦GIOCHI CON {0}¦JUEGAS CON {0}
+1937¦VOUS AVEZ GAGNÉ LE TIRAGE AU SORT¦HAI VINTO IL LANCIO DELLA MONETA¦HAS GANADO EL SORTEO
+1938¦VOTRE CAMPAGNE EST TERMINÉE¦LA TUA CAMPAGNA È FINITA¦TU CAMPAÑA HA TERMINADO
+1939¦=

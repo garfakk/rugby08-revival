@@ -63,9 +63,11 @@ class ToolsScreen(Screen):
             items.insert(3, ("STADIUM EDITOR", "", on_stadium_editor, False))
         if on_referee_editor is not None:
             items.insert(4, ("REFEREE EDITOR", "", on_referee_editor, False))
+        if on_import is not None:
+            at = next(i for i, it in enumerate(items) if it[0] == "MY EDITS")
+            items.insert(at, ("GAME ROSTER", "", on_import, False))
         if config.developper_mode:
             items.extend([
-                ("IMPORT ROSTER", "", on_import, on_import is None),
                 ("CHALLENGE EDITOR", "", on_challenge_editor, on_challenge_editor is None),
             ])
         self.edits_tile = None

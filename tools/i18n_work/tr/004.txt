@@ -1,0 +1,200 @@
+740¦Le jeu est lancé.¦Il gioco è in esecuzione.¦El juego está en marcha.
+741¦Modes de jeu¦Modalità di gioco¦Modos de juego
+742¦Celui du jeu¦Quello del gioco¦El del juego
+743¦Manette¦Controller¦Mando
+744¦Jouabilité¦Gioco¦Jugabilidad
+745¦Gamma¦Gamma¦Gamma
+746¦Défense des intervalles¦Difesa dei varchi¦Defensa de huecos
+747¦Général¦Generale¦General
+748¦Générique¦Generico¦Genérico
+749¦Avant-bras géométrique¦Avambraccio geometrico¦Antebrazo geométrico
+750¦Manche géométrique¦Manica geometrica¦Manga geométrica
+751¦Géorgie¦Georgia¦Georgia
+752¦=
+753¦Donnez un nom au tournoi¦Dai un nome al torneo¦Ponle un nombre al torneo
+754¦Buteur¦Calciatore¦Pateador
+755¦Tirs au but¦Calci piazzati¦Pateo a palos
+756¦Tirs au but (longs)¦Calci piazzati (lunghi)¦Patadas a palos (largas)
+757¦Tirs au but (courts)¦Calci piazzati (corti)¦Patadas a palos (cortas)
+758¦Style de buteur¦Stile di calcio piazzato¦Estilo de pateo a palos
+759¦Grand Chelem¦Grande Slam¦Grand Slam
+760¦=
+761¦Groupe¦Gruppo¦Grupo
+762¦Poules + élimination demande au moins 2 poules (ou choisissez le format Championnat)¦Gironi + eliminazione richiede almeno 2 gironi (o scegli il formato Campionato)¦Grupos + eliminatorias necesita al menos 2 grupos (o elige el formato Liga)
+763¦MANIEMENT¦MANEGGIO¦MANEJO
+764¦TA¦TA¦TA
+765¦DOMICILE¦CASA¦LOCAL
+766¦HONNEUR¦ONORE¦HONOR
+767¦TALONNAGE¦TALLONAGGIO¦TALONEO
+768¦ATH¦HUD¦HUD
+769¦=
+770¦Mi-temps¦Tempo¦Parte
+771¦Durée des mi-temps¦Durata del tempo¦Duración de cada parte
+772¦Durée des mi-temps¦Durata del tempo¦Duración de cada parte
+773¦Durée des mi-temps : {0}¦Durata del tempo: {0}¦Duración de cada parte: {0}
+774¦Demi-manche (haut du bras)¦Mezza manica (braccio)¦Media manga (brazo)
+775¦Maniement¦Maneggio¦Manejo
+776¦Difficile¦Difficile¦Difícil
+777¦Confrontation directe¦Scontro diretto¦Enfrentamiento directo
+778¦Tête — le numéro de visage du jeu¦Testa — il numero di volto del gioco¦Cabeza — el número de cara del juego
+779¦Cœur¦Cuore¦Corazón
+780¦Hei matau (hameçon)¦Hei matau (amo)¦Hei matau (anzuelo)
+781¦Taille¦Altezza¦Altura
+782¦Hauteur (px)¦Altezza (px)¦Altura (px)
+783¦Taille, poids, pied fort¦Altezza, peso, piede forte¦Altura, peso, pie hábil
+784¦Tailles sous 151 cm¦Altezze sotto 151 cm¦Alturas por debajo de 151 cm
+785¦=
+786¦Haut¦Alto¦Alto
+787¦Trou¦Foro¦Agujero
+788¦Domicile¦Casa¦Local
+789¦Honu (tortue)¦Honu (tartaruga)¦Honu (tortuga)
+790¦Talonneur¦Tallonatore¦Talonador
+791¦Talonnage¦Tallonaggio¦Taloneo
+792¦Survol¦Passaggio¦Al pasar
+793¦À partir de quelle noirceur c'est de l'encre¦Quanto scuro conta come inchiostro¦Cuán oscuro cuenta como tinta
+794¦Comment le traiter¦Come gestirlo¦Cómo tratarlo
+795¦Hybride¦Ibrido¦Híbrido
+796¦Je les choisis¦Li scelgo io¦Los elijo yo
+797¦=
+798¦IMPORTER¦IMPORTA¦IMPORTAR
+799¦IMPORTER UNE IMAGE…¦IMPORTA UN'IMMAGINE…¦IMPORTAR UNA IMAGEN…
+800¦IMPORTER DES MODIFICATIONS…¦IMPORTA MODIFICHE…¦IMPORTAR CAMBIOS…
+801¦IMPORTER UN EFFECTIF¦IMPORTA ROSA¦IMPORTAR PLANTILLA
+802¦=
+803¦BLESSURE¦INFORTUNIO¦LESIÓN
+804¦INSTALLER¦INSTALLA¦INSTALAR
+805¦INSTALLER UNE MISE À JOUR…¦INSTALLA UN AGGIORNAMENTO…¦INSTALAR UNA ACTUALIZACIÓN…
+806¦INSTALLER MAINTENANT¦INSTALLA ORA¦INSTALAR AHORA
+807¦FICHIER DE MAILLOT ARRIÈRE INVALIDE¦FILE DEL RETRO DIVISA NON VALIDO¦ARCHIVO DE EQUIPACIÓN TRASERA NO VÁLIDO
+808¦L'id {0} n'est pas dans les fichiers joueurs ; le jeu l'ignore.¦L'id {0} non è nei file dei giocatori; il gioco lo ignora.¦El id {0} no está en los archivos de jugadores; el juego lo ignora.
+809¦L'id {0} reste le même.¦L'id {0} resta lo stesso.¦El id {0} sigue igual.
+810¦Identité — nom en jeu, date de naissance, id des commentaires¦Identità — nome in gioco, data di nascita, id telecronaca¦Identidad — nombre en el juego, fecha de nacimiento, id de comentarios
+811¦Marqueurs de joueurs clés¦Indicatori dei giocatori chiave¦Marcadores de jugadores clave
+812¦Importer une image de tatouage¦Importa un'immagine di tatuaggio¦Importar una imagen de tatuaje
+813¦Importer des modifications (choisissez le manifest.json de l'export)¦Importa modifiche (scegli il manifest.json dell'esportazione)¦Importar cambios (elige el manifest.json de la exportación)
+814¦Échec de l'import : {0}¦Importazione non riuscita: {0}¦Falló la importación: {0}
+815¦Importer un effectif¦Importa rosa¦Importar plantilla
+816¦Importer cette équipe¦Importa questa squadra¦Importar este equipo
+817¦Importé¦Importato¦Importado
+818¦{0} fiche(s), {1} fichier(s) importés¦{0} record, {1} file importati¦{0} registro(s), {1} archivo(s) importados
+819¦Dates de naissance impossibles¦Date di nascita impossibili¦Fechas de nacimiento imposibles
+820¦Dans le fichier¦Nel file¦En el archivo
+821¦Dans le stade¦Nello stadio¦En el estadio
+822¦Utilisé.¦In uso.¦En uso.
+823¦Nom en jeu¦Nome in gioco¦Nombre en el juego
+824¦Objectifs en jeu (.mis)¦Obiettivi in gioco (.mis)¦Objetivos en el juego (.mis)
+825¦Infini¦Infinito¦Infinito
+826¦On gonfle le ballon…¦Gonfiamo il pallone…¦Inflando el balón…
+827¦Blessé¦Infortunato¦Lesionado
+828¦Blessé : {0}¦Infortunato: {0}¦Lesionado: {0}
+829¦Blessures¦Infortuni¦Lesiones
+830¦Couleur de l'encre¦Colore dell'inchiostro¦Color de la tinta
+831¦Premier centre¦Primo centro¦Primer centro
+832¦Installer la version {0} ?¦Installare la versione {0}?¦¿Instalar la versión {0}?
+833¦Installer {0} {1} ?¦Installare {0} {1}?¦¿Instalar {0} {1}?
+834¦{0} installé ({1}).¦{0} installato ({1}).¦{0} instalado ({1}).
+835¦Installation…¦Installazione…¦Instalando…
+836¦International¦Nazionale¦Internacional
+837¦Équipes nationales¦Squadre nazionali¦Selecciones nacionales
+838¦Dans¦In¦En
+839¦Irlande¦Irlanda¦Irlanda
+840¦On repasse le sifflet de l'arbitre…¦Stiriamo il fischietto dell'arbitro…¦Planchando el silbato del árbitro…
+841¦Il quitte vos images. Les tatouages faits avec le gardent.¦Esce dalle tue immagini. I tatuaggi fatti con essa la conservano.¦Sale de tus imágenes. Los tatuajes hechos con ella la conservan.
+842¦Il n'existe que dans vos modifications et sera retiré.¦Esiste solo nelle tue modifiche e verrà rimosso.¦Solo existe en tus cambios y se quitará.
+843¦=
+844¦Italie¦Italia¦Italia
+845¦Ses chemins de fichiers seront retirés de cette saison. Les images restent sur le disque.¦I suoi percorsi dei file verranno rimossi da questa stagione. Le immagini restano sul disco.¦Sus rutas de archivo se quitarán de esta temporada. Las imágenes se quedan en el disco.
+846¦Son nom, ses maillots, son effectif et ses rôles seront retirés de cette équipe.¦Nome, divise, rosa e ruoli verranno rimossi da questa squadra.¦Su nombre, equipaciones, plantilla y roles se quitarán de este equipo.
+847¦Ses propres fichiers seront abandonnés. Les images restent sur le disque.¦I suoi file verranno scartati. Le immagini restano sul disco.¦Sus propios archivos se descartarán. Las imágenes se quedan en el disco.
+848¦Son propre trophée est soulevé à la fin.¦Alla fine si alza il suo trofeo.¦Al final se levanta su propio trofeo.
+849¦Son effectif, ses rôles et ses combinaisons seront remplacés par ceux de la saison par défaut.¦Rosa, ruoli e schemi verranno sostituiti da quelli predefiniti della stagione.¦Su plantilla, roles y jugadas se sustituirán por los de la temporada por defecto.
+850¦Janvier¦Gennaio¦Enero
+851¦Japon¦Giappone¦Japón
+852¦Japon, 20 septembre – 2 novembre 2019. Le vrai tirage, le vrai calendrier et l'ordre des coups d'envoi, joués avec l'effectif de la saison 2020 de chaque nation ; le jeu n'a pas de stades japonais, d'autres les remplacent (la météo reste celle du Japon). Les trois matchs annulés par le typhon Hagibis sont joués. Quatre poules de cinq, des quarts à la finale à Yokohama.¦Giappone, 20 settembre – 2 novembre 2019. Il vero sorteggio, calendario e ordine dei calci d'inizio, giocati con la rosa della stagione 2020 di ogni nazione; il gioco non ha stadi giapponesi, quindi se ne usano altri (il meteo resta quello del Giappone). Si giocano le tre partite annullate dal tifone Hagibis. Quattro gironi da cinque, dai quarti alla finale a Yokohama.¦Japón, 20 de septiembre – 2 de noviembre de 2019. El sorteo, el calendario y el orden de partidos reales, jugados con la plantilla de la temporada 2020 de cada selección; el juego no tiene estadios japoneses, así que se usan sustitutos (el tiempo sigue siendo el de Japón). Se juegan los tres partidos cancelados por el tifón Hagibis. Cuatro grupos de cinco, de cuartos a la final en Yokohama.
+853¦Maillot¦Maglia¦Camiseta
+854¦Rejoint l'effectif {0}. Les notes partent du niveau choisi.¦Entra nella rosa {0}. Le valutazioni partono dal livello scelto.¦Se une a la plantilla de {0}. Las valoraciones parten del nivel elegido.
+855¦Juillet¦Luglio¦Julio
+856¦Juin¦Giugno¦Junio
+857¦GARDER TOUT LE MIEN¦TIENI TUTTO IL MIO¦CONSERVAR TODO LO MÍO
+858¦CONTINUER À MODIFIER¦CONTINUA A MODIFICARE¦SEGUIR EDITANDO
+859¦GARDER SES COULEURS¦MANTIENI I SUOI COLORI¦MANTENER SUS COLORES
+860¦CLAVIER¦TASTIERA¦TECLADO
+861¦COUP D'ENVOI¦CALCIO D'INIZIO¦SAQUE INICIAL
+862¦PUISSANCE DE FRAPPE¦POTENZA DI CALCIO¦POTENCIA DE PATADA
+863¦COUP D'ENVOI¦CALCIO D'INIZIO¦SAQUE INICIAL
+864¦JEU AU PIED¦GIOCO AL PIEDE¦JUEGO AL PIE
+865¦EN-AVANT¦IN AVANTI¦AVANT
+866¦ÉLIM¦ELIM¦ELIM
+867¦Garder¦Mantieni¦Conservar
+868¦Garder la tête personnalisée¦Mantieni la testa personalizzata¦Conservar la cabeza personalizada
+869¦Garder le nom complet quand même¦Mantieni comunque il nome completo¦Mantener el nombre completo de todos modos
+870¦Garder la date du joueur du mod (année + 01/01 si nouveau)¦Mantieni la data del giocatore della mod (anno + 01/01 se nuovo)¦Mantener la fecha del jugador del mod (año + 01/01 si es nuevo)
+871¦Garder la taille du joueur du mod (151 si nouveau)¦Mantieni l'altezza del giocatore della mod (151 se nuovo)¦Mantener la altura del jugador del mod (151 si es nuevo)
+872¦Garder la nationalité du joueur du mod (la première si nouveau)¦Mantieni la nazionalità del giocatore della mod (la prima se nuovo)¦Mantener la nacionalidad del jugador del mod (la primera si es nuevo)
+873¦Laisser {0} à zéro¦Lasciare {0} a zero¦Dejar a {0} sin puntuar
+874¦Coup de pied¦Calcio¦Patada
+875¦Coup de pied depuis votre moitié qui rebondit en touche dans leurs 22 : vous lancez.¦Calcio dalla tua metà campo che rimbalza in touche nei loro 22: lanci tu.¦Patada desde tu campo que bota y sale a touch en sus 22: lanzas tú.
+876¦Coup d'envoi¦Calcio d'inizio¦Saque inicial
+877¦Coups d'envoi¦Calci d'inizio¦Saques iniciales
+878¦Jeu au pied¦Gioco al piede¦Juego al pie
+879¦Puissance de frappe¦Potenza di calcio¦Potencia de patada
+880¦Maillot¦Divisa¦Equipación
+881¦Nom du maillot¦Nome della divisa¦Nombre de la equipación
+882¦Variante de maillot¦Variante della divisa¦Variante de equipación
+883¦Maillots¦Divise¦Equipaciones
+884¦=
+885¦Bande au genou¦Fascia al ginocchio¦Banda en la rodilla
+886¦En-avant¦In avanti¦Avants
+887¦Coupe à élimination¦Coppa a eliminazione¦Copa eliminatoria
+888¦Phase finale¦Fase a eliminazione¦Eliminatorias
+889¦Koru et fougère¦Koru e felce¦Koru y helecho
+890¦Spirale koru¦Spirale koru¦Espiral koru
+891¦G :¦S:¦I:
+892¦PLUS TARD¦PIÙ TARDI¦MÁS TARDE
+893¦=
+894¦=
+895¦QUITTER¦ESCI¦SALIR
+896¦BRAS GAUCHE¦BRACCIO SINISTRO¦BRAZO IZQUIERDO
+897¦JAMBE GAUCHE¦GAMBA SINISTRA¦PIERNA IZQUIERDA
+898¦JAMBE¦GAMBA¦PIERNA
+899¦=
+900¦PG¦PS¦PI
+901¦DESSIN CLAIR SUR FOND SOMBRE¦DISEGNO CHIARO SU SFONDO SCURO¦DIBUJO CLARO SOBRE FONDO OSCURO
+902¦TOUCHE¦TOUCHE¦TOUCH
+903¦TOUCHES GAGNÉES¦TOUCHE VINTE¦TOUCHES GANADAS
+904¦COMPOSITIONS¦FORMAZIONI¦ALINEACIONES
+905¦LIÉS UNIQUEMENT¦SOLO COLLEGATI¦SOLO VINCULADOS
+906¦2L¦SL¦SL
+907¦CHARGER¦CARICA¦CARGAR
+908¦CHARGER UN FICHIER…¦CARICA FILE…¦CARGAR ARCHIVO…
+909¦CHARGER UN DOSSIER…¦CARICA CARTELLA…¦CARGAR CARPETA…
+910¦CHARGEMENT¦CARICAMENTO¦CARGANDO
+911¦CHARGEMENT{0}¦CARICAMENTO{0}¦CARGANDO{0}
+912¦FIDÉLITÉ¦FEDELTÀ¦LEALTAD
+913¦PG¦PS¦PI
+914¦Étiquette¦Etichetta¦Etiqueta
+915¦Langue¦Lingua¦Idioma
+916¦=
+917¦Dernière vérification {0}¦Ultimo controllo {0}¦Última comprobación {0}
+918¦Dernier match annulé.¦Ultima partita annullata.¦Último partido deshecho.
+919¦Nom¦Cognome¦Apellido
+920¦Dernière saison¦Ultima stagione¦Última temporada
+921¦=
+922¦Erreur de lancement :\n{0}¦Errore di avvio:\n{0}¦Error al iniciar:\n{0}
+923¦Couronne de laurier¦Corona d'alloro¦Corona de laurel
+924¦Règles¦Regole¦Reglas
+925¦Calques¦Livelli¦Capas
+926¦Mener¦In vantaggio¦Ir por delante
+927¦Mener de {0}+¦In vantaggio di {0}+¦Ganar por {0}+
+928¦Championnat¦Campionato¦Liga
+929¦Ne pas toucher au visage du joueur¦Non toccare il volto del giocatore¦No tocar la cara del jugador
+930¦Quitter sans enregistrer ?¦Uscire senza salvare?¦¿Salir sin guardar?
+931¦Gauche¦Sinistra¦Izquierda
+932¦Flèche gauche¦Freccia sinistra¦Flecha izquierda
+933¦Logo gauche¦Logo sinistro¦Logo izquierdo
+934¦Laissé au joueur¦Lasciato al giocatore¦A elección del jugador
+935¦Clément : rouge 1-2 matchs, les jaunes ne s'additionnent jamais¦Indulgente: rosso 1-2 giornate, i gialli non si sommano mai¦Indulgente: roja 1-2 partidos, las amarillas nunca se acumulan
+936¦Le dernier l'emporte¦Vince l'ultimo¦Gana el último
+937¦Lettrage¦Scritta¦Rotulación
+938¦Niveau¦Livello¦Nivel
+939¦À égalité au coup de sifflet final. À Cardiff, la France a trouvé les deux points de plus.¦In parità al fischio finale. A Cardiff la Francia trovò i due punti in più.¦Empate al pitido final. En Cardiff, Francia encontró los dos puntos de más.

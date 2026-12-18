@@ -24,6 +24,7 @@ import struct
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from shared import ea_memcard
 from shared.config import config
 from shared.log import get_logger
 from shared.user_prefs import PREFS_DIR
@@ -48,22 +49,8 @@ _OFF_NAME, _NAME_LEN = 0x2B4, 0x20
 
 # ── file format (header + CRC) ───────────────────────────────────────────────
 
-# MSB-first CRC-32, polynomial 0x04C11DB7, as computed by the game
-_CRC_TABLE = []
-for _i in range(256):
-    _c = _i << 24
-    for _ in range(8):
-        _c = ((_c << 1) ^ 0x04C11DB7) & 0xFFFFFFFF if _c & 0x80000000 else (_c << 1) & 0xFFFFFFFF
-    _CRC_TABLE.append(_c)
-
-
 def _crc(data: bytes) -> int:
-    if len(data) < 4:
-        return 0
-    acc = ~int.from_bytes(data[:4], "big") & 0xFFFFFFFF
-    for byte in data[4:]:
-        acc = (((acc << 8) | byte) & 0xFFFFFFFF) ^ _CRC_TABLE[acc >> 24]
-    return ~acc & 0xFFFFFFFF
+    return ea_memcard.crc(data)
 
 
 def split_profile(raw: bytes) -> Optional[bytearray]:

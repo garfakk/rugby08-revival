@@ -1,0 +1,220 @@
+2140¦=
+2141¦=
+2142¦caméra¦telecamera¦cámara
+2143¦=
+2144¦annuler¦annulla¦cancelar
+2145¦annulé¦annullata¦cancelado
+2146¦ne peut pas encore être joué : {0}¦non si può ancora giocare: {0}¦aún no se puede jugar: {0}
+2147¦majuscules¦maiuscole¦mayúsculas
+2148¦capitaine¦capitano¦capitán
+2149¦légende¦didascalia¦leyenda
+2150¦carton¦cartellino¦tarjeta
+2151¦cartons¦cartellini¦tarjetas
+2152¦casse¦maiuscole/minuscole¦mayúsculas/minúsculas
+2153¦=
+2154¦=
+2155¦catégorie¦categoria¦categoría
+2156¦cellules¦celle¦celdas
+2157¦celtique¦celtico¦celta
+2158¦=
+2159¦=
+2160¦=
+2161¦=
+2162¦centre¦centro¦centro
+2163¦défi¦sfida¦desafío
+2164¦défis¦sfide¦desafíos
+2165¦champion¦campione¦campeón
+2166¦champions¦campioni¦campeones
+2167¦changer¦cambia¦cambiar
+2168¦changer les poules¦cambia i gironi¦cambiar los grupos
+2169¦changer de vue¦cambia vista¦cambiar vista
+2170¦vérifier¦controlla¦comprobar
+2171¦vérifié¦controllato¦comprobado
+2172¦=
+2173¦choix¦scelta¦elección
+2174¦choisir¦scegli¦elegir
+2175¦choisir une compétition¦scegli una competizione¦elegir una competición
+2176¦choisir le camp¦scegli il campo¦elegir campo
+2177¦choisir un fichier¦scegli file¦elegir archivo
+2178¦choisir un joueur¦scegli giocatore¦elegir jugador
+2179¦choisir…¦scegli…¦elegir…
+2180¦choisi par vous¦scelto da te¦elegido por ti
+2181¦=
+2182¦cité pour jeu déloyal¦citato per gioco scorretto¦citado por juego sucio
+2183¦bloquer¦blocca¦limitar
+2184¦classique¦classico¦clásico
+2185¦propre¦pulito¦limpio
+2186¦effacer¦cancella¦borrar
+2187¦effacer les équipes¦cancella le squadre¦borrar los equipos
+2188¦défaite serrée ≤¦sconfitta di misura ≤¦derrota ajustada ≤
+2189¦fermer le panneau¦chiudi pannello¦cerrar panel
+2190¦fermé¦chiuso¦cerrado
+2191¦club¦club¦club
+2192¦clubs¦club¦clubes
+2193¦tirage au sort¦lancio della moneta¦sorteo
+2194¦froid¦freddo¦frío
+2195¦souffle froid¦respiro nel freddo¦aliento frío
+2196¦couleur¦colore¦color
+2197¦couleur¦colore¦color
+2198¦couleurs¦colori¦colores
+2199¦couleurs · maillot¦colori · divisa¦colores · equipación
+2200¦commandement¦comando¦mando
+2201¦commentaires¦telecronaca¦comentarios
+2202¦nom des commentaires¦nome in telecronaca¦nombre en los comentarios
+2203¦compact¦compatto¦compacto
+2204¦boussole¦bussola¦brújula
+2205¦compétition¦competizione¦competición
+2206¦habillage de la compétition¦aspetto della competizione¦aspecto de la competición
+2207¦effectifs de compétition¦rose della competizione¦plantillas de competición
+2208¦textures de compétition¦texture della competizione¦texturas de competición
+2209¦les textures de compétition {0} ne sont pas dans les données¦le texture della competizione {0} non sono nei dati¦las texturas de competición {0} no están en los datos
+2210¦compétition · modifiée¦competizione · modificata¦competición · editada
+2211¦compétitions¦competizioni¦competiciones
+2212¦terminé¦completato¦completado
+2213¦{0} {1} encaissé(s)¦{0} {1} subiti¦{0} {1} encajados
+2214¦commotion¦commozione cerebrale¦conmoción
+2215¦conditions¦condizioni¦condiciones
+2216¦matchs confirmés¦partite confermate¦partidos confirmados
+2217¦conflit¦conflitto¦conflicto
+2218¦régularité¦costanza¦regularidad
+2219¦régularité¦costanza¦regularidad
+2220¦=
+2221¦contenu¦contenuto¦contenido
+2222¦continuer¦continua¦continuar
+2223¦contraste¦contrasto¦contraste
+2224¦commandes¦comandi¦controles
+2225¦transformation¦trasformazione¦conversión
+2226¦transformations¦trasformazioni¦conversiones
+2227¦copie de {0}¦copia di {0}¦copia de {0}
+2228¦copier les notes de {0}¦copia le valutazioni da {0}¦copiar valoraciones de {0}
+2229¦copier les notes dans {0}¦copia le valutazioni in {0}¦copiar valoraciones a {0}
+2230¦base¦nucleo¦núcleo
+2231¦enregistrement impossible : {0}¦salvataggio non riuscito: {0}¦no se pudo guardar: {0}
+2232¦nombre¦numero¦cantidad
+2233¦IA¦CPU¦CPU
+2234¦côtes fêlées¦costole incrinate¦costillas fisuradas
+2235¦charge¦crash ball¦crash ball
+2236¦perforateur¦sfondatore¦percutor
+2237¦créer¦crea¦crear
+2238¦en créer un pour ce maillot¦creane uno per questa maglia¦crear uno para este dorsal
+2239¦créativité¦creatività¦creatividad
+2240¦écusson¦stemma¦escudo
+2241¦=
+2242¦critique¦critico¦crítico
+2243¦croix¦croce¦cruz
+2244¦croix¦croci¦cruces
+2245¦public¦pubblico¦público
+2246¦couronne¦corona¦corona
+2247¦=
+2248¦coupe¦coppa¦copa
+2249¦boucle¦ricciolo¦rizo
+2250¦boucles¦riccioli¦rizos
+2251¦actuel¦attuale¦actual
+2252¦effectifs actuels¦rose attuali¦plantillas actuales
+2253¦courbe¦curva¦curva
+2254¦personnalisé¦personalizzato¦personalizado
+2255¦image de crampon personnalisée¦immagine scarpino personalizzata¦imagen de bota personalizada
+2256¦une peau personnalisée doit être un chemin d'image¦una pelle personalizzata deve essere il percorso di un'immagine¦una piel personalizada debe ser una ruta de imagen
+2257¦texture de peau personnalisée¦texture pelle personalizzata¦textura de piel personalizada
+2258¦texture personnalisée · 512×256¦texture personalizzata · 512×256¦textura personalizada · 512×256
+2259¦=
+2260¦couper¦taglia¦cortar
+2261¦cycle¦ciclo¦ciclo
+2262¦poignard¦pugnale¦daga
+2263¦danger¦pericolo¦peligro
+2264¦sombre¦scuro¦oscuro
+2265¦données¦dati¦datos
+2266¦=
+2267¦jour¦giorno¦día
+2268¦jours entre les journées¦giorni tra le giornate¦días entre jornadas
+2269¦mort¦morte¦muerte
+2270¦par défaut¦predefinito¦por defecto
+2271¦composition par défaut¦formazione predefinita¦alineación por defecto
+2272¦terrain par défaut¦campo predefinito¦campo por defecto
+2273¦par défaut · joueur 10¦predefinito · giocatore 10¦por defecto · jugador 10
+2274¦par défaut · tapez ou ←→¦predefinito · scrivi o ←→¦por defecto · escribe o ←→
+2275¦par défaut · {0}¦predefinito · {0}¦por defecto · {0}
+2276¦défense¦difesa¦defensa
+2277¦défense¦difesa¦defensa
+2278¦=
+2279¦supprimer¦elimina¦eliminar
+2280¦supprimer la saison¦elimina stagione¦eliminar temporada
+2281¦supprimer la saison {0}¦elimina la stagione {0}¦eliminar la temporada {0}
+2282¦supprimer la variante {0}¦elimina la variante {0}¦eliminar la variante {0}
+2283¦supprimer le maillot {0}¦elimina la divisa {0}¦eliminar la equipación {0}
+2284¦supprimé¦eliminato¦eliminado
+2285¦=
+2286¦=
+2287¦densité¦densità¦densidad
+2288¦=
+2289¦=
+2290¦description¦descrizione¦descripción
+2291¦=
+2292¦dgVoodoo2 ajouté (pas de dgVoodoo.conf trouvé : ses réglages par défaut sont utilisés).¦dgVoodoo2 aggiunto (nessun dgVoodoo.conf trovato: si usano le sue impostazioni predefinite).¦dgVoodoo2 añadido (no se encontró dgVoodoo.conf: se usan sus ajustes por defecto).
+2293¦dgVoodoo2 ajouté avec son dgVoodoo.conf.¦dgVoodoo2 aggiunto con il suo dgVoodoo.conf.¦dgVoodoo2 añadido con su dgVoodoo.conf.
+2294¦losange¦rombo¦rombo
+2295¦losanges¦rombi¦rombos
+2296¦autre poste¦ruolo diverso¦posición distinta
+2297¦difficulté¦difficoltà¦dificultad
+2298¦désactivé¦disattivato¦desactivado
+2299¦disque¦disco¦disco
+2300¦abandonner¦scarta¦descartar
+2301¦discipline¦disciplina¦disciplina
+2302¦épaule luxée¦spalla lussata¦hombro dislocado
+2303¦affichage¦schermo¦pantalla
+2304¦=
+2305¦=
+2306¦=
+2307¦=
+2308¦terminé¦fatto¦hecho
+2309¦=
+2310¦point¦punto¦punto
+2311¦points¦punti¦puntos
+2312¦pointillé¦punteggiato¦punteado
+2313¦pointillisme¦puntinato¦puntillismo
+2314¦doublé¦raddoppiato¦duplicado
+2315¦bas¦giù¦abajo
+2316¦téléchargements¦download¦descargas
+2317¦glisser¦trascina¦arrastrar
+2318¦nul¦pareggio¦empate
+2319¦ordre du tirage¦ordine del sorteggio¦orden del sorteo
+2320¦nul {0}¦pareggio {0}¦empate {0}
+2321¦habillé¦allestito¦decorado
+2322¦habillage¦allestimento¦decoración
+2323¦drop¦drop¦drop
+2324¦drop¦drop¦drop
+2325¦drops¦drop¦drops
+2326¦déposer ici¦rilascia qui¦soltar aquí
+2327¦sec¦asciutto¦seco
+2328¦dupliquer¦duplica¦duplicar
+2329¦ex. BALLON DE MATCH 1¦es. PALLONE PARTITA 1¦p. ej. BALÓN DE PARTIDO 1
+2330¦plus tôt{0}¦prima{0}¦antes{0}
+2331¦facilité¦facilità¦facilidad
+2332¦tir au but facile¦calcio piazzato facile¦patada a palos fácil
+2333¦=
+2334¦bord¦bordo¦borde
+2335¦modifier¦modifica¦editar
+2336¦modifier chaque saison¦modifica ogni stagione¦editar cada temporada
+2337¦modifier le joueur¦modifica giocatore¦editar jugador
+2338¦modifier l'effectif¦modifica la rosa¦editar la plantilla
+2339¦modifier cette saison seulement¦modifica solo questa stagione¦editar solo esta temporada
+2340¦modifié¦modificato¦editado
+2341¦édition¦edizione¦edición
+2342¦modifications¦modifiche¦cambios
+2343¦coude¦gomito¦codo
+2344¦élite¦élite¦élite
+2345¦intégrer¦integra¦integrar
+2346¦vide¦vuoto¦vacío
+2347¦activé¦attivato¦activado
+2348¦extrémités¦estremità¦extremos
+2349¦=
+2350¦=
+2351¦environnement¦ambiente¦entorno
+2352¦environnements¦ambienti¦entornos
+2353¦erreur¦errore¦error
+2354¦erreur : {0}¦errore: {0}¦error: {0}
+2355¦erreurs¦errori¦errores
+2356¦soir¦sera¦noche
+2357¦événement¦evento¦evento
+2358¦chaque¦ogni¦cada
+2359¦chaque match avant votre finale ou match pour le titre, le vôtre compris¦ogni partita prima della tua finale o dello scontro per il titolo, compresa la tua¦cada partido antes de tu final o partido por el título, el tuyo incluido

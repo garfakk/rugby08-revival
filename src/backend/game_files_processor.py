@@ -33,12 +33,12 @@ sys.path.append(str(Path(__file__).parent.parent))
 import backend.process_handler
 from backend.game_specific_variables import *
 from backend.mod_utils import *
-from backend import adboards, crowd, referee, pitch_lines, pitch_stripes, pitches, stadium_dressing, stadium_screen
+from backend import adboards, crowd, game_strings, referee, pitch_lines, pitch_stripes, pitches, stadium_dressing, stadium_screen
 from shared.app_paths import assets_directory
 from shared.config import *
 
 from shared.log import get_logger
-from shared import kit_files
+from shared import i18n, kit_files
 from shared.game_text import game_name
 
 log = get_logger(__name__)
@@ -738,27 +738,44 @@ def slot_team_names(game_data):
   return names
 
 
+def game_text_language():
+  """The language the game's texts are written in: the program's own when
+  Settings > Translate Game Texts is on, else "en" (the game's own tables)."""
+  from shared.user_prefs import user_prefs
+  code = os.environ.get("R08_LANGUAGE") or user_prefs.language or "en"
+  return code if user_prefs.translate_game and code in i18n.LANGUAGES else "en"
+
+
 def edit_teams_name(game_data):
+  """The game's two text tables (.english and .french, the game reads the one
+  of its install language) next to the exe: the game's own, or both in the
+  program's language (backend/game_strings.py), with this match's team names
+  and custom stadium name over their slots'."""
   names = slot_team_names(game_data)
+  stock = {key: game_strings.read(os.path.join(config.templates_directory, template_filenames[key]))
+           for key in ('game_strings_english', 'game_strings_french')}
+  code = game_text_language()
+  table = game_strings.translated(stock['game_strings_english'], stock['game_strings_french'],
+                                  code, i18n.game_entries(code))
+  if table is not None:
+    log.info(f"Game texts: {i18n.LANGUAGES.get(code, code)}")
 
-  for game_strings in ['game_strings_english', 'game_strings_french']:
-    game_strings_filepath = os.path.join(config.game_launcher_directory, game_filenames[game_strings])
-    copy_file(os.path.join(config.templates_directory, template_filenames[game_strings]), game_strings_filepath)
-
+  for key in ('game_strings_english', 'game_strings_french'):
+    game_strings_filepath = os.path.join(config.game_launcher_directory, game_filenames[key])
+    texts = dict(table if table is not None else stock[key])
+    if not texts:
+      log.error(f"Error while editing teams names: no {template_filenames[key]} template")
+      continue
+    for team in ['team_A', 'team_B']:
+      texts[int.from_bytes(teams_string_id[team], 'little')] = names[team]
+    # a custom stadium's name over its slot's
+    stadium = game_data.get('stadium_name')
+    if stadium:
+      texts[int(stadium['string_id'])] = stadium['name']
     try:
-        with open(game_strings_filepath, 'ab') as file:
-            for team in ['team_A', 'team_B']:
-                file.write(teams_string_id[team])
-                file.write(names[team].encode('utf-8'))
-                file.write(b'\x00')
-            # a custom stadium's name over its slot's
-            stadium = game_data.get('stadium_name')
-            if stadium:
-                file.write(struct.pack('<H', stadium['string_id']))
-                file.write(stadium['name'].encode('utf-8'))
-                file.write(b'\x00')
-    except Exception as e:
-        log.error(f"Error while editing teams names in {game_strings_filepath}: {e}")
+      game_strings.write(game_strings_filepath, texts)
+    except OSError as e:
+      log.error(f"Error while editing teams names in {game_strings_filepath}: {e}")
 
 # The custom stadium files put next to the exe by the last match (removed at
 # the next one: the loose files would otherwise replace the stock stadium for

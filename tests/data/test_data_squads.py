@@ -36,8 +36,11 @@ def _squads():
             if not isinstance(seasons, dict):
                 continue
             for season, entry in seasons.items():
-                # Disabled seasons are never loaded by the game.
-                if not isinstance(entry, dict) or entry.get("enabled") is False:
+                # Disabled seasons and drafts (saved with errors) are never
+                # loaded by the game; kitless "noKit" ones are, with
+                # Settings › Seasons Without Kits.
+                if (not isinstance(entry, dict) or entry.get("enabled") is False
+                        or entry.get("draft") is True):
                     continue
                 label = f"{rel} [{team_id}/{season}]"
                 yield label, season, {"players": entry.get("players") or [],
@@ -111,7 +114,7 @@ class ChallengeSquads(DataTest):
                     bad.append(f"{name}: {side} team {slot.get('team_id')} not in data")
                     continue
                 entry = seasons.get(str(slot.get("season")))
-                if not isinstance(entry, dict) or entry.get("enabled") is False:
+                if not isinstance(entry, dict) or entry.get("enabled") is False or entry.get("noKit"):
                     bad.append(f"{name}: {side} team has no enabled {slot.get('season')} squad")
                     continue
                 variant = slot.get("variant") or ""
@@ -143,3 +146,20 @@ class ChallengeSquads(DataTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_kitless_seasons_have_a_kit_to_borrow():
+    """Every "noKit" season the mod can show (Settings › Seasons Without
+    Kits) finds a season of its team with a kit of its own, unless the team
+    has no kit at all yet (it stays hidden)."""
+    from team_data_loader import TeamDataLoader
+    bad, count = [], 0
+    for path in sorted(glob.glob(os.path.join(DATA, "teams", "*", "*.json"))):
+        for team_id, seasons in _load(path).items():
+            for season in TeamDataLoader.no_kit_seasons(seasons):
+                count += 1
+                if (not TeamDataLoader.kit_source(seasons, season)
+                        and any(TeamDataLoader.has_own_kit(i) for i in seasons.values())):
+                    bad.append(f"{os.path.relpath(path, DATA)} [{team_id}/{season}]")
+    assert count, "no kitless season in the data"
+    assert not bad, bad

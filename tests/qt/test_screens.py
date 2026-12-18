@@ -57,7 +57,7 @@ SCREENS = [
     ("show_challenge_mode", "screen_challenge_mode"),
     ("show_tournament_hub", "screen_tournament_hub"),
     ("show_tournament_wizard", "screen_tournament_wizard"),
-    ("show_roster_import", "screen_roster_import"),
+    ("show_game_roster", "screen_game_roster"),
     ("show_settings", "screen_settings"),
     ("show_about", "screen_about"),
 ]
@@ -343,6 +343,47 @@ def test_settings_tabs_and_reset(window, qapp):
     window.show_main()
 
 
+def test_settings_language_asks_on_leave(window, qapp, monkeypatch):
+    """Stepping through the languages asks nothing and never changes the
+    rows; Back offers to restart only when the language picked is not the
+    one running (LATER goes back)."""
+    from shared import i18n
+    from shared.user_prefs import user_prefs
+    from screens.settings import TABS
+    from ui.editor_kit import ConfirmDialog
+    monkeypatch.setattr(user_prefs, "language", user_prefs.language)
+    monkeypatch.setattr(user_prefs, "save", lambda: None)
+    s = window.screen_settings
+    backs = []
+    monkeypatch.setattr(s, "back_callback", lambda: backs.append(1))
+    window.show_settings()
+    qapp.processEvents()
+    display = TABS.index("Display")
+    before = [r.label.text() for r in s._rows[display]]
+    language = next(r for r in s._rows[display] if r.label.text() == "Language")
+    running = i18n.language()
+
+    def dialogs():
+        return [d for d in s.findChildren(ConfirmDialog) if d.isVisible()]
+
+    for code in [c for c in i18n.LANGUAGES if c != running] + [running]:
+        language.set_current(i18n.LANGUAGES[code])
+        qapp.processEvents()
+        assert not dialogs()
+        assert [r.label.text() for r in s._rows[display]] == before
+    s._leave()
+    assert backs == [1] and not dialogs()
+
+    language.set_current(i18n.LANGUAGES[next(c for c in i18n.LANGUAGES if c != running)])
+    s._leave()
+    qapp.processEvents()
+    (dialog,) = dialogs()
+    assert backs == [1]
+    dialog.choose("later")
+    assert backs == [1, 1] and not dialogs()
+    window.show_main()
+
+
 def test_settings_gameplay_controls_group(window, qapp):
     """Gameplay groups offload mode, line-out control and lineout maul or
     pass under "controls", between match setup and rules."""
@@ -558,6 +599,52 @@ def test_team_editor_saves_incomplete_squad_as_draft(window, qapp):
     assert editor.save()
     assert "draft" not in ds.teams["1010"]["2024"]
     assert ds.teams["1010"]["2024"]["players"] == good["players"]
+
+
+def test_team_editor_season_without_kit(window, qapp, monkeypatch):
+    """A season saved with no kit is tagged "noKit": left out of the mod, or
+    with Settings › Seasons Without Kits played in the nearest season's kit,
+    never written into its own."""
+    from shared.user_prefs import user_prefs
+    from app.state import DataStore
+    monkeypatch.setattr(user_prefs, "show_no_kit", False)
+    window.open_team("1010", "2024")
+    _wait(qapp, lambda: window.screen_team_editor.record_id == "1010", 10)
+    editor = window.screen_team_editor
+    ds = window.data
+    blank = {"frontKitFile": "", "backKitFile": "", "previewFile": "", "color": ""}
+    editor.edit("no kit", lambda w: w["2024"].__setitem__("kits", {"home": dict(blank), "away": dict(blank)}))
+    assert editor.save()
+    assert "hidden until it has a kit" in editor.shell.footer.status.text().lower()
+    assert "2024" not in ds.teams["1010"] and ds.team_seasons("1010")["2024"]["noKit"] is True
+    assert ("2024", "NO KIT") in [(i[0], i[2]) for i in editor.season_list._items]
+    monkeypatch.setattr(user_prefs, "show_no_kit", True)
+    fresh = DataStore(DataStore.read_files())
+    shown = fresh.teams["1010"]["2024"]
+    assert shown["kits"]["home"]["frontKitFile"] == "kits_2008/home_front.png"
+    assert fresh.team_seasons("1010")["2024"]["kits"]["home"]["frontKitFile"] == ""
+    path = ds.teams_file_path["1010"]
+    from app import game_data as G
+    G.save_team(path, "1010", fresh.teams["1010"])              # a save from the mod's copy
+    on_disk = json.load(open(path, encoding="utf-8"))["1010"]["2024"]
+    assert on_disk["kits"]["home"]["frontKitFile"] == "" and "_borrowed" not in on_disk
+
+
+def test_settings_seasons_without_kits_reloads_data(window, qapp, monkeypatch):
+    from screens.settings import TABS
+    from shared.user_prefs import user_prefs
+    monkeypatch.setattr(user_prefs, "show_no_kit", False)
+    monkeypatch.setattr(user_prefs, "save", lambda: None)
+    screen = window.screen_settings
+    calls = []
+    monkeypatch.setattr(screen, "_on_data_changed", lambda: calls.append(1))
+    screen._fill_page(TABS.index("Advanced"))
+    row = _settings_rows(screen, "Advanced")["Seasons Without Kits"]
+    assert not row.state()
+    row.adjust(1)
+    assert user_prefs.show_no_kit is True and calls == [1]
+    screen.reset_tab(TABS.index("Advanced"))
+    assert user_prefs.show_no_kit is False and calls == [1, 1]
 
 
 def test_team_editor_fills_any_shirt_of_an_empty_squad(window, qapp):

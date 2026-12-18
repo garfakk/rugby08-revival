@@ -1,15 +1,13 @@
 """
 app/roster_import/reader.py — read Rugby 08 roster files
 ==========================================================
-Two containers hold the same roster:
+Two containers hold the same roster (byte layout: container.py):
 
   * .rdf — the game's raw roster file (what backend/game_files_processor
-    writes): a u32 header, 2001 player records of 0x64 bytes from 0x04, then
-    142 team blocks of 0x68 bytes from 0x30DA8.
-  * .ros — a roster saved by the game or a community patch: a 0x80-byte
-    "20CMTX" header, then the TEAM section, then a copy of the .rdf image
-    starting with its player records. No cipher and no compression — the two
-    sections are simply in the other order.
+    writes): a u32 header, 2000 player records of 0x64 bytes from 0x04, a
+    2001st slot at 0x30D44, then 142 team blocks of 0x68 bytes from 0x30DA8.
+  * .ros — a roster saved by the game or a community patch: the same
+    sections in another order behind a 0x1C-byte save header.
 
 Team names are not stored in a roster (they live in the game's string
 files); the stock names come from Rugeditor's teams.csv, bundled as
@@ -20,16 +18,15 @@ import os
 import struct
 
 from shared.app_paths import assets_directory
+from app.roster_import import container as C
+from app.roster_import.container import RosterError  # noqa: F401  (re-exported)
 
-PLAYER_COUNT = 2001
-PLAYER_SIZE = 0x64
-TEAM_COUNT = 142
-TEAM_SIZE = 0x68
-RDF_PLAYERS = 0x04
-RDF_TEAMS = 0x30DA8
-ROS_MAGIC = b"20CMTX"
-ROS_TEAMS = 0x80
-ROS_BODY = 0x3A30          # where the .rdf image (offset 0) starts inside a .ros
+PLAYER_COUNT = C.PLAYER_SLOTS + 1          # the 2001st sits at the head of the team table
+PLAYER_SIZE = C.PLAYER_SIZE
+TEAM_COUNT = C.TEAM_COUNT
+TEAM_SIZE = C.TEAM_SIZE
+RDF_PLAYERS = C.PLAYERS_OFF
+RDF_TEAMS = C.TEAMS_OFF
 
 POSITIONS = {1: "loosehead_prop", 2: "hooker", 3: "tighthead_prop", 4: "second_row",
              5: "blindside_flanker", 6: "openside_flanker", 7: "number_eight", 8: "scrum_half",
@@ -45,13 +42,16 @@ TENDENCIES = ["default", "scrum", "lineout", "tackler", "runner", "passer", "kic
 SKILL_BITS_1 = ["command", "passer", "play_maker", "scoring", "goal_kicker", "tactical_kicking",
                 "crashball", "tackle_breaker"]
 SKILL_BITS_2 = ["tackling", "ball_winner", "defensive_organisation", "scrummager", "jumper"]
+# (country, byte, bit) of the 4-byte nationality field at +0x18; read off the
+# stock national squads (bit 0x08 of byte 0 is unused in stock).
 NATIONALITY_BITS = [
     ("Argentina", 0, 1), ("Australia", 0, 2), ("Canada", 0, 4), ("England", 0, 16),
     ("Fiji", 0, 32), ("France", 0, 64), ("Georgia", 0, 128),
     ("Ireland", 1, 1), ("Italy", 1, 2), ("Japan", 1, 4), ("Namibia", 1, 8),
     ("New Zealand", 1, 16), ("Romania", 1, 32), ("Russia", 1, 64), ("Samoa", 1, 128),
-    ("Scotland", 2, 1), ("South Africa", 2, 2), ("Tonga", 2, 8), ("Pacific Islands", 2, 16),
-    ("Uruguay", 2, 32), ("USA", 2, 64), ("Wales", 2, 128),
+    ("Scotland", 2, 1), ("South Africa", 2, 2), ("Spain", 2, 4), ("Tonga", 2, 8),
+    ("Pacific Islands", 2, 16), ("Uruguay", 2, 32), ("USA", 2, 64), ("Wales", 2, 128),
+    ("Portugal", 3, 1),
 ]
 SKIN_TONES = ["light", "l_medium", "d_medium", "dark"]
 TAPES = ["none", "left", "right", "both"]
@@ -63,36 +63,38 @@ TEAM_PERFORMANCE = ["attack", "defence", "scrums", "lineouts", "rucking", "kicki
 TEAMS_CSV = os.path.join(assets_directory(), "stock_game", "teams.csv")
 
 
-class RosterError(Exception):
-    pass
-
-
 def load_sections(path):
-    """-> (players_bytes, teams_bytes, kind)"""
-    try:
-        with open(path, "rb") as fh:
-            data = fh.read()
-    except OSError as e:
-        raise RosterError(str(e)) from e
-    if data[:6] == ROS_MAGIC:
-        kind = "ros"
-        teams = data[ROS_TEAMS:ROS_TEAMS + TEAM_COUNT * TEAM_SIZE]
-        start = ROS_BODY + RDF_PLAYERS
-    else:
-        kind = "rdf"
-        teams = data[RDF_TEAMS:RDF_TEAMS + TEAM_COUNT * TEAM_SIZE]
-        start = RDF_PLAYERS
-    players = data[start:start + PLAYER_COUNT * PLAYER_SIZE]
-    if len(players) < PLAYER_COUNT * PLAYER_SIZE or len(teams) < TEAM_COUNT * TEAM_SIZE:
-        raise RosterError(f"{os.path.basename(path)} is too small to be a Rugby 08 roster "
-                          f"({len(data)} bytes)")
+    """-> (players_bytes, teams_bytes, kind); players = the 2001 records in
+    rdf order (the last one is the slot at the head of the team table)."""
+    rdf, kind = C.load(path)
+    players = bytes(rdf[C.PLAYERS_OFF:C.PLAYERS_OFF + PLAYER_COUNT * PLAYER_SIZE])
+    teams = bytes(rdf[C.TEAMS_OFF:C.TEAMS_OFF + TEAM_COUNT * TEAM_SIZE])
     return players, teams, kind
+
+
+_face_tones = None
+
+
+def stock_face_tones():
+    """stock face id -> skin tone (assets/stock_game/faces.json). The game
+    paints a stock head's body in the head's tone, whatever the roster says."""
+    global _face_tones
+    if _face_tones is None:
+        from app.stock_faces import _load_catalog
+        _face_tones = {int(f["id"]): f["skin_tone"] for f in _load_catalog()
+                       if f.get("skin_tone") in SKIN_TONES}
+    return _face_tones
 
 
 def parse_player(r):
     rid, commentary = struct.unpack_from("<HH", r, 0)
-    raw_name = r[0x04:0x12].split(b"\0")[0]
+    raw_name = r[0x04:0x14].split(b"\0")[0]
     s1, s2 = r[0x54], r[0x55]
+    gameface = bool(r[0x5D] & 0x10)          # created player: face id = a GameFace slot
+    face_id = struct.unpack_from("<H", r, 0x5A)[0]
+    tone = SKIN_TONES[r[0x5D] & 0x03]
+    if not gameface:
+        tone = stock_face_tones().get(face_id, tone)
     return {
         "roster_id": rid,
         "name": raw_name.decode("latin-1").strip(),
@@ -112,11 +114,12 @@ def parse_player(r):
         "boot_style": r[0x58] & 0x0F,
         "finger_tape": {16: "left", 8: "right", 24: "both"}.get(r[0x59] & 0x18, "none"),
         "socks": "up" if r[0x59] & 0x04 else "down",
-        "face_id": struct.unpack_from("<H", r, 0x5A)[0],
-        "skin_tone": SKIN_TONES[r[0x5D] & 0x03],
+        "face_id": 0 if gameface else face_id,
+        "skin_tone": tone,
         "wrist_tape": TAPES[(r[0x5D] >> 5) & 0x03],
         "gloves": bool(r[0x5E] & 0x08),
         "thigh_tape": TAPES[r[0x5E] & 0x03],
+        "raw": bytes(r),
     }
 
 
@@ -155,7 +158,8 @@ def read_roster(path, teams_csv=None):
     players = {}
     for i in range(PLAYER_COUNT):
         rec = parse_player(players_b[i * PLAYER_SIZE:(i + 1) * PLAYER_SIZE])
-        if rec["roster_id"] and rec["name"]:
+        rec["index"] = i
+        if rec["roster_id"] and rec["name"] and rec["roster_id"] not in players:
             players[rec["roster_id"]] = rec
     teams = {}
     for i in range(TEAM_COUNT):

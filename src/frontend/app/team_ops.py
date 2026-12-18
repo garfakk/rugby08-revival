@@ -20,6 +20,7 @@ from app.game_data import (
 )
 from app.ratings import position_overall
 from app import variants as V
+from team_data_loader import TeamDataLoader
 
 # Shirt → positions that fit it, using the roster vocabulary plus the generic
 # names found in real data (a generic "flanker" still fits 6 or 7). The game
@@ -551,6 +552,26 @@ def mark_drafts(seasons, saved, players):
         else:
             info.pop("draft", None)
     return drafts
+
+
+def mark_no_kit(seasons, saved):
+    """Before a save: a season changed (or new) with no kit file of its own
+    gets "noKit": true (the mod shows it only with Settings › Seasons
+    Without Kits, in another season's kit); one given a kit loses the tag.
+    A season left as it is keeps what it had. Returns the kitless seasons."""
+    out = []
+    for season, info in seasons.items():
+        if not isinstance(info, dict) or info.get("enabled") is False:
+            continue
+        before = saved.get(season)
+        if not (isinstance(before, dict) and before == info):
+            if TeamDataLoader.has_own_kit(info):
+                info.pop("noKit", None)
+            else:
+                info["noKit"] = True
+        if info.get("noKit") is True:
+            out.append(season)
+    return out
 
 
 def delete_season(seasons, year):

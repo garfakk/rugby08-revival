@@ -157,6 +157,18 @@ class UserPrefs:
         # The difficulty a match starts on (app/difficulty.py LEVELS): quick
         # match, a new tournament, a challenge. Settings > Preferred Difficulty.
         self.difficulty = "elite"
+        # The program's language (shared/i18n.py LANGUAGES: "en", "fr", "it",
+        # "es"). Settings > Language; applied at the next start.
+        self.language = "en"
+        # The game's own texts (its menus, match captions) in that language
+        # too: written next to the game at each match. Off: the game's own.
+        # Settings > Translate Game Texts.
+        self.translate_game = True
+        # Seasons with a squad but no kit yet ("noKit": true in the team
+        # files): off = left out; on = played in the kit of the team's
+        # nearest season that has one (TeamDataLoader.borrow_kit).
+        # Settings > Advanced > Seasons Without Kits.
+        self.show_no_kit = False
         self._load()
 
     def _load(self):
@@ -187,6 +199,9 @@ class UserPrefs:
                 self.match_picker = "groups"
             self.difficulty = cp.get(_SECTION, "difficulty", fallback=self.difficulty).strip().lower() \
                 or "elite"
+            self.language = cp.get(_SECTION, "language", fallback=self.language).strip().lower() or "en"
+            self.translate_game = cp.getboolean(_SECTION, "translate_game", fallback=self.translate_game)
+            self.show_no_kit = cp.getboolean(_SECTION, "show_no_kit", fallback=self.show_no_kit)
             mode = cp.get(_SECTION, "wind_mode", fallback=self.wind_mode).strip().lower()
             mode = "standard" if mode == "default" else mode      # older name
             if mode in ("standard", "advanced"):
@@ -244,6 +259,9 @@ class UserPrefs:
                         "check_updates": str(self.check_updates),
                         "match_picker": self.match_picker,
                         "difficulty": self.difficulty,
+                        "language": self.language,
+                        "translate_game": str(self.translate_game),
+                        "show_no_kit": str(self.show_no_kit),
                         "wind_mode": self.wind_mode,
                         "lineout_jump": str(self.lineout_jump),
                         "use_dgvoodoo": self.use_dgvoodoo,

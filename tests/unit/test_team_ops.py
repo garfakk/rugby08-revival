@@ -375,3 +375,18 @@ def test_place_from_outside_hands_the_roles_to_the_new_starter():
     assert info["roles"]["captain"] == "16"
     T.place(info, 15, "98")                      # a replacement's shirt: roles stay put
     assert info["roles"]["captain"] == "16"
+
+
+def test_mark_no_kit_follows_the_kit_files_of_changed_seasons():
+    kit = {"home": {"frontKitFile": "kits_2024/f.webp"}}
+    blank = {"home": {"frontKitFile": ""}}
+    seasons = {"2024": {"kits": copy.deepcopy(kit)}, "2025": {"kits": copy.deepcopy(blank)},
+               "2026": {"kits": copy.deepcopy(blank), "noKit": True}}
+    saved = {"2024": {"kits": copy.deepcopy(kit)}}
+    assert T.mark_no_kit(seasons, saved) == ["2025", "2026"]
+    assert "noKit" not in seasons["2024"] and seasons["2025"]["noKit"] is True
+    seasons["2026"]["kits"] = copy.deepcopy(kit)                        # given a kit
+    assert T.mark_no_kit(seasons, {"2025": copy.deepcopy(seasons["2025"])}) == ["2025"]
+    assert "noKit" not in seasons["2026"]
+    legacy = {"2010": {"kits": copy.deepcopy(blank)}}                    # untouched: left as it is
+    assert T.mark_no_kit(legacy, copy.deepcopy(legacy)) == [] and "noKit" not in legacy["2010"]

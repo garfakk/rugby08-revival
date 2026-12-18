@@ -1,0 +1,190 @@
+150¦=
+151¦A  CONTINUER¦A  CONTINUA¦A  CONTINUAR
+152¦A  CONTINUER      X  STATS DU MATCH¦A  CONTINUA      X  STATISTICHE¦A  CONTINUAR      X  ESTADÍSTICAS
+153¦Une petite finale demande des demi-finales¦La finale per il terzo posto richiede le semifinali¦La final por el tercer puesto necesita semifinales
+154¦L'habillage d'une compétition¦L'aspetto di una competizione¦El aspecto de una competición
+155¦Un match nul ne suffit pas. Réessayez.¦Un pareggio non basta. Riprova.¦Un empate no basta. Inténtalo de nuevo.
+156¦Une coupe à élimination demande 2, 4, 8, 16 ou 32 équipes ({0} actuellement ; {1} est le plus proche)¦Una coppa a eliminazione richiede 2, 4, 8, 16 o 32 squadre ({0} ora; la più vicina è {1})¦Una copa eliminatoria necesita 2, 4, 8, 16 o 32 equipos ({0} ahora; el más cercano es {1})
+157¦Un match déjà en cours, avec le score, le chrono et les effectifs fixés. Choisissez une difficulté et la durée des mi-temps, puis terminez-le.¦Una partita già in corso, con punteggio, tempo e rose fissati. Scegli difficoltà e durata del tempo, poi finiscila.¦Un partido ya en juego, con el marcador, el reloj y las plantillas fijados. Elige una dificultad y la duración de cada parte, y termínalo.
+158¦Un nouveau dossier d'équipe avec une saison sera créé.¦Verrà creata una nuova cartella squadra con una stagione.¦Se creará una nueva carpeta de equipo con una temporada.
+159¦Une version de données plus récente demande le programme {0} ou plus. Mettez d'abord le programme à jour.¦Una versione dati più recente richiede il programma {0} o successivo. Aggiorna prima il programma.¦Una versión de datos más reciente necesita el programa {0} o posterior. Actualiza primero el programa.
+160¦Une pénalité tapée en touche après la fin du temps donne quand même sa touche.¦Una punizione calciata in touche dopo la fine del tempo dà comunque la sua touche.¦Un castigo pateado a touch tras el final del tiempo sigue teniendo su saque de touch.
+161¦Un joueur doit avoir au moins une saison¦Un giocatore deve avere almeno una stagione¦Un jugador necesita al menos una temporada
+162¦Un résultat simulé pour ce match (encore pour un autre)¦Un risultato simulato per questa partita (di nuovo per un altro)¦Un resultado simulado para este partido (otra vez para otro)
+163¦Une équipe est là deux fois¦Una squadra è presente due volte¦Un equipo está dos veces
+164¦Une équipe doit avoir au moins une saison¦Una squadra deve avere almeno una stagione¦Un equipo necesita al menos una temporada
+165¦À PROPOS¦INFORMAZIONI¦ACERCA DE
+166¦ACCÉLÉRATION¦ACCELERAZIONE¦ACELERACIÓN
+167¦AJOUTER¦AGGIUNGI¦AÑADIR
+168¦AJOUTER DES FICHIERS…¦AGGIUNGI FILE…¦AÑADIR ARCHIVOS…
+169¦AJOUTER UNE SAISON¦AGGIUNGI STAGIONE¦AÑADIR TEMPORADA
+170¦AJOUTER DES TATOUAGES…¦AGGIUNGI TATUAGGI…¦AÑADIR TATUAJES…
+171¦AJOUTER À L'EFFECTIF¦AGGIUNGI ALLA ROSA¦AÑADIR A LA PLANTILLA
+172¦AJOUTER UNE VARIANTE¦AGGIUNGI VARIANTE¦AÑADIR VARIANTE
+173¦AJOUTER {0}¦AGGIUNGI {0}¦AÑADIR {0}
+174¦AVANCÉ¦AVANZATE¦AVANZADO
+175¦=
+176¦AGILITÉ¦AGILITÀ¦AGILIDAD
+177¦TOUT¦TUTTI¦TODO
+178¦TOUS LES MATCHS¦TUTTE LE PARTITE¦TODOS LOS PARTIDOS
+179¦TOUS LES MATCHS  →¦TUTTE LE PARTITE  →¦TODOS LOS PARTIDOS  →
+180¦TOUTES LES NOUVELLES  →¦TUTTE LE NOTIZIE  →¦TODAS LAS NOTICIAS  →
+181¦TOUS LES RÉSULTATS¦TUTTI I RISULTATI¦TODOS LOS RESULTADOS
+182¦TOUS LES TOURS¦TUTTI I TURNI¦TODAS LAS RONDAS
+183¦TOUJOURS¦SEMPRE¦SIEMPRE
+184¦UN AUTRE¦UN ALTRO¦OTRO
+185¦APPLIQUER¦APPLICA¦APLICAR
+186¦APPLIQUER MES CHOIX¦APPLICA LE MIE SCELTE¦APLICAR MIS ELECCIONES
+187¦APPLIQUER À {0}¦APPLICA A {0}¦APLICAR A {0}
+188¦ARCHIVER¦ARCHIVIA¦ARCHIVAR
+189¦BRAS¦BRACCIO¦BRAZO
+190¦ATTRIBUER¦ASSEGNA¦ASIGNAR
+191¦ATTAQUE¦ATTACCO¦ATAQUE
+192¦AUDIO¦AUDIO¦AUDIO
+193¦CHOIX AUTO¦SCELTA AUTOMATICA¦ELECCIÓN AUTOMÁTICA
+194¦CHOISIR AUTO LES 22 MEILLEURS¦SCEGLI AUTOMATICAMENTE I MIGLIORI 22¦ELEGIR AUTOMÁTICAMENTE LOS 22 MEJORES
+195¦REMPLISSAGE AUTO…¦RIEMPIMENTO AUTOMATICO…¦AUTORRELLENAR…
+196¦GÉNÉRER AUTO¦GENERA AUTOMATICAMENTE¦GENERAR AUTOMÁTICAMENTE
+197¦MOY n/d¦MEDIA n/d¦MEDIA n/d
+198¦MOY {0}¦MEDIA {0}¦MEDIA {0}
+199¦RÉCOMPENSE¦PREMIO¦PREMIO
+200¦EXTÉRIEUR¦TRASFERTA¦VISITANTE
+201¦À propos¦Informazioni¦Acerca de
+202¦Accélération¦Accelerazione¦Aceleración
+203¦Panneaux publicitaires¦Cartelloni pubblicitari¦Vallas publicitarias
+204¦Ajouter un maillot¦Aggiungi divisa¦Añadir equipación
+205¦Ajouter une variante de maillot¦Aggiungi variante divisa¦Añadir variante de equipación
+206¦Ajouter une saison¦Aggiungi stagione¦Añadir temporada
+207¦Ajouter une saison…¦Aggiungi stagione…¦Añadir temporada…
+208¦Ajoutez des équipes pour le voir¦Aggiungi squadre per vederlo¦Añade equipos para verlo
+209¦Ajouter une variante¦Aggiungi variante¦Añadir variante
+210¦Ajouter une variante…¦Aggiungi variante…¦Añadir variante…
+211¦Ajouté à {0} avec le n°{1}¦Aggiunto a {0} con il n°{1}¦Añadido a {0} con el n.º {1}
+212¦{0} équipe(s) ajoutée(s)¦{0} squadra/e aggiunta/e¦{0} equipo(s) añadido(s)
+213¦Ajout des noms pour les commentaires¦Aggiunta dei nomi per la telecronaca¦Añadiendo nombres para los comentarios
+214¦Avancé¦Avanzate¦Avanzado
+215¦Agressivité¦Aggressività¦Agresividad
+216¦Agilité¦Agilità¦Agilidad
+217¦Tous nécessaires pour gagner le défi¦Tutti necessari per vincere la sfida¦Todos necesarios para ganar el desafío
+218¦Tous les autres¦Tutti gli altri¦Todos los demás
+219¦Toutes les notes¦Tutte le valutazioni¦Todas las valoraciones
+220¦Toutes les saisons¦Tutte le stagioni¦Todas las temporadas
+221¦Retirer aussi des effectifs¦Rimuovi anche dalle rose¦Quitar también de las plantillas
+222¦=
+223¦Toujours désactivé¦Sempre disattivato¦Siempre desactivado
+224¦Toujours activé¦Sempre attivo¦Siempre activado
+225¦Ancre¦Ancora¦Ancla
+226¦Animations¦Animazioni¦Animaciones
+227¦Une autre version de ce motif¦Un'altra versione di questo motivo¦Otra versión de este diseño
+228¦Anticrénelage¦Antialiasing¦Antialiasing
+229¦Apparence¦Aspetto¦Apariencia
+230¦Apparence — couleur de peau, straps, chaussettes, gants, crampons¦Aspetto — tono di pelle, nastri, calzettoni, guanti, scarpini¦Apariencia — tono de piel, cintas, medias, guantes, botas
+231¦Appliquer les changements ?¦Applicare le modifiche?¦¿Aplicar los cambios?
+232¦Matchs¦Presenze¦Partidos
+233¦Avril¦Aprile¦Abril
+234¦Arcade¦Arcade¦Arcade
+235¦Argentine¦Argentina¦Argentina
+236¦Lignes du brassard¦Linee della fascia¦Líneas del brazalete
+237¦Flèche¦Freccia¦Flecha
+238¦Comme simulé¦Come simulato¦Como se simuló
+239¦Comme la compétition le prévoit¦Come previsto dalla competizione¦Como lo tiene la competición
+240¦Fichiers de ressources¦File delle risorse¦Archivos de recursos
+241¦Ambiance¦Atmosfera¦Ambiente
+242¦Attaque¦Attacco¦Ataque
+243¦Audio¦Audio¦Audio
+244¦Août¦Agosto¦Agosto
+245¦Australie¦Australia¦Australia
+246¦Auto¦Auto¦Auto
+247¦Choisir automatiquement les 22 meilleurs ?¦Scegliere automaticamente i migliori 22?¦¿Elegir automáticamente los 22 mejores?
+248¦Choix auto : les 22 meilleurs sont choisis avant chaque match. Changez un maillot pour reprendre la main.¦Scelta automatica: i migliori 22 vengono scelti prima di ogni partita. Cambia una maglia per riprendere il controllo.¦Elección automática: los 22 mejores se eligen antes de cada partido. Cambia un dorsal para tomar el control.
+249¦Remplissage auto¦Riempimento automatico¦Autorrelleno
+250¦Le tri auto a déplacé {0} joueur(s)¦L'ordinamento automatico ha spostato {0} giocatore/i¦La ordenación automática movió {0} jugador(es)
+251¦Extérieur¦Trasferta¦Visitante
+252¦RETOUR¦INDIETRO¦ATRÁS
+253¦LE NUMÉRO {0} MANQUE¦MANCA IL NUMERO {0}¦FALTA EL DORSAL {0}
+254¦RETOUR AUX DÉFIS¦TORNA ALLE SFIDE¦VOLVER A LOS DESAFÍOS
+255¦SUSPENSION¦SQUALIFICA¦SANCIÓN
+256¦BASE¦BASE¦BASE
+257¦=
+258¦LES DEUX CÔTÉS¦ENTRAMBI I LATI¦AMBOS LADOS
+259¦PB¦PB¦PB
+260¦TABLEAU  →¦TABELLONE  →¦CUADRO  →
+261¦FRÈRES¦FRATELLI¦HERMANOS
+262¦PARCOURIR¦SFOGLIA¦EXAMINAR
+263¦PARCOURIR…¦SFOGLIA…¦EXAMINAR…
+264¦Image de dos : {0} × {1} px.¦Immagine del retro: {0} × {1} px.¦Imagen trasera: {0} × {1} px.
+265¦Revenir avant : {0}. Tout ce qui a été joué depuis est annulé aussi.¦Torna a prima di: {0}. Anche tutto ciò che è stato giocato dopo viene annullato.¦Volver a antes de: {0}. Todo lo jugado desde entonces también se deshace.
+266¦Revenir au menu principal ?¦Tornare al menu principale?¦¿Volver al menú principal?
+267¦Revenir à l'original¦Torna all'originale¦Volver al original
+268¦Revenir à l'original ?¦Tornare all'originale?¦¿Volver al original?
+269¦Ballon¦Pallone¦Balón
+270¦Ballon ramené dans vos 22, puis tapé en touche : aucun gain de terrain.¦Pallone riportato nei tuoi 22, poi calciato fuori: nessun guadagno di terreno.¦Balón devuelto a tus 22 y luego pateado fuera: sin ganancia de terreno.
+271¦Gagneur de ballons¦Recuperatore di palloni¦Recuperador de balones
+272¦Ballon avec coutures¦Pallone con cuciture¦Balón con costuras
+273¦Bandes¦Fasce¦Bandas
+274¦Fil barbelé¦Filo spinato¦Alambre de espino
+275¦Pointes¦Punte¦Púas
+276¦Nu¦Nudo¦Desnudo
+277¦=
+278¦=
+279¦Basique¦Base¦Básico
+280¦=
+281¦Devient en jeu¦Diventa in gioco¦Se convierte en el juego
+282¦Derrière les poteaux¦Dietro i pali¦Detrás de los palos
+283¦Meilleur¦Migliore¦Mejor
+284¦Meilleurs {0}¦Migliori {0}¦Mejores {0}
+285¦Meilleurs {0} {1}¦Migliori {0} {1}¦Mejores {0} {1}
+286¦=
+287¦Gros plaqueur¦Grande placcatore¦Gran placador
+288¦Large victoire de {0} : {1} {2} {3}¦Netta vittoria di {0}: {1} {2} {3}¦Gran victoria de {0}: {1} {2} {3}
+289¦Bilinéaire¦Bilineare¦Bilineal
+290¦Années de naissance : aucun joueur commun à comparer.¦Anni di nascita: nessun giocatore in comune da confrontare.¦Años de nacimiento: no hay jugadores comunes para comparar.
+291¦Années de naissance : le fichier a {0} ans de retard sur le mod (d'après {1} joueurs communs).¦Anni di nascita: il file è {0} anni indietro rispetto alla mod (da {1} giocatori in comune).¦Años de nacimiento: el archivo va {0} años por detrás del mod (según {1} jugadores comunes).
+292¦Correction des années de naissance¦Correzione degli anni di nascita¦Corrección de años de nacimiento
+293¦Date de naissance¦Data di nascita¦Fecha de nacimiento
+294¦Tache de naissance / bleu¦Voglia / livido¦Marca de nacimiento / moratón
+295¦Bandes noires¦Strisce nere¦Franjas negras
+296¦Noir avec losanges¦Nero con rombi¦Negro con rombos
+297¦Noir avec koru¦Nero con koru¦Negro con koru
+298¦Noir avec étoiles¦Nero con stelle¦Negro con estrellas
+299¦Pièce blackwork¦Pezzo blackwork¦Pieza blackwork
+300¦Vide¦Vuoto¦Vacío
+301¦Saison vide¦Stagione vuota¦Temporada vacía
+302¦Saison vide (effectif et fichiers vides)¦Stagione vuota (rosa e file vuoti)¦Temporada vacía (plantilla y archivos vacíos)
+303¦Troisième ligne aile côté fermé¦Flanker lato chiuso¦Flanker del lado cerrado
+304¦Scores en bleu : résultats réels.¦Punteggi in blu: risultati reali.¦Marcadores en azul: resultados reales.
+305¦Gras¦Grassetto¦Negrita
+306¦Points de bonus (4-2-0, bonus offensif et défensif)¦Punti bonus (4-2-0, bonus mete e sconfitta)¦Puntos bonus (4-2-0, bonus ofensivo y defensivo)
+307¦Crampons¦Scarpini¦Botas
+308¦Épaisseur de la bordure¦Spessore del bordo¦Grosor del borde
+309¦Né  fichier / mod¦Nato  file / mod¦Nacido  archivo / mod
+310¦Les deux¦Entrambi¦Ambos
+311¦Bord inférieur¦Bordo inferiore¦Borde inferior
+312¦Tableau¦Tabellone¦Cuadro
+313¦Courage¦Coraggio¦Valentía
+314¦Caméra zoom sur les regroupements¦Camera zoom sulle mischie¦Cámara con zoom en el contacto
+315¦On soudoie le juge de touche…¦Corrompiamo il giudice di linea…¦Sobornando al juez de touch…
+316¦Briefing¦Briefing¦Instrucciones
+317¦Luminosité¦Luminosità¦Brillo
+318¦Luminosité, contraste, chaleur… de la peau de ce joueur¦Luminosità, contrasto, calore… della pelle di questo giocatore¦Brillo, contraste, calidez… de la piel de este jugador
+319¦Diffusion TV¦Trasmissione TV¦Retransmisión
+320¦Petite finale¦Finale 3° posto¦Final por el tercer puesto
+321¦Choisir un fichier…¦Scegli file…¦Elegir archivo…
+322¦Création des fichiers graphiques¦Creazione dei file grafici¦Creando archivos gráficos
+323¦=
+324¦Occupé¦Occupato¦Ocupado
+325¦=
+326¦CAMÉRA¦TELECAMERA¦CÁMARA
+327¦ANNULER¦ANNULLA¦CANCELAR
+328¦CARTON¦CARTELLINO¦TARJETA
+329¦=
+330¦ÉDITEUR DE DÉFIS¦EDITOR SFIDE¦EDITOR DE DESAFÍOS
+331¦DÉFI PERDU¦SFIDA PERSA¦DESAFÍO PERDIDO
+332¦MODE DÉFI¦MODALITÀ SFIDA¦MODO DESAFÍO
+333¦DÉFI RÉUSSI¦SFIDA VINTA¦DESAFÍO GANADO
+334¦DÉFI {0}¦SFIDA {0}¦DESAFÍO {0}
+335¦CHAMPIONS¦CAMPIONI¦CAMPEONES
+336¦VÉRIFIER ?¦CONTROLLARE?¦¿COMPROBAR?
+337¦VÉRIFIER MAINTENANT¦CONTROLLA ORA¦COMPROBAR AHORA
+338¦CHOISIR UNE TÊTE…¦SCEGLI TESTA…¦ELEGIR CABEZA…
+339¦CHOISIR UN JOUEUR…¦SCEGLI GIOCATORE…¦ELEGIR JUGADOR…

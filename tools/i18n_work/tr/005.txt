@@ -1,0 +1,200 @@
+940¦À égalité au coup de sifflet final. À Paris, une pénalité tardive de Pollard a fait la différence d'un seul point.¦In parità al fischio finale. A Parigi una punizione di Pollard nel finale decise per un solo punto.¦Empate al pitido final. En París, un castigo final de Pollard decidió por un solo punto.
+941¦À égalité au coup de sifflet final. À Paris, les Springboks ont passé cinq pénalités contre deux pour l'Angleterre.¦In parità al fischio finale. A Parigi gli Springboks calciarono cinque punizioni contro le due dell'Inghilterra.¦Empate al pitido final. En París, los Springboks metieron cinco castigos por dos de Inglaterra.
+942¦À égalité au coup de sifflet final. Dans la réalité, le Portugal a gagné d'un seul point, 24-23.¦In parità al fischio finale. Nella realtà il Portogallo vinse di un solo punto, 24-23.¦Empate al pitido final. En la realidad Portugal ganó por un solo punto, 24-23.
+943¦Match à élimination à égalité. Vainqueur :¦Partita a eliminazione in parità. Vincitore:¦Partido eliminatorio empatado. Ganador:
+944¦À égalité de points¦A pari punti¦Empatados a puntos
+945¦=
+946¦Peu de boue¦Poco fango¦Algo de barro
+947¦Éclair¦Fulmine¦Rayo
+948¦Épaisseur du trait¦Spessore della linea¦Grosor de línea
+949¦Touche¦Touche¦Touch
+950¦Contrôle des touches¦Controllo della touche¦Control del touch
+951¦Sauteur en touche¦Saltatore in touche¦Saltador de touch
+952¦Maul ou passe en touche¦Maul o passaggio in touche¦Maul o pase en el touch
+953¦Lignes¦Linee¦Líneas
+954¦Composition {0}¦Formazione {0}¦Alineación {0}
+955¦Compositions¦Formazioni¦Alineaciones
+956¦Charger un dossier¦Carica cartella¦Cargar carpeta
+957¦Charger un dossier depuis le disque…¦Carica cartella dal disco…¦Cargar carpeta desde el disco…
+958¦Charger depuis le disque¦Carica dal disco¦Cargar desde el disco
+959¦Charger depuis le disque…¦Carica dal disco…¦Cargar desde el disco…
+960¦Charger depuis un fichier…¦Carica da file…¦Cargar desde archivo…
+961¦Chargement…¦Caricamento…¦Cargando…
+962¦Lobes¦Lobi¦Lóbulos
+963¦Deuxième ligne¦Seconda linea¦Segunda línea
+964¦Niveau de journal¦Livello del log¦Nivel de registro
+965¦Logos¦Loghi¦Logos
+966¦Tir long¦Piazzato lungo¦Patada a palos larga
+967¦Long dégagement¦Calcio lungo¦Patada larga
+968¦Tir au but long¦Calcio piazzato lungo¦Patada a palos larga
+969¦Long dégagement¦Calcio lungo¦Patada larga
+970¦Apparence¦Aspetto¦Aspecto
+971¦Boucle¦Anello¦Bucle
+972¦Pilier gauche¦Pilone sinistro¦Pilier izquierdo
+973¦Perdant¦Perdente¦Perdedor
+974¦Bonus défensif¦Bonus sconfitta¦Bonus defensivo
+975¦Défaite¦Sconfitta¦Derrota
+976¦Bas¦Basso¦Bajo
+977¦MENU PRINCIPAL¦MENU PRINCIPALE¦MENÚ PRINCIPAL
+978¦TRIBUNE PRINCIPALE¦TRIBUNA PRINCIPALE¦TRIBUNA PRINCIPAL
+979¦MARQUER COMME À JOUR¦SEGNA COME AGGIORNATO¦MARCAR COMO ACTUALIZADO
+980¦MATCH¦PARTITA¦PARTIDO
+981¦MATCH INTERROMPU¦PARTITA INTERROTTA¦PARTIDO INTERRUMPIDO
+982¦MATCH INTERROMPU À LA {0}E MIN¦PARTITA INTERROTTA AL {0}° MIN¦PARTIDO INTERRUMPIDO EN EL MIN {0}
+983¦PHOTO DU MATCH…¦FOTO DELLA PARTITA…¦FOTO DEL PARTIDO…
+984¦STATS DU MATCH¦STATISTICHE¦ESTADÍSTICAS
+985¦MATCH ✓¦PARTITA ✓¦PARTIDO ✓
+986¦MIROIR¦SPECCHIA¦REFLEJAR
+987¦MANQUANT¦MANCANTE¦FALTA
+988¦MISSION¦MISSIONE¦MISIÓN
+989¦ÉTAT DE LA MISSION¦STATO MISSIONE¦ESTADO DE LA MISIÓN
+990¦MODE¦MODALITÀ¦MODO
+991¦PLUS  ▾¦ALTRO  ▾¦MÁS  ▾
+992¦PLUS D'OPTIONS¦PIÙ OPZIONI¦MÁS OPCIONES
+993¦MES MODIFICATIONS¦LE MIE MODIFICHE¦MIS CAMBIOS
+994¦MON TOURNOI¦IL MIO TORNEO¦MI TORNEO
+995¦Principal¦Principale¦Principal
+996¦Logo principal¦Logo principale¦Logo principal
+997¦Tribune principale¦Tribuna principale¦Tribuna principal
+998¦Mandala¦Mandala¦Mandala
+999¦Bande maorie¦Fascia maori¦Banda maorí
+1000¦Feuille d'érable¦Foglia d'acero¦Hoja de arce
+1001¦Mars¦Marzo¦Marzo
+1002¦Match en cours¦Partita in corso¦Partido en curso
+1003¦Règles du match¦Regole della partita¦Reglas del partido
+1004¦Match gagné, mais tous les objectifs ne sont pas atteints. Réessayez.¦Partita vinta, ma non tutti gli obiettivi sono stati raggiunti. Riprova.¦Partido ganado, pero no se cumplieron todos los objetivos. Inténtalo de nuevo.
+1005¦Associé à¦Abbinato a¦Emparejado con
+1006¦Matchs manqués (0 = aucun, {0} = le reste du tournoi)¦Partite saltate (0 = nessuna, {0} = il resto del torneo)¦Partidos perdidos (0 = ninguno, {0} = el resto del torneo)
+1007¦Les matchs qui avaient cet arbitre auront celui du jeu.¦Le partite con questo arbitro avranno quello del gioco.¦Los partidos que tenían este árbitro tendrán el del juego.
+1008¦Matchs gagnés¦Partite vinte¦Partidos ganados
+1009¦Mai¦Maggio¦Mayo
+1010¦Moyen¦Medio¦Medio
+1011¦Mental¦Mentale¦Mental
+1012¦Sons des menus¦Suoni dei menu¦Sonidos de los menús
+1013¦Musique des menus manquante¦Musica dei menu mancante¦Falta la música de los menús
+1014¦Millennium Stadium, Cardiff - samedi 6 octobre 2007. Quart de finale de la Coupe du monde, 71 669 spectateurs, Wayne Barnes à l'arbitrage.\n\nLa Nouvelle-Zélande, favorite du tournoi, a dominé la première mi-temps. Dan Carter a passé deux pénalités et Luke McAlister a marqué un essai transformé ; Lionel Beauxis a répondu par une seule pénalité juste avant la pause. Les All Blacks mènent 13-3.\n\nNous sommes à la 46e minute. McAlister vient d'être exclu temporairement pour une obstruction sur un joueur français, et Beauxis se prépare à tirer la pénalité. La France de Bernard Laporte, qui joue sa survie dans la Coupe du monde, a dix minutes face à quatorze hommes.\n\nVous êtes la France. Passez les points, exploitez la supériorité numérique et terminez ce que le XV de France a commencé. Aucune équipe n'a jamais remonté 10 points de retard face aux All Blacks en Coupe du monde.¦Millennium Stadium, Cardiff - sabato 6 ottobre 2007. Quarto di finale della Coppa del Mondo, 71.669 spettatori, arbitra Wayne Barnes.\n\nLa Nuova Zelanda, favorita del torneo, ha dominato il primo tempo. Dan Carter ha calciato due punizioni e Luke McAlister ha segnato una meta trasformata; Lionel Beauxis ha risposto con una sola punizione allo scadere del primo tempo. Gli All Blacks conducono 13-3.\n\nSiamo al 46° minuto. McAlister è appena stato espulso temporaneamente per un'ostruzione su un giocatore francese, e Beauxis si prepara a calciare la punizione. La Francia di Bernard Laporte, che si gioca la sopravvivenza nel Mondiale, ha dieci minuti contro quattordici uomini.\n\nTu sei la Francia. Calcia i punti, sfrutta la superiorità numerica e finisci ciò che il XV francese ha iniziato. Nessuna squadra ha mai rimontato 10 punti di svantaggio contro gli All Blacks in un Mondiale.¦Millennium Stadium, Cardiff - sábado 6 de octubre de 2007. Cuartos de final del Mundial, 71.669 espectadores, arbitra Wayne Barnes.\n\nNueva Zelanda, favorita del torneo, ha dominado la primera parte. Dan Carter metió dos castigos y Luke McAlister anotó un ensayo convertido; Lionel Beauxis respondió con un solo castigo justo antes del descanso. Los All Blacks ganan 13-3.\n\nEs el minuto 46. McAlister acaba de ser expulsado temporalmente por un bloqueo ilegal a un jugador francés, y Beauxis se prepara para patear el castigo. La Francia de Bernard Laporte, que se juega la vida en el Mundial, tiene diez minutos ante catorce hombres.\n\nEres Francia. Mete los puntos, aprovecha la superioridad y termina lo que empezó el XV francés. Ningún equipo ha remontado nunca 10 puntos de desventaja ante los All Blacks en un Mundial.
+1015¦Min¦Min¦Mín
+1016¦Minutes¦Minuti¦Minutos
+1017¦Manqué¦Sbagliato¦Fallado
+1018¦Pivot raté¦Perno mancato¦Pivote fallido
+1019¦Manquant¦Mancante¦Falta
+1020¦État de la mission¦Stato missione¦Estado de la misión
+1021¦=
+1022¦=
+1023¦=
+1024¦=
+1025¦Lune et étoiles¦Luna e stelle¦Luna y estrellas
+1026¦Plus¦Altro¦Más
+1027¦HdM¦UdM¦JdP
+1028¦Montagnes¦Montagne¦Montañas
+1029¦On tond les bandes…¦Tagliamo le strisce…¦Cortando las franjas…
+1030¦Boueux¦Fangoso¦Embarrado
+1031¦Maman¦Mamma¦Mamá
+1032¦Musique¦Musica¦Música
+1033¦Échec du téléchargement de la musique¦Download della musica non riuscito¦Falló la descarga de la música
+1034¦Ma coupe d'Europe¦La mia Coppa Europea¦Mi Copa de Europa
+1035¦Mon Tournoi des Six Nations¦Il mio Sei Nazioni¦Mi Seis Naciones
+1036¦Ma Coupe du monde¦Il mio Mondiale¦Mi Mundial
+1037¦Mon championnat de clubs¦Il mio campionato per club¦Mi liga de clubes
+1038¦Mes modifications¦Le mie modifiche¦Mis cambios
+1039¦Ma coupe à élimination¦La mia coppa a eliminazione¦Mi copa eliminatoria
+1040¦Mes images¦Le mie immagini¦Mis imágenes
+1041¦Mon tournoi¦Il mio torneo¦Mi torneo
+1042¦ZONE DU NOM¦AREA NOME¦ZONA DEL NOMBRE
+1043¦NOUVEAU¦NUOVO¦NUEVO
+1044¦NOUVEAU POUR LES NON ASSOCIÉS¦NUOVO PER I NON ABBINATI¦NUEVO PARA LOS NO EMPAREJADOS
+1045¦NOUVEAU JOUEUR¦NUOVO GIOCATORE¦NUEVO JUGADOR
+1046¦NOUVEAU TOURNOI¦NUOVO TORNEO¦NUEVO TORNEO
+1047¦SUIVANT¦AVANTI¦SIGUIENTE
+1048¦SUIVANT  ›¦AVANTI  ›¦SIGUIENTE  ›
+1049¦MATCH SUIVANT¦PROSSIMA PARTITA¦SIGUIENTE PARTIDO
+1050¦À SUIVRE¦PROSSIMO¦A CONTINUACIÓN
+1051¦SUIVANT ›¦AVANTI ›¦SIGUIENTE ›
+1052¦SUIVANT : {0}  ›¦PROSSIMO: {0}  ›¦SIGUIENTE: {0}  ›
+1053¦=
+1054¦=
+1055¦SANS ALPHA¦SENZA ALFA¦SIN ALFA
+1056¦PAS DE TEXTURE ARRIÈRE¦NESSUNA TEXTURE RETRO¦SIN TEXTURA TRASERA
+1057¦PAS D'ÉCUSSON¦NESSUNO STEMMA¦SIN ESCUDO
+1058¦PAS DE VISAGE¦NESSUN VOLTO¦SIN CARA
+1059¦AUCUN PROBLÈME¦NESSUN PROBLEMA¦SIN PROBLEMAS
+1060¦AUCUN JOUEUR NE CORRESPOND À CE MAILLOT¦NESSUN GIOCATORE ADATTO A QUESTA MAGLIA¦NINGÚN JUGADOR ENCAJA EN ESTE DORSAL
+1061¦AUCUN JOUEUR NE CORRESPOND¦NESSUN GIOCATORE CORRISPONDE¦NINGÚN JUGADOR COINCIDE
+1062¦PAS D'APERÇU¦NESSUNA ANTEPRIMA¦SIN VISTA PREVIA
+1063¦PAS D'ARBITRE¦NESSUN ARBITRO¦SIN ÁRBITRO
+1064¦AUCUN RÉSULTAT LU DANS LE JEU¦NESSUN RISULTATO LETTO DAL GIOCO¦NO SE LEYÓ NINGÚN RESULTADO DEL JUEGO
+1065¦PAS DE SAISON¦NESSUNA STAGIONE¦SIN TEMPORADA
+1066¦PAS DE VENT¦NIENTE VENTO¦SIN VIENTO
+1067¦N° 8¦N. 8¦N.º 8
+1068¦AUCUN¦NESSUNO¦NINGUNO
+1069¦NON TERMINÉ¦NON COMPLETATO¦NO COMPLETADO
+1070¦PAS UNE IMAGE¦NON È UN'IMMAGINE¦NO ES IMAGEN
+1071¦PAS DANS LA LISTE¦NON IN ELENCO¦NO ESTÁ EN LA LISTA
+1072¦PAS MAINTENANT¦NON ORA¦AHORA NO
+1073¦NON DÉFINI¦NON IMPOSTATO¦SIN DEFINIR
+1074¦NOTE¦NOTA¦NOTA
+1075¦EN COURS¦IN RIPRODUZIONE¦SONANDO
+1076¦NUMÉRO {0}¦NUMERO {0}¦DORSAL {0}
+1077¦NUMÉRO {0} · {1}¦NUMERO {0} · {1}¦DORSAL {0} · {1}
+1078¦Nom¦Nome¦Nombre
+1079¦Nom ou catégorie…¦Nome o categoria…¦Nombre o categoría…
+1080¦Noms¦Nomi¦Nombres
+1081¦Noms trop longs pour le jeu¦Nomi troppo lunghi per il gioco¦Nombres demasiado largos para el juego
+1082¦Namibie¦Namibia¦Namibia
+1083¦Nationalité¦Nazionalità¦Nacionalidad
+1084¦Étoile nautique¦Stella nautica¦Estrella náutica
+1085¦Près¦Vicino¦Cerca
+1086¦Stades neutres¦Stadi neutri¦Estadios neutrales
+1087¦Ne jamais laisser {0} prendre l'avantage¦Non lasciare mai che {0} passi in vantaggio¦No dejar nunca que {0} se ponga por delante
+1088¦Nouvelle-Zélande¦Nuova Zelanda¦Nueva Zelanda
+1089¦Nouveau défi¦Nuova sfida¦Nuevo desafío
+1090¦Nouveau groupe¦Nuovo gruppo¦Nuevo grupo
+1091¦Nouvel id¦Nuovo id¦Nuevo id
+1092¦Nom du nouveau maillot¦Nome della nuova divisa¦Nombre de la nueva equipación
+1093¦Nouveau joueur¦Nuovo giocatore¦Nuevo jugador
+1094¦Nouveau joueur · maillot {0}¦Nuovo giocatore · maglia {0}¦Nuevo jugador · dorsal {0}
+1095¦Les nouveaux joueurs vont dans¦I nuovi giocatori vanno in¦Los jugadores nuevos van a
+1096¦Nouveaux joueurs sans poste¦Nuovi giocatori senza ruolo¦Jugadores nuevos sin posición
+1097¦Les nouveaux tatouages vont sur¦I nuovi tatuaggi vanno su¦Los tatuajes nuevos van en
+1098¦Nouvelle équipe¦Nuova squadra¦Nuevo equipo
+1099¦Nouveau tournoi¦Nuovo torneo¦Nuevo torneo
+1100¦Nouvelles¦Notizie¦Noticias
+1101¦Prochain match : {0} remplace {1}¦Prossima partita: {0} sostituisce {1}¦Próximo partido: {0} sustituye a {1}
+1102¦Suivant : {0}¦Prossimo: {0}¦Siguiente: {0}
+1103¦Bande niho taniwha (dents)¦Fascia niho taniwha (denti)¦Banda niho taniwha (dientes)
+1104¦Non¦No¦No
+1105¦Pas encore de défis. Créez-en un dans Outils → Éditeur de défis.¦Ancora nessuna sfida. Creane una in Strumenti → Editor sfide.¦Aún no hay desafíos. Crea uno en Herramientas → Editor de desafíos.
+1106¦Aucun club dans la catégorie {0}¦Nessun club nella categoria {0}¦Ningún club en la categoría {0}
+1107¦Pas encore de données.¦Ancora nessun dato.¦Aún no hay datos.
+1108¦Pas encore de modifications¦Ancora nessuna modifica¦Aún no hay cambios
+1109¦Pas de joueurs supplémentaires. + AJOUTER en ajoute un au groupe.¦Nessun giocatore in più. + AGGIUNGI ne aggiunge uno al gruppo.¦No hay jugadores extra. + AÑADIR añade uno al grupo.
+1110¦Aucun fichier choisi.¦Nessun file scelto.¦Ningún archivo elegido.
+1111¦Pas de tête : visage générique (666).¦Nessuna testa: volto generico (666).¦Sin cabeza: cara genérica (666).
+1112¦Pas encore de composition enregistrée.¦Ancora nessuna formazione salvata.¦Aún no hay alineación guardada.
+1113¦Plus aucun match à jouer¦Nessuna partita da giocare¦No queda ningún partido por jugar
+1114¦Aucune donnée du mod trouvée dans :\n{0}\n\nInstallez le pack de données Rugby 08 Revival.¦Nessun dato della mod trovato in:\n{0}\n\nInstalla il pacchetto dati di Rugby 08 Revival.¦No se encontraron datos del mod en:\n{0}\n\nInstala el paquete de datos de Rugby 08 Revival.
+1115¦Pas encore de nom¦Ancora senza nome¦Aún sin nombre
+1116¦Pas encore de nouvelles.¦Ancora nessuna notizia.¦Aún no hay noticias.
+1117¦Pas encore d'image. IMPORTER UNE IMAGE place ici un dessin ou une photo de tatouage.¦Ancora nessuna immagine. IMPORTA UN'IMMAGINE mette qui un disegno o una foto di un tatuaggio.¦Aún no hay imagen. IMPORTAR UNA IMAGEN pone aquí un dibujo o una foto de un tatuaje.
+1118¦Aucun joueur dans cette vue.¦Nessun giocatore in questa vista.¦Ningún jugador en esta vista.
+1119¦Aucun joueur avec ce nom. Un nouveau joueur sera créé.¦Nessun giocatore con questo cognome. Verrà creato un nuovo giocatore.¦Ningún jugador con este apellido. Se creará un jugador nuevo.
+1120¦Pas de vrai tableau final pour cette édition¦Nessun tabellone reale per questa edizione¦No hay cuadro eliminatorio real para esta edición
+1121¦Pas de vrais résultats pour cette édition¦Nessun risultato reale per questa edizione¦No hay resultados reales para esta edición
+1122¦Aucun résultat n'a pu être lu dans le jeu.¦Non è stato possibile leggere alcun risultato dal gioco.¦No se pudo leer ningún resultado del juego.
+1123¦Aucun marqueur¦Nessun marcatore¦Sin anotadores
+1124¦Aucun marqueur dans ce match¦Nessun marcatore in questa partita¦Sin anotadores en este partido
+1125¦Aucun marqueur.¦Nessun marcatore.¦Sin anotadores.
+1126¦Aucun stade avec une scène 3D : le dossier du jeu est-il défini dans les Réglages ?¦Nessuno stadio con una scena 3D: la cartella del gioco è impostata nelle Impostazioni?¦Ningún estadio con escena 3D: ¿está la carpeta del juego definida en Ajustes?
+1127¦Pas encore de tatouage. Choisissez un endroit sur le corps, puis un tatouage dans AJOUTER.¦Ancora nessun tatuaggio. Scegli un punto del corpo, poi un tatuaggio in AGGIUNGI.¦Aún no hay tatuajes. Elige un sitio del cuerpo y luego un tatuaje en AÑADIR.
+1128¦Pas de tatouages.¦Nessun tatuaggio.¦Sin tatuajes.
+1129¦Plus aucune équipe à ajouter depuis là¦Nessuna squadra rimasta da aggiungere da lì¦No queda ningún equipo que añadir desde ahí
+1130¦Aucune équipe choisie : aucun joueur à importer.¦Nessuna squadra scelta: nessun giocatore da importare.¦Ningún equipo elegido: no hay jugadores que importar.
+1131¦Pas encore d'équipes¦Ancora nessuna squadra¦Aún no hay equipos
+1132¦Aucune mise à jour installée.¦Nessun aggiornamento installato.¦No hay actualizaciones instaladas.
+1133¦Aucun fichier {0} trouvé.¦Nessun file {0} trovato.¦No se encontró ningún archivo {0}.
+1134¦Aucun¦Nessuno¦Ninguno
+1135¦Aucun choisi : chaque stade à tour de rôle.¦Nessuno scelto: ogni stadio a turno.¦Ninguno elegido: cada estadio por turnos.
+1136¦Normal¦Normale¦Normal
+1137¦Non ajouté¦Non aggiunto¦No añadido
+1138¦Pas encore vérifié.¦Non ancora controllato.¦Aún no comprobado.
+1139¦Dans aucun effectif pour l'instant : + AJOUTER À UNE ÉQUIPE l'y place.¦Ancora in nessuna rosa: + AGGIUNGI A UNA SQUADRA lo inserisce in una.¦Aún no está en ninguna plantilla: + AÑADIR A UN EQUIPO lo pone en una.

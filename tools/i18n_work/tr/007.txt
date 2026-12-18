@@ -1,0 +1,200 @@
+1340¦BRAS DROIT¦BRACCIO DESTRO¦BRAZO DERECHO
+1341¦JAMBE DROITE¦GAMBA DESTRA¦PIERNA DERECHA
+1342¦RÔLES && COMBINAISONS¦RUOLI && SCHEMI¦ROLES && JUGADAS
+1343¦RÔLES / COMBINAISONS¦RUOLI / SCHEMI¦ROLES / JUGADAS
+1344¦RUCK¦RUCK¦RUCK
+1345¦=
+1346¦=
+1347¦CM {0}¦RWC {0}¦RWC {0}
+1348¦Radar¦Radar¦Radar
+1349¦Monter à 151 cm¦Porta a 151 cm¦Subir a 151 cm
+1350¦Aléatoire¦Casuale¦Aleatorio
+1351¦Note¦Valutazione¦Valoración
+1352¦Notes¦Valutazioni¦Valoraciones
+1353¦Les notes partent du niveau choisi, sur le modèle des autres joueurs à ce poste.¦Le valutazioni partono dal livello scelto, sul modello degli altri giocatori in quel ruolo.¦Las valoraciones parten del nivel elegido, según los otros jugadores de esa posición.
+1354¦Les notes, postes et apparence de {0} seront retirés.{1}¦Valutazioni, ruoli e aspetto di {0} verranno rimossi.{1}¦Se quitarán las valoraciones, posiciones y apariencia de {0}.{1}
+1355¦Effectif brut (.rdf)¦Rosa grezza (.rdf)¦Plantilla sin procesar (.rdf)
+1356¦{0} lu¦{0} letto¦{0} leído
+1357¦Tout prêt¦Già pronto¦Ya hecho
+1358¦Le mode réalité demande le vrai tirage¦La modalità realtà richiede il sorteggio reale¦El modo realidad necesita el sorteo real
+1359¦Mode réalité : les matchs des autres équipes utilisent leurs vrais résultats, blessures et suspensions. Les vôtres sont joués.¦Modalità realtà: le partite delle altre squadre usano i loro risultati, infortuni e squalifiche reali. Le tue si giocano.¦Modo realidad: los partidos de los demás equipos usan sus resultados, lesiones y sanciones reales. Los tuyos se juegan.
+1360¦Enregistrement inutilisable¦Registrazione non utilizzabile¦Grabación no utilizable
+1361¦Enregistrements (*.wav)¦Registrazioni (*.wav)¦Grabaciones (*.wav)
+1362¦Carton rouge¦Cartellino rosso¦Tarjeta roja
+1363¦{0} rétabli¦{0} ripetuto¦{0} rehecho
+1364¦Rougeur¦Rossore¦Rojez
+1365¦Arbitre¦Arbitro¦Árbitro
+1366¦Cartons de l'arbitre¦Cartellini dell'arbitro¦Tarjetas del árbitro
+1367¦=
+1368¦=
+1369¦=
+1370¦=
+1371¦Région {0}¦Regione {0}¦Región {0}
+1372¦Retirer tous les tatouages ?¦Rimuovere tutti i tatuaggi?¦¿Quitar todos los tatuajes?
+1373¦Retirer « {0} » ?¦Rimuovere "{0}"?¦¿Quitar "{0}"?
+1374¦Réglage Bureau par application défectueux retiré pour {0}¦Rimossa l'impostazione Desktop per app difettosa di {0}¦Quitada la anulación de Escritorio por aplicación defectuosa de {0}
+1375¦{0} retiré ; les joueurs suivants remontent¦{0} rimosso; i giocatori successivi salgono¦{0} quitado; los jugadores siguientes suben
+1376¦Renommer le maillot¦Rinomina divisa¦Renombrar equipación
+1377¦Renommer la variante de maillot¦Rinomina variante divisa¦Renombrar variante de equipación
+1378¦Renommer la composition¦Rinomina formazione¦Renombrar alineación
+1379¦Renommer cette variante…¦Rinomina questa variante…¦Renombrar esta variante…
+1380¦Renommer la variante¦Rinomina variante¦Renombrar variante
+1381¦Répétitions¦Ripetizioni¦Repeticiones
+1382¦La remplacer par le visage du jeu tiré du fichier¦Sostituiscila con il volto del gioco del file¦Sustituirla por la cara del juego del archivo
+1383¦Sélections¦Selezioni¦Selecciones
+1384¦Remettre cette variante par défaut¦Ripristina questa variante¦Restablecer esta variante
+1385¦Remettre {0} par défaut ?¦Ripristinare {0}?¦¿Restablecer {0}?
+1386¦Remettre {0} par défaut ?¦Ripristinare {0} ai valori predefiniti?¦¿Restablecer {0} a los valores por defecto?
+1387¦Remettre {0} au maillot uni {1} ?¦Riportare {0} alla divisa semplice {1}?¦¿Devolver {0} a la equipación lisa {1}?
+1388¦Résolution¦Risoluzione¦Resolución
+1389¦Position de reprise (NIS)¦Posizione di ripresa (NIS)¦Posición de reanudación (NIS)
+1390¦Positions de reprise (NIS)¦Posizioni di ripresa (NIS)¦Posiciones de reanudación (NIS)
+1391¦Point de reprise d'une pénalité ou d'une touche quand aucune position n'est définie ci-dessous : mètres depuis la ligne de but attaquée, mètres en travers depuis le milieu (+ = droite, face aux poteaux) et, pour une pénalité, le maillot du joueur pénalisé.¦Punto di ripresa per una punizione o una touche quando sotto non è impostata alcuna posizione: metri dalla linea di meta attaccata, metri in orizzontale dal centro (+ = destra, guardando i pali) e, per una punizione, la maglia del giocatore punito.¦Punto de reanudación de un castigo o un touch cuando no hay posición definida abajo: metros desde la línea de marca atacada, metros a lo ancho desde el centro (+ = derecha, mirando a los palos) y, para un castigo, el dorsal del jugador castigado.
+1392¦Redémarrez le mod pour l'utiliser.¦Riavvia la mod per usarlo.¦Reinicia el mod para usarlo.
+1393¦Redémarrer pour changer de langue ?¦Riavviare per cambiare lingua?¦¿Reiniciar para cambiar el idioma?
+1394¦Résultat¦Risultato¦Resultado
+1395¦Annuler tous les changements ?¦Annullare tutte le modifiche?¦¿Revertir todos los cambios?
+1396¦Annuler les changements de la dernière mise à jour¦Annulla le modifiche dell'ultimo aggiornamento¦Revertir los cambios de la última actualización
+1397¦Revenu au fichier enregistré¦Ripristinato il file salvato¦Vuelto al archivo guardado
+1398¦Récompenses¦Premi¦Recompensas
+1399¦{0} réécrit¦{0} riscritto¦{0} reescrito
+1400¦Droite¦Destra¦Derecha
+1401¦Flèche droite¦Freccia destra¦Flecha derecha
+1402¦Logo droit¦Logo destro¦Logo derecho
+1403¦=
+1404¦=
+1405¦Rôles¦Ruoli¦Roles
+1406¦Rôles et combinaisons¦Ruoli e schemi¦Roles y jugadas
+1407¦Rôles / combinaisons¦Ruoli / schemi¦Roles / jugadas
+1408¦Rôles définis¦Ruoli impostati¦Roles definidos
+1409¦Roumanie¦Romania¦Rumanía
+1410¦Corde / tresse¦Corda / treccia¦Cuerda / trenza
+1411¦Rose¦Rosa¦Rosa
+1412¦Bord irrégulier¦Bordo irregolare¦Borde irregular
+1413¦Tour¦Turno¦Ronda
+1414¦{0}es de finale¦Sedicesimi/ottavi ({0})¦Ronda de {0}
+1415¦Journée {0}¦Giornata {0}¦Jornada {0}
+1416¦Journée {0} sur {1}¦Giornata {0} di {1}¦Jornada {0} de {1}
+1417¦Coins arrondis¦Angoli arrotondati¦Esquinas redondeadas
+1418¦Rangées¦Righe¦Filas
+1419¦Ruck¦Ruck¦Ruck
+1420¦Rugby¦Rugby¦Rugby
+1421¦=
+1422¦=
+1423¦Rugby 08 Revival n'est pas configuré (aucune configuration valide trouvée dans :\n{0}).\n\nLancez l'installateur de Rugby 08 Revival (R08Revival_<version>_setup.exe) : il fait une copie de votre jeu Rugby 08 sur laquelle le mod travaille et écrit les réglages.¦Rugby 08 Revival non è configurato (nessuna configurazione valida trovata in:\n{0}).\n\nAvvia l'installer di Rugby 08 Revival (R08Revival_<version>_setup.exe): crea una copia del tuo Rugby 08 su cui lavora la mod e scrive le impostazioni.¦Rugby 08 Revival no está configurado (no se encontró una configuración válida en:\n{0}).\n\nEjecuta el instalador de Rugby 08 Revival (R08Revival_<version>_setup.exe): hace una copia de tu juego Rugby 08 para que el mod trabaje en ella y escribe los ajustes.
+1424¦Rugby 08 n'a pas pu être trouvé automatiquement.\nChoisissez le dossier qui contient Rugby08.exe.¦Impossibile trovare Rugby 08 automaticamente.\nSeleziona la cartella che contiene Rugby08.exe.¦No se pudo encontrar Rugby 08 automáticamente.\nElige la carpeta que contiene Rugby08.exe.
+1425¦Effectif Rugby 08¦Rosa di Rugby 08¦Plantilla de Rugby 08
+1426¦Effectif Rugby 08 (*.ros *.rdf);;Tous les fichiers (*)¦Rosa di Rugby 08 (*.ros *.rdf);;Tutti i file (*)¦Plantilla de Rugby 08 (*.ros *.rdf);;Todos los archivos (*)
+1427¦Ballon de rugby¦Pallone da rugby¦Balón de rugby
+1428¦Ballon de rugby (plein)¦Pallone da rugby (pieno)¦Balón de rugby (sólido)
+1429¦Crampon de rugby¦Scarpino da rugby¦Bota de rugby
+1430¦Poteaux de rugby¦Pali da rugby¦Palos de rugby
+1431¦Fierté du rugby¦Orgoglio del rugby¦Orgullo rugbier
+1432¦=
+1433¦Règles¦Regole¦Reglas
+1434¦Règles, dates et réglages fins¦Regole, date e impostazioni fini¦Reglas, fechas y ajustes finos
+1435¦Russie¦Russia¦Rusia
+1436¦=
+1437¦ENREGISTRER¦SALVA¦GUARDAR
+1438¦ENREGISTRER  ({0})¦SALVA  ({0})¦GUARDAR  ({0})
+1439¦SAUVEGARDE ILLISIBLE¦SALVATAGGIO ILLEGGIBILE¦NO SE PUEDE LEER LA PARTIDA
+1440¦ENREGISTRER CETTE COMPOSITION…¦SALVA QUESTA FORMAZIONE…¦GUARDAR ESTA ALINEACIÓN…
+1441¦ENREGISTRER le garde dans vos modifications.¦SALVA lo conserva nelle tue modifiche.¦GUARDAR lo conserva en tus cambios.
+1442¦SCORE¦PUNTEGGIO¦MARCADOR
+1443¦MÊLÉE¦MISCHIA¦MELÉ
+1444¦MÊLÉES GAGNÉES¦MISCHIE VINTE¦MELÉS GANADAS
+1445¦RECHERCHER¦CERCA¦BUSCAR
+1446¦RECHERCHER EN LIGNE…¦CERCA ONLINE…¦BUSCAR EN LÍNEA…
+1447¦RECHERCHE : {0}_¦CERCA: {0}_¦BUSCAR: {0}_
+1448¦SAISON {0}¦STAGIONE {0}¦TEMPORADA {0}
+1449¦SAISON —¦STAGIONE —¦TEMPORADA —
+1450¦SAISON ▾¦STAGIONE ▾¦TEMPORADA ▾
+1451¦VOIR LES RÉCOMPENSES¦VEDI I PREMI¦VER LOS PREMIOS
+1452¦CHOISIR¦SELEZIONA¦ELEGIR
+1453¦=
+1454¦CONFIGURER →¦IMPOSTA →¦CONFIGURAR →
+1455¦RÉGLAGES¦IMPOSTAZIONI¦AJUSTES
+1456¦=
+1457¦DM¦MM¦MM
+1458¦MÉLANGER¦MESCOLA¦MEZCLAR
+1459¦TIRAGE ALÉATOIRE¦SORTEGGIO CASUALE¦SORTEO ALEATORIO
+1460¦CÔTÉ¦LATO¦LADO
+1461¦SIMULER¦SIMULA¦SIMULAR
+1462¦SIMULER LA SUITE POUR CONNAÎTRE LE VAINQUEUR¦SIMULA IL RESTO PER SCOPRIRE IL VINCITORE¦SIMULAR EL RESTO PARA SABER EL GANADOR
+1463¦SIMULER JUSQU'À LA FIN¦SIMULA FINO ALLA FINE¦SIMULAR HASTA EL FINAL
+1464¦TAILLE¦DIMENSIONE¦TAMAÑO
+1465¦PEAU¦PELLE¦PIEL
+1466¦COULEUR DE PEAU…¦COLORE DELLA PELLE…¦COLOR DE PIEL…
+1467¦PASSER¦SALTA¦OMITIR
+1468¦PASSER À LA VÉRIFICATION¦VAI AL CONTROLLO¦IR A LA COMPROBACIÓN
+1469¦=
+1470¦VITESSE¦VELOCITÀ¦VELOCIDAD
+1471¦STADE¦STADIO¦ESTADIO
+1472¦ÉDITEUR DE STADES¦EDITOR STADI¦EDITOR DE ESTADIOS
+1473¦PHASE¦FASE¦FASE
+1474¦=
+1475¦ENDURANCE¦RESISTENZA¦RESISTENCIA
+1476¦COMMENCER¦INIZIA¦EMPEZAR
+1477¦LANCER LE TOURNOI¦INIZIA TORNEO¦EMPEZAR TORNEO
+1478¦ÉTAT¦STATO¦ESTADO
+1479¦RESTER¦RESTA¦QUEDARSE
+1480¦D'ORIGINE¦ORIGINALE¦ORIGINAL
+1481¦FORCE¦FORZA¦FUERZA
+1482¦SUGGÉRÉ¦SUGGERITO¦SUGERIDO
+1483¦Comme dans l'éditeur de missions : seul un coup d'envoi normal est confirmé dans le jeu.¦Come nell'editor missioni: solo un normale calcio d'inizio è confermato nel gioco.¦Igual que en el editor de misiones: solo un saque inicial normal está confirmado en el juego.
+1484¦Même nom et même initiale, et rien ne contredit.¦Stesso cognome e iniziale, e niente lo contraddice.¦Mismo apellido e inicial, y nada lo contradice.
+1485¦=
+1486¦Échec de l'enregistrement : {0}¦Salvataggio non riuscito: {0}¦Falló el guardado: {0}
+1487¦Enregistrer la composition¦Salva formazione¦Guardar alineación
+1488¦Enregistrez la feuille de match sous un nom, rechargez-la quand vous voulez.¦Salva la distinta con un nome e ricaricala quando vuoi.¦Guarda la alineación con un nombre y cárgala cuando quieras.
+1489¦Enregistrer dans chaque saison de ce joueur, ou seulement celle affichée¦Salva in ogni stagione di questo giocatore, o solo in quella mostrata¦Guardar en cada temporada de este jugador, o solo en la mostrada
+1490¦Enregistré¦Salvato¦Guardado
+1491¦Enregistré dans vos modifications¦Salvato nelle tue modifiche¦Guardado en tus cambios
+1492¦Enregistré dans {0}¦Salvato in {0}¦Guardado en {0}
+1493¦Effectif enregistré (.ros)¦Rosa salvata (.ros)¦Plantilla guardada (.ros)
+1494¦Enregistré dans {0}¦Salvato in {0}¦Guardado en {0}
+1495¦Enregistré, mais pas utilisé dans le mod avant correction : {0}¦Salvato, ma non usato nella mod finché non viene corretto: {0}¦Guardado, pero el mod no lo usa hasta que se arregle: {0}
+1496¦Enregistrer les réactive¦Salvando si riattivano¦Al guardar se vuelven a activar
+1497¦Cicatrice¦Cicatrice¦Cicatriz
+1498¦Étoiles / points épars¦Stelle / punti sparsi¦Estrellas / puntos dispersos
+1499¦Score¦Punteggio¦Marcador
+1500¦Score actuel¦Punteggio attuale¦Marcador actual
+1501¦Marquer {0} fois¦Segnare {0} volte¦Anotar {0} veces
+1502¦Écosse¦Scozia¦Escocia
+1503¦Format d'image¦Formato immagine¦Proporción de pantalla
+1504¦Demi de mêlée¦Mediano di mischia¦Medio melé
+1505¦Pilier de mêlée¦Specialista di mischia¦Especialista en melé
+1506¦Mêlée¦Mischia¦Melé
+1507¦Rechercher (ex. fougère, croix, manche)¦Cerca (es. felce, croce, manica)¦Buscar (p. ej. helecho, cruz, manga)
+1508¦Rechercher une équipe…¦Cerca una squadra…¦Buscar un equipo…
+1509¦Rechercher…¦Cerca…¦Buscar…
+1510¦Saison¦Stagione¦Temporada
+1511¦Saison d'abord¦Prima la stagione¦Primero la temporada
+1512¦Saison {0} ajoutée¦Stagione {0} aggiunta¦Temporada {0} añadida
+1513¦La saison {0} existe déjà¦La stagione {0} esiste già¦La temporada {0} ya existe
+1514¦Saison {0} sur {1}¦Stagione {0} di {1}¦Temporada {0} de {1}
+1515¦Saisons¦Stagioni¦Temporadas
+1516¦Deuxième¦Secondo¦Segundo
+1517¦Deuxième ligne¦Seconda linea¦Segunda línea
+1518¦Tête de série {0}¦Testa di serie {0}¦Cabeza de serie {0}
+1519¦Choisissez une équipe, ou importez tous les joueurs à l'étape 1¦Scegli una squadra, o importa tutti i giocatori al passo 1¦Elige un equipo, o importa todos los jugadores en el paso 1
+1520¦Choisissez le dossier d'installation de Rugby 08¦Seleziona la cartella di installazione di Rugby 08¦Elige la carpeta de instalación de Rugby 08
+1521¦Choisissez le fichier de mise à jour¦Seleziona il file di aggiornamento¦Elige el archivo de actualización
+1522¦Demi-finale¦Semifinale¦Semifinal
+1523¦Septembre¦Settembre¦Septiembre
+1524¦Phases statiques¦Fasi statiche¦Fases estáticas
+1525¦Combinaisons¦Schemi¦Jugadas
+1526¦Réglages¦Impostazioni¦Ajustes
+1527¦{0} conflit(s) sur {1} réglé(s)¦Risolti {0} conflitti su {1}¦{0} conflicto(s) de {1} resuelto(s)
+1528¦Plusieurs joueurs du fichier correspondent au même joueur du mod¦Più giocatori del file corrispondono allo stesso giocatore della mod¦Varios jugadores del archivo coinciden con el mismo jugador del mod
+1529¦Ombres¦Ombre¦Sombras
+1530¦Trèfle¦Trifoglio¦Trébol
+1531¦Forme¦Forma¦Forma
+1532¦Éventail en dents de requin¦Ventaglio a denti di squalo¦Abanico de dientes de tiburón
+1533¦Écusson avec ballon¦Scudo con pallone¦Escudo con balón
+1534¦Maj¦Maiusc¦Mayús
+1535¦Nom sur le maillot¦Nome sulla maglia¦Nombre en la camiseta
+1536¦Noms sur les maillots¦Nomi sulle maglie¦Nombres en las camisetas
+1537¦Tir court¦Piazzato corto¦Patada a palos corta
+1538¦Dégagement court¦Calcio corto¦Patada corta
+1539¦Tir au but court¦Calcio piazzato corto¦Patada a palos corta

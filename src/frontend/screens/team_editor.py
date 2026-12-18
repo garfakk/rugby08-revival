@@ -46,6 +46,7 @@ from ui.theme import (
     ACCENT, GREEN, INFO, WARN, DANGER_LITE, FG_SECONDARY, FG_TERTIARY, HOME_TINT,
 )
 from shared.config import config
+from shared.user_prefs import user_prefs
 
 
 class TeamEditorScreen(EditorScreen):
@@ -124,6 +125,7 @@ class TeamEditorScreen(EditorScreen):
             season_errors(self.season_block(), self.ds.players, self.season)))
         items = [(s, season_label(s),
                   "DRAFT" if working[s].get("draft") else
+                  "NO KIT" if working[s].get("noKit") else
                   str(len([p for p in working[s].get('players', []) if p])),
                   WARN if working[s].get("draft") else FG_TERTIARY, False) for s in sorted(working)]
         self.season_pill.set_text(
@@ -148,7 +150,8 @@ class TeamEditorScreen(EditorScreen):
             errors = sum(1 for _, _, s in issues if s == "error")
             drafts = sum(1 for i in seasons.values() if i.get("draft"))
             n = len([p for p in info.get("players", []) if p])
-            tag = "DRAFT" if drafts else f"{errors} ERR" if errors else f"{n} players"
+            tag = ("DRAFT" if drafts else f"{errors} ERR" if errors else
+                   "NO KIT" if info.get("noKit") else f"{n} players")
             rows.append({
                 "id": tid, "text": info.get("name") or tid, "tag": tag,
                 # the player count is not a warning: any size from 22 up is fine
@@ -344,6 +347,7 @@ class TeamEditorScreen(EditorScreen):
 
     def write_record(self):
         saved = self.ds.team_seasons(self.record_id)
+        kitless = T.mark_no_kit(self.session.working, saved)
         drafts = T.mark_drafts(self.session.working, saved, self.ds.players)
         path = self.ds.teams_file_path.get(self.record_id)
         save_team(path, self.record_id, self.session.working)
@@ -351,6 +355,8 @@ class TeamEditorScreen(EditorScreen):
         if drafts:
             names = ", ".join(season_label(s) for s in drafts)
             return (f"Saved, but not used in the mod until fixed: {names}", WARN)
+        if self.season in kitless and not user_prefs.show_no_kit:
+            return ("Saved, hidden until it has a kit (Settings › Seasons Without Kits)", WARN)
         return f"Saved to {save_target(path)}"
 
     def after_save(self):
@@ -631,7 +637,8 @@ class TeamEditorScreen(EditorScreen):
             raise ValueError("the team needs a group")
         teams_dir = config.directory_teams
         folder = T.safe_folder_name(name, teams_dir)
-        tid = T.allocate_team_id(team_type, self.ds.team_json_ids, {**self.ds.teams, **self.ds.team_drafts})
+        tid = T.allocate_team_id(team_type, self.ds.team_json_ids,
+                                 {**self.ds.teams, **self.ds.team_drafts, **self.ds.team_no_kit})
         if duplicate:
             seasons = copy.deepcopy(self.session.working)
             for info in seasons.values():
@@ -645,6 +652,7 @@ class TeamEditorScreen(EditorScreen):
         else:
             seasons = {str(year): T.new_team_season(name, team_type, group)}
             source_folder = None
+        T.mark_no_kit(seasons, {})
         T.mark_drafts(seasons, {}, self.ds.players)
         json_path, missing = T.create_team(teams_dir, folder, tid, seasons, source_folder,
                                            copy_file=disk_import.copy_into_data)

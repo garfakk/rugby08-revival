@@ -1,0 +1,200 @@
+1940¦VOTRE PREMIER MATCH{0}¦LA TUA PRIMA PARTITA{0}¦TU PRIMER PARTIDO{0}
+1941¦VOS MATCHS¦LE TUE PARTITE¦TUS PARTIDOS
+1942¦=
+1943¦Cartons jaunes¦Cartellini gialli¦Tarjetas amarillas
+1944¦Votre équipe¦La tua squadra¦Tu equipo
+1945¦Vos changements de tatouages et de peau sont perdus.¦Le modifiche a tatuaggi e pelle vanno perse.¦Se pierden tus cambios en los tatuajes y la piel.
+1946¦Vos données ont déjà tous les fichiers de cette version.¦I tuoi dati hanno già tutti i file di questa versione.¦Tus datos ya tienen todos los archivos de esta versión.
+1947¦Vos modifications sont désactivées¦Le tue modifiche sono disattivate¦Tus cambios están desactivados
+1948¦Votre dernier match n'a pas été terminé. Il reste à jouer.¦La tua ultima partita non è stata finita. È ancora da giocare.¦Tu último partido no se terminó. Sigue pendiente.
+1949¦Votre composition sur la feuille de match est remplacée. Elle n'est pas enregistrée : COMPOSITIONS > ENREGISTRER CETTE COMPOSITION… la garde.¦La tua formazione nella distinta viene sostituita. Non è salvata: FORMAZIONI > SALVA QUESTA FORMAZIONE… la conserva.¦Tu alineación se sustituye. No está guardada: ALINEACIONES > GUARDAR ESTA ALINEACIÓN… la conserva.
+1950¦Votre progression est enregistrée.¦I tuoi progressi sono salvati.¦Tu progreso está guardado.
+1951¦Votre équipe¦La tua squadra¦Tu equipo
+1952¦=
+1953¦=
+1954¦[vide]¦[vuoto]¦[vacío]
+1955¦[fenêtré]¦[finestra]¦[ventana]
+1956¦=
+1957¦une tresse entre deux lignes¦una treccia tra due linee¦una trenza entre dos líneas
+1958¦une catégorie¦una categoria¦una categoría
+1959¦un effectif de compétition pour cette saison¦una rosa per la competizione in questa stagione¦una plantilla de competición para esta temporada
+1960¦un nul¦un pareggio¦un empate
+1961¦un joueur est choisi deux fois¦un giocatore è scelto due volte¦un jugador está elegido dos veces
+1962¦un ornement rond¦un ornamento rotondo¦un adorno redondo
+1963¦un emblème du rugby (ballon, crampon, coupe, poteaux, écusson) sur un slogan¦un emblema del rugby (pallone, scarpino, coppa, pali, stemma) sopra uno slogan¦un emblema del rugby (balón, bota, copa, palos, escudo) sobre un lema
+1964¦un mot en écriture de tatouage¦una parola in grafia da tatuaggio¦una palabra en letra de tatuaje
+1965¦=
+1966¦=
+1967¦à propos¦informazioni¦acerca de
+1968¦au-dessus¦sopra¦encima
+1969¦accélération¦accelerazione¦aceleración
+1970¦en travers¦di traverso¦a lo ancho
+1971¦en travers (m)¦di traverso (m)¦a lo ancho (m)
+1972¦en travers, vers la gauche de l'équipe à domicile¦di traverso, verso la sinistra della squadra di casa¦a lo ancho, hacia la izquierda del local
+1973¦en travers, vers la droite de l'équipe à domicile¦di traverso, verso la destra della squadra di casa¦a lo ancho, hacia la derecha del local
+1974¦actions¦azioni¦acciones
+1975¦actif¦attivo¦activo
+1976¦panneaux publicitaires¦cartelloni pubblicitari¦vallas publicitarias
+1977¦panneaux publicitaires¦cartelloni pubblicitari¦vallas publicitarias
+1978¦ajouter¦aggiungi¦añadir
+1979¦ajouter / remplacer¦aggiungi / sostituisci¦añadir / sustituir
+1980¦ajouter un logo¦aggiungi un logo¦añadir un logo
+1981¦ajouter un stade¦aggiungi uno stadio¦añadir un estadio
+1982¦ajouter un départage¦aggiungi uno spareggio¦añadir un desempate
+1983¦ajouter un motif¦aggiungi un motivo¦añadir un diseño
+1984¦ajouter la saison {0}¦aggiungi la stagione {0}¦añadir la temporada {0}
+1985¦ajouter des équipes¦aggiungi squadre¦añadir equipos
+1986¦ajouter des équipes · {0} cochées¦aggiungi squadre · {0} spuntate¦añadir equipos · {0} marcados
+1987¦ajouter à une équipe · {0}¦aggiungi a una squadra · {0}¦añadir a un equipo · {0}
+1988¦ajouter la variante {0}¦aggiungi la variante {0}¦añadir la variante {0}
+1989¦ajouter le maillot {0}¦aggiungi la divisa {0}¦añadir la equipación {0}
+1990¦ajouter le calque {0}¦aggiungi il livello {0}¦añadir la capa {0}
+1991¦ajouter {0} équipe(s)¦aggiungi {0} squadra/e¦añadir {0} equipo(s)
+1992¦ajuster¦regola¦ajustar
+1993¦pubs¦pubblicità¦anuncios
+1994¦=
+1995¦avancé¦avanzate¦avanzado
+1996¦aérien¦aereo¦aéreo
+1997¦=
+1998¦=
+1999¦après¦dopo¦después
+2000¦après-midi¦pomeriggio¦tarde
+2001¦contre l'équipe à domicile¦contro la squadra di casa¦contra el local
+2002¦contre l'équipe à domicile, vers sa gauche¦contro la squadra di casa, verso la sua sinistra¦contra el local, hacia su izquierda
+2003¦contre l'équipe à domicile, vers sa droite¦contro la squadra di casa, verso la sua destra¦contra el local, hacia su derecha
+2004¦agressivité¦aggressività¦agresividad
+2005¦agilité¦agilità¦agilidad
+2006¦tout¦tutti¦todo
+2007¦tous trouvés¦tutti trovati¦todos encontrados
+2008¦toutes les saisons¦tutte le stagioni¦todas las temporadas
+2009¦toutes les victoires +{0}¦tutte le vittorie +{0}¦todas las victorias +{0}
+2010¦le long (m)¦in lunghezza (m)¦a lo largo (m)
+2011¦déjà¦già¦ya
+2012¦aussi défini dans {0} ; seul {1} est utilisé¦definito anche in {0}; si usa solo {1}¦también definido en {0}; solo se usa {1}
+2013¦=
+2014¦une blessure¦un infortunio¦una lesión
+2015¦ancre¦ancora¦ancla
+2016¦et {0} autres¦e altri {0}¦y {0} más
+2017¦=
+2018¦angle¦angolo¦ángulo
+2019¦angle°¦angolo°¦ángulo°
+2020¦cheville¦caviglia¦tobillo
+2021¦hymne¦inno¦himno
+2022¦anticrénelage¦antialiasing¦antialiasing
+2023¦n'importe lequel¦qualsiasi¦cualquiera
+2024¦n'importe quelle couleur¦qualsiasi colore¦cualquier color
+2025¦tout terrain autorisé¦qualsiasi campo consentito¦cualquier campo permitido
+2026¦apparence¦aspetto¦apariencia
+2027¦appliquer¦applica¦aplicar
+2028¦matchs¦presenze¦partidos
+2029¦arc¦arco¦arco
+2030¦arche¦arco¦arco
+2031¦archiver¦archivia¦archivar
+2032¦sont¦sono¦son
+2033¦zone¦area¦zona
+2034¦=
+2035¦bras¦braccio¦brazo
+2036¦=
+2037¦brassard¦fascia¦brazalete
+2038¦flèche¦freccia¦flecha
+2039¦dans l'ordre¦come elencato¦como en la lista
+2040¦comme tapé¦come digitato¦como se escribió
+2041¦=
+2042¦proportions¦proporzioni¦proporción
+2043¦ressources¦risorse¦recursos
+2044¦attribuer¦assegna¦asignar
+2045¦=
+2046¦ambiance¦atmosfera¦ambiente
+2047¦attaque¦attacco¦ataque
+2048¦attributs¦attributi¦atributos
+2049¦=
+2050¦audio¦audio¦audio
+2051¦=
+2052¦=
+2053¦auto¦auto¦auto
+2054¦choix auto¦scelta automatica¦elección automática
+2055¦choix auto · les 22 meilleurs pour le prochain match¦scelta automatica · i migliori 22 per la prossima partita¦elección automática · los 22 mejores para el próximo partido
+2056¦tri auto de l'effectif¦ordinamento automatico della rosa¦ordenar plantilla automáticamente
+2057¦récompense¦premio¦premio
+2058¦extérieur¦trasferta¦visitante
+2059¦haka à l'extérieur¦haka in trasferta¦haka como visitante
+2060¦maillot extérieur¦divisa da trasferta¦equipación de visitante
+2061¦effectif extérieur¦rosa ospite¦plantilla visitante
+2062¦retour¦indietro¦atrás
+2063¦dos du maillot¦retro della maglia¦espalda de la camiseta
+2064¦revenir avant, pour le rejouer¦torna a prima, per rigiocarla¦volver a antes, para jugarlo otra vez
+2065¦retour aux défis¦torna alle sfide¦volver a los desafíos
+2066¦sauvegardes¦backup¦copias de seguridad
+2067¦mauvais¦cattivo¦malo
+2068¦=
+2069¦=
+2070¦ballon¦pallone¦balón
+2071¦ballon en diagonale¦pallone in diagonale¦balón en diagonal
+2072¦lacets du ballon¦lacci del pallone¦cordones del balón
+2073¦suspension de {0}¦squalifica di {0}¦sanción de {0}
+2074¦suspension terminée¦squalifica finita¦sanción cumplida
+2075¦bande¦fascia¦banda
+2076¦banque¦archivio¦banco
+2077¦=
+2078¦suspendu : manque {0}¦squalificato: salta {0}¦sancionado: se pierde {0}
+2079¦bannières¦striscioni¦pancartas
+2080¦suspensions¦squalifiche¦sanciones
+2081¦pointes¦punte¦púas
+2082¦base¦base¦base
+2083¦sous-maillots¦maglie termiche¦camisetas interiores
+2084¦avant¦prima¦antes
+2085¦derrière¦dietro¦detrás
+2086¦mené à {0}¦sotto a {0}¦por detrás en {0}
+2087¦en dessous¦sotto¦debajo
+2088¦banc¦panchina¦banquillo
+2089¦meilleur¦migliore¦mejor
+2090¦meilleur contraste¦miglior contrasto¦mejor contraste
+2091¦meilleur c. moins bon¦migliore contro peggiore¦mejor contra peor
+2092¦les meilleures têtes de série reçoivent¦le teste di serie migliori ospitano¦los mejores cabezas de serie son locales
+2093¦grand¦grande¦grande
+2094¦pas plus grands¦passi più grandi¦pasos más grandes
+2095¦=
+2096¦=
+2097¦année de naissance ±1¦anno di nascita ±1¦año de nacimiento ±1
+2098¦date de naissance¦data di nascita¦fecha de nacimiento
+2099¦tache de naissance¦voglia¦marca de nacimiento
+2100¦noir¦nero¦negro
+2101¦=
+2102¦=
+2103¦=
+2104¦=
+2105¦=
+2106¦vide¦vuoto¦vacío
+2107¦vide ou copié¦vuoto o copiato¦vacío o copiado
+2108¦bloc¦blocco¦bloque
+2109¦corps¦corpo¦cuerpo
+2110¦bonus¦bonus¦bonus
+2111¦=
+2112¦crampon¦scarpino¦bota
+2113¦crampons¦scarpini¦botas
+2114¦né en {0}, le fichier dit {1}¦nato nel {0}, il file dice {1}¦nacido en {0}, el archivo dice {1}
+2115¦les deux¦entrambi¦ambos
+2116¦bas¦basso¦abajo
+2117¦sous-maillot du bas¦maglia termica inferiore¦camiseta interior de abajo
+2118¦habillage¦personalizzazione¦marca
+2119¦courage¦coraggio¦valentía
+2120¦regroupement¦punto d'incontro¦contacto
+2121¦souffle¦respiro¦aliento
+2122¦briefing¦briefing¦instrucciones
+2123¦luminosité¦luminosità¦brillo
+2124¦luminosité (%)¦luminosità (%)¦brillo (%)
+2125¦diffusion TV¦trasmissione TV¦retransmisión
+2126¦pouce cassé¦pollice rotto¦pulgar roto
+2127¦bronze¦bronzo¦bronce
+2128¦petite finale¦finale 3° posto¦final por el tercer puesto
+2129¦parcourir¦sfoglia¦examinar
+2130¦chercher un fichier¦cerca un file¦buscar un archivo
+2131¦cuisse contusionnée¦coscia contusa¦muslo contusionado
+2132¦pinceau¦pennello¦pincel
+2133¦=
+2134¦=
+2135¦=
+2136¦construit¦costruito¦construido
+2137¦fourni¦incluso¦incluido
+2138¦occupé¦occupato¦ocupado
+2139¦cache¦cache¦caché

@@ -185,7 +185,7 @@ from screens.tournament import (TournamentDashboardScreen, TournamentHubScreen,
                                 TournamentIntroScreen, TournamentWizardScreen)
 from screens.team_editor import TeamEditorScreen
 from screens.player_editor import PlayerEditorScreen
-from screens.roster_import import RosterImportScreen
+from screens.game_roster import GameRosterScreen
 from shared.config import config
 from shared.user_prefs import user_prefs
 from shared.game_profile import game_profile
@@ -207,7 +207,7 @@ MAX_CONTENT_WIDTH = 1920
 # update (MainWindow.reload_data). The others hold no mod data.
 DATA_SCREENS = ("match_setup", "presentation", "tools", "user_edits", "team_editor",
                 "player_editor", "challenge_editor", "tournament_editor", "stadium_editor", "referee_editor",
-                "challenge_mode", "roster_import", "tournament_hub", "tournament_wizard",
+                "challenge_mode", "game_roster", "tournament_hub", "tournament_wizard",
                 "tournament_intro", "tournament")
 
 
@@ -707,7 +707,7 @@ class MainWindow(QMainWindow):
         """Generator, like _boot_steps: yields between the heavier screens."""
         self.screen_main = MainMenuScreen(self)
         self.screen_settings = SettingsScreen(self.show_main, on_windowed_mode_changed=self.apply_windowed_mode,
-                                              music=self.music)
+                                              music=self.music, on_data_changed=self.reload_data)
         yield
         self.screen_about = AboutScreen(self.show_main)
         self.screen_game_modes = GameModesScreen(self.show_main, self.show_challenge_mode,
@@ -741,7 +741,7 @@ class MainWindow(QMainWindow):
             self.screen_updates,
             self.screen_team_editor,
             self.screen_player_editor,
-            self.screen_roster_import,
+            self.screen_game_roster,
             self.screen_challenge_editor,
             self.screen_tournament_editor,
             self.screen_stadium_editor,
@@ -768,7 +768,7 @@ class MainWindow(QMainWindow):
         self.screen_presentation = MatchPresentationScreen(self.data, self.begin_match_launch, self.reveal_match)
         self.screen_tools = ToolsScreen(
             self.data, self.show_main, self.show_team_editor, self.show_player_editor,
-            on_import=self.show_roster_import, on_challenge_editor=self.show_challenge_editor,
+            on_import=self.show_game_roster, on_challenge_editor=self.show_challenge_editor,
             on_edits=self.show_user_edits, on_updates=self.show_updates,
             on_tournament_editor=self.show_tournament_editor,
             on_stadium_editor=self.show_stadium_editor,
@@ -792,9 +792,7 @@ class MainWindow(QMainWindow):
         self.screen_challenge_mode = ChallengeModeScreen(
             self.data, lambda: self.screens.go_back(default=self.screen_game_modes),
             on_play=self.start_challenge, on_present=self.show_challenge_presentation)
-        self.screen_roster_import = RosterImportScreen(
-            self.data, editor_back, on_open_team=self.show_team_editor,
-            on_open_player=self.show_player_editor)
+        self.screen_game_roster = GameRosterScreen(self.data, editor_back)
         # Tournament mode. The session being played is self.tournament (None
         # outside the mode); self._tournament_fixture is set only while one of
         # its matches is running in the game (both start as None, in __init__).
@@ -820,7 +818,14 @@ class MainWindow(QMainWindow):
         loop turn. `on_done(error)` gets None on success, else the message."""
         from ui.background import Job
         if getattr(self, "_reload_job", None) is not None:
+            # a setting changed again while reading: read once more after
+            self._reload_again = True
             return
+        self._reload_again = False
+
+        def again():
+            if getattr(self, "_reload_again", False):
+                self.reload_data()
 
         def work(_report, _cancelled):
             config.refresh_mod_data()
@@ -862,12 +867,14 @@ class MainWindow(QMainWindow):
                     gc.freeze()
                 QTimer.singleShot(2000, settle)
                 on_done and on_done(None)
+                again()
             step()
 
         def failed(err):
             self._reload_job = None
             log.warning(f"reloading the mod data failed: {err}")
             on_done and on_done(str(err) or "cancelled")
+            again()
 
         self._reload_job = Job(work, self, "data-reload")
         self._reload_job.done.connect(done)
@@ -1130,8 +1137,8 @@ class MainWindow(QMainWindow):
             done = session.finish_game(fixture, result)
         self.screen_tournament.queue_moments(before, done, game=(match_data, result))
 
-    def show_roster_import(self):
-        self.screens.show_screen(self.screen_roster_import)
+    def show_game_roster(self):
+        self.screens.show_screen(self.screen_game_roster)
 
     def open_player(self, pid, season=None):
         """Team editor → player editor; BACK returns to the team."""
@@ -1209,6 +1216,18 @@ class MainWindow(QMainWindow):
 
 # ── Entry point ───────────────────────────────────────────────────────────
 
+def apply_language(code=None):
+    """The program in the language chosen in Settings (R08_LANGUAGE wins),
+    before any screen is built."""
+    from shared import i18n
+    from ui import i18n_qt
+    code = (code or os.environ.get("R08_LANGUAGE") or user_prefs.language or "en").lower()
+    i18n.set_language(code)
+    i18n_qt.install()
+    if code != "en":
+        log.info(f"Language: {i18n.LANGUAGES.get(code, code)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Rugby 08 Revival")
     parser.add_argument("--show-config", action="store_true",
@@ -1235,6 +1254,7 @@ def main():
     QSurfaceFormat.setDefaultFormat(fmt)
 
     app = QApplication(sys.argv)
+    apply_language()
     register_fonts()
     app.setStyleSheet(APP_STYLESHEET)
     from ui import perf

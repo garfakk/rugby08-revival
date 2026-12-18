@@ -1,26 +1,133 @@
-"""screens/about.py — About screen"""
+"""screens/about.py — About screen
+
+The mod's name and version, then the credits read from CREDITS.MD (src/):
+its opening paragraphs, a heading per top-level "- Topic: ..." item with
+its sub-items as lines under it, one column, and the closing paragraph as
+small print at the bottom. Links open in the browser.
+"""
+import html
+import re
 import sys
 from pathlib import Path
 
-from PyQt5.QtWidgets import (
-    QVBoxLayout, QHBoxLayout, QWidget, QScrollArea, QSizePolicy, QTextBrowser,
-)
+from PyQt5.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QColor, QPalette
+from PyQt5.QtGui import QFont
 
 sys.path.append(str(Path(__file__).parent.parent.parent))
 from shared.config import config
 from shared.version import APP_VERSION
 from app.input import Action, KEYMAP
 from app.screen_base import Screen
-from ui import make_separator, make_label
-from ui.broadcast import HintBar, page_header
-from ui.theme import AWAY_TINT
+from ui.broadcast import HintBar, display_label, eyebrow_label, page_header, scroll_wrap
+from ui.editor_kit import Note
+from ui.theme import (ACCENT, DIVIDER, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, INFO,
+                      PAGE_MARGIN, T_LABEL, T_SMALL)
 
 SCROLL_STEP = 120       # px per Up/Down
-
+CONTENT_WIDTH = 860
 
 CREDITS_PATH = Path(config.mod_src_directory) / "CREDITS.MD"
+
+_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+# "Topic (note): text" — the topic of a top-level credits item
+_TOPIC = re.compile(r"^([^:\[\(]+?)\s*(?:\((.*)\))?\s*:\s*(.*)$")
+# "Lead: text" — a short plain lead of a sub-item ("2021-2025", "Interface")
+_LEAD = re.compile(r"^([^:\[\]\(\)]{1,32}):\s+(.+)$")
+_MUSIC = re.compile(r"^Title:\s*(.+?)\s*,\s*Artist:\s*(.+?)\s*,\s*License:\s*(.+)$")
+
+
+def inline_html(text):
+    """CREDITS.MD inline markdown (links only) as rich text."""
+    out, pos = [], 0
+    for m in _LINK.finditer(text):
+        out.append(html.escape(text[pos:m.start()]))
+        out.append(f"<a href=\"{html.escape(m.group(2))}\" style=\"color:{INFO};"
+                   f" text-decoration:none;\">{html.escape(m.group(1))}</a>")
+        pos = m.end()
+    out.append(html.escape(text[pos:]))
+    return "".join(out).strip()
+
+
+def parse_credits(text):
+    """(intro paragraphs, [(topic, note, text, [sub-items])], closing
+    paragraphs) from CREDITS.MD. A "Credits:" line alone is dropped."""
+    intro, sections, outro = [], [], []
+    para = []
+
+    def flush():
+        if para:
+            (outro if sections else intro).append(" ".join(para))
+            para.clear()
+
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        stripped = line.strip()
+        if not stripped:
+            flush()
+            continue
+        if stripped.startswith("- "):
+            flush()
+            item = stripped[2:].strip()
+            if line.startswith((" ", "\t")) and sections:
+                sections[-1][3].append(item)
+                continue
+            m = _TOPIC.match(item)
+            if m:
+                sections.append((m.group(1).strip(), m.group(2) or "", m.group(3).strip(), []))
+            else:
+                sections.append(("", "", item, []))
+            continue
+        if stripped.rstrip(":").lower() == "credits" and not sections:
+            flush()
+            continue
+        para.append(stripped)
+    flush()
+    return intro, sections, outro
+
+
+def item_html(item):
+    """One credits line: a music track as title · artist · licence, else a
+    short lead ("2021-2025:") in bold."""
+    m = _MUSIC.match(item)
+    if m:
+        return (f"<span style=\"color:{FG_PRIMARY};\">{inline_html(m.group(1))}</span>"
+                f"<br><span style=\"color:{FG_TERTIARY};\">{inline_html(m.group(2))}"
+                f"  ·  {inline_html(m.group(3))}</span>")
+    m = _LEAD.match(item)
+    if m and not m.group(2).startswith("//"):
+        return (f"<b style=\"color:{FG_PRIMARY};\">{html.escape(m.group(1))}</b>"
+                f"&nbsp;&nbsp;{inline_html(m.group(2))}")
+    return inline_html(item)
+
+
+def _rich(text, color=FG_SECONDARY, size=T_LABEL):
+    label = Note(text, color=color, size=size)
+    label.setTextFormat(Qt.RichText)
+    label.setOpenExternalLinks(True)
+    label.setTextInteractionFlags(Qt.TextBrowserInteraction)
+    label.setFocusPolicy(Qt.NoFocus)        # Up/Down scroll the page
+    return label
+
+
+def _section(layout, topic, note, text, items):
+    """One credits topic: a red heading over a hairline, then its lines."""
+    head = QHBoxLayout()
+    head.setSpacing(10)
+    head.addWidget(eyebrow_label(topic, color=ACCENT, size=11))
+    if note:
+        head.addWidget(_rich(inline_html(note), color=FG_TERTIARY, size=T_SMALL), stretch=1)
+    else:
+        head.addStretch(1)
+    layout.addSpacing(18)
+    layout.addLayout(head)
+    rule = QWidget()
+    rule.setFixedHeight(1)
+    rule.setStyleSheet(f"background: {DIVIDER};")
+    layout.addWidget(rule)
+    layout.addSpacing(4)
+    for line in ([inline_html(text)] if text else []) + [item_html(i) for i in items]:
+        layout.addWidget(_rich(line, size=12))
 
 
 class AboutScreen(Screen):
@@ -47,67 +154,60 @@ class AboutScreen(Screen):
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
-
         root.addWidget(page_header("About", on_back=self.back_callback))
 
-        scroll = self.scroll = QScrollArea()
-        scroll.setFocusPolicy(Qt.NoFocus)       # the screen takes the keys
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QScrollArea.NoFrame)
-
-        inner = QWidget()
-        inner_layout = QVBoxLayout(inner)
-        inner_layout.setContentsMargins(0, 0, 0, 0)
-
         content = QWidget()
-        content.setMaximumWidth(900)
+        content.setMaximumWidth(CONTENT_WIDTH)
         content.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         cl = QVBoxLayout(content)
-        cl.setContentsMargins(20, 40, 20, 30)
-        cl.setSpacing(18)
+        cl.setContentsMargins(PAGE_MARGIN, 30, PAGE_MARGIN, 96)   # clear of the now-playing card
+        cl.setSpacing(6)
 
-        cl.addWidget(make_label("RUGBY 08 - Revival", role="title", align=Qt.AlignLeft))
-        cl.addWidget(make_separator())
         try:
-            credits = CREDITS_PATH.read_text(encoding="utf-8").strip()
+            intro, sections, outro = parse_credits(CREDITS_PATH.read_text(encoding="utf-8"))
         except OSError:
-            credits = f"Credits file not found: {CREDITS_PATH}"
-        credits_view = QTextBrowser()
-        credits_view.setMarkdown(f"{credits}")
-        credits_html = credits_view.document().toHtml().replace("#0000ff", AWAY_TINT)
-        credits_view.setHtml(credits_html)
-        credits_view.setOpenExternalLinks(True)
-        credits_view.setReadOnly(True)
-        credits_view.setFocusPolicy(Qt.NoFocus)  # Up/Down scroll the page (keyPressEvent)
-        credits_view.setFrameShape(QTextBrowser.NoFrame)
-        credits_view.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        credits_view.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        credits_view.document().setDefaultStyleSheet(
-            f"a {{ color: {AWAY_TINT}; }}"
-        )
-        credits_palette = credits_view.palette()
-        credits_palette.setColor(QPalette.Link, QColor(AWAY_TINT))
-        credits_palette.setColor(QPalette.LinkVisited, QColor(AWAY_TINT))
-        credits_view.setPalette(credits_palette)
-        credits_view.setStyleSheet(
-            "QTextBrowser { background: transparent; color: #eef3ef; "
-            "font-family: 'Barlow'; font-size: 12pt; border: none; }"
-        )
-        credits_view.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        cl.addWidget(credits_view, stretch=1)
-        cl.addWidget(make_label(f"Version  {APP_VERSION}", role="muted"))
+            intro, sections, outro = [f"Credits file not found: {CREDITS_PATH}"], [], []
 
-        center = QHBoxLayout()
+        self._hero(cl, intro)
+        for section in sections:
+            _section(cl, *section)
+        cl.addSpacing(26)
+        for paragraph in outro:
+            cl.addWidget(_rich(inline_html(paragraph), color=FG_MUTED, size=T_SMALL))
+        cl.addStretch(1)
+
+        inner = QWidget()
+        center = QHBoxLayout(inner)
+        center.setContentsMargins(0, 0, 0, 0)
         center.addStretch()
         center.addWidget(content, stretch=1)
         center.addStretch()
-        inner_layout.addLayout(center, stretch=1)
-
-        scroll.setWidget(inner)
+        scroll = self.scroll = scroll_wrap(inner, horizontal=False)
+        scroll.setFocusPolicy(Qt.NoFocus)       # the screen takes the keys
         root.addWidget(scroll, stretch=1)
+
         hints = HintBar()
         hints.set_hints([("↕", "scroll"), ("B", "back")])
         root.addWidget(hints)
+
+    @staticmethod
+    def _hero(layout, intro):
+        """RUGBY 08 / REVIVAL with the version beside it, then the opening
+        paragraphs."""
+        brand = QHBoxLayout()
+        brand.setSpacing(18)
+        brand.addWidget(display_label("RUGBY 08", 40, QFont.Bold, track=2.5), alignment=Qt.AlignBottom)
+        tag = QVBoxLayout()
+        tag.setSpacing(2)
+        tag.addStretch(1)
+        tag.addWidget(display_label("REVIVAL", 14, QFont.DemiBold, track=6.0, color=ACCENT))
+        tag.addWidget(eyebrow_label(f"Version {APP_VERSION}", color=FG_TERTIARY, size=10))
+        brand.addLayout(tag)
+        brand.addStretch(1)
+        layout.addLayout(brand)
+        layout.addSpacing(12)
+        for paragraph in intro:
+            layout.addWidget(_rich(inline_html(paragraph), color=FG_PRIMARY, size=13))
 
 
 AboutMenu = AboutScreen

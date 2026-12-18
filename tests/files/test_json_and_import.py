@@ -76,6 +76,21 @@ def test_save_team_keeps_disabled_seasons(tmp_path):
     assert data["7"]["2024"] == {"name": "B"}
 
 
+def test_save_team_writes_kitless_season_without_borrowed_kit(tmp_path):
+    from team_data_loader import TeamDataLoader
+    own = {"name": "A", "kits": {"home": {"frontKitFile": "kits_2024/f.webp"}}}
+    kitless = {"name": "A", "kits": {"home": {"frontKitFile": ""}}, "noKit": True}
+    path = tmp_path / "team.json"
+    path.write_text(json.dumps({"7": {"2024": own, "2025": kitless}}))
+    shown, _, _ = TeamDataLoader.split({"2024": own, "2025": kitless}, show_no_kit=True)
+    shown["2025"]["name"] = "B"
+    G.save_team(str(path), "7", copy.deepcopy(shown))
+    data = json.load(open(path))
+    assert data["7"]["2025"] == {**kitless, "name": "B"}
+    G.save_team(str(path), "7", {"2024": own})                          # setting off: never seen
+    assert json.load(open(path))["7"]["2025"] == {**kitless, "name": "B"}
+
+
 def test_soft_delete_is_ignored_by_loader(data_dir):
     ds = DataStore()
     tid = next(iter(ds.teams))

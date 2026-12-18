@@ -1,0 +1,168 @@
+1540¦Dégagement court¦Calcio corto¦Patada corta
+1541¦Afficher¦Mostra¦Mostrar
+1542¦Affiché dans les menus seulement ; vide : l'écusson principal.¦Mostrato solo nei menu; vuoto: lo stemma principale.¦Solo se muestra en los menús; vacío: el escudo principal.
+1543¦Logo latéral¦Logo laterale¦Logo lateral
+1544¦Bord de touche¦Bordo campo¦Banda
+1545¦Fougère argentée¦Felce argentata¦Helecho plateado
+1546¦Simple¦Semplice¦Simple
+1547¦Simulez la suite pour connaître le vainqueur.¦Simula il resto per scoprire il vincitore.¦Simula el resto para saber el ganador.
+1548¦Simuler ce match¦Simula questa partita¦Simular este partido
+1549¦Simulez pour voir qui gagne.¦Simula per vedere chi vince.¦Simula para ver quién gana.
+1550¦Simuler jusqu'à la fin¦Simula fino alla fine¦Simular hasta el final
+1551¦Simuler jusqu'à la fin ?¦Simulare fino alla fine?¦¿Simular hasta el final?
+1552¦Simuler jusqu'à votre match pour le titre¦Simula fino alla tua partita per il titolo¦Simular hasta tu partido por el título
+1553¦Simulation¦Simulazione¦Simulación
+1554¦Mode simulation : retour dans 2 s…¦Modalità simulazione: ritorno tra 2 s…¦Modo simulación: volviendo en 2 s…
+1555¦Six Nations¦Sei Nazioni¦Seis Naciones
+1556¦Six Nations (points de bonus + Grand Chelem 3)¦Sei Nazioni (punti bonus + Grande Slam 3)¦Seis Naciones (puntos bonus + Grand Slam 3)
+1557¦Taille¦Dimensione¦Tamaño
+1558¦Compétences¦Abilità¦Habilidades
+1559¦Marques de peau¦Segni sulla pelle¦Marcas en la piel
+1560¦Ignorer ces joueurs¦Salta questi giocatori¦Omitir estos jugadores
+1561¦Crâne¦Teschio¦Calavera
+1562¦Petit logo¦Logo piccolo¦Logo pequeño
+1563¦Neige¦Neve¦Nieve
+1564¦Chaussettes¦Calzettoni¦Medias
+1565¦Détrempé¦Fradicio¦Empapado
+1566¦Bande pleine¦Fascia piena¦Banda sólida
+1567¦Cercle plein¦Cerchio pieno¦Círculo sólido
+1568¦Losange plein¦Rombo pieno¦Rombo sólido
+1569¦Remplissage plein¦Riempimento pieno¦Relleno sólido
+1570¦Zone pleine¦Area piena¦Zona sólida
+1571¦Triangle plein¦Triangolo pieno¦Triángulo sólido
+1572¦Trier¦Ordina¦Ordenar
+1573¦Afrique du Sud¦Sudafrica¦Sudáfrica
+1574¦Afrique du Sud 15 - 6 Angleterre. Cinq pénalités, aucun essai, et une deuxième Coupe du monde pour les Springboks - exactement comme à Paris.¦Sudafrica 15 - 6 Inghilterra. Cinque punizioni, nessuna meta, e un secondo Mondiale per gli Springboks - esattamente come a Parigi.¦Sudáfrica 15 - 6 Inglaterra. Cinco castigos, ningún ensayo y un segundo Mundial para los Springboks - exactamente como pasó en París.
+1575¦Croix du Sud¦Croce del Sud¦Cruz del Sur
+1576¦Hémisphère Sud¦Emisfero australe¦Hemisferio sur
+1577¦Clairsemé¦Rado¦Disperso
+1578¦Vitesse¦Velocità¦Velocidad
+1579¦=
+1580¦Pointes¦Punte¦Púas
+1581¦L'étendre tout autour du bras ou de la jambe, comme un brassard¦Estendilo tutto intorno al braccio o alla gamba, come una fascia¦Extenderlo alrededor del brazo o la pierna, como una banda
+1582¦Effectif¦Rosa¦Plantilla
+1583¦Effectif et rôles¦Rosa e ruoli¦Plantilla y roles
+1584¦Taille de l'effectif¦Dimensione della rosa¦Tamaño de la plantilla
+1585¦Effectif · {0}¦Rosa · {0}¦Plantilla · {0}
+1586¦Effectifs, rôles et combinaisons¦Rose, ruoli e schemi¦Plantillas, roles y jugadas
+1587¦Stade de France, Saint-Denis - samedi 20 octobre 2007. Finale de la Coupe du monde, 80 430 spectateurs, Alain Rolland à l'arbitrage.\n\nL'Angleterre, championne 2003, s'est sortie d'une phase de poules désastreuse pour atteindre une deuxième finale de suite. L'Afrique du Sud, qui a battu l'Argentine en demi-finale, court après le titre gagné pour la dernière fois en 1995. Percy Montgomery a donné l'avantage 3-0 aux Springboks sur une pénalité à la 7e minute.\n\nNous sommes à la 13e minute. L'Angleterre obtient une pénalité et Jonny Wilkinson - l'homme qui leur a offert la coupe quatre ans plus tôt - s'avance vers le tee.\n\nVous êtes l'Afrique du Sud. Résistez à l'orage du début, restez disciplinés et protégez l'avance avec le pack et Butch James à l'ouverture. Le vainqueur soulèvera la coupe Webb Ellis.¦Stade de France, Saint-Denis - sabato 20 ottobre 2007. Finale della Coppa del Mondo, 80.430 spettatori, arbitra Alain Rolland.\n\nL'Inghilterra, campione nel 2003, si è ripresa da una disastrosa fase a gironi fino a una seconda finale consecutiva. Il Sudafrica, che ha battuto l'Argentina in semifinale, insegue il titolo vinto l'ultima volta nel 1995. Percy Montgomery ha portato gli Springboks sul 3-0 con una punizione al 7° minuto.\n\nSiamo al 13° minuto. L'Inghilterra ha ottenuto una punizione e Jonny Wilkinson - l'uomo che le fece vincere la coppa quattro anni fa - va verso il tee.\n\nTu sei il Sudafrica. Resisti alla tempesta iniziale, mantieni la disciplina e difendi il vantaggio con il pack e Butch James all'apertura. Chi vince alza la Webb Ellis Cup.¦Stade de France, Saint-Denis - sábado 20 de octubre de 2007. Final del Mundial, 80.430 espectadores, arbitra Alain Rolland.\n\nInglaterra, campeona en 2003, se ha recuperado de una desastrosa fase de grupos para llegar a su segunda final seguida. Sudáfrica, que ganó a Argentina en semifinales, persigue el título que ganó por última vez en 1995. Percy Montgomery ha puesto a los Springboks 3-0 con un castigo en el minuto 7.\n\nEs el minuto 13. Inglaterra ha conseguido un castigo y Jonny Wilkinson - el hombre que les dio la copa hace cuatro años - se acerca al tee.\n\nEres Sudáfrica. Aguanta la tormenta inicial, mantén la disciplina y protege la ventaja con la delantera y Butch James de apertura. Quien gane levantará la Copa Webb Ellis.
+1588¦Stade de France, Saint-Denis - samedi 21 octobre 2023. Demi-finale de la Coupe du monde, 78 098 spectateurs, Ben O'Keeffe à l'arbitrage.\n\nLes champions en titre sont en difficulté. L'Angleterre, enterrée avant le tournoi, a transformé la demi-finale en siège : Owen Farrell a passé quatre pénalités pour mener 12-6 à la pause, Handre Pollard remplaçant Manie Libbok à l'ouverture après une demi-heure.\n\nNous sommes à la 53e minute. Farrell vient de passer un drop à 40 mètres et l'Angleterre mène 15-6. Les Springboks, qui ont éliminé la France d'un seul point en quart, ont neuf points de retard, le chrono tourne et aucun essai n'a été marqué de la soirée.\n\nVous êtes l'Afrique du Sud, sur le point de donner le coup d'envoi sous les ordres de Siya Kolisi. Neuf points, vingt-sept minutes : faites compter le banc, gagnez la bataille du territoire et trouvez le chemin d'une finale de Coupe du monde.¦Stade de France, Saint-Denis - sabato 21 ottobre 2023. Semifinale della Coppa del Mondo, 78.098 spettatori, arbitra Ben O'Keeffe.\n\nI campioni in carica sono in difficoltà. L'Inghilterra, data per spacciata prima del torneo, ha trasformato la semifinale in un assedio: Owen Farrell ha calciato quattro punizioni per il 12-6 all'intervallo, con Handre Pollard al posto di Manie Libbok all'apertura dopo mezz'ora.\n\nOra siamo al 53° minuto. Farrell ha appena segnato un drop da 40 metri e l'Inghilterra conduce 15-6. Gli Springboks, che hanno superato la Francia di un solo punto nei quarti, sono sotto di nove punti con il tempo che scorre e nessuna meta segnata in tutta la serata.\n\nTu sei il Sudafrica, pronto a battere il calcio d'inizio con Siya Kolisi capitano. Nove punti, ventisette minuti: fai pesare la panchina, vinci la battaglia del territorio e trova la strada per una finale mondiale.¦Stade de France, Saint-Denis - sábado 21 de octubre de 2023. Semifinal del Mundial, 78.098 espectadores, arbitra Ben O'Keeffe.\n\nLos vigentes campeones están en apuros. Inglaterra, descartada antes del torneo, ha convertido la semifinal en un asedio: Owen Farrell metió cuatro castigos para ir 12-6 al descanso, con Handre Pollard sustituyendo a Manie Libbok de apertura a la media hora.\n\nEs el minuto 53. Farrell acaba de meter un drop desde 40 metros e Inglaterra gana 15-6. Los Springboks, que eliminaron a Francia por un solo punto en cuartos, pierden por nueve con el reloj corriendo y ningún ensayo en toda la noche.\n\nEres Sudáfrica, a punto de sacar con Siya Kolisi de capitán. Nueve puntos, veintisiete minutos: haz que cuente el banquillo, gana la batalla territorial y encuentra el camino a una final del Mundial.
+1589¦Stade¦Stadio¦Estadio
+1590¦Stadium de Toulouse - dimanche 8 octobre 2023. Coupe du monde, poule C, dernière journée.\n\nLes Fidji sont déjà qualifiées pour les quarts ; le Portugal, à sa première Coupe du monde depuis 2007, a tout à jouer - une première victoire dans ce tournoi depuis seize ans.\n\nNous sommes à la 49e minute et c'est 10-10. Raffaele Storti a marqué pour le Portugal juste après la pause, mais Levani Botia a répondu pour les Fidji et Frank Lomani a transformé. Le Portugal remet en jeu.\n\nVous êtes le Portugal. Gagnez, marquez au moins deux essais, et ne laissez plus les Fidji franchir la ligne.¦Stadium de Toulouse - domenica 8 ottobre 2023. Coppa del Mondo, girone C, ultima giornata.\n\nLe Figi sono già qualificate ai quarti; il Portogallo, al primo Mondiale dal 2007, ha tutto da giocarsi - una prima vittoria in questo torneo dopo sedici anni.\n\nSiamo al 49° minuto ed è 10-10. Raffaele Storti ha segnato per il Portogallo subito dopo l'intervallo, ma Levani Botia ha risposto per le Figi e Frank Lomani ha trasformato. Riparte il Portogallo.\n\nTu sei il Portogallo. Vinci, segna almeno due mete e non lasciare che le Figi superino di nuovo la linea.¦Stadium de Toulouse - domingo 8 de octubre de 2023. Mundial, grupo C, última jornada.\n\nFiyi ya está en cuartos; Portugal, en su primer Mundial desde 2007, se lo juega todo - una primera victoria en este torneo en dieciséis años.\n\nEs el minuto 49 y van 10-10. Raffaele Storti anotó para Portugal justo tras el descanso, pero Levani Botia respondió para Fiyi y Frank Lomani convirtió. Saca Portugal.\n\nEres Portugal. Gana, anota al menos dos ensayos y no dejes que Fiyi vuelva a cruzar la línea.
+1591¦Par défaut du stade¦Predefinito dello stadio¦Por defecto del estadio
+1592¦Celui du stade¦Quello dello stadio¦El del estadio
+1593¦Stade : {0}¦Stadio: {0}¦Estadio: {0}
+1594¦Endurance¦Resistenza¦Resistencia
+1595¦Standard¦Standard¦Estándar
+1596¦Standard : rouge 1-3 matchs, 3 jaunes = 1 match¦Standard: rosso 1-3 giornate, 3 gialli = 1 giornata¦Estándar: roja 1-3 partidos, 3 amarillas = 1 partido
+1597¦Star¦Stella¦Estrella
+1598¦Marqueur de star « ^ »¦Indicatore stella "^"¦Marcador de estrella "^"
+1599¦Contour d'étoile¦Contorno di stella¦Contorno de estrella
+1600¦Joueur star (générique)¦Giocatore stella (generico)¦Jugador estrella (genérico)
+1601¦Minute de départ¦Minuto di inizio¦Minuto de inicio
+1602¦Commencer à¦Inizia da¦Empezar desde
+1603¦État de départ¦Stato iniziale¦Estado inicial
+1604¦Lancement de Rugby 08¦Avvio di Rugby 08¦Iniciando Rugby 08
+1605¦Adéquation du XV de départ¦Idoneità del XV titolare¦Encaje del XV titular
+1606¦Réglages de départ¦Impostazioni iniziali¦Ajustes iniciales
+1607¦Lancement…¦Avvio…¦Iniciando…
+1608¦Stats¦Statistiche¦Estadísticas
+1609¦Statut¦Stato¦Estado
+1610¦Points de suture¦Punti di sutura¦Puntos de sutura
+1611¦Visage du jeu {0}¦Volto del gioco {0}¦Cara del juego {0}
+1612¦Visage du jeu {0} (data.gob introuvable)¦Volto del gioco {0} (data.gob non trovato)¦Cara del juego {0} (data.gob no encontrado)
+1613¦Jeu · {0}¦Gioco · {0}¦Juego · {0}
+1614¦Élimination directe¦Eliminazione diretta¦Eliminación directa
+1615¦Largeur des brins¦Larghezza dei fili¦Ancho de los hilos
+1616¦Brins¦Fili¦Hilos
+1617¦Force¦Forza¦Fuerza
+1618¦Strict : rouge 2-6 matchs, 2 jaunes = 1 match, plus de citations¦Severo: rosso 2-6 giornate, 2 gialli = 1 giornata, più citazioni¦Estricto: roja 2-6 partidos, 2 amarillas = 1 partido, más citaciones
+1619¦Bande le long du membre¦Striscia lungo l'arto¦Franja a lo largo del miembro
+1620¦Rayures¦Strisce¦Rayas
+1621¦Pied fort¦Piede forte¦Pie hábil
+1622¦Style¦Stile¦Estilo
+1623¦Style {0}¦Stile {0}¦Estilo {0}
+1624¦Suggéré¦Suggerito¦Sugerido
+1625¦Soleil¦Sole¦Sol
+1626¦Très près¦Vicinissima¦Muy cerca
+1627¦=
+1628¦=
+1629¦Très large¦Molto larga¦Muy amplia
+1630¦Suspendu¦Squalificato¦Sancionado
+1631¦Suspensions¦Squalifiche¦Sanciones
+1632¦Hirondelle¦Rondine¦Golondrina
+1633¦Symboles¦Simboli¦Símbolos
+1634¦Synthétique¦Sintetico¦Sintético
+1635¦Synthétique et hybride¦Sintetico e ibrido¦Sintético e híbrido
+1636¦PLAQUAGES¦PLACCAGGI¦PLACAJES
+1637¦PLAQUAGE¦PLACCAGGIO¦PLACAJE
+1638¦TOUT PRENDRE DE LA VERSION¦PRENDI TUTTO DALLA VERSIONE¦TOMAR TODO DE LA VERSIÓN
+1639¦TATOUAGES¦TATUAGGI¦TATUAJES
+1640¦À DÉFINIR¦DA DEFINIRE¦POR DEFINIR
+1641¦ÉDITEUR D'ÉQUIPES¦EDITOR SQUADRE¦EDITOR DE EQUIPOS
+1642¦ÉQUIPE NON UTILISÉE TANT QUE LES ERREURS NE SONT PAS CORRIGÉES :¦SQUADRA NON USATA FINCHÉ GLI ERRORI NON SONO CORRETTI:¦EQUIPO NO USADO HASTA QUE SE CORRIJAN LOS ERRORES:
+1643¦LA PHASE FINALE COMMENCE¦INIZIA LA FASE A ELIMINAZIONE¦EMPIEZAN LAS ELIMINATORIAS
+1644¦LEUR CAMP¦IL LORO CAMPO¦SU CAMPO
+1645¦CE CAMP¦QUESTO CAMPO¦ESTE CAMPO
+1646¦CE MAILLOT N'A PAS DE NUMÉROS DANS LE DOS¦QUESTA DIVISA NON HA NUMERI SUL RETRO¦ESTA EQUIPACIÓN NO TIENE DORSALES
+1647¦PD¦PD¦PD
+1648¦POUR DONNER LE COUP D'ENVOI¦PER BATTERE IL CALCIO D'INIZIO¦PARA HACER EL SAQUE INICIAL
+1649¦OUTILS¦STRUMENTI¦HERRAMIENTAS
+1650¦HAUT¦ALTO¦ARRIBA
+1651¦TOURNOI¦TORNEO¦TORNEO
+1652¦ÉDITEUR DE TOURNOIS¦EDITOR TORNEI¦EDITOR DE TORNEOS
+1653¦PD¦PD¦PD
+1654¦ESSAIS¦METE¦ENSAYOS
+1655¦ESSAI¦META¦ENSAYO
+1656¦L'HEURE DE L'ESSAI¦ORA DI META¦HORA DEL ENSAYO
+1657¦ESSAI !¦META!¦¡ENSAYO!
+1658¦ACTIVER ET ENREGISTRER¦ATTIVA E SALVA¦ACTIVAR Y GUARDAR
+1659¦Habillage TV¦Grafica TV¦Gráficos de TV
+1660¦TAPEZ UN NOM POUR CHERCHER¦SCRIVI UN NOME PER CERCARE¦ESCRIBE UN NOMBRE PARA BUSCAR
+1661¦Classement¦Classifica¦Clasificación
+1662¦Points au classement¦Punti in classifica¦Puntos en la tabla
+1663¦Briseur de plaquages¦Rompiplaccaggi¦Rompeplacajes
+1664¦Plaquages¦Placcaggi¦Placajes
+1665¦Plaquage¦Placcaggio¦Placaje
+1666¦Botteur tactique¦Calciatore tattico¦Pateador táctico
+1667¦Saison cible¦Stagione di destinazione¦Temporada de destino
+1668¦Tatouages (une image).¦Tatuaggi (un'immagine).¦Tatuajes (una imagen).
+1669¦Tatouages et peau¦Tatuaggi e pelle¦Tatuajes y piel
+1670¦Tatouages et peau — {0}¦Tatuaggi e pelle — {0}¦Tatuajes y piel — {0}
+1671¦On apprend aux piliers à trottiner…¦Insegniamo ai piloni a correre…¦Enseñando a los pilieres a trotar…
+1672¦Équipe¦Squadra¦Equipo
+1673¦Couleurs de l'équipe¦Colori della squadra¦Colores del equipo
+1674¦Nom de l'équipe¦Nome della squadra¦Nombre del equipo
+1675¦Feuille de match¦Distinta¦Alineación
+1676¦Équipe {0}¦Squadra {0}¦Equipo {0}
+1677¦L'équipe {0} n'est pas dans les données¦La squadra {0} non è nei dati¦El equipo {0} no está en los datos
+1678¦Équipes¦Squadre¦Equipos
+1679¦Équipes effacées · Ctrl+Z annule¦Squadre cancellate · Ctrl+Z annulla¦Equipos borrados · Ctrl+Z deshace
+1680¦Des équipes de la vraie phase finale manquent dans les données ({0})¦Mancano nei dati squadre della vera fase a eliminazione ({0})¦Faltan en los datos equipos de las eliminatorias reales ({0})
+1681¦Les équipes à égalité de points sont départagées par le premier de ces critères qui diffère.¦Le squadre a pari punti sono separate dal primo di questi criteri che differisce.¦Los equipos empatados a puntos se separan por el primero de estos criterios que difiera.
+1682¦Dents¦Denti¦Dientes
+1683¦Tempérament¦Temperamento¦Temperamento
+1684¦Dix Nations¦Dieci Nazioni¦Diez Naciones
+1685¦Texte¦Testo¦Texto
+1686¦Filtrage des textures¦Filtro texture¦Filtro de texturas
+1687¦Cette équipe a des changements non enregistrés dans l'éditeur d'équipes : enregistrez-les ou annulez-les d'abord¦Questa squadra ha modifiche non salvate nell'editor squadre: salvale o annullale prima¦Este equipo tiene cambios sin guardar en el editor de equipos: guárdalos o revértelos primero
+1720¦Les 24 notes¦Le 24 valutazioni¦Las 24 valoraciones
+1721¦Les All Blacks tiennent. Dans la réalité, la France a renversé ce match pour gagner 20-18 - réessayez.¦Gli All Blacks resistono. Nella realtà la Francia ribaltò la partita vincendo 20-18 - riprova.¦Los All Blacks aguantan. En la realidad Francia remontó y ganó 20-18 - inténtalo de nuevo.
+1722¦Le championnat des clubs des Amériques : huit clubs d'Argentine, du Brésil, du Chili, du Paraguay et d'Uruguay dans un seul classement, chacun jouant les autres en aller-retour (56 matchs, 14 journées, du 13 février au 16 mai). Les quatre premiers jouent des demi-finales sèches (1er c. 4e, 2e c. 3e) et une finale, en juin. Points : 4 pour une victoire, 2 pour un nul, un bonus pour 4 essais et pour une défaite de 7 points ou moins.¦Il campionato per club delle Americhe: otto club di Argentina, Brasile, Cile, Paraguay e Uruguay in un'unica classifica, ognuno contro gli altri in andata e ritorno (56 partite, 14 giornate, dal 13 febbraio al 16 maggio). Le prime quattro giocano semifinali secche (1ª-4ª, 2ª-3ª) e una finale, a giugno. Punti: 4 per una vittoria, 2 per un pareggio, un bonus per 4 mete e per una sconfitta di 7 o meno.¦El campeonato de clubes de las Américas: ocho clubes de Argentina, Brasil, Chile, Paraguay y Uruguay en una sola tabla, cada uno contra los demás a ida y vuelta (56 partidos, 14 jornadas, del 13 de febrero al 16 de mayo). Los cuatro primeros juegan semifinales a partido único (1.º-4.º, 2.º-3.º) y una final, en junio. Puntos: 4 por victoria, 2 por empate, un bonus por 4 ensayos y por perder por 7 o menos.
+1723¦Le championnat des clubs de Buenos Aires : les 14 clubs de l'URBA s'affrontent en aller-retour (182 matchs, 26 journées, du 6 février au 1er août), tous à La Catedral. Les quatre premiers vont en demi-finales sèches (1er c. 4e, 2e c. 3e) puis en finale, comme le vrai Top 14. Points : 4 pour une victoire, 2 pour un nul, un bonus pour 4 essais et pour une défaite de 7 points ou moins.¦Il campionato per club di Buenos Aires: i 14 club URBA si affrontano in andata e ritorno (182 partite, 26 giornate, dal 6 febbraio al 1° agosto), tutte a La Catedral. Le prime quattro vanno a semifinali secche (1ª-4ª, 2ª-3ª) e a una finale, come il vero Top 14. Punti: 4 per una vittoria, 2 per un pareggio, un bonus per 4 mete e per una sconfitta di 7 o meno.¦El campeonato de clubes de Buenos Aires: los 14 clubes de la URBA juegan entre sí a ida y vuelta (182 partidos, 26 jornadas, del 6 de febrero al 1 de agosto), todos en La Catedral. Los cuatro primeros van a semifinales a partido único (1.º-4.º, 2.º-3.º) y una final, como el Top 14 real. Puntos: 4 por victoria, 2 por empate, un bonus por 4 ensayos y por perder por 7 o menos.
+1724¦Les clubs français, en aller-retour, puis les phases finales à six : barrages, demi-finales, finale au Stade de France.¦I club francesi, andata e ritorno, poi i play-off a sei: barrage, semifinali, finale allo Stade de France.¦Los clubes franceses, ida y vuelta, luego los play-offs a seis: barrages, semifinales y final en el Stade de France.
+1725¦Les franchises du Super Rugby, en aller-retour, puis les huit premières : quarts, demies et finale chez la mieux classée.¦Le franchigie del Super Rugby, andata e ritorno, poi le prime otto: quarti, semifinali e finale in casa della migliore testa di serie.¦Las franquicias del Super Rugby, ida y vuelta, luego las ocho primeras: cuartos, semifinales y final en casa del mejor clasificado.
+1726¦La série de tests en Australie, gagnée 2-1 par les Lions : Brisbane, Melbourne et Sydney, du 19 juillet au 2 août 2025. Vraies dates, vrais stades et vrais résultats ; les Lions jouent avec leur effectif de tournée de l'année contre celui du pays hôte de la même année (ou le plus proche dans les données). Points : 2 pour une victoire, 1 pour un nul.¦La serie di test in Australia, vinta 2-1 dai Lions: Brisbane, Melbourne e Sydney, dal 19 luglio al 2 agosto 2025. Date, stadi e risultati reali; i Lions schierano la rosa del tour di quell'anno contro la rosa della nazione ospitante dello stesso anno (o la più vicina nei dati). Punti: 2 per una vittoria, 1 per un pareggio.¦La serie de test en Australia, ganada 2-1 por los Lions: Brisbane, Melbourne y Sídney, del 19 de julio al 2 de agosto de 2025. Fechas, estadios y resultados reales; los Lions juegan con su plantilla de gira de ese año contra la plantilla del país anfitrión de ese año (o la más cercana en los datos). Puntos: 2 por victoria, 1 por empate.
+1727¦La série de tests en Australie, gagnée 2-1 par les Lions : Brisbane, Melbourne et Sydney, du 22 juin au 6 juillet 2013. Vraies dates, vrais stades et vrais résultats ; les Lions jouent avec leur effectif de tournée de l'année contre celui du pays hôte de la même année (ou le plus proche dans les données). Points : 2 pour une victoire, 1 pour un nul.¦La serie di test in Australia, vinta 2-1 dai Lions: Brisbane, Melbourne e Sydney, dal 22 giugno al 6 luglio 2013. Date, stadi e risultati reali; i Lions schierano la rosa del tour di quell'anno contro la rosa della nazione ospitante dello stesso anno (o la più vicina nei dati). Punti: 2 per una vittoria, 1 per un pareggio.¦La serie de test en Australia, ganada 2-1 por los Lions: Brisbane, Melbourne y Sídney, del 22 de junio al 6 de julio de 2013. Fechas, estadios y resultados reales; los Lions juegan con su plantilla de gira de ese año contra la plantilla del país anfitrión de ese año (o la más cercana en los datos). Puntos: 2 por victoria, 1 por empate.
+1728¦La série de tests en Nouvelle-Zélande, 1-1 : Auckland, Wellington et Auckland, du 24 juin au 8 juillet 2017. Vraies dates, vrais stades et vrais résultats ; les Lions jouent avec leur effectif de tournée de l'année contre celui du pays hôte de la même année (ou le plus proche dans les données). Points : 2 pour une victoire, 1 pour un nul.¦La serie di test in Nuova Zelanda, finita 1-1: Auckland, Wellington e Auckland, dal 24 giugno all'8 luglio 2017. Date, stadi e risultati reali; i Lions schierano la rosa del tour di quell'anno contro la rosa della nazione ospitante dello stesso anno (o la più vicina nei dati). Punti: 2 per una vittoria, 1 per un pareggio.¦La serie de test en Nueva Zelanda, empatada 1-1: Auckland, Wellington y Auckland, del 24 de junio al 8 de julio de 2017. Fechas, estadios y resultados reales; los Lions juegan con su plantilla de gira de ese año contra la plantilla del país anfitrión de ese año (o la más cercana en los datos). Puntos: 2 por victoria, 1 por empate.
+1729¦La série de tests en Afrique du Sud, gagnée 2-1 par les Springboks : Durban, Pretoria et Johannesburg, du 20 juin au 4 juillet 2009. Vraies dates, vrais stades et vrais résultats ; les Lions jouent avec leur effectif de tournée de l'année contre celui du pays hôte de la même année (ou le plus proche dans les données). Points : 2 pour une victoire, 1 pour un nul.¦La serie di test in Sudafrica, vinta 2-1 dagli Springboks: Durban, Pretoria e Johannesburg, dal 20 giugno al 4 luglio 2009. Date, stadi e risultati reali; i Lions schierano la rosa del tour di quell'anno contro la rosa della nazione ospitante dello stesso anno (o la più vicina nei dati). Punti: 2 per una vittoria, 1 per un pareggio.¦La serie de test en Sudáfrica, ganada 2-1 por los Springboks: Durban, Pretoria y Johannesburgo, del 20 de junio al 4 de julio de 2009. Fechas, estadios y resultados reales; los Lions juegan con su plantilla de gira de ese año contra la plantilla del país anfitrión de ese año (o la más cercana en los datos). Puntos: 2 por victoria, 1 por empate.
+1730¦La série de tests en Afrique du Sud, gagnée 2-1 par les Springboks ; les trois tests au Cap à huis clos, du 24 juillet au 7 août 2021. Vraies dates, vrais stades et vrais résultats ; les Lions jouent avec leur effectif de tournée de l'année contre celui du pays hôte de la même année (ou le plus proche dans les données). Points : 2 pour une victoire, 1 pour un nul.¦La serie di test in Sudafrica, vinta 2-1 dagli Springboks; tutti e tre i test a Città del Capo a porte chiuse, dal 24 luglio al 7 agosto 2021. Date, stadi e risultati reali; i Lions schierano la rosa del tour di quell'anno contro la rosa della nazione ospitante dello stesso anno (o la più vicina nei dati). Punti: 2 per una vittoria, 1 per un pareggio.¦La serie de test en Sudáfrica, ganada 2-1 por los Springboks; los tres test en Ciudad del Cabo a puerta cerrada, del 24 de julio al 7 de agosto de 2021. Fechas, estadios y resultados reales; los Lions juegan con su plantilla de gira de ese año contra la plantilla del país anfitrión de ese año (o la más cercana en los datos). Puntos: 2 por victoria, 1 por empate.
+1731¦Les clubs de l'URC, en aller-retour, puis les huit premiers : quarts, demies et finale chez le mieux classé.¦I club dello URC, andata e ritorno, poi i primi otto: quarti, semifinali e finale in casa della migliore testa di serie.¦Los clubes del URC, ida y vuelta, luego los ocho primeros: cuartos, semifinales y final en casa del mejor clasificado.
+1732¦Les changements de {0} joueur(s) n'ont pas été appliqués.¦Le modifiche a {0} giocatore/i non sono state applicate.¦Los cambios de {0} jugador(es) no se han aplicado.
+1733¦La couleur de la peau du joueur (bras et jambes).¦Il colore della pelle del giocatore (braccia e gambe).¦El color de la piel del jugador (brazos y piernas).
+1734¦La coupe¦La coppa¦La copa
+1735¦Les données de {0} ont été faites pour une autre version du programme (schéma de données {1}, le programme attend {2}).\nInstallez le pack de données correspondant.¦I dati in {0} sono stati creati per un'altra versione del programma (schema dati {1}, il programma si aspetta {2}).\nInstalla il pacchetto dati corrispondente.¦Los datos de {0} se hicieron para otra versión del programa (esquema de datos {1}, el programa espera {2}).\nInstala el paquete de datos correspondiente.
+1736¦La version du pack de données est de nouveau utilisée.¦Si usa di nuovo la versione del pacchetto dati.¦Se vuelve a usar la versión del paquete de datos.
+1737¦Le tirage¦Il sorteggio¦El sorteo
+1738¦L'id de visage est 0 ou absent du catalogue des visages du jeu.¦L'id del volto è 0 o non è nel catalogo dei volti del gioco.¦El id de cara es 0 o no está en el catálogo de caras del juego.
+1739¦Le fichier a un numéro de visage du jeu, mais le joueur du mod utilise un fichier de tête.¦Il file ha un numero di volto del gioco, ma il giocatore della mod usa un file testa.¦El archivo tiene un número de cara del juego, pero el jugador del mod usa un archivo de cabeza.

@@ -776,8 +776,24 @@ def add_player(path: str, pid: str, record: dict) -> str:
 
 
 def _unlisted(info) -> bool:
-    """A season the loader leaves out of the mod's teams (see TeamDataLoader)."""
-    return isinstance(info, dict) and (info.get("enabled") is False or info.get("draft") is True)
+    """A season the loader can leave out of the mod's teams (see TeamDataLoader)."""
+    return isinstance(info, dict) and (info.get("enabled") is False or info.get("draft") is True
+                                       or info.get("noKit") is True)
+
+
+def strip_borrowed(info):
+    """A season as stored: a kitless season dressed in another season's kit
+    (TeamDataLoader.borrow_kit) gets its own blank kit, crest... back. Any
+    other season is returned as it is (the same object)."""
+    if not isinstance(info, dict) or "_borrowed" not in info:
+        return info
+    out = {k: v for k, v in info.items() if k != "_borrowed"}
+    for key, value in (info.get("_borrowed") or {}).items():
+        if value is None:
+            out.pop(key, None)
+        else:
+            out[key] = value
+    return out
 
 
 def save_team(path: str, team_id: str, seasons: dict) -> str:
@@ -785,6 +801,8 @@ def save_team(path: str, team_id: str, seasons: dict) -> str:
     team, but it is written whole so any sibling key survives."""
     if not path:
         raise SaveError("no source file recorded for this team")
+    # a kitless season shown in a borrowed kit is written with its own
+    seasons = {s: strip_borrowed(info) for s, info in seasons.items()}
     if saves_to_user_edits():
         env = _edits.get("teams", team_id)
         current = env["mine"] if env else _edits.pack.record(_edits.pack.relpath(path), team_id)
@@ -792,9 +810,10 @@ def save_team(path: str, team_id: str, seasons: dict) -> str:
                 if s not in seasons and _unlisted(info)}
         return _keep("teams", team_id, {**seasons, **kept}, path)
     data = _load_json(path)
-    # Disabled seasons ("enabled": false) and drafts ("draft": true, saved
-    # with errors) are not loaded for the mod, so a caller's copy of the
-    # loaded seasons lacks them: carry them over from the file.
+    # Disabled seasons ("enabled": false), drafts ("draft": true, saved
+    # with errors) and kitless ones ("noKit": true) may not be loaded for
+    # the mod, so a caller's copy of the loaded seasons lacks them: carry
+    # them over from the file.
     kept = {s: info for s, info in (data.get(str(team_id)) or {}).items()
             if s not in seasons and _unlisted(info)}
     data[str(team_id)] = {**seasons, **kept}

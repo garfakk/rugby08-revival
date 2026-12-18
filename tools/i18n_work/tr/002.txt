@@ -1,0 +1,200 @@
+340¦CHOISISSEZ VOTRE CAMP¦SCEGLI IL TUO CAMPO¦ELIGE TU CAMPO
+341¦EFFACER¦CANCELLA¦BORRAR
+342¦TOUT EFFACER¦CANCELLA TUTTO¦BORRAR TODO
+343¦FERMER¦CHIUDI¦CERRAR
+344¦BIENTÔT¦IN ARRIVO¦PRÓXIMAMENTE
+345¦À VENIR¦PROSSIMAMENTE¦PRÓXIMOS
+346¦=
+347¦CONFIRMER TOUTES LES SUGGESTIONS¦CONFERMA TUTTI I SUGGERIMENTI¦CONFIRMAR TODAS LAS SUGERENCIAS
+348¦CONFIRMER LE MATCH¦CONFERMA PARTITA¦CONFIRMAR PARTIDO
+349¦CONFLIT¦CONFLITTO¦CONFLICTO
+350¦CONTINUER¦CONTINUA¦CONTINUAR
+351¦TRANSFORMATIONS¦TRASFORMAZIONI¦CONVERSIONES
+352¦COPIER¦COPIA¦COPIAR
+353¦COPIER LES NOTES DE…¦COPIA VALUTAZIONI DA…¦COPIAR VALORACIONES DE…
+354¦Effectifs de l'IA¦Rose della CPU¦Plantillas de la CPU
+355¦CHARGE¦CRASH BALL¦CRASH BALL
+356¦CRÉER¦CREA¦CREAR
+357¦CRÉEZ LE VÔTRE¦CREA IL TUO¦CREA EL TUYO
+358¦CRÉATIVITÉ¦CREATIVITÀ¦CREATIVIDAD
+359¦=
+360¦PUBLIC¦PUBBLICO¦PÚBLICO
+361¦ACTUEL¦ATTUALE¦ACTUAL
+362¦Manchon de mollet¦Manica del polpaccio¦Manga de gemelo
+363¦Appelée avec la direction de croix affichée.¦Chiamato con la direzione della croce mostrata.¦Se pide con la dirección de la cruceta indicada.
+364¦Appelée avec la direction de croix affichée. Vide : celle du jeu par défaut.¦Chiamato con la direzione della croce mostrata. Vuoto: quella predefinita del gioco.¦Se pide con la dirección de la cruceta indicada. Vacío: la del juego por defecto.
+365¦Caméra¦Telecamera¦Cámara
+366¦Distance de la caméra¦Distanza telecamera¦Distancia de la cámara
+367¦Impossible d'ouvrir ce tournoi¦Impossibile aprire questo torneo¦No se puede abrir este torneo
+368¦=
+369¦Ne peut pas être joué : {0}¦Non si può giocare: {0}¦No se puede jugar: {0}
+370¦Impossible d'installer cette mise à jour : {0}¦Impossibile installare questo aggiornamento: {0}¦No se puede instalar esta actualización: {0}
+371¦Capitaine¦Capitano¦Capitán
+372¦Cartons : {0}¦Cartellini: {0}¦Tarjetas: {0}
+373¦=
+374¦Catégorie d'abord¦Prima la categoria¦Primero la categoría
+375¦Clubs de Celtic League / Pro14, aller-retour, puis les six premiers : quarts, demies et finale.¦Club di Celtic League / Pro14, andata e ritorno, poi le prime sei: quarti, semifinali e finale.¦Clubes de la Celtic League / Pro14, ida y vuelta, luego los seis primeros: cuartos, semifinales y final.
+376¦Croix celtique¦Croce celtica¦Cruz celta
+377¦Bande de corde celtique¦Fascia a corda celtica¦Banda de cuerda celta
+378¦Centre¦Centro¦Centro
+379¦On trace la ligne d'en-but à la craie…¦Tracciamo la linea di meta col gesso…¦Pintando la línea de ensayo con tiza…
+380¦Éditeur de défis¦Editor sfide¦Editor de desafíos
+381¦Mode défi¦Modalità sfida¦Modo desafío
+382¦Défi réussi.¦Sfida completata.¦Desafío completado.
+383¦Défi échoué. Réessayez.¦Sfida fallita. Riprova.¦Desafío fallido. Inténtalo de nuevo.
+384¦Fichier de défi¦File sfida¦Archivo de desafío
+385¦Objectifs du défi (tous nécessaires pour gagner)¦Obiettivi della sfida (tutti necessari per vincere)¦Objetivos del desafío (todos necesarios para ganar)
+386¦Résultat du défi¦Risultato della sfida¦Resultado del desafío
+387¦Modifier plusieurs joueurs à la fois¦Modifica più giocatori insieme¦Cambiar varios jugadores a la vez
+388¦Les changements s'appliquent à partir de votre prochain match.¦Le modifiche si applicano dalla prossima partita.¦Los cambios se aplican desde tu próximo partido.
+389¦Chasse¦Inseguimento¦Persecución
+390¦Rechercher les mises à jour¦Cerca aggiornamenti¦Buscar actualizaciones
+391¦On vérifie la longueur des crampons…¦Controlliamo la lunghezza dei tacchetti…¦Comprobando la longitud de los tacos…
+392¦Vérification de vos fichiers de données… {0} / {1}¦Controllo dei file dati… {0} / {1}¦Comprobando tus archivos de datos… {0} / {1}
+393¦Vérification…¦Controllo…¦Comprobando…
+394¦Choisissez un effectif .ros (patchs communautaires) ou un fichier .rdf brut.¦Scegli una rosa .ros (patch della comunità) o un file .rdf grezzo.¦Elige una plantilla .ros (parches de la comunidad) o un archivo .rdf sin procesar.
+395¦Choisissez d'abord un fichier d'effectif¦Scegli prima un file rosa¦Elige primero un archivo de plantilla
+396¦Choisissez d'abord un fichier d'effectif.¦Scegli prima un file rosa.¦Elige primero un archivo de plantilla.
+397¦Choisissez la catégorie dont les clubs jouent¦Scegli la categoria dei club che giocano¦Elige la categoría cuyos clubes juegan
+398¦Choisissez la saison dont les effectifs jouent¦Scegli la stagione delle rose che giocano¦Elige la temporada cuyas plantillas juegan
+399¦Classique¦Classico¦Clásico
+400¦Classique (2 pour une victoire, 1 pour un nul)¦Classico (2 per una vittoria, 1 per un pareggio)¦Clásico (2 por victoria, 1 por empate)
+401¦Nettoyage des fichiers du jeu¦Pulizia dei file di gioco¦Limpiando archivos del juego
+402¦Cliquez sur un tatouage sur le corps (ou dans la liste) pour le changer.¦Clicca un tatuaggio sul corpo (o nella lista) per cambiarlo.¦Haz clic en un tatuaje del cuerpo (o de la lista) para cambiarlo.
+403¦Cliquez sur un tatouage pour le changer, ou sur la peau pour choisir où va le suivant.¦Clicca un tatuaggio per cambiarlo, o clicca la pelle per scegliere dove va il prossimo.¦Haz clic en un tatuaje para cambiarlo, o en la piel para elegir dónde va el siguiente.
+404¦Cliquez sur les équipes pour les ajouter ou les retirer¦Clicca le squadre per includerle o escluderle¦Haz clic en los equipos para añadirlos o quitarlos
+405¦Cliquez sur les équipes pour les ajouter ou les retirer, puis SUIVANT¦Clicca le squadre per includerle o escluderle, poi AVANTI¦Haz clic en los equipos para añadirlos o quitarlos, luego SIGUIENTE
+406¦Cliquez sur le camp que vous voulez¦Clicca il campo che vuoi¦Haz clic en el campo que quieras
+407¦Cliquez sur la peau pour choisir un endroit, puis choisissez un tatouage à gauche.¦Clicca la pelle per scegliere un punto, poi scegli un tatuaggio a sinistra.¦Haz clic en la piel para elegir un sitio y luego elige un tatuaje a la izquierda.
+408¦Cliquez pour choisir un joueur pour ce maillot, ou glissez-en un ici.¦Clicca per scegliere un giocatore per questa maglia, o trascinane uno qui.¦Haz clic para elegir un jugador para este dorsal, o arrastra uno aquí.
+409¦Club¦Club¦Club
+410¦Championnat de clubs¦Campionato per club¦Liga de clubes
+411¦Équipes de club¦Squadre di club¦Equipos de club
+412¦Tirage au sort¦Lancio della moneta¦Sorteo
+413¦=
+414¦Intensité de la couleur¦Intensità del colore¦Intensidad del color
+415¦Commandement¦Comando¦Mando
+416¦Commentaires¦Telecronaca¦Comentarios
+417¦Enregistrement des commentaires¦Registrazione della telecronaca¦Grabación de comentarios
+418¦Comparaison avec vos données…¦Confronto con i tuoi dati…¦Comparando con tus datos…
+419¦Rose des vents¦Rosa dei venti¦Rosa de los vientos
+420¦Compétition¦Competizione¦Competición
+421¦Habillage de la compétition¦Aspetto della competizione¦Aspecto de la competición
+422¦Compétitions¦Competizioni¦Competiciones
+423¦Les compétitions qui l'utilisent auront l'effectif par défaut.¦Le competizioni che la usano avranno la rosa predefinita.¦Las competiciones que la usan tendrán la plantilla por defecto.
+424¦Les compétitions qui l'utilisent auront le maillot uni.¦Le competizioni che la usano avranno la divisa semplice.¦Las competiciones que la usan tendrán la equipación lisa.
+425¦Complexe¦Complesso¦Complejo
+426¦N'encaisser aucun {0}¦Non subire nessun {0}¦No encajar ningún {0}
+427¦Encaisser {0} {1} ou moins¦Subire {0} {1} o meno¦Encajar {0} {1} o menos
+428¦Conditions¦Condizioni¦Condiciones
+429¦=
+430¦=
+431¦Conflit({0})¦Conflitto({0})¦Conflicto({0})
+432¦Contre¦Contro¦Contras
+433¦Régularité¦Costanza¦Regularidad
+434¦Constellation¦Costellazione¦Constelación
+435¦Contraste¦Contrasto¦Contraste
+436¦Manettes¦Controller¦Mandos
+437¦On convainc l'ailier de plaquer…¦Convinciamo l'ala a placcare…¦Convenciendo al ala de que placa…
+438¦{0} note(s) copiée(s) de {1}¦{0} valutazione/i copiate da {1}¦{0} valoración(es) copiada(s) de {1}
+439¦Copie chaque saison dans une nouvelle équipe.¦Copia ogni stagione in una nuova squadra.¦Copia cada temporada en un equipo nuevo.
+440¦Copie chaque saison sous un nouvel id. Les effectifs ne changent pas.¦Copia ogni stagione con un nuovo id. Le rose non cambiano.¦Copia cada temporada con un nuevo id. Las plantillas no cambian.
+441¦Copier les fichiers image¦Copia i file immagine¦Copiar archivos de imagen
+442¦Copie de {0}¦Copia di {0}¦Copia de {0}
+443¦Copie des fichiers statiques¦Copia dei file statici¦Copiando archivos estáticos
+444¦Coin¦Angolo¦Esquina
+445¦Impossible d'ajouter : {0}¦Impossibile aggiungere: {0}¦No se pudo añadir: {0}
+446¦Impossible de le vérifier : {0}¦Impossibile controllarlo: {0}¦No se pudo comprobar: {0}
+447¦Impossible de le copier dans le dossier du jeu : {0}¦Impossibile copiarlo nella cartella del gioco: {0}¦No se pudo copiar a la carpeta del juego: {0}
+448¦Impossible de créer le joueur : {0}¦Impossibile creare il giocatore: {0}¦No se pudo crear el jugador: {0}
+449¦Impossible de créer l'équipe : {0}¦Impossibile creare la squadra: {0}¦No se pudo crear el equipo: {0}
+450¦Import impossible¦Importazione non riuscita¦No se pudo importar
+451¦Impossible de charger les fichiers¦Impossibile caricare i file¦No se pudieron cargar los archivos
+452¦Impossible de charger l'enregistrement¦Impossibile caricare la registrazione¦No se pudo cargar la grabación
+453¦Impossible d'ouvrir les tatouages : {0}¦Impossibile aprire i tatuaggi: {0}¦No se pudieron abrir los tatuajes: {0}
+454¦Impossible de le lire : {0}¦Impossibile leggerlo: {0}¦No se pudo leer: {0}
+455¦Enregistrement impossible¦Salvataggio non riuscito¦No se pudo guardar
+456¦Enregistrement impossible : {0}¦Salvataggio non riuscito: {0}¦No se pudo guardar: {0}
+457¦Vérification impossible¦Controllo non riuscito¦No se pudo comprobar
+458¦Vérification impossible : {0}¦Controllo non riuscito: {0}¦No se pudo comprobar: {0}
+459¦Comparaison impossible : {0}¦Confronto non riuscito: {0}¦No se pudo comparar: {0}
+460¦Impossible de créer le tournoi : {0}¦Impossibile creare il torneo: {0}¦No se pudo crear el torneo: {0}
+461¦Téléchargement impossible : {0} (voir le journal). Les menus joueront ce qui est installé.¦Download non riuscito: {0} (vedi il log). I menu suoneranno ciò che è installato.¦No se pudo descargar: {0} (ver el registro). Los menús reproducirán lo instalado.
+462¦Impossible de préparer ce match.¦Impossibile preparare questa partita.¦No se pudo preparar este partido.
+463¦Nombre¦Numero¦Cantidad
+464¦On compte les oreilles dans la mêlée…¦Contiamo le orecchie in mischia…¦Contando las orejas en la melé…
+465¦Pays¦Paese¦País
+466¦Charge¦Crash ball¦Crash ball
+467¦Créer les autres comme nouveaux joueurs¦Crea gli altri come nuovi giocatori¦Crear los demás como jugadores nuevos
+468¦Les créer comme centres¦Creali come centri¦Crearlos como centros
+469¦{0} créé¦{0} creato¦{0} creado
+470¦{0} créé comme joueur {1} · MODIFIER LE JOUEUR pour le visage et les notes¦{0} creato come giocatore {1} · MODIFICA GIOCATORE per volto e valutazioni¦{0} creado como jugador {1} · EDITAR JUGADOR para la cara y las valoraciones
+471¦Création du fichier de mission¦Creazione del file missione¦Creando archivo de misión
+472¦Créativité¦Creatività¦Creatividad
+473¦Fichier des crédits introuvable : {0}¦File dei crediti non trovato: {0}¦Archivo de créditos no encontrado: {0}
+474¦Croix¦Croce¦Cruz
+475¦Coup de pied par-dessus¦Calcio incrociato¦Patada cruzada
+476¦Public¦Pubblico¦Público
+477¦Couronne¦Corona¦Corona
+478¦=
+479¦=
+480¦=
+481¦=
+482¦=
+483¦=
+484¦=
+485¦=
+486¦=
+487¦Coupe¦Coppa¦Copa
+488¦Boucle¦Ricciolo¦Rizo
+489¦Boucles¦Riccioli¦Rizos
+490¦Courbe¦Curva¦Curva
+491¦Personnalisé¦Personalizzato¦Personalizado
+492¦Tête personnalisée {0}¦Testa personalizzata {0}¦Cabeza personalizada {0}
+493¦La tête personnalisée {0} n'a pas pu être lue¦Impossibile leggere la testa personalizzata {0}¦No se pudo leer la cabeza personalizada {0}
+494¦Maillot personnalisé : une image 512×512 organisée comme le maillot avant d'un joueur.¦Divisa personalizzata: un'immagine 512×512 disposta come il davanti della divisa di un giocatore.¦Equipación personalizada: una imagen de 512×512 dispuesta como la parte delantera de la equipación.
+495¦Couper le nom pour qu'il tienne  (A. Dupontelon)¦Taglia il cognome per farlo stare  (A. Dupontelon)¦Recortar el apellido para que quepa  (A. Dupontelon)
+496¦Découpes¦Ritagli¦Recortes
+497¦=
+498¦DONNÉES {0}¦DATI {0}¦DATOS {0}
+499¦=
+500¦DÉFAITE¦SCONFITTA¦DERROTA
+501¦DÉFENSE¦DIFESA¦DEFENSA
+502¦SUPPRIMER¦ELIMINA¦ELIMINAR
+503¦SUPPRIMER LE JOUEUR¦ELIMINA GIOCATORE¦ELIMINAR JUGADOR
+504¦SUPPRIMER DES JOUEURS…¦ELIMINA GIOCATORI…¦ELIMINAR JUGADORES…
+505¦SUPPRIMER LE JOUEUR…¦ELIMINA GIOCATORE…¦ELIMINAR JUGADOR…
+506¦SUPPRIMER LA SAISON¦ELIMINA STAGIONE¦ELIMINAR TEMPORADA
+507¦SUPPRIMER L'ÉQUIPE¦ELIMINA SQUADRA¦ELIMINAR EQUIPO
+508¦SUPPRIMER L'ÉQUIPE…¦ELIMINA SQUADRA…¦ELIMINAR EQUIPO…
+509¦SUPPRIMER LA VARIANTE¦ELIMINA VARIANTE¦ELIMINAR VARIANTE
+510¦SUPPRIMER {0} JOUEUR(S)…¦ELIMINA {0} GIOCATORE/I…¦ELIMINAR {0} JUGADOR(ES)…
+511¦SUPPRIMÉ¦ELIMINATO¦ELIMINADO
+512¦SUPPRIMER…¦ELIMINA…¦ELIMINAR…
+513¦ABANDONNER¦SCARTA¦DESCARTAR
+514¦TERMINÉ¦FATTO¦HECHO
+515¦TÉLÉCHARGER¦SCARICA¦DESCARGAR
+516¦TÉLÉCHARGER ET INSTALLER¦SCARICA E INSTALLA¦DESCARGAR E INSTALAR
+517¦BROUILLON¦BOZZA¦BORRADOR
+518¦NUL¦PAREGGIO¦EMPATE
+519¦DROP¦DROP¦DROP
+520¦DROPS¦DROP¦DROPS
+521¦DOUBLON ⚠¦DUPLICATO ⚠¦DUPLICADO ⚠
+522¦DUPLIQUER¦DUPLICA¦DUPLICAR
+523¦Poignard¦Pugnale¦Daga
+524¦=
+525¦Données¦Dati¦Datos
+526¦Mise à jour des données annulée. Elle peut reprendre là où elle s'est arrêtée.¦Aggiornamento dati annullato. Può riprendere da dove si è fermato.¦Actualización de datos cancelada. Puede seguir donde se detuvo.
+527¦Échec de la mise à jour des données : {0}¦Aggiornamento dati non riuscito: {0}¦Falló la actualización de datos: {0}
+528¦Données {0} installées ({1}).¦Dati {0} installati ({1}).¦Datos {0} instalados ({1}).
+529¦Date¦Data¦Fecha
+530¦Date en chiffres romains¦Data in numeri romani¦Fecha en números romanos
+531¦Date : {0}¦Data: {0}¦Fecha: {0}
+532¦Dates¦Date¦Fechas
+533¦Décembre¦Dicembre¦Diciembre
+534¦Par défaut¦Predefinito¦Por defecto
+535¦Terrain par défaut¦Campo predefinito¦Campo por defecto
+536¦Défense¦Difesa¦Defensa
+537¦Caméra défensive¦Telecamera difensiva¦Cámara defensiva
+538¦Organisateur défensif¦Organizzatore difensivo¦Organizador defensivo
+539¦Défini dans {0}¦Definito in {0}¦Definido en {0}

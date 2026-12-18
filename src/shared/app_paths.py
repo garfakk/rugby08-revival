@@ -108,3 +108,63 @@ def check_writable_or_exit():
         "or change the folder's permissions.")
     root.destroy()
     sys.exit(1)
+
+
+GAME_SAVE_FOLDER = "EA SPORTS(TM) Rugby 08"
+
+
+def _documents_directories():
+    """Candidate "My Documents" folders, the one the game uses first."""
+    found = []
+    if sys.platform.startswith("win"):
+        try:
+            import winreg
+            key = r"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders"
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key) as k:
+                found.append(winreg.QueryValueEx(k, "Personal")[0])
+        except OSError:
+            pass
+        found.append(os.path.join(os.path.expanduser("~"), "Documents"))
+    else:
+        prefix = os.environ.get("WINEPREFIX") or os.path.join(os.path.expanduser("~"), ".wine")
+        user = os.environ.get("USER") or os.path.basename(os.path.expanduser("~"))
+        for name in (user, "steamuser"):
+            found.append(os.path.join(prefix, "drive_c", "users", name, "Documents"))
+    return found
+
+
+def game_save_directory(create=False):
+    """Where Rugby 08 keeps its saved profiles, rosters and tournaments
+    (<Documents>/EA SPORTS(TM) Rugby 08), or None when it can't be found.
+    `create` makes the folder inside the first Documents folder that exists."""
+    docs = [d for d in _documents_directories() if d and os.path.isdir(d)]
+    for d in docs:
+        path = os.path.join(d, GAME_SAVE_FOLDER)
+        if os.path.isdir(path):
+            return path
+    if create and docs:
+        path = os.path.join(docs[0], GAME_SAVE_FOLDER)
+        try:
+            os.makedirs(path, exist_ok=True)
+            return path
+        except OSError:
+            return None
+    return None
+
+
+def saved_rosters(directory=None):
+    """{name: path} of the rosters saved in the game's folder (<Name>.ros/
+    <Name>.ros, as the game writes them, or a loose <Name>.ros)."""
+    directory = directory or game_save_directory()
+    found = {}
+    if not directory or not os.path.isdir(directory):
+        return found
+    for entry in sorted(os.listdir(directory)):
+        if not entry.lower().endswith(".ros"):
+            continue
+        full = os.path.join(directory, entry)
+        inner = os.path.join(full, entry)
+        path = inner if os.path.isfile(inner) else (full if os.path.isfile(full) else None)
+        if path:
+            found[entry[:-4]] = path
+    return found

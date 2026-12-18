@@ -26,6 +26,7 @@ from shared.user_prefs import user_prefs, COIN_TOSS_OFFERED, SCREEN_RATIOS
 from shared.game_profile import game_profile, SECTIONS, RESOLUTIONS, UNSAFE_RESOLUTIONS
 
 from shared.log import ROOT as LOG_ROOT, setup_logging
+from shared import i18n
 from app import difficulty
 from app.display import native_resolution, native_screen_ratio
 from app.team_browse import DEFAULT_STYLE, STYLES, style_label
@@ -49,10 +50,30 @@ LOG_LEVELS = ["OFF", "DEBUG", "INFO", "WARNING", "ERROR"]
 CONTROL_KEYS = ("offload", "lineout")
 
 
+def restart_app():
+    """Start the program again (a new language), then quit this one."""
+    from PyQt5.QtCore import QProcess
+    from PyQt5.QtWidgets import QApplication
+    if getattr(sys, "frozen", False):
+        program, arguments = sys.executable, sys.argv[1:]
+    else:
+        program, arguments = sys.executable, [os.path.abspath(sys.argv[0])] + sys.argv[1:]
+    if not QProcess.startDetached(program, arguments):
+        logging.getLogger(__name__).warning("could not restart the program")
+        return
+    app = QApplication.instance()
+    app.closeAllWindows()
+    app.quit()
+
+
 class SettingsScreen(QWidget):
-    def __init__(self, back_callback, on_windowed_mode_changed=None, music=None):
+    def __init__(self, back_callback, on_windowed_mode_changed=None, music=None,
+                 on_data_changed=None):
         super().__init__()
         self.back_callback = back_callback
+        # reloads the mod data and its screens (MainWindow.reload_data): a
+        # setting that changes which teams are offered applies right away
+        self._on_data_changed = on_data_changed
         self._on_windowed_mode_changed = on_windowed_mode_changed
         # The frontend's own menu-music player, so the "Music" slider below
         # (the game's own vol_music setting) can apply live to it too — one
@@ -76,7 +97,7 @@ class SettingsScreen(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
 
-        root.addWidget(page_header("Settings", on_back=self.back_callback))
+        root.addWidget(page_header("Settings", on_back=self._leave))
 
         content = QWidget()
         content.setMaximumWidth(900)
@@ -142,7 +163,8 @@ class SettingsScreen(QWidget):
                 item.widget().deleteLater()
         tab = TABS[index]
         if tab == "Display":
-            groups = [("window", self._window_rows()), ("graphics", self._game_rows("VIDEO"))]
+            groups = [("window", self._window_rows()), ("language", self._language_rows()),
+                      ("graphics", self._game_rows("VIDEO"))]
         elif tab == "Gameplay":
             groups = [("match setup", self._match_rows()), ("controls", self._control_rows()),
                       ("rules", self._game_rows("GAMEPLAY", skip=CONTROL_KEYS))]
@@ -178,6 +200,37 @@ class SettingsScreen(QWidget):
         rows.append(CycleRow("Screen Ratio", RATIO_CHOICES, user_prefs.screen_ratio_label(),
                               user_prefs.set_screen_ratio))
         return rows
+
+    def _language_rows(self):
+        """The program's language and whether the game's own texts follow it
+        (no effect in English). A new language applies at the next start:
+        leaving Settings offers to restart (_leave), stepping through the
+        languages asks nothing and never adds or drops a row."""
+        names = list(i18n.LANGUAGES.values())
+        by_name = {name: code for code, name in i18n.LANGUAGES.items()}
+
+        def _set_language(name):
+            user_prefs.language = by_name[name]
+            user_prefs.save()
+
+        def _set_translate_game(on):
+            user_prefs.translate_game = bool(on)
+            user_prefs.save()
+
+        return [CycleRow("Language", names, i18n.LANGUAGES.get(user_prefs.language, names[0]),
+                         _set_language),
+                ToggleRow("Translate Game Texts", user_prefs.translate_game, _set_translate_game)]
+
+    def _leave(self):
+        """Back: when the language picked is not the one running, offer to
+        restart now (LATER goes back, Esc stays here)."""
+        if user_prefs.language == i18n.language():
+            self.back_callback()
+            return
+        ConfirmDialog(self, "Restart to change the language?", "",
+                      [("LATER", "neutral", "later"), ("RESTART", "primary", "restart")],
+                      lambda role: restart_app() if role == "restart"
+                      else self.back_callback() if role == "later" else None)
 
     def _set_windowed(self, on):
         user_prefs.game_windowed = bool(on)
@@ -302,6 +355,8 @@ class SettingsScreen(QWidget):
 
         current = logging.getLevelName(logging.getLogger(LOG_ROOT).getEffectiveLevel())
         return [
+            # seasons with a squad but no kit yet, in the nearest season's kit
+            ToggleRow("Seasons Without Kits", user_prefs.show_no_kit, self._set_show_no_kit),
             ToggleRow("3D Player Preview", user_prefs.preview_3d, _set_preview_3d),
             # Off on a slow machine: menus, recaps and transitions open on
             # their final frame (ui/motion.py).
@@ -315,6 +370,14 @@ class SettingsScreen(QWidget):
             CycleRow("Log Level", LOG_LEVELS, user_prefs.log_level or current, _set_log_level),
             self._dgvoodoo_row(),
         ]
+
+    def _set_show_no_kit(self, on):
+        if user_prefs.show_no_kit == bool(on):
+            return
+        user_prefs.show_no_kit = bool(on)
+        user_prefs.save()
+        if self._on_data_changed is not None:
+            self._on_data_changed()
 
     def _dgvoodoo_row(self):
         """Use dgVoodoo2 (the game's Direct3D 8 through dgVoodoo2, for PCs
@@ -379,6 +442,7 @@ class SettingsScreen(QWidget):
             user_prefs.use_dgvoodoo = ""
             user_prefs.save()
             setup_logging()
+            self._set_show_no_kit(False)
         else:
             if tab == "Gameplay":
                 user_prefs.wind_mode = "standard"
@@ -430,7 +494,7 @@ class SettingsScreen(QWidget):
             if on_row:
                 self._focus_first_row()
         elif action == Action.BACK:
-            self.back_callback()
+            self._leave()
         elif action == Action.AUX:
             self._ask_reset()
         elif action in (Action.NAV_UP, Action.NAV_DOWN):

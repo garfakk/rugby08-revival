@@ -13,6 +13,7 @@ import copy
 import os
 import re
 
+from app import appearance as A
 from app import team_ops as T
 from app.game_data import (
     ATTRIBUTES, ROLE_KEYS, new_player_season, new_team_season, save_team, save_players,
@@ -39,7 +40,9 @@ GROUPS = [
     ("squads", "Squads, roles and set plays", True),
 ]
 
-CREATE, UPDATE, SKIP = "create", "update", "skip"
+# CREATE a new player · UPDATE the same person in place · REPLACE: a new
+# player who takes another player's places in the season's squads · SKIP
+CREATE, UPDATE, REPLACE, SKIP = "create", "update", "replace", "skip"
 MIN_HEIGHT = 151                       # the roster write fails below this
 
 
@@ -298,9 +301,9 @@ def resolved_decisions(plan):
     for rid in plan.players_in_scope():
         c = plan.players[rid]
         decision, pid = c.decision, c.pid
-        if decision == UPDATE and pid not in plan.ds.players:
+        if decision in (UPDATE, REPLACE) and pid not in plan.ds.players:
             decision, pid = CREATE, None
-        if decision == UPDATE:
+        if decision in (UPDATE, REPLACE):
             by_target.setdefault(pid, []).append(rid)
         out[rid] = (decision, pid)
     for pid, rids in by_target.items():
@@ -366,7 +369,8 @@ def season_fields(rp, groups, res=None, existing=None):
         out["tight_tape"] = rp["thigh_tape"]
         out["finger_tape"] = rp["finger_tape"]
         out["socks"] = rp["socks"]
-        out["boot_style"] = str(rp["boot_style"])
+        if A.boot_kind(existing.get("boot_style")) != "image":
+            out["boot_style"] = str(rp["boot_style"])
         # a custom glove image or skin is the mod's own artwork: only the
         # stock flag is the file's to set
         if not (existing.get("gloves") and existing["gloves"] not in ("yes", "")):
@@ -394,8 +398,19 @@ def identity_fields(plan, choice, existing):
     if "identity" not in groups:
         return {}
     rp = choice.rp
-    initial, surname = plan.name_parts(choice)
     res = plan.resolutions
+    if existing and plan.keep_identity:
+        # the same person: the mod's own names and voice are curated; only
+        # a birth date it lacks comes from the file
+        out = {}
+        if not _mod_real_date(existing.get("birthdate")):
+            date, bad = birthdate_for(rp, existing, plan.birth_offset, "keep")
+            if not bad:
+                out["birthdate"] = date
+        if not existing.get("commentary") and rp["commentary"]:
+            out["commentary"] = str(rp["commentary"])
+        return out
+    initial, surname = plan.name_parts(choice)
     parsed = N.parse_name(rp["name"])
     out = {"display_name": N.game_name(initial, surname, plan.keep_star(rp),
                                        fit=res.get("name_long", "truncate"))}
@@ -419,6 +434,8 @@ def new_record(plan, choice, season):
     record.update(identity_fields(plan, choice, None))
     block = new_player_season()
     block.update(season_fields(rp, plan.groups, plan.resolutions))
+    if "faces" in plan.groups and not str(block.get("face") or "").isdigit():
+        block["face"] = str(plan.generic_face(rp))
     record["stats"][str(season)] = block
     return record
 
@@ -460,6 +477,10 @@ class PlayerChoice:
         self.candidates = candidates
         self.confidence = confidence
         self.reasons = list(reasons)
+        self.same = decision == UPDATE        # the file player IS the mod player
+
+    def target(self):
+        return self.pid if self.decision in (UPDATE, REPLACE) else None
 
 
 class ImportPlan:
@@ -474,7 +495,10 @@ class ImportPlan:
         self.squad_size = 22
         self.strip_star = False
         self.players_file = self._default_players_file()
-        self.scope = "squads"             # "squads" (players of chosen teams) or "all"
+        self.scope = "squads"             # "squads" (chosen teams), "all", or "picked"
+        self.picked = []                  # roster ids, scope "picked"
+        self.keep_identity = False        # UPDATE keeps the mod's names / date / voice
+        self._faces = None
         self.teams = {tid: TeamChoice(t, self._suggest_team(t)) for tid, t in roster["teams"].items()}
         self._index = build_name_index(ds.players)
         estimate, self.offset_evidence = estimate_birth_offset(roster, ds.players, self._index)
@@ -482,6 +506,36 @@ class ImportPlan:
             self.birth_offset = estimate
         self.players = {}
         self.rematch()
+
+    def generic_face(self, rp):
+        """A common stock head of the file player's skin tone."""
+        if self._faces is None:
+            from app.roster_import.encode import Faces
+            self._faces = Faces([p["raw"] for p in self.roster["players"].values() if "raw" in p])
+        return self._faces.generic(rp.get("skin_tone") or "light", rp["name"])
+
+    def is_same_person(self, rid, pid):
+        """Would `pid` be the same person as file player `rid`?"""
+        record = self.ds.players.get(pid)
+        if record is None:
+            return False
+        choice = self.players[rid]
+        if pid in choice.candidates[:1] and choice.confidence == "exact":
+            return True
+        score, why = N.name_score(choice.rp["name"], record)
+        return score >= 5 or (score >= 3 and why == "surname"
+                              and not N.parse_name(choice.rp["name"]).initial)
+
+    def set_target(self, rid, pid):
+        """The user's pick for one file player: a mod player id, or None
+        for a new player."""
+        choice = self.players[rid]
+        if pid is None:
+            choice.decision, choice.pid, choice.same = CREATE, None, False
+            return
+        same = self.is_same_person(rid, pid)
+        choice.decision = UPDATE if same else REPLACE
+        choice.pid, choice.same, choice.confidence = pid, same, "exact"
 
     def keep_star(self, rp):
         return "^" in rp["name"] and not self.strip_star
@@ -531,6 +585,8 @@ class ImportPlan:
     def players_in_scope(self):
         if self.scope == "all":
             return list(self.players)
+        if self.scope == "picked":
+            return [rid for rid in self.picked if rid in self.players]
         seen = []
         for choice in self.selected_teams():
             for rid in choice.team["squad"][:self.squad_size]:
@@ -581,15 +637,17 @@ def apply_import(plan, progress=None):
     files are each written once; teams one file each."""
     ds = plan.ds
     result = {"players_created": [], "players_updated": [], "teams_created": [],
-              "teams_updated": [], "files": set(), "warnings": []}
+              "teams_updated": [], "players_replaced": [], "files": set(), "warnings": []}
     scope = plan.players_in_scope()
     groups = plan.groups
 
     # ── players ──────────────────────────────────────────────────────────
     pid_for = {}
     by_file = {}
+    undo = result["undo"] = {"players": {}, "teams": {}}
     next_id = int(allocate_player_id(ds.players_files(), ds.players))
     final = resolved_decisions(plan)
+    swaps = {}                          # old pid -> new pid (REPLACE)
     for rid in scope:
         choice = plan.players[rid]
         decision, target = final[rid]
@@ -599,6 +657,7 @@ def apply_import(plan, progress=None):
             record = update_record(plan, choice, ds.players[target], plan.season)
             path = ds.players_file_path[target]
             by_file.setdefault(path, {})[target] = record
+            undo["players"].setdefault(target, (path, copy.deepcopy(ds.players[target])))
             pid_for[rid] = target
             if target not in result["players_updated"]:
                 result["players_updated"].append(target)
@@ -607,8 +666,11 @@ def apply_import(plan, progress=None):
             next_id += 1
             record = new_record(plan, choice, plan.season)
             by_file.setdefault(plan.players_file, {})[pid] = record
+            undo["players"][pid] = (plan.players_file, None)
             pid_for[rid] = pid
             result["players_created"].append(pid)
+            if decision == REPLACE:
+                swaps[target] = pid
     for rid, choice in plan.players.items():
         if rid not in pid_for and choice.decision == UPDATE and choice.pid in ds.players:
             pid_for[rid] = choice.pid       # existing player referenced by a squad
@@ -622,6 +684,8 @@ def apply_import(plan, progress=None):
             ds.register_player(pid, record, path)
         if progress:
             progress(f"wrote {os.path.basename(path)}")
+    if swaps:
+        _swap_in_squads(plan, swaps, result)
 
     # ── teams ────────────────────────────────────────────────────────────
     if "squads" in groups:
@@ -657,6 +721,78 @@ def apply_import(plan, progress=None):
             if progress:
                 progress(f"team {choice.name}")
     return result
+
+
+def _swap(values, swaps):
+    return [swaps.get(str(v), v) for v in values]
+
+
+def _swap_block(block, swaps):
+    """Squad list + roles of one season block or squad variant; True if
+    anything changed."""
+    changed = False
+    if isinstance(block.get("players"), list):
+        new = _swap(block["players"], swaps)
+        changed |= new != block["players"]
+        block["players"] = new
+    roles = block.get("roles")
+    if isinstance(roles, dict):
+        for key, value in roles.items():
+            if str(value) in swaps:
+                roles[key] = swaps[str(value)]
+                changed = True
+    return changed
+
+
+def _swap_in_squads(plan, swaps, result):
+    """REPLACE: the new players take the old ones' places (squads, roles,
+    competition squads) in every team's block of the import season."""
+    from app.variants import VARIANT_KEY
+    ds = plan.ds
+    for tid in list(ds.teams):
+        seasons = ds.teams[tid]
+        info = seasons.get(plan.season)
+        if not info:
+            continue
+        updated = copy.deepcopy(info)
+        changed = _swap_block(updated, swaps)
+        for variant in (updated.get(VARIANT_KEY) or {}).values():
+            if isinstance(variant, dict):
+                changed |= _swap_block(variant, swaps)
+        if not changed:
+            continue
+        path = ds.teams_file_path.get(tid)
+        result["undo"]["teams"].setdefault(tid, copy.deepcopy(ds.team_seasons(tid)))
+        all_seasons = copy.deepcopy(ds.team_seasons(tid))
+        all_seasons[plan.season] = updated
+        save_team(path, tid, all_seasons)
+        ds.set_team_seasons(tid, all_seasons)
+        result["files"].add(path)
+        result["teams_updated"].append(tid)
+        result["players_replaced"].extend(old for old in swaps if old not in
+                                          result["players_replaced"])
+
+
+def undo_import(ds, undo):
+    """Put back what `apply_import` changed: updated players and teams get
+    their old records, created players are deleted."""
+    from app.game_data import delete_player
+    by_file = {}
+    for pid, (path, old) in undo.get("players", {}).items():
+        if old is None:
+            delete_player(path, pid)
+            if pid in ds.players:
+                ds.unregister_player(pid)
+        else:
+            by_file.setdefault(path, {})[pid] = old
+    for path, records in by_file.items():
+        save_players(path, records)
+        for pid, record in records.items():
+            ds.register_player(pid, record, path)
+    for tid, seasons in undo.get("teams", {}).items():
+        save_team(ds.teams_file_path[tid], tid, seasons)
+        ds.set_team_seasons(tid, seasons)
+        ds.events.team_changed.emit(tid)
 
 
 def _teams_dir():

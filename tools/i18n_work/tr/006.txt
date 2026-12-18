@@ -1,0 +1,200 @@
+1140¦Pas encore joué.¦Non ancora giocata.¦Aún no jugado.
+1141¦Non enregistré¦Non salvato¦No guardado
+1142¦Rien trouvé.¦Nessun risultato.¦No se encontró nada.
+1143¦Rien de chargé¦Niente di caricato¦Nada cargado
+1144¦Aucune sélection¦Nessuna selezione¦Nada seleccionado
+1145¦Rien pour créer un joueur : le fichier ne donne aucun poste principal.¦Niente da cui creare un giocatore: il file non indica un ruolo principale.¦Nada con lo que crear un jugador: el archivo no da posición principal.
+1146¦Rien à changer pour ces joueurs¦Niente da cambiare per questi giocatori¦Nada que cambiar para estos jugadores
+1147¦Rien à importer¦Niente da importare¦Nada que importar
+1148¦Rien à rétablir¦Niente da ripetere¦Nada que rehacer
+1149¦Rien à annuler¦Niente da annullare¦Nada que deshacer
+1150¦Novembre¦Novembre¦Noviembre
+1151¦Numéro 8¦Numero 8¦Número 8
+1152¦Numéros¦Numeri¦Números
+1153¦=
+1154¦=
+1155¦OBJECTIF¦OBIETTIVO¦OBJETIVO
+1156¦OBJECTIFS¦OBIETTIVI¦OBJETIVOS
+1157¦OBJECTIFS MANQUÉS¦OBIETTIVI MANCATI¦OBJETIVOS FALLADOS
+1158¦2C¦SC¦SC
+1159¦=
+1160¦=
+1161¦DÉSACTIVÉ¦DISATTIVATO¦DESACTIVADO
+1162¦OK¦OK¦OK
+1163¦ACTIVÉ¦ATTIVO¦ACTIVADO
+1164¦UNE COULEUR D'ENCRE¦UN COLORE D'INCHIOSTRO¦UN COLOR DE TINTA
+1165¦UN CÔTÉ¦UN LATO¦UN LADO
+1166¦OUVRIR DANS L'ÉDITEUR¦APRI NELL'EDITOR¦ABRIR EN EL EDITOR
+1167¦OUVRIR L'ÉDITEUR DE JOUEURS¦APRI EDITOR GIOCATORI¦ABRIR EDITOR DE JUGADORES
+1168¦OUVRIR L'ÉDITEUR D'ÉQUIPES¦APRI EDITOR SQUADRE¦ABRIR EDITOR DE EQUIPOS
+1169¦AUTRES RÉSULTATS¦ALTRI RISULTATI¦OTROS RESULTADOS
+1170¦HORS POSTE¦FUORI RUOLO¦FUERA DE POSICIÓN
+1171¦EXTÉRIEUR¦ESTERNO¦EXTERIOR
+1172¦GÉN n/d¦GEN n/d¦GEN n/d
+1173¦GÉN {0}¦GEN {0}¦GEN {0}
+1174¦PROPRE¦PROPRIO¦PROPIO
+1175¦Objectifs¦Obiettivi¦Objetivos
+1176¦Octobre¦Ottobre¦Octubre
+1177¦Désactivé¦Disattivato¦Desactivado
+1178¦Mode passe après contact¦Modalità offload¦Modo offload
+1179¦Marqueur de hors-jeu¦Indicatore di fuorigioco¦Marcador de fuera de juego
+1180¦Activé¦Attivo¦Activado
+1181¦Un seul classement¦Una sola classifica¦Una sola tabla
+1182¦Seul un coup d'envoi normal est confirmé dans le jeu. Les autres modes de départ et objectifs sont expérimentaux.¦Solo un normale calcio d'inizio è confermato nel gioco. Gli altri modi di partenza e obiettivi sono sperimentali.¦Solo un saque inicial normal está confirmado en el juego. Los demás modos de inicio y objetivos son experimentales.
+1183¦Seul un titulaire peut avoir un rôle.¦Solo un titolare può avere un ruolo.¦Solo un titular puede tener un rol.
+1184¦Seul le premier est mis à jour ; ignorer les autres¦Si aggiorna solo il primo; salta gli altri¦Solo se actualiza el primero; omitir los demás
+1185¦Seulement {0} poules : au plus {1} meilleurs des autres peuvent se qualifier¦Solo {0} gironi: al massimo {1} migliori delle altre possono passare¦Solo {0} grupos: como mucho pueden pasar {1} mejores del resto
+1186¦Ouvrir le rapport de match¦Apri il resoconto della partita¦Abrir la crónica del partido
+1187¦Ouvrez l'éditeur de joueurs depuis Outils¦Apri l'editor giocatori da Strumenti¦Abre el editor de jugadores desde Herramientas
+1188¦Ouvrez l'éditeur d'équipes depuis Outils¦Apri l'editor squadre da Strumenti¦Abre el editor de equipos desde Herramientas
+1189¦Troisième ligne aile côté ouvert¦Flanker lato aperto¦Flanker del lado abierto
+1190¦Options¦Opzioni¦Opciones
+1191¦Ornement¦Ornamento¦Adorno
+1192¦Autre¦Altro¦Otro
+1193¦Autres européens¦Altre europee¦Otros europeos
+1194¦Autres candidats : {0}¦Altri candidati: {0}¦Otros candidatos: {0}
+1195¦Autre…¦Altro…¦Otro…
+1196¦Second centre¦Secondo centro¦Segundo centro
+1197¦Vue d'ensemble¦Panoramica¦Resumen
+1198¦Propre · {0}¦Proprio · {0}¦Propio · {0}
+1199¦=
+1200¦MANETTE {0}¦CONTROLLER {0}¦MANDO {0}
+1201¦PARAMÈTRE¦PARAMETRO¦PARÁMETRO
+1202¦PARTIEL¦PARZIALE¦PARCIAL
+1203¦PASSES¦PASSAGGI¦PASES
+1204¦PÉN¦PUN¦CAS
+1205¦PÉNALITÉS¦PUNIZIONI¦CASTIGOS
+1206¦ESSAIS DE PÉNALITÉ¦METE TECNICHE¦ENSAYOS DE CASTIGO
+1207¦LANCER LA PIÈCE¦LANCIA LA MONETA¦LANZAR LA MONEDA
+1208¦=
+1209¦TERRAIN¦CAMPO¦CAMPO
+1210¦AU NIVEAU DU TERRAIN¦A BORDO CAMPO¦A RAS DE CAMPO
+1211¦MAILLOT UNI¦DIVISA SEMPLICE¦EQUIPACIÓN LISA
+1212¦JOUER¦GIOCA¦JUGAR
+1213¦JOUER  ›¦GIOCA  ›¦JUGAR  ›
+1214¦JOUER LE MATCH¦GIOCA LA PARTITA¦JUGAR EL PARTIDO
+1215¦JOUÉ¦GIOCATA¦JUGADO
+1216¦ÉDITEUR DE JOUEURS¦EDITOR GIOCATORI¦EDITOR DE JUGADORES
+1217¦JOUEUR {0}¦GIOCATORE {0}¦JUGADOR {0}
+1218¦=
+1219¦PIL¦PIL¦PIL
+1220¦PRÉSENTATION¦PRESENTAZIONE¦PRESENTACIÓN
+1221¦ÉCHEC DE L'APERÇU (VOIR LE JOURNAL)¦ANTEPRIMA NON RIUSCITA (VEDI IL LOG)¦FALLÓ LA VISTA PREVIA (VER EL REGISTRO)
+1222¦PROGRAMME {0}¦PROGRAMMA {0}¦PROGRAMA {0}
+1223¦Îles du Pacifique¦Isole del Pacifico¦Islas del Pacífico
+1224¦=
+1225¦Passeur¦Passatore¦Pasador
+1226¦Passes¦Passaggi¦Pases
+1227¦Motif découpé¦Motivo ritagliato¦Motivo recortado
+1228¦Taille du motif¦Dimensione del motivo¦Tamaño del motivo
+1229¦Essais de pénalité (7 pts, sans marqueur)¦Mete tecniche (7 punti, senza marcatore)¦Ensayos de castigo (7 pts, sin anotador)
+1230¦Essais de pénalité : {0}¦Mete tecniche: {0}¦Ensayos de castigo: {0}
+1231¦Pén.¦Pun.¦Cast.
+1232¦Parfait¦Perfetto¦Perfecto
+1233¦Pétales¦Petali¦Pétalos
+1234¦Physique¦Fisico¦Físico
+1235¦=
+1236¦Choisissez un camp, ou la ligne médiane pour donner le coup d'envoi¦Scegli un campo, o la linea di metà campo per battere il calcio d'inizio¦Elige un campo, o la línea central para hacer el saque inicial
+1237¦Choisissez l'année où finit la saison (2026 pour 2025-2026). Chaque saison a ses propres nom, maillots, écusson, effectif et rôles.¦Scegli l'anno in cui finisce la stagione (2026 è 2025-2026). Ogni stagione ha nome, divise, stemma, rosa e ruoli propri.¦Elige el año en que termina la temporada (2026 es 2025-2026). Cada temporada tiene su propio nombre, equipaciones, escudo, plantilla y roles.
+1238¦Choisissez l'année où finit la saison (2026 pour 2025-2026). Les effectifs utilisant une saison que ce joueur n'a pas prennent la plus proche.¦Scegli l'anno in cui finisce la stagione (2026 è 2025-2026). Le rose che usano una stagione che questo giocatore non ha prendono la più vicina.¦Elige el año en que termina la temporada (2026 es 2025-2026). Las plantillas que usan una temporada que este jugador no tiene toman la más cercana.
+1239¦Image¦Immagine¦Imagen
+1240¦Images (*.png *.jpg *.jpeg *.webp *.bmp *.gif)¦Immagini (*.png *.jpg *.jpeg *.webp *.bmp *.gif)¦Imágenes (*.png *.jpg *.jpeg *.webp *.bmp *.gif)
+1241¦Pikorua (torsade)¦Pikorua (intreccio)¦Pikorua (torsión)
+1242¦Terrain¦Campo¦Campo
+1243¦Au niveau du terrain¦A bordo campo¦A ras de campo
+1244¦Logo du terrain · 22 m¦Logo del campo · 22¦Logo del campo · 22
+1245¦Logo du terrain · centre¦Logo del campo · centro¦Logo del campo · centro
+1246¦Logos du terrain¦Loghi del campo¦Logos del campo
+1247¦Terrain introuvable¦Campo non trovato¦Campo no encontrado
+1248¦Terrains¦Campi¦Campos
+1249¦Pivot¦Perno¦Pivote
+1250¦Jouer mais forcer le résultat¦Gioca ma forza il risultato¦Jugar pero forzar el resultado
+1251¦Jouer à partir d'une minute donnée¦Gioca da un minuto dato¦Jugar desde un minuto dado
+1252¦Barrage¦Spareggio¦Play-off
+1253¦Phases finales¦Play-off¦Play-offs
+1254¦Phases finales pour {0} équipes, mais seulement {1} jouent¦Play-off per {0} squadre, ma ne giocano solo {1}¦Play-offs para {0} equipos, pero solo juegan {1}
+1255¦Joueur¦Giocatore¦Jugador
+1256¦Affichage des joueurs¦Visualizzazione giocatori¦Visualización de jugadores
+1257¦Éditeur de joueurs¦Editor giocatori¦Editor de jugadores
+1258¦Infos joueur¦Info giocatore¦Información del jugador
+1259¦Nom du joueur¦Nome del giocatore¦Nombre del jugador
+1260¦Homme du match¦Uomo del match¦Jugador del partido
+1261¦Titres d'homme du match¦Premi di uomo del match¦Premios al jugador del partido
+1262¦Homme du match : {0}¦Uomo del match: {0}¦Jugador del partido: {0}
+1263¦Joueurs¦Giocatori¦Jugadores
+1264¦Joueurs ayant déjà une tête personnalisée¦Giocatori che hanno già una testa personalizzata¦Jugadores que ya tienen una cabeza personalizada
+1265¦Joueurs à plusieurs nationalités¦Giocatori con più nazionalità¦Jugadores con varias nacionalidades
+1266¦Meneur de jeu¦Regista¦Organizador
+1267¦Joue pour le titre¦Gioca per il titolo¦Juega por el título
+1268¦Veuillez choisir une saison¦Seleziona una stagione¦Elige una temporada
+1269¦Poche¦Tasca¦Bolsillo
+1270¦Points¦Punti¦Puntos
+1271¦Différence de points¦Differenza punti¦Diferencia de puntos
+1272¦Points marqués¦Punti segnati¦Puntos anotados
+1273¦On astique le tee…¦Lucidiamo il tee…¦Puliendo el tee…
+1274¦Noir polynésien¦Nero polinesiano¦Negro polinesio
+1275¦Nom de la poule¦Nome del girone¦Nombre del grupo
+1276¦Phase de poules¦Fase a gironi¦Fase de grupos
+1277¦Poule {0}¦Girone {0}¦Grupo {0}
+1278¦Poules¦Gironi¦Grupos
+1279¦Poules + phase finale¦Gironi + eliminazione¦Grupos + eliminatorias
+1280¦Les poules diffèrent de plus d'une équipe : les plus grandes jouent plus de matchs¦I gironi differiscono di più di una squadra: i più grandi giocano più partite¦Los grupos difieren en más de un equipo: los más grandes juegan más partidos
+1281¦Portugal 24 - 23 Fidji. Une victoire célèbre d'un point et la première victoire du Portugal en Coupe du monde depuis 2007, exactement comme dans la réalité.¦Portogallo 24 - 23 Figi. Una storica vittoria di un punto e la prima vittoria del Portogallo in un Mondiale dal 2007, esattamente come andò.¦Portugal 24 - 23 Fiyi. Una famosa victoria por un punto y la primera victoria de Portugal en un Mundial desde 2007, exactamente como pasó.
+1282¦Poste¦Ruolo¦Pos
+1283¦Poste  fichier / mod¦Ruolo  file / mod¦Pos  archivo / mod
+1284¦Poste¦Ruolo¦Posición
+1285¦Postes¦Ruoli¦Posiciones
+1286¦Protections de poteaux¦Protezioni dei pali¦Protecciones de los palos
+1287¦Poteaux¦Pali¦Palos
+1288¦Poteaux et ballon¦Pali e pallone¦Palos y balón
+1289¦Difficulté préférée¦Difficoltà preferita¦Dificultad preferida
+1290¦=
+1291¦Présentation¦Presentazione¦Presentación
+1292¦Aperçu du maillot¦Anteprima maglia¦Vista previa de la camiseta
+1293¦Principal¦Principale¦Principal
+1294¦Pro¦Pro¦Pro
+1295¦Profil¦Profilo¦Perfil
+1296¦Échec du téléchargement de la mise à jour du programme : {0}¦Download dell'aggiornamento del programma non riuscito: {0}¦Falló la descarga de la actualización del programa: {0}
+1297¦=
+1298¦=
+1299¦Pilier¦Pilone¦Pilier
+1300¦Pts¦Pt¦Pts
+1301¦Dégagements (longs)¦Calci (lunghi)¦Patadas (largas)
+1302¦Dégagements (courts)¦Calci (corti)¦Patadas (cortas)
+1303¦MATCH RAPIDE¦PARTITA RAPIDA¦PARTIDO RÁPIDO
+1304¦Quart de finale¦Quarto di finale¦Cuartos de final
+1305¦Sélecteur du match rapide¦Selettore partita rapida¦Selector de partido rápido
+1306¦Match rapide¦Partita rapida¦Partido rápido
+1307¦Calme¦Silenzioso¦Tranquilo
+1308¦=
+1309¦=
+1310¦ALÉATOIRE¦CASUALE¦ALEATORIO
+1311¦VENT ALÉATOIRE¦VENTO CASUALE¦VIENTO ALEATORIO
+1312¦=
+1313¦RÉEL¦REALE¦REAL
+1314¦ENCRE RÉELLE¦INCHIOSTRO REALE¦TINTA REAL
+1315¦ENCRE RÉELLE laisse voir la peau comme un vrai tatouage¦INCHIOSTRO REALE lascia vedere la pelle come un vero tatuaggio¦TINTA REAL deja ver la piel como un tatuaje de verdad
+1316¦RÉSULTATS RÉELS¦RISULTATI REALI¦RESULTADOS REALES
+1317¦BILAN¦BILANCIO¦BALANCE
+1318¦CARTONS ROUGES¦CARTELLINI ROSSI¦TARJETAS ROJAS
+1319¦RÉTABLIR¦RIPETI¦REHACER
+1320¦ÉDITEUR D'ARBITRES¦EDITOR ARBITRI¦EDITOR DE ÁRBITROS
+1321¦PAGE DE LA VERSION¦PAGINA DELLA VERSIONE¦PÁGINA DE LA VERSIÓN
+1322¦RETIRER¦RIMUOVI¦QUITAR
+1323¦TOUT RETIRER¦RIMUOVI TUTTO¦QUITAR TODO
+1324¦RETIRER LE DERNIER¦RIMUOVI L'ULTIMO¦QUITAR EL ÚLTIMO
+1325¦RENOMMER¦RINOMINA¦RENOMBRAR
+1326¦REMPLAÇANTS¦SOSTITUTI¦SUPLENTES
+1327¦RÉINITIALISER¦RIPRISTINA¦RESTABLECER
+1328¦RÉINITIALISER LA POSITION¦RIPRISTINA POSIZIONE¦RESTABLECER POSICIÓN
+1329¦VALEURS PAR DÉFAUT¦RIPRISTINA PREDEFINITI¦RESTABLECER VALORES
+1330¦REDIMENSIONNÉ¦RIDIMENSIONATO¦REDIMENSIONADO
+1331¦REDÉMARRER¦RIAVVIA¦REINICIAR
+1332¦RÉSULTAT¦RISULTATO¦RESULTADO
+1333¦RÉESSAYER¦RIPROVA¦REINTENTAR
+1334¦RETOUR¦INDIETRO¦VOLVER
+1335¦ANNULER LES CHANGEMENTS¦RIPRISTINA¦REVERTIR
+1336¦=
+1337¦RÉÉCRIRE « {0} » EN {1}¦RISCRIVI "{0}" COME {1}¦REESCRIBIR "{0}" COMO {1}
+1338¦=
+1339¦=

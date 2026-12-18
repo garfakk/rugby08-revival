@@ -67,6 +67,62 @@ def test_drafts_are_kept_for_the_editor_only(tmp_path):
     assert loader.teams_raw["5"]["2025"]["draft"] is True
 
 
+def _kit(folder):
+    return {"home": {"frontKitFile": f"{folder}/home_front.webp"},
+            "away": {"frontKitFile": f"{folder}/away_front.webp"}}
+
+
+BLANK_KITS = {"home": {"frontKitFile": ""}, "away": {"frontKitFile": ""}}
+
+
+def _kitless_team(tmp_path):
+    t = tmp_path / "teams"
+    _write(str(t / "K" / "k.json"), {"8": {
+        "2018": {"name": "K", "kits": _kit("kits_2018"), "logos": {"main": "l18.png"}, "ball": "b18"},
+        "2019": {"name": "K", "kits": _kit("kits_2019"), "logos": {"main": "l19.png"}},
+        "2020": {"name": "K", "kits": BLANK_KITS, "logos": {"main": ""}, "noKit": True},
+        "2021": {"name": "K", "kits": BLANK_KITS, "logos": {"main": "own.png"}, "noKit": True},
+        "2022": {"name": "K", "kits": _kit("kits_2022"), "enabled": False},
+        "2023": {"name": "K", "kits": BLANK_KITS, "noKit": True, "draft": True}}})
+    _write(str(t / "E" / "e.json"), {"9": {
+        "2010": {"name": "E", "kits": BLANK_KITS, "noKit": True},
+        "2012": {"name": "E", "kits": _kit("kits_2012")}}})
+    _write(str(t / "N" / "n.json"), {"10": {"2010": {"name": "N", "kits": BLANK_KITS, "noKit": True}}})
+    return t
+
+
+def test_kitless_seasons_hidden_by_default(tmp_path):
+    loader = TeamDataLoader(str(_kitless_team(tmp_path)), str(tmp_path / "players"))
+    teams = loader.load_teams()
+    assert list(teams["8"]) == ["2018", "2019"]
+    assert list(loader.team_no_kit["8"]) == ["2020", "2021"]
+    assert list(loader.team_drafts["8"]) == ["2023"]                  # a draft stays a draft
+    assert "10" not in teams and list(loader.team_no_kit["10"]) == ["2010"]
+
+
+def test_kitless_seasons_shown_in_nearest_kit(tmp_path):
+    loader = TeamDataLoader(str(_kitless_team(tmp_path)), str(tmp_path / "players"), show_no_kit=True)
+    teams = loader.load_teams()
+    assert list(teams["8"]) == ["2018", "2019", "2020", "2021"]
+    s20, s21 = teams["8"]["2020"], teams["8"]["2021"]
+    assert s20["kits"] == _kit("kits_2019")                             # previous, not the disabled 2022
+    assert s20["logos"] == {"main": "l19.png"} and "ball" not in s20    # blank crest borrowed
+    assert s21["kits"] == _kit("kits_2019") and s21["logos"] == {"main": "own.png"}
+    assert teams["9"]["2010"]["kits"] == _kit("kits_2012")              # none earlier: the later one
+    assert "10" not in teams and "10" in loader.team_no_kit            # nothing to borrow
+    assert "8" not in loader.team_no_kit
+    assert loader.teams_raw["8"]["2020"]["kits"] == BLANK_KITS          # stored as it was
+
+
+def test_strip_borrowed_gives_the_stored_season(tmp_path):
+    from app import game_data as G
+    loader = TeamDataLoader(str(_kitless_team(tmp_path)), str(tmp_path / "players"), show_no_kit=True)
+    teams = loader.load_teams()
+    assert G.strip_borrowed(teams["8"]["2020"]) == loader.teams_raw["8"]["2020"]
+    assert G.strip_borrowed(teams["9"]["2010"]) == loader.teams_raw["9"]["2010"]
+    assert G.strip_borrowed(teams["8"]["2019"]) is teams["8"]["2019"]
+
+
 def test_load_players_last_duplicate_wins(teams_tree):
     loader = TeamDataLoader(str(teams_tree / "teams"), str(teams_tree / "players"))
     players = loader.load_players()
