@@ -1,7 +1,8 @@
 """
-backend/pad_layer.py — Controller Fix (Settings > Gameplay)
-============================================================
-Optional, off by default. On: the pad layer (assets/padlayer, built from
+backend/pad_layer.py — Controller Mode "Pad Layer" (Settings > Gameplay)
+=========================================================================
+The last resort when a pad does not work with the game's own code (Controller
+Mode "Fix", backend/controller_fix.py, comes first). Off by default. On: the pad layer (assets/padlayer, built from
 reR08 patches_dll/padlayer) goes next to Rugby08.exe:
 
     dinput.dll   DirectInput proxy: keyboard and mouse stay the game's own;
@@ -15,14 +16,16 @@ The proxy falls back to that on its own too, whenever something is wrong
 (SDL2.dll missing or failing, no pad at start): see its README.
 
 The game's buttons go by PlayStation names (its own help texts do); the pad
-buttons by Xbox names, as SDL2 reports every pad by position.
+buttons by Xbox names, as SDL2 reports every pad by position. "maul" is the
+lineout maul-or-pass button of rugby08patches.dll, which reads it from the
+layer. The layer plays the game's own rumble on the pads too.
 """
 import filecmp
 import os
 import shutil
 
 from shared.config import config
-from shared.pad_buttons import button_map
+from shared.pad_buttons import PAD_BUTTONS, button_map
 from shared.log import get_logger
 
 log = get_logger(__name__)
@@ -42,7 +45,7 @@ def files_directory():
 
 def ini_text(buttons=None, min_pads=0):
     lines = [
-        "; Written by Rugby 08 Revival at each match (Settings > Gameplay > Controller Fix).",
+        "; Written by Rugby 08 Revival at each match (Settings > Gameplay > Controller Mode).",
         "; Every key: assets/padlayer/README.md of the mod.",
         "[pad]",
         "enabled=1",
@@ -52,6 +55,27 @@ def ini_text(buttons=None, min_pads=0):
     ]
     lines += [f"{game}={pad}" for game, pad in button_map(buttons).items()]
     return "\n".join(lines) + "\n"
+
+
+def with_maul(buttons, maul_button):
+    """`buttons` with the lineout maul on user_prefs.lineout_maul_button
+    (a pad button name, or a DirectInput number of an Xbox pad) unless the
+    Settings rows set it."""
+    out = dict(buttons or {})
+    if "maul" in out:
+        return out
+    name = str(maul_button).strip().lower()
+    if name in ("off", "0", ""):
+        name = "none"
+    name = _XBOX_DI.get(name, "back" if name == "select" else name)
+    if name in {key for key, _label in PAD_BUTTONS}:
+        out["maul"] = name
+    return out
+
+
+# DirectInput button number -> pad button, Xbox pads (mod_utils._PAD_BUTTONS)
+_XBOX_DI = {"1": "a", "2": "b", "3": "x", "4": "y", "5": "lb", "6": "rb",
+            "7": "back", "8": "start", "9": "ls", "10": "rs"}
 
 
 def _is_ours(path):
@@ -79,13 +103,13 @@ def deploy(game_dir, enabled, buttons=None):
     try:
         dll = os.path.join(game_dir, DLL_NAME)
         if os.path.isfile(dll) and not _is_ours(dll):
-            log.warning(f"Controller Fix: {DLL_NAME} next to the game is not the mod's "
-                        f"(another input wrapper?): left alone, the fix is not used")
+            log.warning(f"Pad Layer: {DLL_NAME} next to the game is not the mod's "
+                        f"(another input wrapper?): left alone, the layer is not used")
             return False
         for name in (DLL_NAME, SDL_NAME):
             src = os.path.join(src_dir, name)
             if not os.path.isfile(src):
-                log.error(f"Controller Fix: {src} missing, the fix is not used")
+                log.error(f"Pad Layer: {src} missing, the layer is not used")
                 remove(game_dir)
                 return False
         for name in (DLL_NAME, SDL_NAME):
@@ -93,11 +117,11 @@ def deploy(game_dir, enabled, buttons=None):
         with open(os.path.join(game_dir, INI_NAME), "w", encoding="utf-8") as f:
             f.write(ini_text(buttons))
     except OSError as e:
-        log.error(f"Controller Fix: could not deploy ({e}); the game reads its pads itself")
+        log.error(f"Pad Layer: could not deploy ({e}); the game reads its pads itself")
         remove(game_dir)
         return False
     _ensure_wine_override()
-    log.info("Controller Fix on: " + ", ".join(f"{g}={p}" for g, p in button_map(buttons).items()))
+    log.info("Pad Layer on: " + ", ".join(f"{g}={p}" for g, p in button_map(buttons).items()))
     return True
 
 
@@ -118,9 +142,9 @@ def remove(game_dir):
         try:
             if os.path.isfile(path):
                 os.remove(path)
-                log.debug(f"Controller Fix off: {name} removed")
+                log.debug(f"Pad Layer off: {name} removed")
         except OSError as e:
-            log.warning(f"Controller Fix: could not remove {name}: {e}")
+            log.warning(f"Pad Layer: could not remove {name}: {e}")
 
 
 def _ensure_wine_override():

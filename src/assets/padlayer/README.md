@@ -1,6 +1,6 @@
 # Pad layer (dinput.dll proxy)
 
-Optional controller layer for Rugby 08 (Revival: Settings > Gameplay > Controller Fix).
+Optional controller layer for Rugby 08 (Revival: Settings > Gameplay > Controller Mode "Pad Layer").
 Every gamepad SDL2 knows (Xbox 360/One/Series, DualShock 3/4, DualSense,
 Switch Pro, 8BitDo, Logitech, generic DirectInput pads...) is shown to the game
 as one known pad, with a correct right stick, and every game button can be
@@ -31,6 +31,35 @@ reassigned.
   then `guid|path|name`), so PAD n on the Revival controller board = the
   game's n-th pad. A pad unplugged keeps its slot and comes back to it.
 
+## Rumble
+
+- The game's own rumble: Rugby 08 has console rumble (RumbleEventHandler
+  0x6ab470, on while the profile's vibration bit +0x258 & 1 is set, the
+  default) that plays presets (table 0x998dc8: per event, motor 2 and motor 3
+  duration in ms and strength 0..65535) through the input device's virtual
+  SetRumble(motor, ms, strength) (wrapper 0x630200). On PC that method is an
+  empty stub (0x81c660), so the stock game never rumbles. The layer points the
+  stub's slots in the two device vtables (0x90f0f4, 0x90f0c0; method 1, the
+  pause stop 0x81b7b0, too) at its own code after checking their bytes; for a
+  virtual pad it plays motor 2 on the big (low) motor and motor 3 on the small
+  (high) one, any other device stays a no-op. Seen in game: tackles and hits
+  give 300 ms at 30000 on both motors.
+- DirectInput force feedback for any other caller: the virtual pads report
+  FF with two actuators, `CreateEffect` gives working effects (constant,
+  ramp, periodic, condition, custom), with gain, envelope, duration,
+  iterations, start delay, `SendForceFeedbackCommand`. Short periodic effects
+  (< 60 ms period) go to the small motor, the rest to the big one.
+- `rumble=` scales everything (0 = no rumble, pads report no FF; 200 max).
+  Sent through SDL (`SDL_GameControllerRumble`, else `SDL_JoystickRumble`).
+
+## Lineout maul (rugby08patches.dll)
+
+`[buttons] maul=` is not a game button: the export
+`int R08PadExtraButtons(void)` returns bit 0 while that pad button is held on
+any pad (-1 when the layer is not in use), and rugby08patches.dll's
+lineout_jump reads its maul-or-pass button from it instead of the raw pads,
+so the button follows the user's assignment.
+
 ## Fail-safe
 
 Pass-through (the game exactly as without the proxy) when: `r08pad.ini`
@@ -52,6 +81,7 @@ invert_left_y=0
 invert_right_y=0
 dpad_to_left_stick=1
 start_wait_ms=1500
+rumble=100            ; % (0 off .. 200)
 [buttons]             ; game button = pad button(s), comma separated, or none
 cross=a
 square=x
@@ -65,6 +95,7 @@ start=start
 select=back
 l3=ls
 r3=rs
+maul=rb               ; rugby08patches.dll lineout maul-or-pass (not a game button)
 [sdl_hints]           ; optional, passed to SDL_SetHint (troubleshooting)
 ; SDL_JOYSTICK_HIDAPI=0
 ```
@@ -81,3 +112,8 @@ exe adds SDL mappings.
 - in game (harness): CSV row matched (conf 8 DUAL, record "Logitech Dual
   Action Pad"), each button lands on the expected game bit, both sticks and
   the D-pad reach the game. Not tested: native Windows, real DS4/DualSense.
+- rumble: FF client (caps, 12 effect types, gain, constant/sine to big/small
+  motor, STOPALL, unacquired Start refused) and in a match (game rumble
+  events -> motor commands on the virtual X360 pad, on then off after 300 ms).
+- maul: with `maul=lb`, rugby08patches.dll logs "pad layer yes" and "maul pad
+  button down/up" on LB.

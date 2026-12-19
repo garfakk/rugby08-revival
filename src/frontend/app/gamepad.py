@@ -226,14 +226,14 @@ class LinuxJoystickSource:
 
 def open_source():
     """This platform's pad source, None when there is none. On Windows with
-    Settings > Controller Fix on: SDL2, every kind of pad in the game's order
-    (app/sdl_pads.py); XInput if that fails."""
+    Settings > Controller Mode "Fix" or "Pad Layer": SDL2, every kind of pad
+    in the game's order (app/sdl_pads.py); XInput if that fails."""
     if sys.platform == "win32":
         from shared.user_prefs import user_prefs
-        if user_prefs.pad_layer:
+        if user_prefs.pad_layer or user_prefs.controller_fix:
             try:
                 from app.sdl_pads import SdlPadSource
-                return SdlPadSource()
+                return SdlPadSource(game_order=user_prefs.controller_fix)
             except (OSError, AttributeError) as e:
                 log.warning(f"gamepad: SDL2 not usable ({e}), XInput instead")
     try:
@@ -245,7 +245,7 @@ def open_source():
 
 def reopen_source():
     """The running navigator reads the pads through open_source() again
-    (Settings > Controller Fix changed which source that is)."""
+    (Settings > Controller Mode changed which source that is)."""
     nav = navigator()
     if nav is None:
         return

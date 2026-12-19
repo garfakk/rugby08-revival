@@ -49,7 +49,9 @@ HIDDEN_SETTINGS = {"gamma"}
 LOG_LEVELS = ["OFF", "DEBUG", "INFO", "WARNING", "ERROR"]
 # The game's Gameplay options shown under "controls" rather than "rules"
 CONTROL_KEYS = ("offload", "lineout")
-PAD_LAYER_LABEL = "Controller Fix"
+CONTROLLER_MODE_LABEL = "Controller Mode"
+# user_prefs.CONTROLLER_MODES, as the row shows them
+CONTROLLER_MODE_CHOICES = (("off", "Off"), ("fix", "Fix"), ("layer", "Pad Layer"))
 
 
 def restart_app():
@@ -333,9 +335,13 @@ class SettingsScreen(QWidget):
         ] + self._pad_layer_rows()
 
     def _pad_layer_rows(self):
-        """Controller Fix (backend/pad_layer.py): every pad read through the
-        mod's pad layer; when on, which pad button plays each game button."""
-        rows = [ToggleRow(PAD_LAYER_LABEL, user_prefs.pad_layer, self._set_pad_layer)]
+        """Controller Mode: Off, Fix (backend/controller_fix.py: the game's own
+        pad code set right) or Pad Layer (backend/pad_layer.py: every pad read
+        through the mod's layer, the last resort); with the layer, which pad
+        button plays each game button."""
+        labels = [label for _key, label in CONTROLLER_MODE_CHOICES]
+        current = dict(CONTROLLER_MODE_CHOICES).get(user_prefs.controller_mode, labels[0])
+        rows = [CycleRow(CONTROLLER_MODE_LABEL, labels, current, self._set_controller_mode)]
         if not user_prefs.pad_layer:
             return rows
         labels = [label for _key, label in PAD_BUTTONS]
@@ -352,16 +358,17 @@ class SettingsScreen(QWidget):
             rows.append(CycleRow(label, labels, pad_label, _set(game)))
         return rows
 
-    def _set_pad_layer(self, on):
-        if user_prefs.pad_layer == bool(on):
+    def _set_controller_mode(self, label):
+        mode = next((key for key, l in CONTROLLER_MODE_CHOICES if l == label), "off")
+        if user_prefs.controller_mode == mode:
             return
-        user_prefs.pad_layer = bool(on)
+        user_prefs.controller_mode = mode
         user_prefs.save()
         from app import gamepad
-        gamepad.reopen_source()                     # Windows: SDL2 order <-> XInput
+        gamepad.reopen_source()                     # Windows: which pads the menus list, in which order
         index = TABS.index("Gameplay")
         self._fill_page(index)                      # the button rows come or go
-        row = next((r for r in self._rows[index] if r.label.text() == PAD_LAYER_LABEL), None)
+        row = next((r for r in self._rows[index] if r.label.text() == CONTROLLER_MODE_LABEL), None)
         if row is not None:
             row.setFocus()
 
@@ -485,7 +492,7 @@ class SettingsScreen(QWidget):
                 user_prefs.coin_toss = False
                 user_prefs.difficulty = "elite"
                 user_prefs.lineout_jump = False
-                user_prefs.pad_layer = False
+                user_prefs.controller_mode = "off"
                 user_prefs.pad_buttons = {}
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])

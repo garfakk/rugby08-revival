@@ -1,16 +1,20 @@
 """
-app/sdl_pads.py — the menus' pads read like the game's Controller Fix does
-==========================================================================
-With Settings > Controller Fix on, the game reads its pads through the pad
-layer (backend/pad_layer.py: dinput.dll + SDL2), which sees every kind of pad
-(Xbox, PlayStation, Switch, generic) and numbers them in its own order. On
-Windows the menus then read the pads the same way, with the 64-bit SDL2
-shipped next to the pad layer (assets/padlayer/x64/SDL2.dll), so every pad
-gets an icon on the controllers board and PAD n there is the game's n-th pad.
+app/sdl_pads.py — the menus' pads in the game's order (Controller Mode)
+=======================================================================
+On Windows with Settings > Gameplay > Controller Mode "Fix" or "Pad Layer",
+the menus read the pads with the 64-bit SDL2 shipped with the pad layer
+(assets/padlayer/x64/SDL2.dll), which sees every kind of pad (Xbox,
+PlayStation, Switch, generic), not just XInput ones: every pad gets an icon on
+the controllers board, and PAD n there is the game's n-th pad.
 
-The order must stay the pad layer's (reR08 patches_dll/padlayer/dinput.cpp
-DeviceKey/Eligible): XInput pads first by slot, then by GUID, path, name;
-wheels, flight sticks and throttles left out. Same SDL hints too.
+The order:
+  "Pad Layer" (game_order=False): the pad layer's (reR08 patches_dll/padlayer/
+      dinput.cpp DeviceKey/Eligible): XInput pads first by slot, then by GUID,
+      path, name; wheels, flight sticks and throttles left out. Same SDL
+      hints too.
+  "Fix" (game_order=True): the game's own DirectInput order
+      (app/dinput_order.py), each pad found by its ids; a device the game
+      numbers that SDL can't read keeps its number, without buttons.
 """
 import ctypes
 import os
@@ -58,7 +62,7 @@ class SdlPadSource:
     """Every pad SDL2 sees, as {index: buttons pressed}, index = the pad
     layer's order of the pads connected now."""
 
-    def __init__(self, dll_path=None):
+    def __init__(self, dll_path=None, game_order=False):
         from app.gamepad import stick_directions
         self._stick_directions = stick_directions
         path = dll_path or sdl_dll_path()
@@ -72,6 +76,10 @@ class SdlPadSource:
         s.SDL_JoystickNameForIndex.restype = ctypes.c_char_p
         s.SDL_JoystickNameForIndex.argtypes = [ctypes.c_int]
         self._path_fn = getattr(s, "SDL_JoystickPathForIndex", None)
+        s.SDL_JoystickGetDeviceVendor.restype = ctypes.c_uint16
+        s.SDL_JoystickGetDeviceVendor.argtypes = [ctypes.c_int]
+        s.SDL_JoystickGetDeviceProduct.restype = ctypes.c_uint16
+        s.SDL_JoystickGetDeviceProduct.argtypes = [ctypes.c_int]
         if self._path_fn is not None:
             self._path_fn.restype = ctypes.c_char_p
             self._path_fn.argtypes = [ctypes.c_int]
@@ -104,9 +112,13 @@ class SdlPadSource:
         if s.SDL_Init(_INIT_GAMECONTROLLER | _INIT_JOYSTICK | _INIT_EVENTS) != 0:
             raise OSError(f"SDL_Init failed: {s.SDL_GetError().decode(errors='replace')}")
         self._open = {}             # instance id: (key, controller or None, joystick or None)
+        self._ids = {}              # instance id: (vendor, product, name)
         self._stick_held = {}
         self._ignored = set()
-        log.info("gamepad: SDL2 (Controller Fix order)")
+        self._game_order = game_order
+        self._positions = None      # game order: (game pad count, {instance id: position})
+        self._positions_of = None   # ... worked out for these instance ids
+        log.info(f"gamepad: SDL2 ({'game' if game_order else 'pad layer'} order)")
 
     def _eligible(self, index):
         if self._sdl.SDL_IsGameController(index):
@@ -134,12 +146,13 @@ class SdlPadSource:
                 else:
                     s.SDL_JoystickClose(js)
                 del self._open[iid]
+                self._ids.pop(iid, None)
                 self._stick_held.pop(iid, None)
         for index in range(s.SDL_NumJoysticks()):
             iid = s.SDL_JoystickGetDeviceInstanceID(index)
             if iid < 0 or iid in self._open or iid in self._ignored:
                 continue
-            if not self._eligible(index):
+            if not self._game_order and not self._eligible(index):
                 self._ignored.add(iid)
                 continue
             key = self._key(index)
@@ -149,6 +162,8 @@ class SdlPadSource:
                 self._ignored.add(iid)
                 continue
             self._open[iid] = (key, gc, js)
+            name = (s.SDL_JoystickNameForIndex(index) or b"").decode(errors="replace")
+            self._ids[iid] = (s.SDL_JoystickGetDeviceVendor(index), s.SDL_JoystickGetDeviceProduct(index), name)
 
     def _read(self, iid, gc, js):
         s = self._sdl
@@ -160,9 +175,12 @@ class SdlPadSource:
             x = s.SDL_GameControllerGetAxis(gc, 0) / 32767
             y = -s.SDL_GameControllerGetAxis(gc, 1) / 32767
         else:
-            # raw button i = the game's button i, as the pad layer reads such
-            # a pad (Cross, Square, Triangle, Circle, L1, R2, R1, Start, L2, Select)
-            names = ("a", "x", "y", "b", "lb", None, "rb", "start", None, "select")
+            # pad layer: raw button i = the game's button i, as the layer reads
+            # such a pad (Cross, Square, Triangle, Circle, L1, R2, R1, Start, L2,
+            # Select); game order: generic HID pads, by place (1 Square / X,
+            # 2 Cross / A, 3 Circle / B, 4 Triangle / Y ... 9 Back, 10 Start)
+            names = (("x", "a", "b", "y", "lb", "rb", None, None, "select", "start") if self._game_order
+                     else ("a", "x", "y", "b", "lb", None, "rb", "start", None, "select"))
             for b, name in enumerate(names[:s.SDL_JoystickNumButtons(js)]):
                 if name and s.SDL_JoystickGetButton(js, b):
                     pressed.add(name)
@@ -177,11 +195,36 @@ class SdlPadSource:
         self._stick_held[iid] = sticks
         return pressed | sticks
 
+    def _game_positions(self):
+        """(game pad count, {instance id: position}) from DirectInput, worked
+        out again when a pad comes or goes; None when DirectInput can't tell."""
+        ids = frozenset(self._open)
+        if self._positions_of != ids:
+            from app import dinput_order
+            self._positions_of = ids
+            game = dinput_order.game_pads()
+            if game is None:
+                self._positions = None
+            else:
+                ordered = sorted(self._open.items(), key=lambda item: item[1][0])
+                sdl = [(iid, *self._ids.get(iid, (0, 0, ""))) for iid, _ in ordered]
+                self._positions = (len(game), dinput_order.match(game, sdl))
+                log.info(f"gamepad: game order {[g[2] for g in game]}")
+        return self._positions
+
     def pads(self):
         s = self._sdl
         s.SDL_PumpEvents()
         s.SDL_FlushEvents(0, 0xFFFF)
         self._scan()
+        positions = self._game_positions() if self._game_order else None
+        if positions is not None:
+            count, where = positions
+            out = {i: set() for i in range(count)}
+            for iid, (_key, gc, js) in self._open.items():
+                if iid in where:
+                    out[where[iid]] = self._read(iid, gc, js)
+            return out
         ordered = sorted(self._open.items(), key=lambda item: item[1][0])
         return {i: self._read(iid, gc, js) for i, (iid, (_key, gc, js)) in enumerate(ordered)}
 

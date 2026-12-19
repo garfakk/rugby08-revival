@@ -35,6 +35,8 @@ def _prefs_dir() -> str:
 PREFS_DIR = _prefs_dir()
 _PREFS_FILE = os.path.join(PREFS_DIR, "user_prefs.ini")
 _SECTION = "prefs"
+# Settings > Gameplay > Controller Mode
+CONTROLLER_MODES = ("off", "fix", "layer")
 # The coin toss before a match (Settings > Coin Toss) is not offered for now:
 # the setting is hidden and always off, whatever user_prefs.ini says.
 COIN_TOSS_OFFERED = False
@@ -140,10 +142,13 @@ class UserPrefs:
         self.use_dgvoodoo = ""
         self.lineout_maul_key = "space"
         self.lineout_maul_button = "rb"
-        # Controller Fix (backend/pad_layer.py): the game reads every pad
-        # through the mod's pad layer (dinput.dll + SDL2) instead of its own
-        # DirectInput code. Off by default. Settings > Gameplay.
-        self.pad_layer = False
+        # Settings > Gameplay > Controller Mode (CONTROLLER_MODES):
+        # "off" the game as shipped; "fix" the game's own DirectInput pads with
+        # rows for today's pads in its controltypes.csv and the menus listing
+        # pads in the game's order (backend/controller_fix.py); "layer" the
+        # last resort: every pad read through the mod's pad layer (dinput.dll +
+        # SDL2, backend/pad_layer.py) instead of the game's code.
+        self.controller_mode = "off"
         # Its game button -> pad button choices that differ from the defaults
         # ({"cross": "x"}; pad_layer.DEFAULT_BUTTONS). Saved as "cross=x;...".
         self.pad_buttons = {}
@@ -222,8 +227,21 @@ class UserPrefs:
                                            fallback=self.lineout_maul_key).strip().lower() or "space"
             self.lineout_maul_button = cp.get(_SECTION, "lineout_maul_button",
                                               fallback=self.lineout_maul_button).strip().lower() or "none"
-            self.pad_layer = cp.getboolean(_SECTION, "pad_layer", fallback=self.pad_layer)
+            mode = cp.get(_SECTION, "controller_mode", fallback="").strip().lower()
+            if mode not in CONTROLLER_MODES:        # before: pad_layer = True/False
+                mode = "layer" if cp.getboolean(_SECTION, "pad_layer", fallback=False) else "off"
+            self.controller_mode = mode
             self.pad_buttons = parse_buttons(cp.get(_SECTION, "pad_buttons", fallback=""))
+
+    @property
+    def pad_layer(self):
+        """Controller Mode "layer": the game reads pads through the pad layer."""
+        return self.controller_mode == "layer"
+
+    @property
+    def controller_fix(self):
+        """Controller Mode "fix": the game's own pad code, set right."""
+        return self.controller_mode == "fix"
 
     def screen_ratio_label(self):
         """The Settings > Screen Ratio choice: "Auto" or a SCREEN_RATIOS label."""
@@ -277,7 +295,7 @@ class UserPrefs:
                         "use_dgvoodoo": self.use_dgvoodoo,
                         "lineout_maul_key": self.lineout_maul_key,
                         "lineout_maul_button": self.lineout_maul_button,
-                        "pad_layer": str(self.pad_layer),
+                        "controller_mode": self.controller_mode,
                         "pad_buttons": format_buttons(self.pad_buttons)}
         if not self.screen_ratio_set:
             # left out until chosen, so the first launch still detects it

@@ -408,13 +408,13 @@ def test_settings_gameplay_controls_group(window, qapp):
     window.show_main()
 
 
-def test_settings_controller_fix(window, qapp, monkeypatch):
-    """Controller Fix: off by default, its button rows only when on; a row
-    sets the button; Reset turns it off again."""
+def test_settings_controller_mode(window, qapp, monkeypatch):
+    """Controller Mode: Off by default; Fix, then Pad Layer with its button
+    rows (Lineout Maul too); a row sets the button; Reset turns it off."""
     from shared.user_prefs import user_prefs
     from screens.settings import TABS
     from app import gamepad
-    monkeypatch.setattr(user_prefs, "pad_layer", False)
+    monkeypatch.setattr(user_prefs, "controller_mode", "off")
     monkeypatch.setattr(user_prefs, "pad_buttons", {})
     monkeypatch.setattr(user_prefs, "save", lambda: None)
     monkeypatch.setattr(gamepad, "reopen_source", lambda: None)
@@ -423,15 +423,20 @@ def test_settings_controller_fix(window, qapp, monkeypatch):
     s._fill_page(TABS.index("Gameplay"))
     qapp.processEvents()
     rows = _settings_rows(s, "Gameplay")
-    assert "Controller Fix" in rows and "Cross" not in rows
-    rows["Controller Fix"].adjust(1)
+    assert rows["Controller Mode"].current() == "Off" and "Cross" not in rows
+    rows["Controller Mode"].adjust(1)
+    assert user_prefs.controller_mode == "fix" and user_prefs.controller_fix
+    rows = _settings_rows(s, "Gameplay")
+    assert "Cross" not in rows
+    rows["Controller Mode"].adjust(1)
     assert user_prefs.pad_layer
     rows = _settings_rows(s, "Gameplay")
     assert rows["Cross"].current() == "A / Cross" and rows["Select"].current() == "Back / Share"
+    assert rows["Lineout Maul"].current() == "RB / R1"
     rows["Cross"].adjust(1)
     assert user_prefs.pad_buttons == {"cross": "b"}
     s.reset_tab(TABS.index("Gameplay"))
-    assert not user_prefs.pad_layer and user_prefs.pad_buttons == {}
+    assert user_prefs.controller_mode == "off" and user_prefs.pad_buttons == {}
     assert "Cross" not in _settings_rows(s, "Gameplay")
     window.show_main()
 

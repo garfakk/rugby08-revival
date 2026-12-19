@@ -1,5 +1,5 @@
 """
-shared/pad_buttons.py — the Controller Fix's button names
+shared/pad_buttons.py — the pad layer's button names
 ==========================================================
 Game buttons (PlayStation names, as the game's own help texts) and the pad
 buttons they can take (the pad layer's names: SDL2 reads every pad by
@@ -12,12 +12,16 @@ GAME_BUTTONS = (
     ("cross", "Cross"), ("square", "Square"), ("triangle", "Triangle"), ("circle", "Circle"),
     ("l1", "L1"), ("r1", "R1"), ("l2", "L2"), ("r2", "R2"),
     ("start", "Start"), ("select", "Select"),
+    ("maul", "Lineout Maul"),
 )
 # By position: Cross = the bottom face button (A on an Xbox pad)
 DEFAULT_BUTTONS = {
     "cross": "a", "square": "x", "triangle": "y", "circle": "b",
     "l1": "lb", "r1": "rb", "l2": "lt", "r2": "rt",
     "start": "start", "select": "back",
+    # not a game button: rugby08patches.dll's lineout maul-or-pass reads it
+    # from the pad layer (R08PadExtraButtons), so it follows reassignment
+    "maul": "rb",
 }
 # (key, label) of the pad buttons a game button can take (names as the proxy reads them)
 PAD_BUTTONS = (

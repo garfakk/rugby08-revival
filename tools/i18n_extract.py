@@ -23,7 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(SRC, "assets", "i18n", "keys.json")
 PACKAGES = ("frontend", "backend", "shared")
-SKIP_FILES = {"log.py", "version.py", "game_specific_variables.py", "original_game_files.py"}
+SKIP_FILES = {"log.py", "version.py", "game_specific_variables.py", "original_game_files.py",
+              "controller_fix.py", "dinput_order.py"}         # game data and DirectInput names, no UI text
 SKIP_DIRS = {"__pycache__", "omodel", "updater"}
 
 # calls whose string arguments are never shown

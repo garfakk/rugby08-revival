@@ -32,7 +32,7 @@ from shared.config import *
 from backend.R08_handler import *
 import backend.game_files_processor as game_files_processor
 import backend.mod_utils as mod_utils
-from backend import commentary_deploy, pad_layer, referee
+from backend import commentary_deploy, controller_fix, pad_layer, referee
 from shared.game_profile import game_profile
 from shared.user_prefs import user_prefs
 
@@ -145,9 +145,12 @@ def start_match(match_data, copy_static_files = True, create_mission_file = True
     else:
         log.debug("Statics files not copied")
 
-    # Controller Fix (Settings > Gameplay): the pad layer next to the game, or
-    # taken away when off (backend/pad_layer.py)
-    pad_layer.deploy(config.game_launcher_directory, user_prefs.pad_layer, user_prefs.pad_buttons)
+    # Settings > Gameplay > Controller Mode: Fix = the mode's rows in the game's
+    # controltypes.csv (backend/controller_fix.py), Pad Layer = the layer next
+    # to the game (backend/pad_layer.py); each taken away in the other modes
+    controller_fix.deploy(config.game_launcher_directory, user_prefs.controller_fix)
+    pad_layer.deploy(config.game_launcher_directory, user_prefs.pad_layer,
+                     pad_layer.with_maul(user_prefs.pad_buttons, user_prefs.lineout_maul_button))
 
     # The game's settings: profile template copied to the game folder and edited
     # with the user's choices from Settings. Runs after the static files so it
