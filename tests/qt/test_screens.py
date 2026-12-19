@@ -408,6 +408,34 @@ def test_settings_gameplay_controls_group(window, qapp):
     window.show_main()
 
 
+def test_settings_controller_fix(window, qapp, monkeypatch):
+    """Controller Fix: off by default, its button rows only when on; a row
+    sets the button; Reset turns it off again."""
+    from shared.user_prefs import user_prefs
+    from screens.settings import TABS
+    from app import gamepad
+    monkeypatch.setattr(user_prefs, "pad_layer", False)
+    monkeypatch.setattr(user_prefs, "pad_buttons", {})
+    monkeypatch.setattr(user_prefs, "save", lambda: None)
+    monkeypatch.setattr(gamepad, "reopen_source", lambda: None)
+    s = window.screen_settings
+    window.show_settings()
+    s._fill_page(TABS.index("Gameplay"))
+    qapp.processEvents()
+    rows = _settings_rows(s, "Gameplay")
+    assert "Controller Fix" in rows and "Cross" not in rows
+    rows["Controller Fix"].adjust(1)
+    assert user_prefs.pad_layer
+    rows = _settings_rows(s, "Gameplay")
+    assert rows["Cross"].current() == "A / Cross" and rows["Select"].current() == "Back / Share"
+    rows["Cross"].adjust(1)
+    assert user_prefs.pad_buttons == {"cross": "b"}
+    s.reset_tab(TABS.index("Gameplay"))
+    assert not user_prefs.pad_layer and user_prefs.pad_buttons == {}
+    assert "Cross" not in _settings_rows(s, "Gameplay")
+    window.show_main()
+
+
 def test_settings_preferred_difficulty(window, qapp, monkeypatch):
     """Settings > Preferred Difficulty is what quick match starts on; no
     screen centre offsets any more."""

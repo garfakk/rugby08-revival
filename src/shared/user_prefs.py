@@ -14,6 +14,7 @@ from shared.config import config
 
 
 from shared.log import get_logger
+from shared.pad_buttons import format_buttons, parse_buttons
 
 log = get_logger(__name__)
 
@@ -139,6 +140,13 @@ class UserPrefs:
         self.use_dgvoodoo = ""
         self.lineout_maul_key = "space"
         self.lineout_maul_button = "rb"
+        # Controller Fix (backend/pad_layer.py): the game reads every pad
+        # through the mod's pad layer (dinput.dll + SDL2) instead of its own
+        # DirectInput code. Off by default. Settings > Gameplay.
+        self.pad_layer = False
+        # Its game button -> pad button choices that differ from the defaults
+        # ({"cross": "x"}; pad_layer.DEFAULT_BUTTONS). Saved as "cross=x;...".
+        self.pad_buttons = {}
         # The user's team/player edits (user_data/edits) laid over the data
         # pack. Off: the pack alone is used, the edits are kept. Tools › My edits.
         self.use_edits = True
@@ -214,6 +222,8 @@ class UserPrefs:
                                            fallback=self.lineout_maul_key).strip().lower() or "space"
             self.lineout_maul_button = cp.get(_SECTION, "lineout_maul_button",
                                               fallback=self.lineout_maul_button).strip().lower() or "none"
+            self.pad_layer = cp.getboolean(_SECTION, "pad_layer", fallback=self.pad_layer)
+            self.pad_buttons = parse_buttons(cp.get(_SECTION, "pad_buttons", fallback=""))
 
     def screen_ratio_label(self):
         """The Settings > Screen Ratio choice: "Auto" or a SCREEN_RATIOS label."""
@@ -266,7 +276,9 @@ class UserPrefs:
                         "lineout_jump": str(self.lineout_jump),
                         "use_dgvoodoo": self.use_dgvoodoo,
                         "lineout_maul_key": self.lineout_maul_key,
-                        "lineout_maul_button": self.lineout_maul_button}
+                        "lineout_maul_button": self.lineout_maul_button,
+                        "pad_layer": str(self.pad_layer),
+                        "pad_buttons": format_buttons(self.pad_buttons)}
         if not self.screen_ratio_set:
             # left out until chosen, so the first launch still detects it
             del cp[_SECTION]["widescreen"], cp[_SECTION]["widescreen_aspect"]

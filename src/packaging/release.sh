@@ -36,6 +36,7 @@ step "preflight (program $APP_VERSION, data $DATA_VERSION, schema $DATA_SCHEMA)"
 (wine "$PY" -c "import PyInstaller" </dev/null 2>&1 | cat >/dev/null; exit "${PIPESTATUS[0]}") || die "PyInstaller missing in wine prefix"
 [ -f "$DATA/players/players.json" ] && [ -d "$DATA/teams" ] || die "data folder incomplete: $DATA"
 for f in d3d8.dll rugby08patches.dll; do [ -f "$SRC/assets/static_files/$f" ] || die "assets/static_files/$f missing"; done
+for f in dinput.dll SDL2.dll x64/SDL2.dll; do [ -f "$SRC/assets/padlayer/$f" ] || die "assets/padlayer/$f missing"; done
 ( cd "$SRC/assets/audio/menu" && sha256sum -c "$HERE/audio_manifest.sha256" --quiet ) 2>/dev/null \
   || "$HERE/fetch_audio.sh" || die "menu music missing/invalid, see packaging/fetch_audio.sh"
 if git -C "$SRC" rev-parse --git-dir >/dev/null 2>&1; then

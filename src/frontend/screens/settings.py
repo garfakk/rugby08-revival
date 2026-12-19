@@ -33,6 +33,7 @@ from app.team_browse import DEFAULT_STYLE, STYLES, style_label
 from app.input import Action, KEYMAP, HINT_GLYPH
 from ui import StyledButton, ToggleRow, CycleRow, SliderRow
 from ui.widgets import ActionRow
+from shared.pad_buttons import GAME_BUTTONS, PAD_BUTTONS, button_map
 from ui.broadcast import HintBar, page_header
 from ui.editor_kit import TabStrip, TabPage, ConfirmDialog
 from ui.broadcast import eyebrow_label
@@ -48,6 +49,7 @@ HIDDEN_SETTINGS = {"gamma"}
 LOG_LEVELS = ["OFF", "DEBUG", "INFO", "WARNING", "ERROR"]
 # The game's Gameplay options shown under "controls" rather than "rules"
 CONTROL_KEYS = ("offload", "lineout")
+PAD_LAYER_LABEL = "Controller Fix"
 
 
 def restart_app():
@@ -327,7 +329,41 @@ class SettingsScreen(QWidget):
 
         # rugby08patches.dll lineout_jump (backend.mod_utils.configure_match_laws)
         return self._game_rows("GAMEPLAY", keys=CONTROL_KEYS) + [
-            ToggleRow("Lineout Maul Or Pass", user_prefs.lineout_jump, _set_lineout_jump)]
+            ToggleRow("Lineout Maul Or Pass", user_prefs.lineout_jump, _set_lineout_jump),
+        ] + self._pad_layer_rows()
+
+    def _pad_layer_rows(self):
+        """Controller Fix (backend/pad_layer.py): every pad read through the
+        mod's pad layer; when on, which pad button plays each game button."""
+        rows = [ToggleRow(PAD_LAYER_LABEL, user_prefs.pad_layer, self._set_pad_layer)]
+        if not user_prefs.pad_layer:
+            return rows
+        labels = [label for _key, label in PAD_BUTTONS]
+        current = button_map(user_prefs.pad_buttons)
+
+        def _set(game):
+            def apply(label):
+                pad = next(key for key, l in PAD_BUTTONS if l == label)
+                user_prefs.pad_buttons = {**user_prefs.pad_buttons, game: pad}
+                user_prefs.save()
+            return apply
+        for game, label in GAME_BUTTONS:
+            pad_label = next(l for key, l in PAD_BUTTONS if key == current[game])
+            rows.append(CycleRow(label, labels, pad_label, _set(game)))
+        return rows
+
+    def _set_pad_layer(self, on):
+        if user_prefs.pad_layer == bool(on):
+            return
+        user_prefs.pad_layer = bool(on)
+        user_prefs.save()
+        from app import gamepad
+        gamepad.reopen_source()                     # Windows: SDL2 order <-> XInput
+        index = TABS.index("Gameplay")
+        self._fill_page(index)                      # the button rows come or go
+        row = next((r for r in self._rows[index] if r.label.text() == PAD_LAYER_LABEL), None)
+        if row is not None:
+            row.setFocus()
 
     def _advanced_rows(self):
         def _set_preview_3d(on):
@@ -449,6 +485,8 @@ class SettingsScreen(QWidget):
                 user_prefs.coin_toss = False
                 user_prefs.difficulty = "elite"
                 user_prefs.lineout_jump = False
+                user_prefs.pad_layer = False
+                user_prefs.pad_buttons = {}
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])
             if tab == "Audio" and self._music is not None:
