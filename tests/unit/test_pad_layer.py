@@ -1,4 +1,4 @@
-"""Controller Mode (Settings > Gameplay): off by default. "Pad Layer"
+"""Controller Mode (Settings > Controller): off by default. "Pad Layer"
 (backend/pad_layer.py): files deployed next to the game only when on, taken
 away when off, never somebody else's. "Fix" (backend/controller_fix.py): rows
 in the game's controltypes.csv, taken out again when off. The menus' game

@@ -8,12 +8,16 @@ One screen, two tabs (Tools › GAME ROSTER):
           of the same person, or a new player who takes another one's
           places in the season's squads (app/roster_import/plan.py)
   EXPORT  tick mod players; each lands in a slot of a roster (the same
-          person, a team-mate in his team, an empty slot…) and the roster is
-          saved where the game loads it (app/roster_import/export_plan.py)
+          person, a team-mate in his team, an empty slot…), their teams
+          take the mod squads, and the roster is saved where the game loads
+          it (app/roster_import/export_plan.py). The export's choices
+          (season, base roster, name, ticks, slots, filters) are kept in
+          roster_export.json and come back next time, ready to save again.
 
 Everything that changes how a row is treated sits in the card beside the
 list; the list only ticks.
 """
+import json
 import os
 import re
 
@@ -34,6 +38,7 @@ from app.screen_base import Screen
 from app.season import season_label
 from shared.app_paths import game_save_directory, saved_rosters
 from shared.config import config
+from shared.user_prefs import PREFS_DIR
 from ui.broadcast import HintBar, display_label, page_header
 from ui.dropdown import PopupList
 from ui.editor_kit import (
@@ -52,6 +57,28 @@ NEW = "__new__"
 AUTO = "__auto__"
 DEFAULT_NAME = "R08REV"
 CARD_W = 300
+EXPORT_MEMORY = os.path.join(PREFS_DIR, "roster_export.json")
+
+
+def load_export_memory(path=None):
+    try:
+        with open(path or EXPORT_MEMORY, encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_export_memory(data, path=None):
+    path = path or EXPORT_MEMORY
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=1)
+        os.replace(tmp, path)
+    except OSError:
+        pass
 
 
 def _pos(p):
@@ -121,6 +148,8 @@ class GameRosterScreen(Screen):
         self.undo = None
         self.exp = None                  # ExportPlan
         self.exp_files = {}
+        self._memory = None              # the last export's choices, until the plan takes them
+        self._memory_read = False
         self._build()
 
     # ── layout ───────────────────────────────────────────────────────────
@@ -622,6 +651,14 @@ class GameRosterScreen(Screen):
         pinned = {}
         if self.exp is not None and self.exp.base_path == self.exp_files.get(key):
             pinned = dict(self.exp.pinned)
+        memory, self._memory = self._memory, None
+        if memory and memory.get("season") == season:
+            ticked = [p for p in memory.get("players", []) if p in self.ds.players]
+            self.e_list.ticked = set(ticked)
+            into = memory.get("into")
+            if (stock_roster_path() if into == STOCK else into) == self.exp_files.get(key, key):
+                pinned = {str(p): int(i) for p, i in (memory.get("pins") or {}).items()
+                          if str(p) in ticked and isinstance(i, int) and 0 <= i < C.PLAYER_SLOTS}
         try:
             self.exp = ExportPlan(self.ds, season, self.exp_files.get(key, key),
                                   mod_dir=config.mod_data_directory)
@@ -644,6 +681,11 @@ class GameRosterScreen(Screen):
             if block and block.get("nationality"):
                 nations.add(block["nationality"])
         self.e_nation.set_options(sorted(nations))
+        if memory:
+            if memory.get("team") in self.e_team.options:
+                self.e_team.set_value(memory["team"])
+            if memory.get("nation") in nations:
+                self.e_nation.set_value(memory["nation"])
         self.fill_export()
 
     def _export_rows(self):
@@ -711,7 +753,10 @@ class GameRosterScreen(Screen):
             self.e_count.setText("")
         else:
             n, out = len(self.exp.ticked), len(self.exp.left_out())
-            self.e_count.setText(f"{n} / {C.PLAYER_SLOTS}" + (f" · {out} don't fit" if out else ""))
+            teams = len(self.exp.teams_written()) if n else 0
+            self.e_count.setText(f"{n} / {C.PLAYER_SLOTS}"
+                                 + (f" · {teams} team{'s' if teams != 1 else ''}" if teams else "")
+                                 + (f" · {out} don't fit" if out else ""))
             self.e_count.setStyleSheet(f"color: {DANGER_LITE if out else FG_TERTIARY};"
                                        f" background: transparent;")
         if self.tabs.index() == TAB_EXPORT:
@@ -794,6 +839,43 @@ class GameRosterScreen(Screen):
         popup.picked.connect(lambda i: i is not None and self._pin(i, pid))
         popup.open_at(self.e_pick_btn, self)
 
+    def remember_export(self):
+        """Keep the export's choices for next time (load_export_memory)."""
+        if self.exp is None:
+            return
+        save_export_memory({
+            "season": self.exp.season,
+            "into": STOCK if self.exp.base_path == stock_roster_path() else self.exp.base_path,
+            "name": roster_file_name(self.e_name.value()),
+            "players": list(self.exp.ticked),
+            "pins": {p: i for p, i in self.exp.pinned.items() if i is not None},
+            "team": self.e_team.value() or "",
+            "nation": self.e_nation.value() or "",
+        })
+
+    def _restore_export(self):
+        """The last export's season, base roster and name, once per run; its
+        ticks and slots follow when the plan is made (new_export_plan)."""
+        if self._memory_read:
+            return
+        self._memory_read = True
+        memory = load_export_memory()
+        if not memory:
+            return
+        if memory.get("season") in self.e_season.options:
+            self.e_season.set_value(memory["season"])
+        if memory.get("name"):
+            self.e_name.set_value(roster_file_name(memory["name"]))
+        into = memory.get("into")
+        if into == STOCK:
+            self.e_base.set_value(STOCK)
+        elif into and os.path.isfile(into):
+            self.refresh_export_sources(self._extra(into))
+            self.e_base.set_value(into)
+        else:
+            memory.pop("pins", None)
+        self._memory = memory
+
     def _export_image(self):
         if self.exp is None or not self.exp.ticked:
             return None
@@ -802,9 +884,15 @@ class GameRosterScreen(Screen):
             return None
         QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
-            return self.exp.build()[0]
+            rdf, report = self.exp.build()
         finally:
             QApplication.restoreOverrideCursor()
+        self._export_teams = report.get("teams", [])
+        return rdf
+
+    def _teams_text(self):
+        n = len(getattr(self, "_export_teams", []))
+        return f" · {n} team{'s' if n != 1 else ''}" if n else ""
 
     def save_to_game(self):
         folder = game_save_directory(create=True)
@@ -824,7 +912,9 @@ class GameRosterScreen(Screen):
             except (OSError, RosterError) as e:
                 self.set_status(f"Save failed: {e}", DANGER_LITE)
                 return
-            self.set_status(f"Saved {name} · in Rugby 08: My Rugby › Load/Save › Load", GREEN)
+            self.remember_export()
+            self.set_status(f"Saved {name}{self._teams_text()} · in Rugby 08: My Rugby › Load/Save › Load",
+                            GREEN)
             self.refresh_import_sources(self._extra(self.imp_files.get(self.imp_source)))
             self.refresh_export_sources(self._extra(self.exp.base_path if self.exp else None))
 
@@ -850,7 +940,8 @@ class GameRosterScreen(Screen):
         except (OSError, RosterError) as e:
             self.set_status(f"Save failed: {e}", DANGER_LITE)
             return
-        self.set_status(f"Saved {os.path.basename(path)}", GREEN)
+        self.remember_export()
+        self.set_status(f"Saved {os.path.basename(path)}{self._teams_text()}", GREEN)
 
     # ── shared ───────────────────────────────────────────────────────────
     def _primary(self):
@@ -923,6 +1014,7 @@ class GameRosterScreen(Screen):
                 field.set_value(default)
         self.refresh_import_sources(self._extra(self.imp_files.get(self.imp_source)))
         self.refresh_export_sources(self._extra(self.exp.base_path if self.exp else None))
+        self._restore_export()
         if not self.e_base.value():
             self.e_base.set_value(STOCK)
         if self.imp is None:
@@ -930,6 +1022,7 @@ class GameRosterScreen(Screen):
         self._on_tab(self.tabs.index())
 
     def leave(self):
+        self.remember_export()
         if self.on_back_cb:
             self.on_back_cb()
 

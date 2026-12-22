@@ -1,5 +1,5 @@
 """
-backend/controller_fix.py — Controller Mode "Fix" (Settings > Gameplay)
+backend/controller_fix.py — Controller Mode "Fix" (Settings > Controller)
 ========================================================================
 The game's own controller mechanism, set right for today's pads. Rugby 08
 reads pads with DirectInput and picks each pad's buttons and right stick by

@@ -1,5 +1,5 @@
 """
-backend/pad_layer.py — Controller Mode "Pad Layer" (Settings > Gameplay)
+backend/pad_layer.py — Controller Mode "Pad Layer" (Settings > Controller)
 =========================================================================
 The last resort when a pad does not work with the game's own code (Controller
 Mode "Fix", backend/controller_fix.py, comes first). Off by default. On: the pad layer (assets/padlayer, built from
@@ -45,7 +45,7 @@ def files_directory():
 
 def ini_text(buttons=None, min_pads=0):
     lines = [
-        "; Written by Rugby 08 Revival at each match (Settings > Gameplay > Controller Mode).",
+        "; Written by Rugby 08 Revival at each match (Settings > Controller > Controller Mode).",
         "; Every key: assets/padlayer/README.md of the mod.",
         "[pad]",
         "enabled=1",

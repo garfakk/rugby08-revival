@@ -2,7 +2,7 @@
 
 One tab per topic, whichever file a setting is saved to (user_prefs.ini for
 the mod's own, game_profile.ini for the game's, see shared.game_profile):
-Display, Audio, Gameplay, Camera, HUD, Advanced. A tab is a flat list of
+Display, Audio, Gameplay, Controller, Camera, HUD, Advanced. A tab is a flat list of
 rows (ui.widgets.SettingRow), grouped under small headings where it has
 more than one kind of setting. Every value is saved as soon as it
 changes.
@@ -34,12 +34,13 @@ from app.input import Action, KEYMAP, HINT_GLYPH
 from ui import StyledButton, ToggleRow, CycleRow, SliderRow
 from ui.widgets import ActionRow
 from shared.pad_buttons import GAME_BUTTONS, PAD_BUTTONS, button_map
+from ui.pad_diagram import PadDiagram
 from ui.broadcast import HintBar, page_header
 from ui.editor_kit import TabStrip, TabPage, ConfirmDialog
 from ui.broadcast import eyebrow_label
 from ui.theme import ACCENT, BTN_HEIGHT_BACK, T_SETTING_TAB
 
-TABS = ("Display", "Audio", "Gameplay", "Camera", "HUD", "Advanced")
+TABS = ("Display", "Audio", "Gameplay", "Controller", "Camera", "HUD", "Advanced")
 # The game's own option group (shared.game_profile.SECTIONS) on each tab
 GAME_SECTION = {"Display": "VIDEO", "Audio": "AUDIO", "Gameplay": "GAMEPLAY",
                 "Camera": "CAMERA", "HUD": "HUD"}
@@ -50,6 +51,9 @@ LOG_LEVELS = ["OFF", "DEBUG", "INFO", "WARNING", "ERROR"]
 # The game's Gameplay options shown under "controls" rather than "rules"
 CONTROL_KEYS = ("offload", "lineout")
 CONTROLLER_MODE_LABEL = "Controller Mode"
+CONTENT_WIDTH = 900     # the tabs and rows, centred
+PAD_CONTENT_WIDTH = 1240    # with the pad drawing beside the rows
+PAD_ROWS_MIN_WIDTH = 540    # the rows beside it, never cut
 # user_prefs.CONTROLLER_MODES, as the row shows them
 CONTROLLER_MODE_CHOICES = (("off", "Off"), ("fix", "Fix"), ("layer", "Pad Layer"))
 
@@ -85,6 +89,7 @@ class SettingsScreen(QWidget):
         self._music = music
         self._pages = []            # TabPage per tab
         self._rows = []             # per tab: [SettingRow]
+        self._pad_rows = {}         # Controller tab, Pad Layer: button rows -> game button
         self._init_ui()
         self._profile_revision = game_profile.revision
 
@@ -103,8 +108,8 @@ class SettingsScreen(QWidget):
 
         root.addWidget(page_header("Settings", on_back=self._leave))
 
-        content = QWidget()
-        content.setMaximumWidth(900)
+        content = self._content = QWidget()
+        content.setMaximumWidth(CONTENT_WIDTH)
         content.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         cl = QVBoxLayout(content)
         cl.setContentsMargins(20, 20, 20, 24)
@@ -113,7 +118,18 @@ class SettingsScreen(QWidget):
         self.tabs = TabStrip(TABS, font_size=T_SETTING_TAB)
         self.tabs.changed.connect(self._on_tab)
         self.tabs.installEventFilter(self)
-        cl.addWidget(self.tabs)
+        # the same on every tab, the Controller one wider
+        self.tabs.setFixedWidth(CONTENT_WIDTH - 40)     # fits the smallest window
+        cl.addWidget(self.tabs, 0, Qt.AlignHCenter)
+
+        # Controller tab with the Pad Layer: the pad drawing left of the
+        # button rows, kept in view as they scroll (ui.pad_diagram)
+        self.pad_diagram = PadDiagram()
+        self.pad_diagram.setMinimumWidth(360)
+        self.pad_diagram.setMaximumWidth(600)
+        self.pad_diagram.picked.connect(self._pad_picked)
+        self.pad_diagram.game_clicked.connect(self._pad_game_clicked)
+        self.pad_diagram.hide()
 
         self.stack = QStackedWidget()
         for _tab in TABS:
@@ -122,7 +138,11 @@ class SettingsScreen(QWidget):
             self._pages.append(page)
             self._rows.append([])
             self.stack.addWidget(page)
-        cl.addWidget(self.stack, stretch=1)
+        body = QHBoxLayout()
+        body.setSpacing(12)
+        body.addWidget(self.pad_diagram, 1, Qt.AlignTop)
+        body.addWidget(self.stack, 1)
+        cl.addLayout(body, stretch=1)
         self._build_pages()
 
         cl.addSpacing(14)
@@ -152,6 +172,13 @@ class SettingsScreen(QWidget):
 
     def _on_tab(self, index):
         self.stack.setCurrentIndex(index)
+        self._show_pad_diagram()
+
+    def _show_pad_diagram(self):
+        shown = TABS[self.stack.currentIndex()] == "Controller" and bool(self._pad_rows)
+        self.pad_diagram.setVisible(shown)
+        self._content.setMaximumWidth(PAD_CONTENT_WIDTH if shown else CONTENT_WIDTH)
+        self.stack.setMinimumWidth(PAD_ROWS_MIN_WIDTH if shown else 0)
 
     # ── pages ──
     def _build_pages(self):
@@ -172,6 +199,8 @@ class SettingsScreen(QWidget):
         elif tab == "Gameplay":
             groups = [("match setup", self._match_rows()), ("controls", self._control_rows()),
                       ("rules", self._game_rows("GAMEPLAY", skip=CONTROL_KEYS))]
+        elif tab == "Controller":
+            groups = [("", self._pad_layer_rows())]
         elif tab == "Advanced":
             groups = [("", self._advanced_rows())]
         else:
@@ -188,6 +217,8 @@ class SettingsScreen(QWidget):
             rows += group
         layout.addStretch()
         self._rows[index] = rows
+        if tab == "Controller":
+            self._show_pad_diagram()
 
     def _window_rows(self):
         # Windowed: the normal resizable window. Off (default): unified
@@ -332,7 +363,7 @@ class SettingsScreen(QWidget):
         # rugby08patches.dll lineout_jump (backend.mod_utils.configure_match_laws)
         return self._game_rows("GAMEPLAY", keys=CONTROL_KEYS) + [
             ToggleRow("Lineout Maul Or Pass", user_prefs.lineout_jump, _set_lineout_jump),
-        ] + self._pad_layer_rows()
+        ]
 
     def _pad_layer_rows(self):
         """Controller Mode: Off, Fix (backend/controller_fix.py: the game's own
@@ -342,21 +373,44 @@ class SettingsScreen(QWidget):
         labels = [label for _key, label in CONTROLLER_MODE_CHOICES]
         current = dict(CONTROLLER_MODE_CHOICES).get(user_prefs.controller_mode, labels[0])
         rows = [CycleRow(CONTROLLER_MODE_LABEL, labels, current, self._set_controller_mode)]
+        self._pad_rows = {}
         if not user_prefs.pad_layer:
             return rows
         labels = [label for _key, label in PAD_BUTTONS]
         current = button_map(user_prefs.pad_buttons)
+        diagram = self.pad_diagram
+        diagram.set_buttons(user_prefs.pad_buttons)
+        diagram.set_selected(GAME_BUTTONS[0][0])
 
         def _set(game):
             def apply(label):
                 pad = next(key for key, l in PAD_BUTTONS if l == label)
                 user_prefs.pad_buttons = {**user_prefs.pad_buttons, game: pad}
                 user_prefs.save()
+                diagram.set_buttons(user_prefs.pad_buttons)
             return apply
         for game, label in GAME_BUTTONS:
             pad_label = next(l for key, l in PAD_BUTTONS if key == current[game])
-            rows.append(CycleRow(label, labels, pad_label, _set(game)))
+            row = CycleRow(label, labels, pad_label, _set(game))
+            self._pad_rows[row] = game
+            rows.append(row)
         return rows
+
+    def _pad_picked(self, pad):
+        """A pad button clicked on the drawing: the game button being set
+        (the lit one) now plays it."""
+        game = self.pad_diagram.selected()
+        row = next((r for r, g in self._pad_rows.items() if g == game), None)
+        if row is None:
+            return
+        row.set_current(next(l for key, l in PAD_BUTTONS if key == pad))
+        row.setFocus(Qt.MouseFocusReason)
+
+    def _pad_game_clicked(self, game):
+        row = next((r for r, g in self._pad_rows.items() if g == game), None)
+        if row is not None:
+            row.setFocus(Qt.MouseFocusReason)
+            self._pages[TABS.index("Controller")].ensureWidgetVisible(row)
 
     def _set_controller_mode(self, label):
         mode = next((key for key, l in CONTROLLER_MODE_CHOICES if l == label), "off")
@@ -366,7 +420,7 @@ class SettingsScreen(QWidget):
         user_prefs.save()
         from app import gamepad
         gamepad.reopen_source()                     # Windows: which pads the menus list, in which order
-        index = TABS.index("Gameplay")
+        index = TABS.index("Controller")
         self._fill_page(index)                      # the button rows come or go
         row = next((r for r in self._rows[index] if r.label.text() == CONTROLLER_MODE_LABEL), None)
         if row is not None:
@@ -486,14 +540,18 @@ class SettingsScreen(QWidget):
             user_prefs.save()
             setup_logging()
             self._set_show_no_kit(False)
+        elif tab == "Controller":
+            user_prefs.controller_mode = "off"
+            user_prefs.pad_buttons = {}
+            user_prefs.save()
+            from app import gamepad
+            gamepad.reopen_source()
         else:
             if tab == "Gameplay":
                 user_prefs.wind_mode = "standard"
                 user_prefs.coin_toss = False
                 user_prefs.difficulty = "elite"
                 user_prefs.lineout_jump = False
-                user_prefs.controller_mode = "off"
-                user_prefs.pad_buttons = {}
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])
             if tab == "Audio" and self._music is not None:
@@ -530,6 +588,9 @@ class SettingsScreen(QWidget):
     def eventFilter(self, obj, event):
         """Keys on the tab strip, the rows and the footer buttons: whatever
         the row itself doesn't use (see ui.widgets.SettingRow)."""
+        if event.type() == QEvent.FocusIn and obj in self._pad_rows:
+            self.pad_diagram.set_selected(self._pad_rows[obj])    # light its pad button
+            return False
         if event.type() != QEvent.KeyPress:
             return False
         action = KEYMAP.get(event.key())

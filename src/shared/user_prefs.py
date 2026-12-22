@@ -35,7 +35,7 @@ def _prefs_dir() -> str:
 PREFS_DIR = _prefs_dir()
 _PREFS_FILE = os.path.join(PREFS_DIR, "user_prefs.ini")
 _SECTION = "prefs"
-# Settings > Gameplay > Controller Mode
+# Settings > Controller > Controller Mode
 CONTROLLER_MODES = ("off", "fix", "layer")
 # The coin toss before a match (Settings > Coin Toss) is not offered for now:
 # the setting is hidden and always off, whatever user_prefs.ini says.
@@ -142,7 +142,7 @@ class UserPrefs:
         self.use_dgvoodoo = ""
         self.lineout_maul_key = "space"
         self.lineout_maul_button = "rb"
-        # Settings > Gameplay > Controller Mode (CONTROLLER_MODES):
+        # Settings > Controller > Controller Mode (CONTROLLER_MODES):
         # "off" the game as shipped; "fix" the game's own DirectInput pads with
         # rows for today's pads in its controltypes.csv and the menus listing
         # pads in the game's order (backend/controller_fix.py); "layer" the

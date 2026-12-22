@@ -295,3 +295,36 @@ def test_export_never_lands_in_another_nations_squad(ds, tmp_path):
             continue
         inside = {roster["players"][r]["name"] for r in team["squad"] if r in roster["players"]}
         assert not inside & names, team["name"]
+
+
+def test_export_writes_the_team(ds, tmp_path):
+    """A whole match-day squad exported: the game team takes the mod squad
+    order, its roles and set plays; one player short, it keeps its own."""
+    season = "2024"
+    plan = ExportPlan(ds, season)
+    eng = _team(ds, "England", season)
+    info = ds.teams[eng][season]
+    squad = list(dict.fromkeys(str(p) for p in info["players"]))
+    plan.set_ticked(squad)
+    assert "England" in plan.teams_written() and not plan.teams_kept()
+    rdf, report = plan.build()
+    assert "England" in report["teams"]
+    roster = read_roster(C.write(str(tmp_path / "t.rdf"), rdf))
+    game = next(t for t in roster["teams"].values() if t["name"] == "England")
+    names = [roster["players"][r]["name"] for r in game["squad"][:22]]
+    assert names == [E.roster_name(ds.players[p]["display_name"]) for p in squad[:22]]
+    starters = game["squad"][:15]
+    assert all(r in starters for r in game["roles"].values())
+    captain = info.get("roles", {}).get("captain")
+    if captain in squad[:15]:
+        assert roster["players"][game["roles"]["captain"]]["name"] == \
+            E.roster_name(ds.players[captain]["display_name"])
+    for way, play in (info.get("setPlays") or {}).items():
+        if play:
+            assert game["set_plays"][way] == play
+    free = next((t["squad"] for t in roster["teams"].values() if t["name"] == "Free Agents"), [])
+    assert not set(free) & set(game["squad"])
+
+    plan.set_ticked(squad[:5])                  # the rest not in the roster: squad kept
+    unknown = [p for p in squad[:22] if plan._in_roster(p) is None]
+    assert bool(unknown) == ("England" in plan.teams_kept())

@@ -174,7 +174,11 @@ Moves players between the mod and the original Rugby 08's rosters: a `.ros` the 
 2. else over a team-mate of his team in the game, same position first (`REPLACES`). Never over a player who is also in another nation's squad
 3. else an empty slot, then a player in no team, then a player of a minor team (`EMPTY SLOT` / `REPLACES`)
 
+Teams go too: a game team with the same name as the team of an exported player takes the mod's squad order (starters, bench, then the rest up to 30), captain and kickers, and set plays. For that, every player of the mod's match-day 22 must be in the roster (exported, or already there as himself); otherwise the game keeps its squad, with your players in their team-mates' places. The count above the list says how many teams the export writes.
+
 `SAVE TO GAME` writes `<Name>.ros` (8 letters/digits) where the game looks for it; load it in the game with `My Rugby > Load/Save > Load`, `ROSTER` tab. `SAVE AS FILE…` writes a `.ros` or a `.rdf`. The mod's own matches never read these rosters.
+
+The export is remembered (season, roster to start from, name, ticked players, chosen slots, filters, in `user_data/roster_export.json`): next time the `EXPORT` tab is as you left it, so after editing players, `SAVE TO GAME` again is all it takes.
 
 What the original game can't hold is replaced by its nearest stock value: names longer than 15 letters are cut (accents dropped); custom heads become the player's stock head, a stock head named like him, or an anonymous head of his skin tone; skin pictures become the nearest of the 4 skin tones; custom boots the nearest stock boot colour; glove pictures plain gloves; tattoos, baselayers, straps and the mod's star / kick style / voice are dropped; a nation the game doesn't have leaves the nationality blank; new commentary names are silent. A different person written over a slot gets a new id, so the game shows no wrong portrait.
 

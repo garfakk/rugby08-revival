@@ -414,30 +414,38 @@ def test_settings_controller_mode(window, qapp, monkeypatch):
     from shared.user_prefs import user_prefs
     from screens.settings import TABS
     from app import gamepad
+    from PyQt5.QtCore import QEvent
     monkeypatch.setattr(user_prefs, "controller_mode", "off")
     monkeypatch.setattr(user_prefs, "pad_buttons", {})
     monkeypatch.setattr(user_prefs, "save", lambda: None)
     monkeypatch.setattr(gamepad, "reopen_source", lambda: None)
     s = window.screen_settings
     window.show_settings()
-    s._fill_page(TABS.index("Gameplay"))
+    s._fill_page(TABS.index("Controller"))
     qapp.processEvents()
-    rows = _settings_rows(s, "Gameplay")
+    rows = _settings_rows(s, "Controller")
     assert rows["Controller Mode"].current() == "Off" and "Cross" not in rows
     rows["Controller Mode"].adjust(1)
     assert user_prefs.controller_mode == "fix" and user_prefs.controller_fix
-    rows = _settings_rows(s, "Gameplay")
+    rows = _settings_rows(s, "Controller")
     assert "Cross" not in rows
     rows["Controller Mode"].adjust(1)
     assert user_prefs.pad_layer
-    rows = _settings_rows(s, "Gameplay")
+    rows = _settings_rows(s, "Controller")
     assert rows["Cross"].current() == "A / Cross" and rows["Select"].current() == "Back / Share"
     assert rows["Lineout Maul"].current() == "RB / R1"
     rows["Cross"].adjust(1)
     assert user_prefs.pad_buttons == {"cross": "b"}
-    s.reset_tab(TABS.index("Gameplay"))
+    diagram = s.pad_diagram                    # the drawing: a click on a pad button sets the lit game button
+    assert diagram.games_on("b") == ["cross", "circle"] and diagram.games_on("a") == []
+    s.eventFilter(rows["Square"], QEvent(QEvent.FocusIn))
+    assert diagram.selected() == "square"
+    diagram.picked.emit("dpup")
+    assert user_prefs.pad_buttons == {"cross": "b", "square": "dpup"}
+    assert rows["Square"].current() == "D-Pad Up" and diagram.games_on("dpup") == ["square"]
+    s.reset_tab(TABS.index("Controller"))
     assert user_prefs.controller_mode == "off" and user_prefs.pad_buttons == {}
-    assert "Cross" not in _settings_rows(s, "Gameplay")
+    assert "Cross" not in _settings_rows(s, "Controller")
     window.show_main()
 
 

@@ -26,6 +26,7 @@ def screen(qapp, data_dir, tmp_path, monkeypatch):
     monkeypatch.setattr(G, "game_save_directory", lambda create=False: str(saves))
     monkeypatch.setattr(G, "saved_rosters", lambda directory=None: {
         n[:-4]: str(saves / n / n) for n in os.listdir(saves) if n.endswith(".ros")})
+    monkeypatch.setattr(G, "EXPORT_MEMORY", str(tmp_path / "roster_export.json"))
     from app.state import DataStore
     ds = DataStore()
     w = G.GameRosterScreen(ds, lambda: None)
@@ -124,3 +125,41 @@ def test_export_saves_where_the_game_loads(screen, qapp):
     w.save_to_game()                                        # same name: asks first
     _settle(qapp)
     assert w._dialog is not None
+
+
+def test_export_is_remembered(screen, qapp):
+    """Saved once, the next visit comes back with the same season, base,
+    name, ticks, slots and filter, ready to save again; the team goes too."""
+    import screens.game_roster as G
+    w = screen
+    w.tabs.set_index(1)
+    _settle(qapp)
+    w.e_team.set_value("England")
+    w.fill_export()
+    w.e_list.check_shown()
+    _settle(qapp)
+    ticked = list(w.exp.ticked)
+    assert "team" in w.e_count.text()
+    pid = ticked[0]
+    empty = next(s.index for s in w.exp.slots if s.empty)
+    w._pin(empty, pid)
+    w.e_name.set_value("ENG")
+    w.save_to_game()
+    _settle(qapp)
+    assert "1 team" in w.status.text()
+    memory = G.load_export_memory()
+    assert memory["name"] == "ENG" and memory["players"] == ticked and memory["team"] == "England"
+
+    again = G.GameRosterScreen(w.ds, lambda: None)
+    again.resize(1280, 720)
+    again.show()
+    again.on_show()
+    again.tabs.set_index(1)
+    _settle(qapp)
+    try:
+        assert again.e_name.value() == "ENG" and again.e_season.value() == w.e_season.value()
+        assert again.e_team.value() == "England"
+        assert again.exp.ticked == ticked and again.exp.pinned == {pid: empty}
+        assert again.primary.isEnabled()
+    finally:
+        again.close()

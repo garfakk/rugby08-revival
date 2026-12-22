@@ -1,7 +1,7 @@
 """
 app/sdl_pads.py — the menus' pads in the game's order (Controller Mode)
 =======================================================================
-On Windows with Settings > Gameplay > Controller Mode "Fix" or "Pad Layer",
+On Windows with Settings > Controller > Controller Mode "Fix" or "Pad Layer",
 the menus read the pads with the 64-bit SDL2 shipped with the pad layer
 (assets/padlayer/x64/SDL2.dll), which sees every kind of pad (Xbox,
 PlayStation, Switch, generic), not just XInput ones: every pad gets an icon on
