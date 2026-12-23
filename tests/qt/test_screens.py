@@ -423,6 +423,41 @@ def test_settings_tactics_mod(window, qapp):
     window.show_main()
 
 
+def test_settings_music(window, qapp, tmp_path, monkeypatch):
+    """Audio: every track on or off, the user's own added and removed."""
+    from PyQt5.QtCore import Qt
+    from PyQt5.QtTest import QTest
+    from screens import settings
+    from shared.config import config
+    from shared.user_prefs import user_prefs
+    from ui.editor_kit import ConfirmDialog
+    from ui.file_dialog import FileDialog
+    monkeypatch.setattr(config, "user_music_directory", str(tmp_path / "music"))
+    song = tmp_path / "Band - Song.mp3"
+    song.write_bytes(b"x")
+    monkeypatch.setattr(FileDialog, "getOpenFileNames", staticmethod(lambda *a: ([str(song)], "")))
+    s = window.screen_settings
+    window.show_settings()
+    s.tabs.set_index(settings.TABS.index("Audio"))
+    qapp.processEvents()
+    rows = _settings_rows(s, "Audio")
+    track = next(r for r in rows.values() if hasattr(r, "track_id"))
+    track._toggle()
+    assert user_prefs.music_off == {track.track_id}
+    assert track.track_id not in [t["id"] for t in window.music._tracks]
+    rows["Your Own Music"].activate()
+    qapp.processEvents()
+    own = _settings_rows(s, "Audio")["Song  ·  Band"]
+    assert own.hasFocus() and "own/Band - Song.mp3" in [t["id"] for t in window.music._tracks]
+    QTest.keyClick(own, Qt.Key_Delete)
+    next(d for d in s.findChildren(ConfirmDialog) if d.isVisible()).choose("remove")
+    qapp.processEvents()
+    assert "Song  ·  Band" not in _settings_rows(s, "Audio") and not list((tmp_path / "music").iterdir())
+    s.reset_tab(settings.TABS.index("Audio"))
+    assert user_prefs.music_off == set()
+    window.show_main()
+
+
 def test_settings_controller_mode(window, qapp, monkeypatch):
     """Controller Mode: Off by default; Fix, then Pad Layer with its button
     rows (Lineout Maul too); a row sets the button; Reset turns it off."""

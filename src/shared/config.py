@@ -182,6 +182,8 @@ class Config:
     # Menu background music (Creative Commons tracks + tracks.json manifest) —
     # see assets/audio/menu/CREDITS.md and frontend/ui/music.py.
     self.menu_music_directory = os.path.join(self.mod_src_directory, "assets", "audio", "menu")
+    # The user's own menu music (Settings > Audio), never touched by updates
+    self.user_music_directory = os.path.join(user_data_directory(), "music")
 
     # Temporary working files (intermediate FSH files inserted into BIG archives,
     # extracted BIG files, memory dumps, etc.). These must NOT live in the game

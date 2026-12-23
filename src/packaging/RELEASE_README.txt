@@ -11,6 +11,7 @@ Where things live (everything is inside the one install folder; nothing in AppDa
                                R08Revival.log (attach it to bug reports). For more detail set
                                log_level = DEBUG in the [Options] section of config.ini
                                (levels: DEBUG, INFO (default), WARNING, ERROR).
+                               music\ holds the menu music you added (Settings > Audio).
                                edits\ holds your changes made in the team and player editors:
                                they are used instead of mod_data\ and a new data pack never
                                overwrites them (Tools > My edits: turn them off/on, settle

@@ -10,6 +10,9 @@ entirely once the game's own audio takes over. Two pieces:
   stay credited — that is what the medal below is for, not decoration).
   Drop a file in that folder and add a manifest entry to extend the
   playlist; no code change needed.
+* The user's own files (Settings > Audio): copied to user_data/music by
+  `add_user_tracks`, played with the rest. Any track can be turned off there
+  (user_prefs.music_off); the loading loop always plays.
 * `TrackMedal` — the bottom-left "now playing" plate that slides in whenever
   a track starts and fades itself back out a few seconds later.
 * `missing_downloads` / `MusicDownloader` — the mp3s are not in git; a dev
@@ -20,9 +23,12 @@ Alt skips to the next track; the skip is wired app-wide in
 main.MainWindow.eventFilter, since menu focus lives in whatever tile or row
 the user is on, not in a widget this module owns.
 """
+import filecmp
 import json
 import os
 import random
+import re
+import shutil
 import threading
 import urllib.request
 
@@ -36,6 +42,7 @@ from PyQt5.QtMultimedia import QMediaPlayer, QMediaContent
 
 from shared.config import config
 from shared.game_profile import game_profile
+from shared.user_prefs import user_prefs
 from ui.theme import (
     BG_RAISED, BORDER, ACCENT, FG_PRIMARY, FG_SECONDARY, FG_MUTED,
     FONT_DISPLAY, FONT_BODY,
@@ -53,6 +60,72 @@ LOADING_FADE_OUT_MS = 1500
 from shared.log import get_logger
 
 log = get_logger(__name__)
+
+
+# The user's own music: what the system's player reads (Windows: Media Foundation)
+USER_FORMATS = (".mp3", ".wav", ".wma", ".m4a", ".aac", ".flac", ".ogg")
+OWN = "own/"        # before a user file's name in a track id
+
+
+def _id3_names(path):
+    """(title, artist) of an mp3's ID3v2 tag, "" for what it does not say."""
+    found = {}
+    try:
+        with open(path, "rb") as f:
+            head = f.read(10)
+            if head[:3] != b"ID3" or head[3] not in (3, 4) or head[5] & 0x40:
+                return "", ""
+            size = lambda b, bits: sum(v << (bits * (3 - i)) for i, v in enumerate(b))
+            data = f.read(min(size(head[6:10], 7), 1 << 20))
+        at, bits = 0, 7 if head[3] == 4 else 8
+        while at + 10 < len(data) and data[at:at + 1].isalnum() and len(found) < 2:
+            name, length = data[at:at + 4], size(data[at + 4:at + 8], bits)
+            if name in (b"TIT2", b"TPE1") and length > 1:
+                body = data[at + 10:at + 10 + length]
+                codec = {0: "latin-1", 1: "utf-16", 2: "utf-16-be", 3: "utf-8"}.get(body[0], "latin-1")
+                found[name] = body[1:].decode(codec, "ignore").split("\0")[0].strip()
+            at += 10 + length
+    except OSError:
+        pass
+    return found.get(b"TIT2", ""), found.get(b"TPE1", "")
+
+
+def track_names(path):
+    """(title, artist) of a user's file: its tag, else "Artist - Title.mp3"."""
+    title, artist = _id3_names(path) if path.lower().endswith(".mp3") else ("", "")
+    if not title:
+        stem = os.path.splitext(os.path.basename(path))[0].replace("_", " ").strip()
+        stem = re.sub(r"^\d{1,3}[ .-]+(?=\D)", "", stem)          # a track number
+        first, sep, rest = stem.partition(" - ")
+        title, artist = (rest.strip(), artist or first.strip()) if sep and rest.strip() else (stem, artist)
+    return title, artist
+
+
+def add_user_tracks(paths):
+    """Copy the user's files to user_data/music. Returns (ids added,
+    [(name, reason)] left out)."""
+    directory = config.user_music_directory
+    added, refused = [], []
+    for path in paths:
+        name = os.path.basename(path)
+        stem, ext = os.path.splitext(name)
+        if ext.lower() not in USER_FORMATS:
+            refused.append((name, "Not a music file"))
+            continue
+        try:
+            os.makedirs(directory, exist_ok=True)
+            dest, n = os.path.join(directory, name), 2
+            while os.path.exists(dest) and not (os.path.samefile(dest, path)
+                                                or filecmp.cmp(dest, path, shallow=False)):
+                dest, n = os.path.join(directory, f"{stem} ({n}){ext}"), n + 1
+            if not os.path.exists(dest):
+                shutil.copyfile(path, dest + ".part")
+                os.replace(dest + ".part", dest)
+            added.append(OWN + os.path.basename(dest))
+        except OSError as exc:
+            log.warning(f"Menu music: could not add {path}: {exc}")
+            refused.append((name, exc.strerror or str(exc)))
+    return added, refused
 
 
 class MenuMusic(QObject):
@@ -78,6 +151,7 @@ class MenuMusic(QObject):
         self._suspended = False   # a match owns the speakers right now
         self._loading = False     # looping the dedicated loading track, not the playlist
         self._failed = False
+        self._bad = set()         # ids of the files the player can't read
 
         self._player = QMediaPlayer(self)
         self._player.setVolume(self._target_volume())
@@ -110,7 +184,13 @@ class MenuMusic(QObject):
 
     # ── manifest ─────────────────────────────────────────────────────────
     @staticmethod
-    def _load_manifest():
+    def all_tracks():
+        """Every track there is, the mod's then the user's, on or off:
+        [{"id", "path", "title", "artist", "own"}]."""
+        return MenuMusic._mod_tracks() + MenuMusic._user_tracks()
+
+    @staticmethod
+    def _mod_tracks():
         directory = getattr(config, "menu_music_directory", None)
         if not directory or not os.path.isdir(directory):
             return []
@@ -128,20 +208,67 @@ class MenuMusic(QObject):
                 log.warning(f"Menu music: missing file {path}, skipped")
                 continue
             tracks.append({
+                "id": entry["file"],
                 "path": path,
                 "title": entry.get("title", os.path.basename(path)),
                 "artist": entry.get("artist", ""),
+                "own": False,
             })
         return tracks
 
+    @staticmethod
+    def _user_tracks():
+        directory = getattr(config, "user_music_directory", None)
+        try:
+            names = sorted(os.listdir(directory), key=str.lower) if directory else []
+        except OSError:
+            return []                       # none added yet
+        tracks = []
+        for name in names:
+            if name.lower().endswith(USER_FORMATS):
+                path = os.path.join(directory, name)
+                title, artist = track_names(path)
+                tracks.append({"id": OWN + name, "path": path, "title": title, "artist": artist, "own": True})
+        return tracks
+
+    @staticmethod
+    def _load_manifest():
+        """The tracks to play: all but those turned off in Settings."""
+        return [t for t in MenuMusic.all_tracks() if t["id"] not in user_prefs.music_off]
+
     def reload(self):
-        """Re-read the manifest — after missing tracks were downloaded.
-        Leaves whatever is playing alone; the new list applies from the
-        next track."""
+        """Read the tracks again (missing ones downloaded, Settings > Audio).
+        What is playing goes on when it still is in the list; else the next
+        one starts, or silence when none is left."""
+        playing = self.current()
         self._tracks = self._load_manifest()
         self._order = list(range(len(self._tracks)))
         random.shuffle(self._order)
         self._pos = 0
+        if self._suspended:
+            return
+        kept = next((i for i, t in enumerate(self._tracks) if playing and t["id"] == playing["id"]), None)
+        if kept is not None:
+            self._order.remove(kept)
+            self._order.insert(0, kept)
+        elif self._player.state() != QMediaPlayer.StoppedState:
+            self._player.stop()
+            self.start()
+
+    def remove_user_track(self, track_id):
+        """Delete one of the user's own files from user_data/music."""
+        path = os.path.join(config.user_music_directory, os.path.basename(track_id[len(OWN):]))
+        if self.current() and self.current()["id"] == track_id and not self._suspended:
+            self._player.stop()
+            self._player.setMedia(QMediaContent())      # Windows: let go of the file first
+        try:
+            os.remove(path)
+        except OSError as exc:
+            log.warning(f"Menu music: could not remove {path}: {exc}")
+        user_prefs.music_off.discard(track_id)
+        user_prefs.save()
+        self.reload()
+        self.start()
 
     @property
     def available(self):
@@ -269,7 +396,9 @@ class MenuMusic(QObject):
                 log.warning(f"Menu music: unplayable loading track {LOADING_TRACK_FILE}")
             else:
                 log.warning(f"Menu music: unplayable file {self.current()}")
-                self.skip()
+                self._bad.add((self.current() or {}).get("id"))
+                if any(t["id"] not in self._bad for t in self._tracks):     # else silence, not a loop
+                    self.skip()
 
     def _on_error(self, *_args):
         # A missing platform codec/backend reports here, once per media.

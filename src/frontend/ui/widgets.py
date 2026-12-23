@@ -392,6 +392,39 @@ class ToggleRow(SettingRow):
         self._switch.update()
 
 
+class RemovableRow(ToggleRow):
+    """A ToggleRow for something the user added: REMOVE next to the switch,
+    Delete (a pad's View) does the same."""
+
+    def __init__(self, label, initial, on_toggle, on_remove, parent=None):
+        super().__init__(label, initial, on_toggle, parent)
+        self._on_remove = on_remove
+        self.remove_btn = StyledButton("REMOVE", "neutral")
+        self.remove_btn.setFixedHeight(36)
+        self.remove_btn.setFocusPolicy(Qt.NoFocus)
+        self.remove_btn.clicked.connect(on_remove)
+        box = self._switch.parentWidget().layout()
+        box.insertWidget(1, self.remove_btn)
+        # a long name is cut at the control, it never widens the page
+        self._name = label
+        self.label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self.row.setStretch(0, 1)
+        self.row.setStretch(1, 0)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        margins = self.row.contentsMargins()
+        room = self.width() - margins.left() - margins.right() - self.CONTROL_WIDTH - 2 * self.row.spacing()
+        self.label.setText(self.label.fontMetrics().elidedText(self._name, Qt.ElideRight, max(0, room)))
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Delete:
+            self._on_remove()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+
 class _Stepper(QWidget):
     """‹ VALUE › — the value between two arrows that step it (Left/Right
     on the row do the same). The arrows light up while the row is focused."""

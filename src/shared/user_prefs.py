@@ -8,6 +8,7 @@ user_prefs.ini next to it instead.
 """
 import configparser
 import os
+from urllib.parse import quote, unquote
 
 from shared.app_paths import user_data_directory
 from shared.config import config
@@ -185,6 +186,9 @@ class UserPrefs:
         # nearest season that has one (TeamDataLoader.borrow_kit).
         # Settings > Advanced > Seasons Without Kits.
         self.show_no_kit = False
+        # Menu music turned off (ui/music.py track ids: the file name, "own/"
+        # before it for the user's). Settings > Audio.
+        self.music_off = set()
         self._load()
 
     def _load(self):
@@ -218,6 +222,9 @@ class UserPrefs:
             self.language = cp.get(_SECTION, "language", fallback=self.language).strip().lower() or "en"
             self.translate_game = cp.getboolean(_SECTION, "translate_game", fallback=self.translate_game)
             self.show_no_kit = cp.getboolean(_SECTION, "show_no_kit", fallback=self.show_no_kit)
+            # raw and percent-encoded: a file name can hold anything
+            self.music_off = {unquote(t) for t in cp.get(_SECTION, "music_off", fallback="", raw=True)
+                              .replace("%%", "%").split() if t}
             mode = cp.get(_SECTION, "wind_mode", fallback=self.wind_mode).strip().lower()
             mode = "standard" if mode == "default" else mode      # older name
             if mode in ("standard", "advanced"):
@@ -294,6 +301,7 @@ class UserPrefs:
                         "language": self.language,
                         "translate_game": str(self.translate_game),
                         "show_no_kit": str(self.show_no_kit),
+                        "music_off": " ".join(sorted(quote(t) for t in self.music_off)).replace("%", "%%"),
                         "wind_mode": self.wind_mode,
                         "lineout_jump": str(self.lineout_jump),
                         "tactics_mod": str(self.tactics_mod),

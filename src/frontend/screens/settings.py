@@ -20,7 +20,8 @@ from PyQt5.QtWidgets import (
     QApplication,
     QVBoxLayout, QHBoxLayout, QWidget, QSizePolicy, QStackedWidget,
 )
-from PyQt5.QtCore import Qt, QEvent, QTimer
+from PyQt5 import sip
+from PyQt5.QtCore import Qt, QEvent, QStandardPaths, QTimer
 
 sys.path.append(str(Path(__file__).parent.parent.parent))
 from shared.user_prefs import user_prefs, COIN_TOSS_OFFERED, SCREEN_RATIOS
@@ -33,8 +34,9 @@ from app.display import native_resolution, native_screen_ratio
 from app.team_browse import DEFAULT_STYLE, STYLES, style_label
 from app.input import Action, KEYMAP, HINT_GLYPH
 from ui import StyledButton, ToggleRow, CycleRow, SliderRow
-from ui.widgets import ActionRow
+from ui.widgets import ActionRow, RemovableRow
 from shared.pad_buttons import GAME_BUTTONS, PAD_BUTTONS, button_map
+from ui.music import MenuMusic, USER_FORMATS, add_user_tracks
 from ui.pad_diagram import PadDiagram
 from ui.broadcast import HintBar, page_header
 from ui.editor_kit import TabStrip, TabPage, ConfirmDialog
@@ -200,6 +202,8 @@ class SettingsScreen(QWidget):
         elif tab == "Gameplay":
             groups = [("match setup", self._match_rows()), ("controls", self._control_rows()),
                       ("rules", self._game_rows("GAMEPLAY", skip=CONTROL_KEYS))]
+        elif tab == "Audio":
+            groups = [("volume", self._game_rows("AUDIO")), ("menu music", self._music_rows())]
         elif tab == "Controller":
             groups = [("", self._pad_layer_rows())]
         elif tab == "Advanced":
@@ -323,6 +327,58 @@ class SettingsScreen(QWidget):
                 row = CycleRow(s.label, labels, initial, choose)
             rows.append(row)
         return rows
+
+    def _music_rows(self):
+        """The menus' tracks, each on or off, then the user's own (ui/music.py)."""
+        rows = []
+        for track in MenuMusic.all_tracks():
+            label = f"{track['title']}  ·  {track['artist']}" if track["artist"] else track["title"]
+            on = track["id"] not in user_prefs.music_off
+            toggle = lambda v, i=track["id"]: self._set_track(i, v)
+            rows.append(RemovableRow(label, on, toggle, lambda t=track: self._ask_remove_track(t))
+                        if track["own"] else ToggleRow(label, on, toggle))
+            rows[-1].track_id = track["id"]
+        return rows + [ActionRow("Your Own Music", "ADD FILES…", self._add_music)]
+
+    def _set_track(self, track_id, on):
+        (user_prefs.music_off.discard if on else user_prefs.music_off.add)(track_id)
+        user_prefs.save()
+        if self._music is not None:
+            self._music.reload()
+            self._music.start()
+
+    def _refill_audio(self, focus):
+        """The Audio rows again (a track added or gone), on the one `focus` accepts."""
+        index = TABS.index("Audio")
+        self._fill_page(index)
+        row = next((r for r in self._rows[index] if focus(r)), self._rows[index][-1])
+        row.setFocus(Qt.TabFocusReason)
+        QTimer.singleShot(0, lambda: None if sip.isdeleted(row) else self._pages[index].ensureWidgetVisible(row))
+
+    def _add_music(self):
+        from ui.file_dialog import FileDialog
+        paths, _ = FileDialog.getOpenFileNames(
+            self, "Add music", QStandardPaths.writableLocation(QStandardPaths.MusicLocation) or os.path.expanduser("~"),
+            f"Music ({' '.join('*' + e for e in USER_FORMATS)})")
+        if not paths:
+            return
+        added, refused = add_user_tracks(paths)
+        if added and self._music is not None:
+            self._music.reload()
+            self._music.start()
+        self._refill_audio(lambda r: getattr(r, "track_id", None) in added)
+        if refused:
+            ConfirmDialog(self, "Not added", "\n".join(f"{name}: {why}" for name, why in refused),
+                          [("OK", "primary", "ok")], lambda _role: None)
+
+    def _ask_remove_track(self, track):
+        def remove(role):
+            if role != "remove":
+                return
+            self._music.remove_user_track(track["id"])
+            self._refill_audio(lambda r: isinstance(r, ActionRow))
+        ConfirmDialog(self, f"Remove {track['title']}?", "",
+                      [("CANCEL", "neutral", "cancel"), ("REMOVE", "danger", "remove")], remove)
 
     def _match_rows(self):
         """The mod's own match options (not the game's profile): applied by
@@ -562,6 +618,12 @@ class SettingsScreen(QWidget):
                 user_prefs.tactics_mod = False
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])
+            if tab == "Audio" and user_prefs.music_off:
+                user_prefs.music_off = set()
+                user_prefs.save()
+                if self._music is not None:
+                    self._music.reload()
+                    self._music.start()
             if tab == "Audio" and self._music is not None:
                 self._music.set_volume(game_profile.get("vol_music"))
             if tab == "Display":
