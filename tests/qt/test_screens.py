@@ -408,6 +408,21 @@ def test_settings_gameplay_controls_group(window, qapp):
     window.show_main()
 
 
+def test_settings_tactics_mod(window, qapp):
+    """Gameplay > Tactics Mod: saved at once, off again on reset."""
+    from screens.settings import TABS
+    from shared.user_prefs import user_prefs
+    s = window.screen_settings
+    window.show_settings()
+    qapp.processEvents()
+    assert user_prefs.tactics_mod is False
+    _settings_rows(s, "Gameplay")["Tactics Mod (ama1)"]._toggle()
+    assert user_prefs.tactics_mod is True
+    s.reset_tab(TABS.index("Gameplay"))
+    assert user_prefs.tactics_mod is False
+    window.show_main()
+
+
 def test_settings_controller_mode(window, qapp, monkeypatch):
     """Controller Mode: Off by default; Fix, then Pad Layer with its button
     rows (Lineout Maul too); a row sets the button; Reset turns it off."""

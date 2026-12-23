@@ -338,16 +338,22 @@ class SettingsScreen(QWidget):
             user_prefs.difficulty = label.lower()
             user_prefs.save()
 
+        def _set_tactics_mod(on):
+            user_prefs.tactics_mod = bool(on)
+            user_prefs.save()
+
         # Wind: Standard = the game's own random wind; Advanced = the reR08
         # wind patch, strength set in match setup (direction random).
         # Coin toss before each quick/tournament match: decides kick-off and
         # ends (match setup locks those two rows while it is on).
         # The difficulty quick match, a new tournament and a challenge start on
         # (app.difficulty.preferred); each can still be changed there.
+        # Tactics Mod: ama1's gameplay (backend/tactics_mod.py), from the next match.
         levels = [level.capitalize() for level in difficulty.LEVELS]
         rows = [
             CycleRow("Preferred Difficulty", levels, difficulty.preferred().capitalize(), _set_difficulty),
             CycleRow("Wind", ["Standard", "Advanced"], user_prefs.wind_mode.capitalize(), _set_wind_mode),
+            ToggleRow("Tactics Mod (ama1)", user_prefs.tactics_mod, _set_tactics_mod),
         ]
         if COIN_TOSS_OFFERED:      # not offered for now (shared/user_prefs.py)
             rows.insert(2, ToggleRow("Coin Toss", user_prefs.coin_toss, _set_coin_toss))
@@ -552,6 +558,7 @@ class SettingsScreen(QWidget):
                 user_prefs.coin_toss = False
                 user_prefs.difficulty = "elite"
                 user_prefs.lineout_jump = False
+                user_prefs.tactics_mod = False
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])
             if tab == "Audio" and self._music is not None:

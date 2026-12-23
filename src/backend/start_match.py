@@ -32,7 +32,7 @@ from shared.config import *
 from backend.R08_handler import *
 import backend.game_files_processor as game_files_processor
 import backend.mod_utils as mod_utils
-from backend import commentary_deploy, controller_fix, pad_layer, referee
+from backend import commentary_deploy, controller_fix, pad_layer, referee, tactics_mod
 from shared.game_profile import game_profile
 from shared.user_prefs import user_prefs
 
@@ -210,6 +210,10 @@ def start_match(match_data, copy_static_files = True, create_mission_file = True
     # while loading (see mod_utils.ensure_large_address_aware)
     if config.large_address_aware:
         mod_utils.ensure_large_address_aware(os.path.join(config.game_launcher_directory, "Rugby08.exe"))
+
+    # Settings > Gameplay > Tactics Mod: ama1's gameplay in the exe, or out of it.
+    # After the flag above, so its Rugby08.exe.no_laa backup is the stock exe
+    tactics_mod.deploy(config.game_launcher_directory, user_prefs.tactics_mod)
 
     if progress_callback:
         try:

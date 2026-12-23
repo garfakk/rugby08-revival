@@ -132,6 +132,9 @@ class UserPrefs:
         # maul key = maul, key alone = pass). Off = the stock lineout.
         # Settings > Lineout Maul Or Pass.
         self.lineout_jump = False
+        # ama1's Tactics Mod added to Rugby08.exe before a match
+        # (backend/tactics_mod.py). Settings > Tactics Mod.
+        self.tactics_mod = False
         # The maul key of that lineout: a keyboard key ("space", "shift",
         # "a", "f1", or a Windows virtual-key number) and a pad button
         # ("rb", "lb", "a", "b", "x", "y", "back", "start", "ls", "rs", or a
@@ -220,6 +223,7 @@ class UserPrefs:
             if mode in ("standard", "advanced"):
                 self.wind_mode = mode
             self.lineout_jump = cp.getboolean(_SECTION, "lineout_jump", fallback=self.lineout_jump)
+            self.tactics_mod = cp.getboolean(_SECTION, "tactics_mod", fallback=self.tactics_mod)
             self.use_dgvoodoo = cp.get(_SECTION, "use_dgvoodoo", fallback="").strip().lower()
             if self.use_dgvoodoo not in ("on", "off"):
                 self.use_dgvoodoo = ""
@@ -292,6 +296,7 @@ class UserPrefs:
                         "show_no_kit": str(self.show_no_kit),
                         "wind_mode": self.wind_mode,
                         "lineout_jump": str(self.lineout_jump),
+                        "tactics_mod": str(self.tactics_mod),
                         "use_dgvoodoo": self.use_dgvoodoo,
                         "lineout_maul_key": self.lineout_maul_key,
                         "lineout_maul_button": self.lineout_maul_button,

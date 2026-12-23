@@ -20,6 +20,7 @@ Credits:
 - Trophies: Bouclier de Brennus (Top 14) [photo](https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_du_Vieux_Toulouse_-_Bouclier_de_Brennus.jpg) by Frédéric Neupont, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (the texture, adapted, is under the same licence); converted to the game's format with [otools](https://bitbucket.org/fifam/otools) by Dmitri
 - Rosters: the 2008-09 base roster comes from the [MUP Patch 2009](https://www.therugbyforum.com/threads/mup-v-1-2-season-2008-09.15872) by Fa'atau82 and uli85
 - Code and tools:
+    - Tactics Mod (optional gameplay): [Rugby 08 PC - Tactics Mod](https://www.therugbyforum.com/threads/rugby-08-pc-tactics-mod.51083/) by ama1
     - Controller Mode (Fix, Pad Layer): [SDL2](https://www.libsdl.org) by Sam Lantinga and the SDL contributors, [zlib License](https://www.libsdl.org/license.php) (assets/padlayer/LICENSE-SDL2.txt), with its [community controller database](https://github.com/mdqinc/SDL_GameControllerDB)
     - Commentary encoder/decoder: port of utkdec.c from [vgmstream](https://github.com/vgmstream/vgmstream), based on Andrew D'Addesio's [utkencode](https://github.com/daddesio/utkencode) (public domain)
 - Fonts ([SIL Open Font License 1.1](https://openfontlicense.org) unless noted):
