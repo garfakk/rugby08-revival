@@ -258,7 +258,7 @@ def test_controller_board_each_device_moves_its_own_icon(qapp, monkeypatch):
     board = None
     try:
         Pads.state = {0: set(), 1: set()}
-        nav.poll()
+        nav.poll(); qapp.processEvents()
         board = ControllerBoard()
         board.resize(700, 200)
         board.show()
@@ -269,10 +269,10 @@ def test_controller_board_each_device_moves_its_own_icon(qapp, monkeypatch):
         assert board.hasFocus()
         assert nav.claim is not None
         Pads.state = {0: {"right"}, 1: {"left"}}
-        nav.poll()
+        nav.poll(); qapp.processEvents()
         assert board.zones == {KBD: "home", 0: "away", 1: "home"} and sent == []
         Pads.state = {0: {"down"}, 1: set()}     # not left/right: still drives the menus
-        nav.poll()
+        nav.poll(); qapp.processEvents()
         assert sent == [Qt.Key_Down]
         QTest.keyClick(board, Qt.Key_Right)
         assert board.zones[KBD] == "none"
@@ -280,7 +280,7 @@ def test_controller_board_each_device_moves_its_own_icon(qapp, monkeypatch):
         QTest.mouseClick(board, Qt.LeftButton, pos=QPoint(int(rect.right() - 6), int(rect.center().y())))
         assert board.zones[1] == "none"
         Pads.state = {1: set()}                  # pad 0 unplugged
-        nav.poll()
+        nav.poll(); qapp.processEvents()
         assert board.devices() == (KBD, 1)
         board.hide()
         assert nav.claim is None

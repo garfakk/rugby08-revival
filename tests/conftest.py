@@ -188,6 +188,8 @@ def _no_update_checks(monkeypatch):
 @pytest.fixture(autouse=True)
 def _fresh_globals():
     """Module-level caches that would leak between tests."""
+    if "app.gamepad" in sys.modules:        # a pad press in one test: file pickers open the pad's list
+        sys.modules["app.gamepad"].set_in_use(False)
     yield
     try:
         from app import plugin_lookup

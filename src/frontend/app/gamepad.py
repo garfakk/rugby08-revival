@@ -8,7 +8,11 @@ to actions, so every screen that works with the keyboard works with a pad:
     D-pad / left stick  arrows (held: repeats)    A      Enter   (CONFIRM)
     LB / RB             Page Up / Page Down       B      Escape  (BACK)
     Start               F       (ADVANCED)        X / Y  X / Y   (ALT / AUX)
+    LT / RT             Shift+Tab / Tab (previous / next control, anywhere on the screen)
     View (Back/Select)  Delete  (clear a field, remove a layer)
+
+Typing: a text field opened with a pad brings up the on-screen keyboard
+(`keyboard`, ui/pad_keyboard.py), which then takes the pad's buttons.
 
 A key goes to the focused widget, else to the current screen (`fallback`).
 The keys carry no text, so X or Y on a text field acts on the screen instead
@@ -39,12 +43,20 @@ KEYS = {
     "up": Qt.Key_Up, "down": Qt.Key_Down, "left": Qt.Key_Left, "right": Qt.Key_Right,
     "a": Qt.Key_Return, "b": Qt.Key_Escape, "x": Qt.Key_X, "y": Qt.Key_Y,
     "lb": Qt.Key_PageUp, "rb": Qt.Key_PageDown, "start": Qt.Key_F, "select": Qt.Key_Delete,
+    "lt": Qt.Key_Backtab, "rt": Qt.Key_Tab,
 }
 DIRECTIONS = ("up", "down", "left", "right")
+REPEATS = DIRECTIONS + ("lt", "rt")
 REPEAT_DELAY = 0.40         # s held before a direction repeats...
 REPEAT_INTERVAL = 0.11      # ...then every this long
 POLL_MS = 16
 STICK_PRESS, STICK_RELEASE = 0.55, 0.35     # of full tilt (hysteresis: no flicker)
+
+
+def trigger_buttons(left, right, held=()):
+    """The triggers pulled past half ("lt", "rt"), each in [0, 1]."""
+    return {name for name, v in (("lt", left), ("rt", right))
+            if v >= (STICK_RELEASE if name in held else STICK_PRESS)}
 
 
 def stick_directions(x, y, held=()):
@@ -111,7 +123,8 @@ class XInputSource:
                 continue
             pad = state.Gamepad
             held = self._stick_held.get(slot, set())
-            sticks = stick_directions(pad.sThumbLX / 32767, pad.sThumbLY / 32767, held)
+            sticks = (stick_directions(pad.sThumbLX / 32767, pad.sThumbLY / 32767, held)
+                      | trigger_buttons(pad.bLeftTrigger / 255, pad.bRightTrigger / 255, held))
             self._stick_held[slot] = sticks
             out[slot] = {name for bit, name in _XINPUT_BUTTONS.items() if pad.wButtons & bit} | sticks
         return out
@@ -206,6 +219,8 @@ class LinuxJoystickSource:
                         (buttons.add if value else buttons.discard)(_JS_BUTTONS[number])
                     elif kind == _JS_AXIS:
                         axes[number] = value / 32767
+                        # a trigger rests at -1; a pad with a stick there (at 0) has none
+                        axes.setdefault(("trigger", number), value <= -29490)
             if gone:
                 self._drop(n)
                 continue
@@ -215,8 +230,10 @@ class LinuxJoystickSource:
                 pressed.add("right" if hat_x > 0 else "left")
             if hat_y:
                 pressed.add("down" if hat_y > 0 else "up")
-            self._stick_held[n] = stick_directions(axes.get(0, 0), -axes.get(1, 0),
-                                                   self._stick_held[n])
+            held = self._stick_held[n]
+            left, right = ((axes[i] + 1) / 2 if axes.get(("trigger", i)) else 0 for i in (2, 5))
+            self._stick_held[n] = (stick_directions(axes.get(0, 0), -axes.get(1, 0), held)
+                                   | trigger_buttons(left, right, held))
             out[n] = pressed | self._stick_held[n]
         return out
 
@@ -279,6 +296,18 @@ def send_key(key, fallback=None, repeat=False):
 
 
 _navigator = None
+_pad_last = False       # the last button or key pressed came from a pad
+
+
+def in_use():
+    """Whether the player is on a pad: the last press came from one, not from
+    the keyboard or the mouse (which call set_in_use(False))."""
+    return _pad_last
+
+
+def set_in_use(on):
+    global _pad_last
+    _pad_last = bool(on)
 
 
 def navigator():
@@ -300,6 +329,9 @@ class GamepadNavigator(QObject):
     pad_pressed = pyqtSignal(int, str)
     pads_changed = pyqtSignal(tuple)
 
+    # the on-screen keyboard (ui/pad_keyboard.PadKeyboard), set by the window
+    keyboard = None
+
     def __init__(self, source, fallback=None, enabled=None, parent=None):
         global _navigator
         super().__init__(parent)
@@ -316,6 +348,10 @@ class GamepadNavigator(QObject):
         self._timer.timeout.connect(self.poll)
         self._timer.start(POLL_MS)
         _navigator = self
+
+    def _busy(self, pads):
+        """Whether this poll changes anything: a button down, or let go."""
+        return bool(self._held or any(pads.values()) or any(self._pad_held.values()))
 
     def connected(self):
         """Indices of the pads connected, in order."""
@@ -340,7 +376,12 @@ class GamepadNavigator(QObject):
             self._held = set().union(*pads.values())
             self._next_repeat.clear()
             return
-        self.feed_pads(pads, time.monotonic())
+        # Not from inside the timer's own handler: a press may open a dialog
+        # with its own event loop (a file picker), and Qt holds a timer back
+        # while its handler runs, so no pad would answer in that dialog.
+        now = time.monotonic()
+        if self._busy(pads):
+            QTimer.singleShot(0, lambda: None if sip.isdeleted(self) else self.feed_pads(pads, now))
 
     def feed_pads(self, pads, now):
         """One poll's buttons per pad: reported, offered to `claim`, and the
@@ -348,13 +389,13 @@ class GamepadNavigator(QObject):
         merged = set()
         for n, pressed in pads.items():
             held = self._pad_held.get(n, set())
+            self._pad_held[n] = set(pressed)
             claimed = self._claimed.setdefault(n, set())
             claimed &= pressed
             for name in sorted(pressed - held):
                 self.pad_pressed.emit(n, name)
                 if self.claim is not None and self.claim(n, name):
                     claimed.add(name)
-            self._pad_held[n] = set(pressed)
             merged |= pressed - claimed
         for n in set(self._pad_held) - set(pads):
             self._pad_held.pop(n)
@@ -363,16 +404,31 @@ class GamepadNavigator(QObject):
 
     def feed(self, pressed, now):
         """One poll's pressed buttons: new ones fire; held directions repeat."""
+        due = []
         for name in sorted(pressed - self._held):
             if name in KEYS:
-                send_key(KEYS[name], self._fallback)
-                if name in DIRECTIONS:
+                due.append((name, False))
+                if name in REPEATS:
                     self._next_repeat[name] = now + REPEAT_DELAY
-        for name in pressed & self._held:
-            due = self._next_repeat.get(name)
-            if due is not None and now >= due:
-                send_key(KEYS[name], self._fallback, repeat=True)
+        for name in sorted(pressed & self._held):
+            at = self._next_repeat.get(name)
+            if at is not None and now >= at:
+                due.append((name, True))
                 self._next_repeat[name] = now + REPEAT_INTERVAL
         for name in self._held - pressed:
             self._next_repeat.pop(name, None)
+        # Known before the keys go out: one may run its own event loop, whose
+        # polls come back here.
         self._held = set(pressed)
+        for name, repeat in due:
+            self._send(name, repeat)
+
+    def _send(self, name, repeat):
+        global _pad_last
+        _pad_last = True
+        if self.keyboard is not None and self.keyboard.take(name, repeat):
+            return
+        before = QApplication.focusWidget()
+        send_key(KEYS[name], self._fallback, repeat=repeat)
+        if self.keyboard is not None and name not in REPEATS and QApplication.focusWidget() is not before:
+            self.keyboard.offer()       # that press may have opened a text field

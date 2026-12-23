@@ -141,7 +141,7 @@ def test_back_to_classic_restores_the_rows(setup, qapp):
 
 def test_setting_is_saved_and_an_old_style_falls_back(tmp_path, monkeypatch):
     from shared import user_prefs as up
-    monkeypatch.setattr(up, "user_data_directory", lambda: str(tmp_path))
+    monkeypatch.setattr(up, "_PREFS_FILE", str(tmp_path / "user_prefs.ini"))
     p = up.UserPrefs() if hasattr(up, "UserPrefs") else None
     if p is None:
         pytest.skip("no UserPrefs class")

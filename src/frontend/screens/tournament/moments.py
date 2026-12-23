@@ -338,6 +338,9 @@ class MomentOverlay(QWidget):
         self._advance()
         event.accept()
 
+    def focusNextPrevChild(self, _forward):
+        return False            # Tab, a pad's triggers: to keyPressEvent below, never to the screen behind
+
     def keyPressEvent(self, event):
         action = KEYMAP.get(event.key())
         if action in (Action.CONFIRM, Action.BACK) or event.key() in (

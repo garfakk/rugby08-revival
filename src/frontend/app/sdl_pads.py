@@ -63,8 +63,9 @@ class SdlPadSource:
     layer's order of the pads connected now."""
 
     def __init__(self, dll_path=None, game_order=False):
-        from app.gamepad import stick_directions
+        from app.gamepad import stick_directions, trigger_buttons
         self._stick_directions = stick_directions
+        self._trigger_buttons = trigger_buttons
         path = dll_path or sdl_dll_path()
         try:
             self._sdl = ctypes.CDLL(path)
@@ -174,24 +175,27 @@ class SdlPadSource:
                     pressed.add(name)
             x = s.SDL_GameControllerGetAxis(gc, 0) / 32767
             y = -s.SDL_GameControllerGetAxis(gc, 1) / 32767
+            triggers = (s.SDL_GameControllerGetAxis(gc, 4) / 32767, s.SDL_GameControllerGetAxis(gc, 5) / 32767)
         else:
             # pad layer: raw button i = the game's button i, as the layer reads
             # such a pad (Cross, Square, Triangle, Circle, L1, R2, R1, Start, L2,
             # Select); game order: generic HID pads, by place (1 Square / X,
             # 2 Cross / A, 3 Circle / B, 4 Triangle / Y ... 9 Back, 10 Start)
-            names = (("x", "a", "b", "y", "lb", "rb", None, None, "select", "start") if self._game_order
-                     else ("a", "x", "y", "b", "lb", None, "rb", "start", None, "select"))
+            names = (("x", "a", "b", "y", "lb", "rb", "lt", "rt", "select", "start") if self._game_order
+                     else ("a", "x", "y", "b", "lb", "rt", "rb", "start", "lt", "select"))
             for b, name in enumerate(names[:s.SDL_JoystickNumButtons(js)]):
                 if name and s.SDL_JoystickGetButton(js, b):
                     pressed.add(name)
             x = y = 0.0
+            triggers = (0.0, 0.0)
             if s.SDL_JoystickNumAxes(js) >= 2:
                 x = s.SDL_JoystickGetAxis(js, 0) / 32767
                 y = -s.SDL_JoystickGetAxis(js, 1) / 32767
             if s.SDL_JoystickNumHats(js) > 0:
                 hat = s.SDL_JoystickGetHat(js, 0)
                 pressed |= {n for bit, n in ((1, "up"), (2, "right"), (4, "down"), (8, "left")) if hat & bit}
-        sticks = self._stick_directions(x, y, self._stick_held.get(iid, set()))
+        held = self._stick_held.get(iid, set())
+        sticks = self._stick_directions(x, y, held) | self._trigger_buttons(*triggers, held)
         self._stick_held[iid] = sticks
         return pressed | sticks
 

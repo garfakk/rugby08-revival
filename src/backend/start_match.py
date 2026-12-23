@@ -148,7 +148,7 @@ def start_match(match_data, copy_static_files = True, create_mission_file = True
     # Settings > Controller > Controller Mode: Fix = the mode's rows in the game's
     # controltypes.csv (backend/controller_fix.py), Pad Layer = the layer next
     # to the game (backend/pad_layer.py); each taken away in the other modes
-    controller_fix.deploy(config.game_launcher_directory, user_prefs.controller_fix)
+    controller_fix.deploy(config.game_launcher_directory, user_prefs.controller_mode)
     pad_layer.deploy(config.game_launcher_directory, user_prefs.pad_layer,
                      pad_layer.with_maul(user_prefs.pad_buttons, user_prefs.lineout_maul_button))
 

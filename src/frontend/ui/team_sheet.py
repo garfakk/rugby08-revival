@@ -11,10 +11,11 @@ exactly the look and interaction it had: compact size, role badges, a fit /
 problem tint, drag and drop between shirts, and a "carrying" state for
 moving a player with the keyboard or pad.
 """
-from PyQt5.QtWidgets import QWidget, QSizePolicy, QVBoxLayout, QLabel
+from PyQt5.QtWidgets import QWidget, QSizePolicy, QVBoxLayout, QLabel, QLineEdit
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QFontMetrics, QDrag
 from PyQt5.QtCore import Qt, QRectF, QTimer, QMimeData, QPoint, pyqtSignal
 
+from app import gamepad
 from ui.broadcast import SegmentedToggle, tracked_font, draw_frame
 from ui.dropdown import PopupList
 from ui.theme import (
@@ -295,6 +296,12 @@ class SlotAvatar(_DragSource, QWidget):
         self.carrying = on
         self.update()
 
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+            self.activated.emit(self.number)
+        else:
+            super().keyPressEvent(event)
+
     def mousePressEvent(self, event):
         self.setFocus()
         if self._dnd:
@@ -438,6 +445,12 @@ class SubChip(_DragSource, QWidget):
     def _on_cross(self, event):
         return self.removable and self.player is not None and self._cross_rect().contains(event.pos())
 
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+            self.activated.emit(self.number)
+        else:
+            super().keyPressEvent(event)
+
     def mousePressEvent(self, event):
         if self._on_cross(event):
             self.remove_requested.emit(self.number)
@@ -577,7 +590,9 @@ class _PickerToolbar(QWidget):
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(4)
         v.addWidget(segments)
-        self.query = QLabel("")
+        self.query = QLineEdit()          # filled by _search_key, or by the pad's keyboard
+        self.query.setFocusPolicy(Qt.NoFocus)
+        self.query.setReadOnly(True)
         self.query.setFont(tracked_font(FONT_DISPLAY, 11, QFont.DemiBold, 0.4))
         self.query.setStyleSheet(f"color: {FG_SECONDARY}; background: {BG_RAISED};"
                                  f" border: 1px solid {BORDER}; padding: 3px 8px;")
@@ -627,6 +642,8 @@ class PlayerPickerPopup(QWidget):
         self.toolbar = _PickerToolbar(self.segments)
         self._popup.set_toolbar_widget(self.toolbar)
         self._popup.key_hook = self._search_key
+        self._popup.pad_box = self._pad_search
+        self.toolbar.query.textEdited.connect(self._set_query)
 
         self._entries = []          # [(pid, name, fits)] in rank order
         self._search = None         # [(pid, name, fits)]: the SEARCH view's pool
@@ -707,8 +724,21 @@ class PlayerPickerPopup(QWidget):
         on = self._mode == SEARCH
         self.toolbar.query.setVisible(on)
         if on:
-            self.toolbar.query.setText(f"SEARCH: {self._query}_" if self._query
-                                       else "TYPE A NAME TO SEARCH")
+            self.toolbar.query.setPlaceholderText(
+                "Y  TYPE A NAME TO SEARCH" if gamepad.in_use() else "TYPE A NAME TO SEARCH")
+            if self.toolbar.query.text() != self._query:
+                self.toolbar.query.setText(self._query)
+
+    def _set_query(self, text):
+        self._query = text
+        self._rebuild()
+
+    def _pad_search(self):
+        """The query field, on the SEARCH view (a pad's Y); None without one."""
+        if SEARCH not in self._seg_modes:
+            return None
+        self.segments.set_index(self._seg_modes.index(SEARCH))
+        return self.toolbar.query
 
     def _search_key(self, event):
         """SEARCH view: typing edits the query (instead of jumping to a row),

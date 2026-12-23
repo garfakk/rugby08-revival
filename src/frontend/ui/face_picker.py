@@ -41,6 +41,7 @@ too. reclaim_stage() puts it back on close, picked or not.
 """
 import os
 
+from PyQt5 import sip
 from PyQt5.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QScrollArea, QLineEdit,
 )
@@ -49,12 +50,14 @@ from PyQt5.QtCore import (
     Qt, QRect, QPoint, QTimer, QEvent, QObject, QThreadPool, QRunnable, pyqtSignal,
 )
 
-from app import player_ops as P
+from app import gamepad, player_ops as P
+from app.input import reveal
 from app.stock_faces import load_stock_faces, search_stock_faces, available_attributes
 from backend.mod_utils import stock_head_path, stock_portrait_path
-from ui.broadcast import Card, display_label, eyebrow_label
+from ui.broadcast import Card, HintBar, display_label, eyebrow_label
 from ui.editor_kit import Thumb, Note, ChoiceField, SegmentField, compact_button, load_from_disk
 from ui.face_thumbs import face_png_bytes
+from ui.overlay_nav import OverlayNav
 from ui.theme import (
     BG_HIGHLIGHT, BORDER, ACCENT, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY,
     FONT_BODY, T_TITLE, T_SMALL,
@@ -105,6 +108,7 @@ class _FaceCell(QWidget):
 
     clicked = pyqtSignal()
     activated = pyqtSignal()
+    pad_control = True                  # for ui.overlay_nav
 
     def __init__(self, key, title, subtitle, selected=False, parent=None):
         super().__init__(parent)
@@ -277,6 +281,9 @@ class FacePicker(QWidget):
             b.clicked.connect(lambda _c=False, f=folder: self._load(f))
             foot.addWidget(b)
         v.addLayout(foot)
+        hints = HintBar(framed=False)
+        hints.set_hints([("A", "use this head"), ("X", "search"), ("START", "done"), ("B", "close")])
+        v.addWidget(hints)
 
         # Borrow the screen's 3D stage for the duration, if it has one to
         # lend — shown undimmed in its own holder beside the grid. See
@@ -298,8 +305,19 @@ class FacePicker(QWidget):
         self._rebuild(self._entries())   # schedules its own first _load_visible
         self.show()
         self.raise_()
-        self.search.setFocus()
+        self._nav = OverlayNav(self)
+        # on a pad the search box would open the keyboard at once: the heads first
+        start = self._cells.get(self._current) or next(iter(self._cells.values()), None)
+        if gamepad.in_use() and start is not None:
+            QTimer.singleShot(0, lambda: self._go_to(start))
+        else:
+            self.search.setFocus()
         screen.installEventFilter(self)
+
+    def _go_to(self, cell):
+        if not sip.isdeleted(cell) and cell.isVisible():
+            cell.setFocus()
+            reveal(cell)
 
     # ── layout / overlay mechanics (mirrors ConfirmDialog) ─────────────────
     def _place(self):
@@ -331,6 +349,10 @@ class FacePicker(QWidget):
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_Escape:
             self._close(committed=self._assigned)
+        elif event.key() == Qt.Key_F and gamepad.in_use():
+            self._close(committed=self._assigned)
+        elif event.key() == Qt.Key_X and gamepad.in_use():
+            self.search.setFocus()
         event.accept()
 
     def _close(self, committed=False):

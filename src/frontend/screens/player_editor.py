@@ -348,12 +348,12 @@ class PlayerEditorScreen(EditorScreen):
         """A recording from disk becomes this player's commentary name: kept
         in the user's mod data as <id>_<last name>.wav, added to the game at
         the next match (backend/commentary_deploy.py)."""
-        from PyQt5.QtWidgets import QFileDialog
+        from ui.file_dialog import FileDialog
         from app import disk_import
         from shared import commentary_audio
         from ui.editor_kit import load_from_disk
         start = getattr(load_from_disk, "last_dir", "") or os.path.expanduser("~")
-        src, _ = QFileDialog.getOpenFileName(self, "Commentary recording", start,
+        src, _ = FileDialog.getOpenFileName(self, "Commentary recording", start,
                                              "Recordings (*.wav)")
         if not src or self.session is None:
             return
@@ -599,6 +599,8 @@ class PlayerEditorScreen(EditorScreen):
             focused = QApplication.focusWidget()
             hints = self.tab_hints(focused) or [("↕←→", "move"), ("A", "edit")]
             hints = hints + [("B", "list")]
+        if self.batch.is_dirty():
+            hints = hints[:2] + [("START", "apply")] + hints[2:]
         self.shell.footer.hints.set_hints(hints)
 
     def _on_focus_changed(self, old, new):

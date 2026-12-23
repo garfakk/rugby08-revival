@@ -1005,6 +1005,9 @@ class CoinTossOverlay(QWidget):
         self.screen.setFocus()
 
     # ── input ────────────────────────────────────────────────────────────
+    def focusNextPrevChild(self, _forward):
+        return False            # Tab, a pad's triggers: to keyPressEvent below, never to the screen behind
+
     def keyPressEvent(self, event):
         action = KEYMAP.get(event.key())
         if self.pitch.options and action in (Action.NAV_LEFT, Action.NAV_RIGHT):

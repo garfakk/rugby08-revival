@@ -27,7 +27,7 @@ from PyQt5.QtWidgets import (QGridLayout, QHBoxLayout, QScrollArea, QStackedWidg
                              QWidget)
 
 from app import difficulty
-from app.input import KEYMAP, Action
+from app.input import KEYMAP, Action, reveal
 from app.screen_base import Screen
 from app.tournament import engine, formats, reality
 from app import variants as V
@@ -255,12 +255,13 @@ class TournamentWizardScreen(Screen):
         self.next_btn = compact_button("NEXT", "primary", height=BTN_HEIGHT)
         self.next_btn.setMinimumWidth(240)
         self.next_btn.clicked.connect(self._next_step)
+        self.focus.register(self.next_btn)
         foot.addWidget(self.next_btn)
         bv.addLayout(foot)
         root.addWidget(body, stretch=1)
 
         self.hints = HintBar()
-        self.hints.set_hints([("A", "select"), ("LB", "prev step"), ("RB", "next step"), ("B", "back")])
+        self.hints.set_hints([("A", "select"), ("LB", "prev step"), ("RB", "next step"), ("START", "continue"), ("B", "back")])
         root.addWidget(self.hints)
 
     def _page_competition(self):
@@ -723,12 +724,24 @@ class TournamentWizardScreen(Screen):
     def keyPressEvent(self, event):
         action = KEYMAP.get(event.key())
         if action == Action.TAB_NEXT:
-            self._go(self._step + 1); event.accept(); return
+            if self._step < len(STEPS) - 1:
+                self._go(self._step + 1)
+            event.accept(); return
         if action == Action.TAB_PREV:
             self._go(self._step - 1); event.accept(); return
         if action == Action.BACK:
             self._back_step(); event.accept(); return
+        if action == Action.ADVANCED:
+            self._start_pressed(); event.accept(); return
         super().keyPressEvent(event)
+
+    def _start_pressed(self):
+        """A pad's START: the button at the bottom, or the teams while none is yours."""
+        if self.next_btn.isEnabled():
+            self._next_step()
+        elif self._page != DRAW_PAGE and self._step == len(STEPS) - 1 and not self.humans and self._team_tiles:
+            self._team_tiles[0].setFocus()
+            reveal(self._team_tiles[0])
 
     def _start(self):
         if not self._validate():

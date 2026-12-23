@@ -2,8 +2,10 @@
 app/dinput_order.py — the game's pad order (Controller Mode "Fix", Windows)
 ===========================================================================
 The game numbers its pads in DirectInput's order (Rugby08.exe INPUT_init
-0x890b70: DirectInput 7, EnumDevices(0, ALLDEVICES), every device that is not
-the mouse or the keyboard becomes a pad slot). The menus' controllers board
+0x890b70: DirectInput 7, EnumDevices(0, ALLDEVICES)). A pad slot is a device of
+the joystick type: any other (the extra HID parts of keyboards, mice and
+headsets, type 1) is dropped without taking a number, and so is anything named
+"gaming keyboard" (0x81f847). The menus' controllers board
 must use the same order, or PAD n there enables another device in the match.
 
 game_pads() asks DirectInput the same way and gives each pad's vendor and
@@ -18,8 +20,8 @@ from shared.log import get_logger
 log = get_logger(__name__)
 
 _DIRECTINPUT_VERSION = 0x700
-_DI8DEVTYPE_MASK = 0xFF
-_DIDEVTYPE_MOUSE, _DIDEVTYPE_KEYBOARD = 2, 3
+_DIDEVTYPE_MASK = 0xFF
+_DIDEVTYPE_JOYSTICK = 4
 _DIENUM_CONTINUE = 1
 _DIEDFL_ALLDEVICES = 0
 
@@ -42,6 +44,11 @@ def vid_pid(guid_product):
     if bytes(guid_product.Data4) != b"\x00\x00PIDVID":
         return 0, 0
     return guid_product.Data1 & 0xFFFF, guid_product.Data1 >> 16
+
+
+def is_pad(dev_type, name):
+    """Whether the game gives this DirectInput device a pad slot."""
+    return dev_type & _DIDEVTYPE_MASK == _DIDEVTYPE_JOYSTICK and "gaming keyboard" not in name.lower()
 
 
 def game_pads():
@@ -74,8 +81,8 @@ def game_pads():
     def found(instance, _ref):
         try:
             d = instance.contents
-            if d.dwDevType & _DI8DEVTYPE_MASK not in (_DIDEVTYPE_MOUSE, _DIDEVTYPE_KEYBOARD):
-                name = d.tszInstanceName.decode("mbcs", errors="replace")
+            name = d.tszInstanceName.decode("mbcs", errors="replace")
+            if is_pad(d.dwDevType, name):
                 pads.append((*vid_pid(d.guidProduct), name))
         except Exception as e:              # never let an exception cross the callback
             log.debug(f"gamepad: DirectInput device skipped ({e})")

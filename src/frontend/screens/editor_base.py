@@ -66,10 +66,16 @@ class EditorScreen(Screen):
         self._build_list_pane()
         self.shell.header.back_clicked.connect(self.request_leave)
         self.shell.header.issues_clicked.connect(self.open_issues)
+        # first: these buttons go grey, and Qt would pass the focus to the next
+        # control, whatever it is (DELETE...)
+        self.shell.footer.save_clicked.connect(self._leave_footer)
+        self.shell.footer.revert_clicked.connect(self._leave_footer)
         self.shell.footer.save_clicked.connect(self.save)
         self.shell.footer.revert_clicked.connect(self.confirm_revert)
         self.shell.tabs.changed.connect(self._on_tab_changed)
-        self.focus.register(self.shell.tabs)
+        header, footer = self.shell.header, self.shell.footer
+        for w in (self.shell.tabs, header.issues_btn, footer.revert_btn, footer.save_btn):
+            self.focus.register(w)
 
         for seq, slot in (("Ctrl+S", self.save), ("Ctrl+Z", self.undo),
                           ("Ctrl+Shift+Z", self.redo), ("Ctrl+Y", self.redo),
@@ -351,6 +357,11 @@ class EditorScreen(Screen):
         self.apply_issues()
         self._refresh_chrome()
 
+    def _leave_footer(self):
+        footer = self.shell.footer
+        if QApplication.focusWidget() in (footer.save_btn, footer.revert_btn):
+            self.list.setFocus()
+
     def _refresh_chrome(self):
         head = self.header_state() if self.session else {}
         h = self.shell.header
@@ -608,7 +619,9 @@ class EditorScreen(Screen):
         else:
             focused = QApplication.focusWidget()
             hints = self.tab_hints(focused) or [("↕←→", "move"), ("A", "edit")]
-            hints = hints + [("LB RB", "tabs"), ("B", "list")]
+            hints = hints + [("LB RB", "tabs"), ("LT RT", "next"), ("B", "list")]
+        if self._dialog is None and self.shell.footer.save_btn.isEnabled():
+            hints = hints[:2] + [("START", "save")] + hints[2:]      # a narrow bar cuts the last ones
         self.shell.footer.hints.set_hints(hints)
 
     def on_show(self):
@@ -670,7 +683,11 @@ class EditorScreen(Screen):
             else:
                 self.request_leave()
         elif action == Action.ADVANCED:
-            self.open_issues()
+            # Start: save what was changed, else see the warnings
+            if self.shell.footer.save_btn.isEnabled():
+                self.shell.footer.save_btn.click()
+            else:
+                self.open_issues()
         elif action == Action.ALT and self.alt_action(focused):
             pass
         elif action == Action.AUX and self.aux_action(focused):

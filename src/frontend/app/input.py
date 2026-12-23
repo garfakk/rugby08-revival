@@ -101,16 +101,75 @@ def nearest_in_direction(current, candidates, direction: Action):
         if primary <= 0:
             continue  # not in the requested direction
         perpendicular = abs(vx * dy - vy * dx)
-        if dx:   # horizontal move: overlap on the vertical axis = same row
-            overlap = min(cur.bottom(), r.bottom()) - max(cur.top(), r.top())
-        else:    # vertical move: overlap on the horizontal axis = same column
-            overlap = min(cur.right(), r.right()) - max(cur.left(), r.left())
+        rows = min(cur.bottom(), r.bottom()) - max(cur.top(), r.top())
+        columns = min(cur.right(), r.right()) - max(cur.left(), r.left())
+        overlap, across = (rows, columns) if dx else (columns, rows)
+        if overlap <= 0 and (across > 0 or primary * 4 < perpendicular):
+            continue  # above or below, not beside (or the other way round)
         score = primary + perpendicular * 2.2
         if overlap > 0:
             score -= min(perpendicular, overlap) * 2.0
+        if dy and overlap >= 0.9 * min(cur.width(), r.width()):
+            # one spans the other (a wide field over a row of small buttons):
+            # the next row wins, and in it the button on the left
+            score = min(score, primary + abs(r.left() - cur.left()) * 0.05)
         if best_score is None or score < best_score:
             best, best_score = w, score
     return best
+
+
+def _scroll_area(widget, within=None):
+    """The outermost scroll area holding `widget` (inside `within`, if given)."""
+    from PyQt5.QtWidgets import QScrollArea
+    found, parent = None, widget.parentWidget()
+    while parent is not None and parent is not within:
+        if isinstance(parent, QScrollArea):
+            found = parent
+        parent = parent.parentWidget()
+    return found
+
+
+def _cut(items, axis):
+    """`items` [(rect, x)] split where nothing overlaps along `axis` (0 = into
+    columns, 1 = into rows), in order."""
+    def span(r):
+        return (r.left(), r.right()) if axis == 0 else (r.top(), r.bottom())
+    groups, end = [], None
+    for item in sorted(items, key=lambda it: span(it[0])[0]):
+        lo, hi = span(item[0])
+        if end is None or lo > end:
+            groups.append([])
+            end = hi
+        groups[-1].append(item)
+        end = max(end, hi)
+    return groups
+
+
+def _ordered(items):
+    if len(items) < 2:
+        return [x for _r, x in items]
+    for axis in (1, 0):                 # rows first, then the columns of a row
+        groups = _cut(items, axis)
+        if len(groups) > 1:
+            return [x for g in groups for x in _ordered(g)]
+    return [x for _r, x in sorted(items, key=lambda it: (it[0].top(), it[0].left()))]
+
+
+def reading_order(widgets, within=None):
+    """`widgets` top to bottom, column by column where they sit in columns.
+    What a scroll area holds stays together, at the area's place."""
+    areas, items = {}, []
+    for w in widgets:
+        area = _scroll_area(w, within)
+        if area is None:
+            items.append((window_rect(w), [w]))
+        elif area in areas:
+            areas[area].append(w)
+        else:
+            areas[area] = [w]
+    for area, inside in areas.items():
+        items.append((window_rect(area), reading_order(inside, area)))
+    return [w for group in _ordered(items) for w in group]
 
 
 def reveal(widget, margin=20):
@@ -145,6 +204,8 @@ class FocusManager:
     def __init__(self):
         self._widgets = []
         self._scopes = []
+        self._at = None         # where the focus last was (window_rect)
+        self.first = None       # the widget the first arrow press lands on (else the top left one)
 
     def clear(self):
         self._widgets = []
@@ -159,7 +220,8 @@ class FocusManager:
         # whatever the widget's own click handler does, just without also
         # stealing focus onto it.
         widget.setFocusPolicy(Qt.TabFocus)
-        self._widgets.append(widget)
+        if not any(w is widget for w in self._widgets):     # twice would stop step() on it
+            self._widgets.append(widget)
         return widget
 
     def unregister(self, widget):
@@ -202,6 +264,23 @@ class FocusManager:
             alive[0].setFocus()
             reveal(alive[0])
 
+    def _start(self, alive):
+        """Where the focus goes from nowhere: when the widget that had it went
+        away (a rebuilt list), what is nearest to it now; else `first` when it
+        can take it."""
+        from PyQt5.QtWidgets import QApplication
+        focus = QApplication.focusWidget()
+        parked = focus is not None and getattr(focus, "focus", None) is self     # on the screen itself
+        if not parked and self._at is not None:
+            at = self._at.topLeft()
+            return min(alive, key=lambda w: (window_rect(w).topLeft() - at).manhattanLength())
+        return self.first if self.first in alive else None
+
+    def _go(self, target):
+        target.setFocus()
+        reveal(target)
+        self._at = window_rect(target)
+
     def move(self, direction: Action):
         alive = self.alive()
         if not alive:
@@ -209,10 +288,40 @@ class FocusManager:
         from PyQt5.QtWidgets import QApplication
         current = QApplication.focusWidget()
         current = current if current in alive else None
-        target = nearest_in_direction(current, alive, direction)
+        if current is None:
+            target = self._start(alive) or nearest_in_direction(None, alive, direction)
+        else:
+            # What scrolls with the current widget first, for Up / Down: the
+            # next field is often scrolled out of view, below the footer.
+            # Elsewhere, only what is in view.
+            area = _scroll_area(current)
+            inside = [w for w in alive if area is not None and _scroll_area(w) is area]
+            outside = [w for w in alive if w is current or (w not in inside and not w.visibleRegion().isEmpty())]
+            target = None
+            if inside and direction in (Action.NAV_UP, Action.NAV_DOWN):
+                target = nearest_in_direction(current, inside, direction)
+            if target is None:
+                target = nearest_in_direction(
+                    current, outside + [w for w in inside if w is not current], direction)
         if target is not None:
-            target.setFocus()
-            reveal(target)
-        elif current is None:
-            self.focus_first()
+            self._go(target)
+        return target
+
+    def step(self, delta):
+        """The next (+1) or previous (-1) widget in reading order: Tab, or a
+        pad's triggers. Reaches what the arrows can't, past a row that keeps
+        Left / Right for its value."""
+        alive = self.alive()
+        if not alive:
+            return None
+        from PyQt5.QtWidgets import QApplication
+        order = reading_order(alive)
+        current = QApplication.focusWidget()
+        while current is not None and current not in order:     # inside a registered widget
+            current = current.parentWidget()
+        if current is None:
+            target = self._start(alive) or order[0 if delta > 0 else -1]
+        else:
+            target = order[(order.index(current) + delta) % len(order)]
+        self._go(target)
         return target

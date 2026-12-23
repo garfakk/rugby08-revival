@@ -130,22 +130,46 @@ def test_fix_rows_after_the_fixed_rows_and_taken_out_again():
     from backend import controller_fix
     fixed = controller_fix.fixed_text(STOCK_CSV)
     lines = fixed.split("\r\n")
-    assert lines[3].startswith("1,Sony DualShock 4") and lines[3].endswith(",R08 Revival")
+    assert lines[3].startswith("1,XBOX 360 style pad") and lines[3].endswith(",R08 Revival")
+    assert lines[-3].startswith("1,Any other pad,42,,*,") and lines[-2].startswith("100,Generic")
     assert all(len(l.split(",")) == 25 for l in lines if l.endswith("R08 Revival"))
     assert controller_fix.fixed_text(fixed) == fixed                 # once
     assert controller_fix.stock_text(fixed) == STOCK_CSV
 
 
-def test_fix_rows_mirror_the_xbox_row():
-    """Each button of the Xbox row moved to the button in the same place on a
-    PlayStation-order pad (A=1 -> Cross=2, B=2 -> Circle=3, X=3 -> Square=1,
-    Y=4 -> Triangle=4, Back=7 -> Share=9, Start=8 -> Options=10)."""
+def _buttons(row):
+    """Sqr..Sel of a controltypes.csv row by the game button each sets."""
+    names = ("cross", "square", "triangle", "circle", "l1", "r1", "l2", "r2", "start", "select")
+    return dict(zip(names, row.split(",")[10:20]))
+
+
+def test_fix_rows_set_the_right_buttons():
+    """Same places on every pad, checked in the game's own parser and mapper."""
     from backend import controller_fix
-    place = {1: 2, 2: 3, 3: 1, 4: 4, 5: 5, 6: 6, 7: 9, 8: 10}
-    xbox = [1, 3, 4, 2, 5, 6, 7, 8, 8, 7]                 # Sqr..Sel, L2/R2 at their defaults
-    row = controller_fix.fixed_text(STOCK_CSV).split("\r\n")[3].split(",")
-    assert [int(v) for v in row[10:20]] == [place[b] for b in xbox]
-    assert row[7] == "12" and row[3] == "DEVICE_CONF_DUAL"
+    xbox, *playstation = [controller_fix._row(*r) for r in controller_fix.ROWS]
+    stock = STOCK_CSV.split("\r\n")[3]
+    assert _buttons(xbox) == _buttons(stock)
+    assert "XBOX 360" in xbox.split(",")[1]                 # the game then reads the triggers on Z
+    for row in playstation:
+        assert "XBOX 360" not in row.split(",")[1]
+        assert _buttons(row) == {"cross": "2", "square": "1", "triangle": "4", "circle": "3", "l1": "5",
+                                 "r1": "6", "l2": "7", "r2": "8", "start": "10", "select": "9"}
+    for row in (xbox, *playstation):
+        assert row.split(",")[7] == "12" and row.split(",")[3] == "DEVICE_CONF_DUAL"
+
+
+def test_layer_row_and_ini_agree():
+    """What the player assigns reaches that game button: r08pad.ini puts pad
+    buttons on the virtual pad's DirectInput buttons (order in the layer's
+    README), the csv row (L3 / R3: always 9 / 10) puts those on the game's."""
+    from backend import controller_fix
+    proxy = ("cross", "square", "triangle", "circle", "l1", "r2", "r1", "start", "l2", "select", "l3", "r3")
+    wanted = {**pad_buttons.button_map({"l2": "paddle1", "select": "touchpad"}), "l3": "ls", "r3": "rs"}
+    ini = dict(l.split("=") for l in pad_layer.ini_text({"l2": "paddle1", "select": "touchpad"})
+               .split("[buttons]")[1].split())
+    game = {**_buttons(controller_fix._row(*controller_fix.LAYER_ROWS[0])), "l3": "9", "r3": "10"}
+    assert {g: ini[proxy[int(n) - 1]] for g, n in game.items()} == {g: wanted[g] for g in game}
+    assert ini["maul"] == wanted["maul"]
 
 
 def test_fix_deploy(tmp_path):
@@ -154,11 +178,14 @@ def test_fix_deploy(tmp_path):
     data.mkdir()
     csv = data / "controltypes.csv"
     csv.write_bytes(STOCK_CSV.encode("latin-1"))
-    assert controller_fix.deploy(str(tmp_path), True)
+    assert controller_fix.deploy(str(tmp_path), "fix")
+    assert b"Xbox One" in csv.read_bytes()
+    assert controller_fix.deploy(str(tmp_path), "layer")
+    assert b"Xbox One" not in csv.read_bytes()
     assert b"R08 Revival" in csv.read_bytes()
-    assert not controller_fix.deploy(str(tmp_path), False)
+    assert not controller_fix.deploy(str(tmp_path), "off")
     assert csv.read_bytes() == STOCK_CSV.encode("latin-1")
-    assert not controller_fix.deploy(str(tmp_path / "nowhere"), True)    # never raises
+    assert not controller_fix.deploy(str(tmp_path / "nowhere"), "fix")    # never raises
 
 
 def test_game_order_match():
@@ -176,3 +203,10 @@ def test_vid_pid():
     g = dinput_order._Guid(0x09cc054c, 0, 0, (0, 0, 0x50, 0x49, 0x44, 0x56, 0x49, 0x44))
     assert dinput_order.vid_pid(g) == (0x054c, 0x09cc)
     assert dinput_order.vid_pid(dinput_order._Guid(1, 2, 3, (1,) * 8)) == (0, 0)
+
+
+def test_only_joysticks_get_a_pad_number():
+    from frontend.app import dinput_order
+    assert dinput_order.is_pad(0x10104, "Wireless Controller")
+    assert not any(dinput_order.is_pad(t, "HID part") for t in (0x10001, 0x202, 0x403))
+    assert not dinput_order.is_pad(4, "Some Gaming Keyboard")

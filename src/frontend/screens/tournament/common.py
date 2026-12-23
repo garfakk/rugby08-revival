@@ -13,7 +13,7 @@ import zlib
 from PyQt5.QtCore import QEvent, QPointF, QRectF, QSize, Qt, pyqtSignal
 from PyQt5.QtGui import (QBrush, QColor, QFont, QFontMetrics, QIcon, QLinearGradient, QPainter, QPainterPath,
                          QPen, QPixmap)
-from PyQt5.QtWidgets import (QAbstractItemView, QFrame, QHBoxLayout, QHeaderView, QPushButton,
+from PyQt5.QtWidgets import (QAbstractItemView, QApplication, QFrame, QHBoxLayout, QHeaderView, QPushButton,
                              QSizePolicy, QStyle, QStyledItemDelegate, QTableWidget,
                              QTableWidgetItem, QVBoxLayout, QWidget)
 
@@ -24,6 +24,7 @@ from ui.broadcast import draw_frame, eyebrow_label, tracked_font
 from ui.theme import (ACCENT, ACCENT_DIM, AWAY_TINT, BG_BASE, BG_CARD, BG_HIGHLIGHT, BG_PANEL,
                       BG_RAISED, BORDER, DANGER_LITE, FG_MUTED, FG_PRIMARY, FG_SECONDARY,
                       FG_TERTIARY, FONT_BODY, FONT_DISPLAY, GREEN, HOME_TINT, INFO, T_LABEL, WARN)
+from ui.widgets import ArrowsPassOn
 
 # ── colours with a meaning across the mode ───────────────────────────────
 FORM_COLORS = {"W": GREEN, "D": WARN, "L": DANGER_LITE}
@@ -661,7 +662,7 @@ class _TableDelegate(QStyledItemDelegate):
             p.drawLine(QPointF(r.left(), r.bottom()), QPointF(r.right(), r.bottom()))
 
 
-class ReportIconButton(QPushButton):
+class ReportIconButton(ArrowsPassOn, QPushButton):
     """A match report as an icon: three rounded bars of a chart, no box,
     quiet in the row's own colour; under the mouse or with the focus a
     round highlight comes up behind it and the bars turn red."""
@@ -720,6 +721,7 @@ class DataTable(QTableWidget):
         self.verticalHeader().hide()
         self.verticalHeader().setDefaultSectionSize(self.ROW_H)
         self.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.setTabKeyNavigation(False)     # Tab / a pad's triggers: the screen's next control
         self.setSelectionMode(QAbstractItemView.SingleSelection)
         self.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.setShowGrid(False)
@@ -838,6 +840,9 @@ class DataTable(QTableWidget):
             item = self.item(obj.property("tableRow"), 0)
             if item is not None:
                 self.scrollToItem(item, QAbstractItemView.EnsureVisible)
+            over = obj.mapTo(self.viewport(), obj.rect().bottomRight()).x() + 8 - self.viewport().width()
+            if over > 0:                # a narrow window: the button's column is off the side
+                self.horizontalScrollBar().setValue(self.horizontalScrollBar().value() + over)
         return super().eventFilter(obj, event)
 
     def fit_column(self, col, minimum=90, gap=36):
@@ -891,7 +896,9 @@ class DataTable(QTableWidget):
 
     def keyPressEvent(self, event):
         action = KEYMAP.get(event.key())
-        if action in (Action.TAB_NEXT, Action.TAB_PREV, Action.BACK):
+        if QApplication.focusWidget() is not self:
+            event.ignore()              # from a button in a row: the screen moves on
+        elif action in (Action.TAB_NEXT, Action.TAB_PREV, Action.BACK):
             event.ignore()
         elif event.key() in (Qt.Key_Return, Qt.Key_Enter) and self.currentRow() >= 0:
             self._activate(self.currentRow())

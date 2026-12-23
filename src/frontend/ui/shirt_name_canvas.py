@@ -4,7 +4,9 @@ ui/shirt_name_canvas.py — the back of the shirt, with the name area to drag
 Shows one back texture as the game gets it (the name already lettered on it,
 see shared/shirt_names.py) and the rectangle the name is fitted into. The
 rectangle is moved by dragging it and resized by its handles, or with the
-keyboard: arrows move it, Alt+arrows resize it (Shift: bigger steps). While
+keyboard: arrows move it, Alt+arrows resize it (Shift: bigger steps). On a
+pad A takes hold of it (`steering`): the arrows move it, LB / RB and LT / RT
+make it narrower / wider and lower / higher, A or B let go. While
 it is dragged a vertical guide runs down the middle of the image and the
 box sticks to it when its centre comes close: a name centred on the back by
 hand. Hold Shift to drag it free.
@@ -17,6 +19,7 @@ from PyQt5.QtWidgets import QWidget, QSizePolicy
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QPixmap, QBrush
 from PyQt5.QtCore import Qt, QRectF, QPointF, pyqtSignal, QTimer
 
+from app import gamepad
 from ui.broadcast import draw_frame, tracked_font
 from ui.theme import (
     BG_BASE, BORDER, ACCENT, FG_TERTIARY, FG_SECONDARY, FONT_DISPLAY, T_SMALL,
@@ -30,6 +33,7 @@ SNAP_PX = 10         # how close (screen pixels) the box's centre sticks to the 
 class NameAreaCanvas(QWidget):
     area_changing = pyqtSignal(list)
     area_changed = pyqtSignal(list)
+    steering_changed = pyqtSignal(bool)
 
     HANDLE = 9
 
@@ -44,6 +48,7 @@ class NameAreaCanvas(QWidget):
         self._area = None              # [x, y, w, h] fractions
         self._number_box = None        # (x0, y0, x1, y1) fractions, for reference
         self._editable = True
+        self.steering = False          # a pad's arrows move the box
         self._caption = "NAME AREA"
         self._drag = None              # (mode, start point, start area)
         self._snapped = False          # the dragged box sits on the guide
@@ -195,28 +200,61 @@ class NameAreaCanvas(QWidget):
             self.update()
 
     # ── keyboard ─────────────────────────────────────────────────────────
-    def keyPressEvent(self, event):
-        k, mods = event.key(), event.modifiers()
-        arrows = {Qt.Key_Left: (-1, 0), Qt.Key_Right: (1, 0), Qt.Key_Up: (0, -1), Qt.Key_Down: (0, 1)}
-        if k not in arrows or not self._area or not self._editable:
-            super().keyPressEvent(event)
-            return
-        step = (8 if mods & Qt.ShiftModifier else 1) / REF
-        dx, dy = arrows[k]
+    def set_steering(self, on):
+        on = bool(on and self._area and self._editable)
+        if on != self.steering:
+            self.steering = on
+            self.steering_changed.emit(on)
+            self.update()
+
+    def focusNextPrevChild(self, forward):
+        if self.steering:               # the triggers resize the box
+            self._resize(0, 1 if forward else -1)
+            return True
+        return super().focusNextPrevChild(forward)
+
+    def _resize(self, dw, dh, step=2 / REF):
+        """Wider / higher by twice `step`, keeping the centre."""
         x, y, w, h = self._area
-        if mods & Qt.AltModifier:          # resize, keeping the centre
-            w2, h2 = w + 2 * dx * step, h - 2 * dy * step
-            new = self.clamp([x - (w2 - w) / 2, y - (h2 - h) / 2, w2, h2])
-        else:
-            new = self.clamp([x + dx * step, y + dy * step, w, h])
+        w2, h2 = w + 2 * dw * step, h + 2 * dh * step
+        self._set_by_key([x - (w2 - w) / 2, y - (h2 - h) / 2, w2, h2])
+
+    def _set_by_key(self, area):
+        new = self.clamp(area)
         if new != self._area:
             self._area = new
             self.area_changing.emit(list(new))
             self._key_timer.start()
             self.update()
+
+    def keyPressEvent(self, event):
+        k, mods = event.key(), event.modifiers()
+        arrows = {Qt.Key_Left: (-1, 0), Qt.Key_Right: (1, 0), Qt.Key_Up: (0, -1), Qt.Key_Down: (0, 1)}
+        pad = gamepad.in_use()
+        if self._area and self._editable:
+            if (pad and k in (Qt.Key_Return, Qt.Key_Enter)) or (self.steering and k == Qt.Key_Escape):
+                self.set_steering(not self.steering)
+                event.accept()
+                return
+            if self.steering and k in (Qt.Key_PageUp, Qt.Key_PageDown):
+                self._resize(1 if k == Qt.Key_PageDown else -1, 0)
+                event.accept()
+                return
+        if k not in arrows or not self._area or not self._editable or (pad and not self.steering):
+            super().keyPressEvent(event)
+            return
+        big = mods & Qt.ShiftModifier or (self.steering and event.isAutoRepeat())
+        step = (8 if big else 2 if self.steering else 1) / REF
+        dx, dy = arrows[k]
+        x, y, w, h = self._area
+        if mods & Qt.AltModifier:
+            self._resize(dx, -dy, step)
+        else:
+            self._set_by_key([x + dx * step, y + dy * step, w, h])
         event.accept()
 
     def focusOutEvent(self, event):
+        self.set_steering(False)
         if self._key_timer.isActive():
             self._key_timer.stop()
             if self._area:
@@ -279,4 +317,4 @@ class NameAreaCanvas(QWidget):
             p.setPen(QColor(BG_BASE))
             p.drawText(cap, Qt.AlignCenter, caption)
         if self.hasFocus():
-            draw_frame(p, self.rect(), ACCENT)
+            draw_frame(p, self.rect(), ACCENT, 4) if self.steering else draw_frame(p, self.rect(), ACCENT)

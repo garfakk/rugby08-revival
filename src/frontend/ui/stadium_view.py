@@ -18,10 +18,11 @@ import math
 import numpy as np
 from OpenGL import GL
 from PyQt5.QtCore import QPoint, Qt, QTimer, pyqtSignal
-from PyQt5.QtGui import QColor, QFont, QPainter
+from PyQt5.QtGui import QColor, QFont, QPainter, QPen
 from PyQt5.QtWidgets import QWidget
 
 from backend.pitch_stripes import MASKS
+from ui.theme import ACCENT
 from shared.log import get_logger
 from ui.player_view import _GLSurface, _look_at, _perspective
 
@@ -711,10 +712,12 @@ class StadiumView(QWidget):
 
     view_changed = pyqtSignal(str)
     unavailable = pyqtSignal()
+    steering_changed = pyqtSignal(bool)
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setFocusPolicy(Qt.StrongFocus)
+        self.steering = False
         self.setMinimumSize(320, 220)
         self.renderer = StadiumRenderer()
         self._surface = _GLSurface(self.renderer, False)
@@ -850,6 +853,10 @@ class StadiumView(QWidget):
             p.setFont(f)
             p.drawText(self.rect().adjusted(20, 20, -20, -20), Qt.AlignCenter | Qt.TextWordWrap,
                        self._message)
+        if self.hasFocus():
+            p.setPen(QPen(QColor(ACCENT), 4 if self.steering else 2))
+            p.setBrush(Qt.NoBrush)
+            p.drawRect(self.rect().adjusted(1, 1, -2, -2))
 
     # ── mouse / keys ────────────────────────────────────────────────────
     def ground_at(self, pos):
@@ -895,8 +902,32 @@ class StadiumView(QWidget):
         steps = event.angleDelta().y() / 120.0
         self.zoom(0.88 ** steps)
 
+    def set_steering(self, on):
+        """The arrows turn the camera (A, then A or B to let go) instead of
+        moving on to the next control."""
+        if on != self.steering:
+            self.steering = on
+            self.steering_changed.emit(on)
+            self.update()
+
+    def focusInEvent(self, event):
+        self.update()
+        super().focusInEvent(event)
+
+    def focusOutEvent(self, event):
+        self.set_steering(False)
+        self.update()
+        super().focusOutEvent(event)
+
     def keyPressEvent(self, event):
         k = event.key()
+        if k in (Qt.Key_Return, Qt.Key_Enter) or (self.steering and k == Qt.Key_Escape):
+            self.set_steering(not self.steering)
+            event.accept()
+            return
+        if not self.steering and k not in (Qt.Key_Plus, Qt.Key_Equal, Qt.Key_Minus):
+            super().keyPressEvent(event)
+            return
         moves = {Qt.Key_Left: (6, 0), Qt.Key_Right: (-6, 0), Qt.Key_Up: (0, 4), Qt.Key_Down: (0, -4)}
         if k in moves:
             self.orbit(*moves[k])

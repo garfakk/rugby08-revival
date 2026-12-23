@@ -19,16 +19,20 @@ import os
 import random
 import time
 
-from PyQt5.QtCore import Qt, QPointF, QRectF, QTimer, pyqtSignal, QEvent, QSize
+from PyQt5.QtCore import Qt, QPoint, QPointF, QRectF, QTimer, pyqtSignal, QEvent, QSize
 from PyQt5.QtGui import QColor, QFont, QImage, QPainter, QPen, QPixmap, QKeySequence, QPolygonF, QBrush
 from PyQt5.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QScrollArea, QSlider, QLineEdit,
-    QPushButton, QShortcut, QFileDialog, QColorDialog, QSizePolicy, QFrame, QStackedWidget,
+    QPushButton, QShortcut, QColorDialog, QSizePolicy, QFrame, QStackedWidget,
 )
 
+from app import gamepad
 from app.tattoos import motifs as M, render as Rn, generate as G, store as S
-from ui.broadcast import Card, display_label, eyebrow_label
-from ui.editor_kit import compact_button, Note, SegmentField, ConfirmDialog, ScopeCheck
+from ui.broadcast import Card, HintBar, display_label, draw_frame, eyebrow_label
+from ui.editor_kit import compact_button, Note, SegmentField, ColorField, ConfirmDialog, FormDialog, ScopeCheck
+from ui.file_dialog import FileDialog
+from ui.overlay_nav import OverlayNav
+from ui.widgets import ArrowsPassOn
 from ui.theme import (
     ACCENT, ACCENT_DARK, ACCENT_LITE, BG_BASE, BG_CARD, BG_HIGHLIGHT, BG_RAISED, BORDER, FG_PRIMARY,
     FG_SECONDARY, FG_TERTIARY, FG_MUTED, FONT_BODY, FONT_DISPLAY, INFO, T_LABEL, T_SMALL, T_TITLE, T_VALUE,
@@ -122,6 +126,7 @@ class Slider(QWidget):
         v.addLayout(top)
         self.s = QSlider(Qt.Horizontal)
         self.s.setRange(0, self.STEPS)
+        self.s.setSingleStep(4)
         self.s.setCursor(Qt.PointingHandCursor)
         self.s.setFixedHeight(20)
         self.s.setStyleSheet(
@@ -163,7 +168,7 @@ class Slider(QWidget):
                 self.released.emit()
 
 
-class Toggle(QPushButton):
+class Toggle(ArrowsPassOn, QPushButton):
     """A small checkable pill."""
 
     def __init__(self, text, checked=False):
@@ -210,7 +215,7 @@ class Chips(QWidget):
 
 
 # ═════════════════════════════════════════════════════════════════════════
-class Tile(QPushButton):
+class Tile(ArrowsPassOn, QPushButton):
     """A thumbnail + name in the catalogue."""
 
     def __init__(self, name, pix=None, size=76):
@@ -308,6 +313,7 @@ class BodyMap(QWidget):
     changed = pyqtSignal()                   # a layer moved / resized / turned
 
     HANDLE = 9
+    pad_control = shows_focus = True        # for ui.overlay_nav
 
     def __init__(self, editor):
         super().__init__()
@@ -319,6 +325,7 @@ class BodyMap(QWidget):
         self.atlas = None                    # QImage 512×256 of skin + tattoos
         self._drag = None
         self._hover = ""
+        self.steering = False                # the arrows move the tattoo (or the spot), not the focus
 
     # ── geometry ─────────────────────────────────────────────────────────
     def _layout(self):
@@ -475,7 +482,69 @@ class BodyMap(QWidget):
                 p.drawRect(QRectF(res.x() - 5, res.y() - 5, 10, 10))
                 if turn is not None:
                     p.drawEllipse(turn, 5.5, 5.5)
+        if self.hasFocus():
+            draw_frame(p, self.rect(), ACCENT if self.steering else FG_PRIMARY, 2)
         p.end()
+
+    # ── keys ─────────────────────────────────────────────────────────────
+    def set_steering(self, on):
+        if on != self.steering:
+            self.steering = on
+            self.ed._refresh_hint()
+            self.update()
+
+    def focusOutEvent(self, e):
+        super().focusOutEvent(e)
+        self.set_steering(False)
+        self.update()
+
+    def focusInEvent(self, e):
+        super().focusInEvent(e)
+        self.update()
+
+    def _next_limb(self, delta):
+        """The tattoo, or the spot for the next one, onto the next arm or leg."""
+        order = [(limb, side) for limb, side, _t in TILE_ORDER]
+        L = self.ed.selected()
+        if L is None:
+            s = self.ed.spot
+            limb, side = order[(order.index((s["limb"], s["side"])) + delta) % len(order)]
+            self.ed.set_spot(limb, side, s["x"], s["y"])
+            return
+        side = L["side"] if L["side"] != "both" else "a"
+        limb, side = order[(order.index((L["limb"], side)) + delta) % len(order)]
+
+        def move():
+            L["limb"] = limb
+            if L["side"] != "both":
+                L["side"] = side
+        self.ed.edit(move, "move")
+
+    def keyPressEvent(self, e):
+        k = e.key()
+        if k in (Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space):
+            self.set_steering(not self.steering)
+        elif self.steering and k == Qt.Key_Escape and self.ed.selected() is None:
+            self.set_steering(False)
+        elif self.steering and k in (Qt.Key_PageUp, Qt.Key_PageDown):
+            self._next_limb(1 if k == Qt.Key_PageDown else -1)
+        elif self.steering and k in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down):
+            L = self.ed.selected()
+            step = 5 if e.modifiers() & Qt.ShiftModifier or e.isAutoRepeat() else 1 if L is not None else 4
+            dx = {Qt.Key_Left: -step, Qt.Key_Right: step}.get(k, 0)
+            dy = {Qt.Key_Up: -step, Qt.Key_Down: step}.get(k, 0)
+            at = L if L is not None else self.ed.spot
+            tw, th = Rn.LIMBS[at["limb"]]["size"]
+            x, y = (at["x"] + dx) % tw, min(max(at["y"] + dy, 0), th)
+            if L is not None:
+                self.ed.edit(lambda: L.update(x=x, y=y), "nudge", coalesce="nudge")
+            else:
+                self.ed.set_spot(at["limb"], at["side"], x, y)
+        else:
+            e.ignore()
+            return
+        self.update()
+        e.accept()
 
     # ── mouse ────────────────────────────────────────────────────────────
     def _handle_at(self, pos):
@@ -492,6 +561,7 @@ class BodyMap(QWidget):
 
     def mousePressEvent(self, e):
         self.setFocus()
+        self.set_steering(True)
         if e.button() != Qt.LeftButton:
             return
         pos = QPointF(e.pos())
@@ -738,6 +808,9 @@ class TattooEditor(QWidget):
             self.stage_box.setFixedWidth(340)       # wide enough for the arms
             body.addWidget(self.stage_box)
 
+        self.hints = HintBar(framed=False)
+        outer.addWidget(self.hints)
+
         # The screen behind has its own Ctrl+Z, Ctrl+S… shortcuts: two shortcuts on one key fire neither, so
         # while the editor is open those keys are taken before the shortcut system sees them (see _keys).
         self._keys = {
@@ -761,6 +834,7 @@ class TattooEditor(QWidget):
         self._sync_all()
         self.show()
         self.raise_()
+        self._nav = OverlayNav(self, first=self.map)
         self.map.setFocus()
 
     # ── state / undo ─────────────────────────────────────────────────────
@@ -961,6 +1035,11 @@ class TattooEditor(QWidget):
         L = self.selected()
         for b in (self.edit_btn, self.dup_btn, self.del_btn):
             b.setVisible(L is not None)
+        if self.map.steering:
+            self.hints.set_hints([("↑↓←→", "move"), ("LB RB", "other arm or leg"), ("A", "done")])
+        else:
+            self.hints.set_hints([("A", "select"), ("LT RT", "next"), ("Y", "undo"), ("START", "save"),
+                                  ("B", "back")])
         if L is not None:
             self.hint.setText("Drag to move it (onto another arm or leg too). Square: size. Dot: turn. "
                               "Mouse wheel: size.")
@@ -1120,7 +1199,7 @@ class TattooEditor(QWidget):
     def import_picture(self, path=None):
         if not path:
             start = getattr(TattooEditor, "_last_dir", "") or os.path.expanduser("~")
-            path, _ = QFileDialog.getOpenFileName(self, "Import a tattoo picture", start,
+            path, _ = FileDialog.getOpenFileName(self, "Import a tattoo picture", start,
                                                   "Pictures (*.png *.jpg *.jpeg *.webp *.bmp *.gif)")
             if not path:
                 return
@@ -1406,6 +1485,14 @@ class TattooEditor(QWidget):
         L = self.selected()
         if L is None:
             return
+        if gamepad.in_use():            # the colour window is the mouse's
+            field = ColorField("ink colour")
+            field.set_value(L["color"])
+            FormDialog(self, "Ink colour", "", {"c": field},
+                       [("CANCEL", "neutral", "cancel"), ("OK", "primary", "ok")],
+                       lambda r: self._set_and_refresh("color", field.value())
+                       if r == "ok" and field.value() else None)
+            return
         c = QColorDialog.getColor(QColor(L["color"]), self, "Ink colour")
         if c.isValid():
             self._set_and_refresh("color", c.name())
@@ -1539,12 +1626,14 @@ class TattooEditor(QWidget):
                 self.set_selected("")
             else:
                 self.cancel()
-        elif L is not None and k in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down):
-            step = 5 if e.modifiers() & Qt.ShiftModifier else 1
-            dx = {Qt.Key_Left: -step, Qt.Key_Right: step}.get(k, 0)
-            dy = {Qt.Key_Up: -step, Qt.Key_Down: step}.get(k, 0)
-            tw = Rn.LIMBS[L["limb"]]["size"][0]
-            self.edit(lambda: L.update(x=(L["x"] + dx) % tw, y=L["y"] + dy), "nudge", coalesce="nudge")
+        elif k == Qt.Key_F and gamepad.in_use():
+            self.save()
+        elif k == Qt.Key_X and gamepad.in_use():
+            tile = QApplication.focusWidget()       # one of the player's own pictures: remove it
+            if isinstance(tile, Tile) and tile.contextMenuPolicy() == Qt.CustomContextMenu:
+                tile.customContextMenuRequested.emit(QPoint())
+        elif k == Qt.Key_Y and gamepad.in_use():
+            self.undo()
         e.accept()
 
 
@@ -1555,6 +1644,7 @@ class ImportDialog(QWidget):
     def __init__(self, editor, data, name, on_done):
         super().__init__(editor)
         self.editor, self.data, self.on_done = editor, data, on_done
+        self.takes_keys = True
         self.setGeometry(editor.rect())
         self.card = Card(stripe=ACCENT)
         self.card.setParent(self)
@@ -1596,7 +1686,8 @@ class ImportDialog(QWidget):
         self._update()
         self.show()
         self.raise_()
-        self.name.setFocus()
+        self._nav = OverlayNav(self)
+        (ok if gamepad.in_use() else self.name).setFocus()
 
     def _update(self):
         try:

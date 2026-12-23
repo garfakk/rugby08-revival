@@ -1872,6 +1872,7 @@ class MatchSetupScreen(KickoffTransition, Screen):
     def toggle_advanced(self):
         self._advanced_open = not self._advanced_open
         self._advanced_slide.set_open(self._advanced_open)
+        self.panel_focus(self.advanced_panel, self._advanced_open)
         self._update_hints()
 
     # ── hints ────────────────────────────────────────────────────────────

@@ -38,6 +38,15 @@ SDL_NAME = "SDL2.dll"
 # somebody else's (a user's wrapper) and is never removed.
 _MARKER = b"r08pad.ini"
 
+# The proxy's own button names (its README) are not all what the game does with
+# them. Its virtual pad has cross, square, triangle, circle, l1, r2, r1, start,
+# l2, select, l3, r3 on DirectInput buttons 1..12, and the game always reads L3
+# and R3 on 9 and 10: ini name -> what it feeds. The rest of the table is the
+# layer's controltypes.csv row (controller_fix.LAYER_ROWS).
+SLOTS = {"l2": "l3", "select": "r3", "l3": "l2", "r3": "select"}
+_STICK_CLICKS = {"l3": "ls", "r3": "rs"}
+
+
 def files_directory():
     return getattr(config, "pad_layer_directory", "") or os.path.join(
         config.mod_src_directory, "assets", "padlayer")
@@ -53,7 +62,8 @@ def ini_text(buttons=None, min_pads=0):
         f"min_pads={int(min_pads)}",
         "[buttons]",
     ]
-    lines += [f"{game}={pad}" for game, pad in button_map(buttons).items()]
+    wanted = {**button_map(buttons), **_STICK_CLICKS}
+    lines += [f"{name}={wanted[SLOTS.get(name, name)]}" for name in wanted]
     return "\n".join(lines) + "\n"
 
 

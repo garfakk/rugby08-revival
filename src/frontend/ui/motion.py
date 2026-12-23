@@ -74,7 +74,11 @@ def when_idle(fn, delay=0, poll=120, settle=250):
         else:
             state["quiet"] += poll
             if state["quiet"] >= settle:
-                fn()
+                try:
+                    fn()
+                except RuntimeError as e:       # the window was closed meanwhile
+                    if "has been deleted" not in str(e):
+                        raise
                 return
         QTimer.singleShot(poll, check)
     QTimer.singleShot(delay, check)

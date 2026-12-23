@@ -512,6 +512,8 @@ class MainWindow(QMainWindow):
         if source is not None:
             self._gamepads = GamepadNavigator(source, fallback=self.screens.currentWidget,
                                               enabled=self._gamepads_drive_menus, parent=self)
+            from ui.pad_keyboard import PadKeyboard
+            self._gamepads.keyboard = PadKeyboard(self)
 
     def _gamepads_drive_menus(self):
         """Not during a match (the game reads the pads itself), nor while

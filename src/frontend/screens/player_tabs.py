@@ -454,6 +454,8 @@ class AppearanceTab(PlayerTab):
         skin_card = SectionCard("skin")
         g = FieldGrid(columns=1)
         self.skin = self.register("skin", ChoiceField("Skin", allow_blank=False))
+        # these open a file picker: listed, never stepped onto by Left / Right
+        self.skin.actions = tuple(SPECIAL)
         self.register("skin_tone", self.skin)   # same widget answers for both keys
         self.skin.popup_title = "skin"
         self.skin.display = self._skin_display
@@ -538,6 +540,7 @@ class AppearanceTab(PlayerTab):
         head_col.addWidget(self.face_note)
         self.face_btn = compact_button("CHOOSE HEAD…")
         self.face_btn.clicked.connect(self._open_head_picker)
+        self.screen.focus.register(self.face_btn)
         head_col.addWidget(self.face_btn)
         if plugin_lookup.available():
             self.match_face_btn = compact_button("MATCH PHOTO…")

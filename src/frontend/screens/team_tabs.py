@@ -30,6 +30,7 @@ from ui.editor_kit import (
     FrameStrip, Thumb, Note, Badge, TabStrip, browse_assets, load_pixmap, compact_button,
     SEVERITY_COLOR, worst,
 )
+from app import gamepad
 from ui.team_sheet import is_star
 from ui.team_sheet import (
     MATCH_SHEET_ROWS, SUBSTITUTES, SlotAvatar, SubChip, PlayerPickerPopup, FITS, SEARCH, NEW_PLAYER, POSITION_NAMES,
@@ -255,6 +256,7 @@ class OverviewTab(TeamTab):
         if cur and cur not in groups:
             groups.append(cur)
         self.group.set_options(groups + ["__other__"])
+        self.group.actions = ("__other__",)         # asks for a name: never stepped onto
         self.group.display = lambda v: "Other…" if v == "__other__" else group_label(v)
         self.group.set_value(cur)
         root = self.screen.team_folder()
@@ -861,6 +863,7 @@ class ShirtNamesTab(TeamTab):
         self.canvas.setMinimumSize(400, 400)
         self.canvas.area_changing.connect(self._area_changing)
         self.canvas.area_changed.connect(self._area_changed)
+        self.canvas.steering_changed.connect(lambda _on: screen._update_hints())
         screen.focus.register(self.canvas)
         left.add(self.canvas, stretch=1)
         pgrid = FieldGrid(columns=1)
@@ -1255,6 +1258,10 @@ class ShirtNamesTab(TeamTab):
             log.warning(f"shirt name 3D preview failed: {e}")
 
     def hints(self, focused):
+        if focused is self.canvas and gamepad.in_use():
+            if self.canvas.steering:
+                return [("↕←→", "move"), ("LB RB", "width"), ("LT RT", "height"), ("A", "done")]
+            return [("A", "move / resize"), ("↕←→", "next")]
         if focused is self.canvas:
             return [("drag", "move / resize"), ("←→↑↓", "move"), ("Alt ←→↑↓", "resize"),
                     ("Shift", "bigger steps")]

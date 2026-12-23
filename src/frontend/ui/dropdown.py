@@ -426,6 +426,8 @@ class PopupList(QWidget):
     # Popups that are open right now, innermost last. Only the top one may
     # take keys, so a popup opened from inside another never fights it.
     _open_stack = []
+    takes_keys = True           # over a panel with an OverlayNav: the keys are the list's
+    pad_box = None              # callable: the text field a pad's Y types in, without a search box
 
     def __init__(self, parent=None, width=280, height=340, own_keys=False,
                  show_title=True, list_bg=None):
@@ -703,8 +705,9 @@ class PopupList(QWidget):
         `search_box.textChanged` and refill the rows. Add it before
         size_to(), which then counts its height."""
         from PyQt5.QtWidgets import QLineEdit
+        from app import gamepad
         box = QLineEdit()
-        box.setPlaceholderText(placeholder)
+        box.setPlaceholderText(f"Y  {placeholder}" if gamepad.in_use() else placeholder)
         box.setFont(tracked_font(FONT_DISPLAY, 12, QFont.DemiBold, track=0.4))
         box.setStyleSheet(
             f"QLineEdit {{ background: {BG_RAISED}; color: {FG_PRIMARY};"
@@ -781,8 +784,13 @@ class PopupList(QWidget):
                               if not r.disabled and needle in r.text.lower()), None)
             if match is not None:
                 self.set_highlight(match)
+        elif k in (Qt.Key_Tab, Qt.Key_Backtab):
+            self.page_highlight(1 if k == Qt.Key_Tab else -1)
         else:
-            return False
+            # Nothing else reaches the screen behind an open list (a pad's X
+            # or Y, which carry no text), only modifiers and shortcuts.
+            return not (event.modifiers() & (Qt.ControlModifier | Qt.AltModifier)
+                        or k in (Qt.Key_Shift, Qt.Key_Control, Qt.Key_Alt, Qt.Key_Meta, Qt.Key_AltGr))
         return True
 
 

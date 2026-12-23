@@ -24,7 +24,7 @@ from PyQt5.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QGroupBox, QComboBox,
     QGraphicsDropShadowEffect, QSizePolicy, QSlider,
 )
-from PyQt5.QtGui import QFont, QColor
+from PyQt5.QtGui import QFont, QColor, QPainter
 from PyQt5.QtCore import Qt, pyqtSignal, QEvent
 
 from ui.theme import (
@@ -105,7 +105,29 @@ def style_button(btn: QPushButton, variant: str = "primary") -> None:
     btn.setCursor(Qt.PointingHandCursor)
 
 
-class StyledButton(QPushButton):
+class ArrowsPassOn:
+    """For a QAbstractButton: the arrow keys go on to the screen, which moves
+    the focus by place. Qt's own handling walks its tab order instead, onto
+    scroll areas and bare screens where the keys do nothing."""
+
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key_Up, Qt.Key_Down, Qt.Key_Left, Qt.Key_Right):
+            event.ignore()
+            return
+        super().keyPressEvent(event)
+
+    def paintEvent(self, event):
+        # the style sheets show the mouse (hover), nothing shows the focus
+        super().paintEvent(event)
+        if self.hasFocus():
+            p = QPainter(self)
+            r = self.rect()
+            for x, y, w, h in ((0, 0, r.width(), 3), (0, r.height() - 3, r.width(), 3),
+                               (0, 0, 3, r.height()), (r.width() - 3, 0, 3, r.height())):
+                p.fillRect(x, y, w, h, QColor(FG_PRIMARY))
+
+
+class StyledButton(ArrowsPassOn, QPushButton):
     def __init__(self, text: str, variant: str = "primary", parent=None):
         super().__init__(text, parent)
         style_button(self, variant)

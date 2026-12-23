@@ -17,6 +17,7 @@ from PyQt5.QtWidgets import QApplication, QWidget, QLineEdit, QSizePolicy, QScro
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont
 from PyQt5.QtCore import Qt, QRectF, pyqtSignal
 
+from app import gamepad
 from ui.broadcast import tracked_font, label_css, draw_frame
 from ui.dropdown import OptionRow, RowSpec, VirtualRows
 from ui.theme import (
@@ -102,6 +103,8 @@ class TextRow(QWidget):
 
     def _cancel(self):
         self._end_edit()
+        if self._edit.text() != self._value:
+            self.text_edited.emit(self._value)      # a live filter goes back too
         self.edit_finished.emit()
 
     def _end_edit(self):
@@ -113,6 +116,9 @@ class TextRow(QWidget):
         if watched is self._edit and event.type() == event.KeyPress:
             if event.key() == Qt.Key_Escape:
                 self._cancel()
+                return True
+            if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+                self._commit()          # taken here: the row would open again on the same Enter
                 return True
         return False
 
@@ -329,7 +335,7 @@ class SearchList(QWidget):
         # Only the rows in view exist as widgets (see VirtualRows): the
         # player editor lists every player in the data, thousands of them.
         self.scroll = VirtualRows(1, LIST_BG)
-        self.scroll.setStyleSheet(f"background: {LIST_BG}; border: 1px solid {LIST_BORDER};")
+        self._outline(False)
         self.scroll.viewport().setStyleSheet(f"background: {LIST_BG};")
         self.scroll.row_entered.connect(self._on_row_entered)
         self.scroll.row_picked.connect(self._on_row_picked)
@@ -345,6 +351,20 @@ class SearchList(QWidget):
         self._checkable = False # every row shows a tick box (picking many)
         self._checked = set()
         self._anchor = None     # the last row ticked by hand: Shift + click ticks up to it
+
+    def _outline(self, focused):
+        """The cursor row stays lit without the focus: the outline tells
+        whether the arrows are in the list."""
+        self.scroll.setStyleSheet(
+            f"background: {LIST_BG}; border: 1px solid {ACCENT if focused else LIST_BORDER};")
+
+    def focusInEvent(self, event):
+        super().focusInEvent(event)
+        self._outline(True)
+
+    def focusOutEvent(self, event):
+        super().focusOutEvent(event)
+        self._outline(False)
 
     # ── content ──────────────────────────────────────────────────────────
     def set_items(self, items, keep_data=None, search_text=None):
@@ -417,7 +437,8 @@ class SearchList(QWidget):
     def move_highlight(self, delta):
         if not self._rows:
             return False
-        return self.set_highlight(max(0, min(self._hi + delta, len(self._rows) - 1)))
+        target = max(0, min(self._hi + delta, len(self._rows) - 1))
+        return target != self._hi and self.set_highlight(target)
 
     def page_highlight(self, sign):
         return self.move_highlight(sign * self.scroll.rows_per_page())
@@ -536,10 +557,12 @@ class SearchList(QWidget):
         behaviour without re-implementing it. Left/Right are deliberately
         NOT consumed: they leave the list for whatever is beside it."""
         k = event.key()
-        if k == Qt.Key_Up:
-            self.move_highlight(-1)
-        elif k == Qt.Key_Down:
-            self.move_highlight(1)
+        if k in (Qt.Key_Up, Qt.Key_Down):
+            # Past either end: on to what is above or below the list. Held
+            # down, it stops at the end instead.
+            if not self.move_highlight(-1 if k == Qt.Key_Up else 1) and not event.isAutoRepeat():
+                event.ignore()
+                return
         elif k == Qt.Key_PageUp:
             self.page_highlight(-1)
         elif k == Qt.Key_PageDown:
@@ -552,7 +575,8 @@ class SearchList(QWidget):
             self.activate()
         elif k == Qt.Key_Space and self._checkable:
             self.activate()
-        elif k == Qt.Key_Slash or (k == Qt.Key_F and event.modifiers() & Qt.ControlModifier):
+        elif k == Qt.Key_Slash or (k == Qt.Key_F and event.modifiers() & Qt.ControlModifier) \
+                or (k == Qt.Key_X and self.search is not None and gamepad.in_use()):
             self.begin_filter()
         else:
             super().keyPressEvent(event)

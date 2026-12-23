@@ -609,6 +609,7 @@ class SquadEditorScreen(Screen):
     def toggle_roles(self):
         self._roles_open = not self._roles_open
         self._roles_slide.set_open(self._roles_open)
+        self.panel_focus(self.roles_panel, self._roles_open)
         self._update_hints()
 
     def auto_fill(self):

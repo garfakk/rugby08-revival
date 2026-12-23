@@ -406,6 +406,7 @@ class BatchPanel:
             f.revert_btn.setEnabled(self.undo_records is not None)
         f.target.setText("")
         self.screen.shell.header.set_dirty(self.change_count() if dirty else 0)
+        self.screen._update_hints()
 
     def revert_or_undo(self):
         if self.is_dirty():

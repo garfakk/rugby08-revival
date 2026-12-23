@@ -356,6 +356,7 @@ class StadiumEditorScreen(EditorScreen):
         self.view.view_changed.connect(lambda name: self.f_view.set_value(name))
         lay.addWidget(self.view, stretch=1)
         self.focus.register(self.view)
+        self.view.steering_changed.connect(lambda _on: self._update_hints())
         bottom = QHBoxLayout()
         self.f_env = SegmentField("", [], display=self._env_label)
         self.f_env.label_width = 0
@@ -919,5 +920,7 @@ class StadiumEditorScreen(EditorScreen):
 
     def tab_hints(self, focused):
         if focused is self.view:
-            return [("←→↑↓", "turn"), ("+ −", "zoom")]
+            if self.view.steering:
+                return [("←→↑↓", "turn"), ("LB RB", "zoom"), ("A", "done")]
+            return [("↕←→", "move"), ("A", "turn the view")]
         return [("↕←→", "move"), ("A", "change")]

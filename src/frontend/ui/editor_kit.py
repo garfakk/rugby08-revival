@@ -24,6 +24,7 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtGui import (
     QPainter, QColor, QPen, QFont, QFontMetrics, QPixmap, QImageReader, QBrush, QPolygonF,
 )
+from PyQt5 import sip
 from PyQt5.QtCore import Qt, QRectF, QRect, QSize, QTimer, QPoint, QPointF, pyqtSignal, QEvent
 
 from shared import kit_files
@@ -520,6 +521,9 @@ class TextField(FieldBase):
             if event.type() == QEvent.KeyPress:
                 if event.key() == Qt.Key_Escape:
                     self.cancel()
+                    return True
+                if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+                    self.commit()       # taken here: the field would open again on the same Enter
                     return True
                 if event.key() in (Qt.Key_Up, Qt.Key_Down, Qt.Key_Tab):
                     self.commit()
@@ -1323,6 +1327,9 @@ class ColorField(FieldBase):
 
     def eventFilter(self, watched, event):
         if watched is self._edit:
+            if event.type() == QEvent.KeyPress and event.key() in (Qt.Key_Return, Qt.Key_Enter):
+                self.commit()
+                return True
             if event.type() == QEvent.KeyPress and event.key() == Qt.Key_Escape:
                 self._edit.hide()
                 self.setFocus()
@@ -1497,6 +1504,9 @@ class AssetField(FieldBase):
             self.edited.emit(rel)
 
     def eventFilter(self, watched, event):
+        if watched is self._edit and event.type() == QEvent.KeyPress and event.key() in (Qt.Key_Return, Qt.Key_Enter):
+            self._commit_text()
+            return True
         if watched is self._edit and event.type() == QEvent.KeyPress and event.key() == Qt.Key_Escape:
             self._edit.hide()
             self.setFocus()
@@ -1662,6 +1672,7 @@ class ScopeCheck(QWidget):
     card's edits go to every season of the record or only the one shown.
     One focus stop; Space/Enter or a click toggles it."""
 
+    pad_control = shows_focus = True        # for ui.overlay_nav
     toggled = pyqtSignal(bool)
 
     def __init__(self, text="all seasons", checked=True, parent=None):
@@ -2064,15 +2075,15 @@ LOAD_ROWS = ((LOAD_FILES, "Load from disk…"), (LOAD_FOLDER, "Load folder from 
 def load_from_disk(screen, root, subdir="", exts=(), folder=False, flatten=False):
     """Ask for files (or a folder) anywhere on disk and copy them under
     root/subdir (app/disk_import.py). Returns their paths relative to root."""
-    from PyQt5.QtWidgets import QFileDialog
+    from ui.file_dialog import FileDialog
     from app import disk_import
     start = getattr(load_from_disk, "last_dir", "") or os.path.expanduser("~")
     if folder:
-        picked = QFileDialog.getExistingDirectory(screen, "Load folder", start)
+        picked = FileDialog.getExistingDirectory(screen, "Load folder", start)
         sources = [picked] if picked else []
     else:
         pattern = " ".join(f"*{e}" for e in exts) or "*"
-        sources, _ = QFileDialog.getOpenFileNames(screen, "Load from disk", start,
+        sources, _ = FileDialog.getOpenFileNames(screen, "Load from disk", start,
                                                   f"Files ({pattern})")
     if not sources:
         return []
@@ -2925,12 +2936,15 @@ class ConfirmDialog(QWidget):
     """A modal card over a dimmed screen. No nested event loop: the choice
     arrives through `on_choice(role)`. Keys never reach the screen behind."""
 
+    takes_keys = True       # over a panel with an OverlayNav: the keys are the dialog's
+
     def __init__(self, screen, title, text, buttons, on_choice, cancel_role="cancel",
                  content=None, width=520):
         super().__init__(screen)
         self._on_choice = on_choice
         self._cancel_role = cancel_role
         self._done = False
+        self._before = QApplication.focusWidget()       # gets the focus back
         self.setGeometry(screen.rect())
         self.card = Card(stripe=ACCENT)
         self.card.setParent(self)
@@ -2996,7 +3010,13 @@ class ConfirmDialog(QWidget):
         self.parentWidget().removeEventFilter(self)
         self.hide()
         self.deleteLater()
+        before = self._before
+        if before is not None and not sip.isdeleted(before) and before.isVisible():
+            before.setFocus()
         self._on_choice(role)
+
+    def focusNextPrevChild(self, _forward):
+        return False            # Tab, a pad's triggers: to keyPressEvent below, never to the screen behind
 
     def keyPressEvent(self, event):
         k = event.key()

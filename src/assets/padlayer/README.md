@@ -12,18 +12,28 @@ reassigned.
   wraps the system DirectInput. Keyboard and mouse stay real.
 - Real game controllers are hidden from the game. Instead it gets one virtual
   pad per physical pad, named `Logitech DualAction` so the game matches its
-  controltypes.csv row `*Logitech*DualAction*` (tag DEVICE_CONF_DUAL: right
-  stick = Z/Rz, see source/game_sa/input/PCControl.h). That row has
-  "Map Buttons" = 0, so the game uses its built-in button map (0x821af0):
+  controltypes.csv row: the mod's
+  "Revival pad layer" row (backend/controller_fix.py LAYER_ROWS), above the
+  stock `*Logitech*DualAction*` one. The stock row has "Map Buttons" = 0, and
+  the game's fixed map for those has no Start and no Select.
+
+  The proxy's button names are not all the game's (its source took L2, R1, R2,
+  Start and Select for others). What each `[buttons]` name feeds with our row:
 
   | DI button | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | game | Cross | Square | Triangle | Circle | L1 | R2 | R1 | Start | L2 | Select | (L3) | (R3) |
+  | ini name | cross | square | triangle | circle | l1 | r2 | r1 | start | l2 | select | l3 | r3 |
+  | game | Cross | Square | Triangle | Circle | L1 | R2 | R1 | Start | **L3** | **R3** | **L2** | **Select** |
 
-  Internal state bits seen in game (device+4): Square 0, Cross 1, L1 8, R1 9,
-  L2 10, R2 11, Start 12, Select 13, Circle 14, Triangle 15. Left stick
-  device+8/+0xC, right stick +0x10/+0x14 (floats). The game never reads the
-  POV, so the D-pad also drives the left stick (`dpad_to_left_stick`).
+  (the game always reads L3 and R3 on 9 and 10). backend/pad_layer.py SLOTS
+  writes the ini accordingly, so in Settings every button is what it says.
+
+  Internal state bits (device+0x138.., as the game's own label table 0x44eed4):
+  Cross 0, Square 1, Start 2, Select 3, up/down/left/right 4..7, L1 8, L2 9,
+  L3 10, R1 11, R2 12, R3 13, Triangle 14, Circle 15. Left stick device+8/+0xC,
+  right stick +0x10/+0x14 (floats) = Z/Rz (DEVICE_CONF_DUAL). The game never
+  reads the POV, so the D-pad also drives the left stick
+  (`dpad_to_left_stick`).
 - Physical pads are read with SDL2 (`SDL2.dll`, 32-bit, 2.24+) on a worker
   thread; pads SDL has no mapping for are read as raw joysticks (button i =
   game button i, as without the layer).
@@ -89,12 +99,12 @@ triangle=y
 circle=b
 l1=lb
 r1=rb
-l2=lt
+l2=ls                 ; the game's L3 (table above)
 r2=rt
 start=start
-select=back
-l3=ls
-r3=rs
+select=rs             ; the game's R3
+l3=lt                 ; the game's L2
+r3=back               ; the game's Select
 maul=rb               ; rugby08patches.dll lineout maul-or-pass (not a game button)
 [sdl_hints]           ; optional, passed to SDL_SetHint (troubleshooting)
 ; SDL_JOYSTICK_HIDAPI=0
@@ -110,8 +120,8 @@ exe adds SDL mappings.
   every button, triggers, D-pad, sticks, remap, hot-plug, unplug/replug,
   missing SDL2.dll, no pad, min_pads.
 - in game (harness): CSV row matched (conf 8 DUAL, record "Logitech Dual
-  Action Pad"), each button lands on the expected game bit, both sticks and
-  the D-pad reach the game. Not tested: native Windows, real DS4/DualSense.
+  Action Pad"), both sticks and the D-pad reach the game. Buttons: checked against the
+  game's own row parser and mapper in an emulator, not yet played with our row. Not tested: native Windows, real DS4/DualSense.
 - rumble: FF client (caps, 12 effect types, gain, constant/sine to big/small
   motor, STOPALL, unacquired Start refused) and in a match (game rumble
   events -> motor commands on the virtual X360 pad, on then off after 300 ms).

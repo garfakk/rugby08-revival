@@ -24,7 +24,7 @@ import re
 from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtGui import QFont
 from PyQt5.QtWidgets import (
-    QApplication, QFileDialog, QHBoxLayout, QLineEdit, QStackedWidget, QVBoxLayout, QWidget,
+    QApplication, QHBoxLayout, QLineEdit, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from app.game_data import EditsOffError, SaveError
@@ -44,6 +44,7 @@ from ui.dropdown import PopupList
 from ui.editor_kit import (
     ChoiceField, ConfirmDialog, Note, SectionCard, TabStrip, TextField, compact_button,
 )
+from ui.file_dialog import FileDialog
 from ui.form import SearchList
 from ui.team_sheet import POSITION_SHORT
 from ui.theme import (
@@ -315,7 +316,7 @@ class GameRosterScreen(Screen):
 
     def browse_import(self):
         start = game_save_directory() or os.path.expanduser("~")
-        path, _ = QFileDialog.getOpenFileName(self, "Rugby 08 roster", start,
+        path, _ = FileDialog.getOpenFileName(self, "Rugby 08 roster", start,
                                               "Rugby 08 roster (*.ros *.rdf);;All files (*)")
         if path:
             self.refresh_import_sources(extra=path)
@@ -635,7 +636,7 @@ class GameRosterScreen(Screen):
 
     def browse_base(self):
         start = game_save_directory() or os.path.expanduser("~")
-        path, _ = QFileDialog.getOpenFileName(self, "Rugby 08 roster", start,
+        path, _ = FileDialog.getOpenFileName(self, "Rugby 08 roster", start,
                                               "Rugby 08 roster (*.ros *.rdf);;All files (*)")
         if path:
             self.refresh_export_sources(extra=path)
@@ -929,7 +930,7 @@ class GameRosterScreen(Screen):
             return
         name = roster_file_name(self.e_name.value())
         start = os.path.join(game_save_directory() or os.path.expanduser("~"), f"{name}.ros")
-        path, chosen = QFileDialog.getSaveFileName(
+        path, chosen = FileDialog.getSaveFileName(
             self, "Save roster", start, "Rugby 08 roster (*.ros);;Raw roster (*.rdf)")
         if not path:
             return
@@ -965,7 +966,7 @@ class GameRosterScreen(Screen):
                                     or self._can_make_save_dir())
             self.primary.setEnabled(ok)
             self.save_as_btn.setEnabled(ok)
-        self.hints.set_hints([("A", "tick"), ("E", "other tab"), ("B", "back")])
+        self.hints.set_hints([("A", "tick"), ("X", "filter"), ("RB", "other tab"), ("RT", "next"), ("B", "back")])
 
     @staticmethod
     def _can_make_save_dir():
@@ -1020,6 +1021,8 @@ class GameRosterScreen(Screen):
         if self.imp is None:
             self.i_roster.set_value("")
         self._on_tab(self.tabs.index())
+        if QApplication.focusWidget() in (None, self):
+            self.tabs.setFocus()
 
     def leave(self):
         self.remember_export()

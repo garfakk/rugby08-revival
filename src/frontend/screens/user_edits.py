@@ -13,7 +13,7 @@ import zipfile
 from datetime import datetime
 
 from PyQt5.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QScrollArea, QFileDialog, QApplication,
+    QWidget, QVBoxLayout, QHBoxLayout, QScrollArea, QApplication,
 )
 from PyQt5.QtCore import Qt
 
@@ -27,6 +27,7 @@ from shared.config import config
 from shared.version import APP_VERSION
 from ui.broadcast import HintBar, page_header
 from ui.editor_kit import SectionCard, Note, SegmentField, compact_button, ConfirmDialog
+from ui.file_dialog import FileDialog
 from ui.form import SearchList
 from ui.theme import (
     BG_BASE, GREEN, WARN, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_BODY,
@@ -372,7 +373,7 @@ class UserEditsScreen(Screen):
         """Into a new folder my_edits_<date> inside the folder picked."""
         parent = os.path.join(user_data_directory(), "exported_edits")
         os.makedirs(parent, exist_ok=True)
-        parent = QFileDialog.getExistingDirectory(self, "Export my edits into…", parent)
+        parent = FileDialog.getExistingDirectory(self, "Export my edits into…", parent)
         if not parent:
             return
         folder = os.path.join(parent, f"my_edits_{datetime.now():%Y%m%d-%H%M%S}")
@@ -390,7 +391,7 @@ class UserEditsScreen(Screen):
 
     def _import(self):
         """An edits export: its manifest.json (the folder), or a zip of it."""
-        path, _ = QFileDialog.getOpenFileName(self, "Import edits (pick the export's manifest.json)",
+        path, _ = FileDialog.getOpenFileName(self, "Import edits (pick the export's manifest.json)",
                                               os.path.join(user_data_directory(), "exported_edits"),
                                               "Edits export (manifest.json *.zip)")
         if not path:

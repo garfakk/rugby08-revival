@@ -17,6 +17,7 @@ import logging
 from pathlib import Path
 
 from PyQt5.QtWidgets import (
+    QApplication,
     QVBoxLayout, QHBoxLayout, QWidget, QSizePolicy, QStackedWidget,
 )
 from PyQt5.QtCore import Qt, QEvent, QTimer
@@ -498,9 +499,9 @@ class SettingsScreen(QWidget):
         return ToggleRow("Use dgVoodoo2", mod_utils.dgvoodoo_wanted(found), _set)
 
     def _add_dgvoodoo(self):
-        from PyQt5.QtWidgets import QFileDialog
+        from ui.file_dialog import FileDialog
         from backend import mod_utils
-        path, _ = QFileDialog.getOpenFileName(
+        path, _ = FileDialog.getOpenFileName(
             self, "dgVoodoo2's D3D8.dll (in its MS\\x86 folder)", os.path.expanduser("~"),
             "D3D8.dll (D3D8.dll d3d8.dll);;DLL (*.dll)")
         if not path:
@@ -592,6 +593,14 @@ class SettingsScreen(QWidget):
             if target in rows:
                 self._pages[index].ensureWidgetVisible(target)
 
+    def focusNextPrevChild(self, forward):
+        """Tab / Shift+Tab, a pad's triggers: the same order as Up / Down."""
+        before = QApplication.focusWidget()
+        self._move_focus(before, 1 if forward else -1)
+        if QApplication.focusWidget() is before:        # at an end: round to the other
+            (self.tabs if forward else self.reset_btn).setFocus(Qt.TabFocusReason)
+        return True
+
     def eventFilter(self, obj, event):
         """Keys on the tab strip, the rows and the footer buttons: whatever
         the row itself doesn't use (see ui.widgets.SettingRow)."""
@@ -602,7 +611,7 @@ class SettingsScreen(QWidget):
             return False
         action = KEYMAP.get(event.key())
         if action in (Action.TAB_PREV, Action.TAB_NEXT):
-            on_row = obj not in (self.tabs, self.reset_btn)
+            on_row = obj is not self.tabs
             self.tabs.step(-1 if action == Action.TAB_PREV else 1)
             if on_row:
                 self._focus_first_row()

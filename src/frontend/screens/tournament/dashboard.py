@@ -38,6 +38,7 @@ from ui import motion
 from ui.broadcast import Card, HintBar, display_label, eyebrow_label, label_css, page_header
 from ui.dropdown import PopupList
 from ui.editor_kit import ConfirmDialog, Note, TabPage, TabStrip, compact_button
+from ui.overlay_nav import OverlayNav
 from ui.stat_compare import StatComparison
 from ui.theme import (ACCENT, AWAY_TINT, BG_BASE, BORDER_EM, BTN_HEIGHT, DANGER_LITE, EXPERT, FG_MUTED,
                       FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, GREEN, INFO, WARN)
@@ -500,6 +501,7 @@ class TournamentDashboardScreen(Screen):
             return
         if action in (Action.TAB_PREV, Action.TAB_NEXT):
             self.tabs.step(1 if action == Action.TAB_NEXT else -1)
+            self.tabs.setFocus()        # what had it is on the tab just left
             event.accept()
             return
         if (action == Action.NAV_DOWN and self.tabs.index() == TEAM and self.squad.session
@@ -519,6 +521,12 @@ class TournamentDashboardScreen(Screen):
             event.accept()
             return
         super().keyPressEvent(event)
+
+    def focusNextPrevChild(self, forward):
+        if self.tabs.index() == TEAM and self.squad.session and not self.squad.has_focus_inside():
+            self.squad.enter()
+            return True
+        return super().focusNextPrevChild(forward)
 
     def _register_dynamic(self, w):
         self.focus.register(w)
@@ -1193,11 +1201,12 @@ class TournamentDashboardScreen(Screen):
         def go(role):
             if role == "ok":
                 self._run(lambda: self.session.enter_result(f, view.result()))
-        ConfirmDialog(self, "Expert · simulate your match",
-                      f"{report.fixture_caption(self.t, f)}: AUTO-GENERATE draws a result. Edit any "
-                      "event, injury or ban, or enter your own; the score follows the events.",
-                      [("CANCEL", "neutral", "cancel"), ("RECORD", "primary", "ok")], go,
-                      content=view, width=820)
+        dialog = ConfirmDialog(self, "Expert · simulate your match",
+                               f"{report.fixture_caption(self.t, f)}: AUTO-GENERATE draws a result. Edit any "
+                               "event, injury or ban, or enter your own; the score follows the events.",
+                               [("CANCEL", "neutral", "cancel"), ("RECORD", "primary", "ok")], go,
+                               content=view, width=820)
+        OverlayNav(dialog)
 
     def _late_start(self):
         """Expert mode: play your match from a given minute (the 78th to

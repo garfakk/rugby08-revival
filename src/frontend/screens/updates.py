@@ -26,7 +26,7 @@ import time
 
 from PyQt5.QtCore import Qt, QUrl
 from PyQt5.QtGui import QDesktopServices
-from PyQt5.QtWidgets import (QApplication, QFileDialog, QHBoxLayout, QScrollArea, QVBoxLayout,
+from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QScrollArea, QVBoxLayout,
                              QWidget)
 
 from app.screen_base import Screen
@@ -36,6 +36,7 @@ from app.updates import UpdateError, default_updates
 from ui.background import Job
 from ui.broadcast import HintBar, display_label, page_header, scroll_wrap
 from ui.editor_kit import ConfirmDialog, Note, SectionCard, compact_button
+from ui.file_dialog import FileDialog
 from ui.theme import (ACCENT, BG_BASE, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_BODY,
                       GREEN, T_LABEL, WARN)
 
@@ -498,7 +499,7 @@ class UpdatesScreen(Screen):
 
     # ── from a file ─────────────────────────────────────────────────────
     def _pick(self):
-        path, _ = QFileDialog.getOpenFileName(
+        path, _ = FileDialog.getOpenFileName(
             self, "Select the update file",
             os.path.expanduser("~"), "Update (*.zip update.json)")
         if path:
