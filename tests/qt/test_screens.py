@@ -11,6 +11,7 @@ import pytest
 
 from conftest import FIXTURE_DATA, point_config
 from shared.config import config
+from ui.theme import STOCK
 
 pytestmark = pytest.mark.qt
 
@@ -381,6 +382,33 @@ def test_settings_language_asks_on_leave(window, qapp, monkeypatch):
     assert backs == [1]
     dialog.choose("later")
     assert backs == [1, 1] and not dialogs()
+    window.show_main()
+
+
+def test_menu_style_asks_to_restart(window, qapp, monkeypatch):
+    from screens.settings import MENU_STYLE_CHOICES
+    from shared.user_prefs import user_prefs
+    from ui.editor_kit import ConfirmDialog
+    monkeypatch.setattr(user_prefs, "menu_style", user_prefs.menu_style)
+    monkeypatch.setattr(user_prefs, "save", lambda: None)
+    s, backs = window.screen_settings, []
+    monkeypatch.setattr(s, "back_callback", lambda: backs.append(1))
+    window.show_settings()
+    qapp.processEvents()
+    row = next(r for r in s._rows[0] if r.label.text() == "Menu Style")
+    names = dict(MENU_STYLE_CHOICES)
+    other = "revival" if user_prefs.menu_style == "stock" else "stock"
+    was = user_prefs.menu_style
+    row.set_current(names[other])
+    assert user_prefs.menu_style == other
+    s._leave()
+    (dialog,) = [d for d in s.findChildren(ConfirmDialog) if d.isVisible()]
+    assert backs == []
+    dialog.choose("later")
+    assert backs == [1]
+    row.set_current(names[was])
+    s._leave()
+    assert backs == [1, 1]
     window.show_main()
 
 
@@ -1958,6 +1986,7 @@ def test_full_time_with_scorers_fits_a_laptop_screen(qapp):
     _KEEP.append(screen)
 
 
+@pytest.mark.skipif(STOCK, reason="the Rugby 08 style has its own layout (test_stock_layouts.py)")
 def test_quick_match_fits_a_laptop_screen(window, qapp):
     """No scrolling on a 1080p laptop: KICK OFF moves into the header,
     the kits shrink to what is left; full size again on a big window."""

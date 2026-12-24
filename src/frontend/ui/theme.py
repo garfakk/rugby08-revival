@@ -8,14 +8,32 @@ crest-forward) approved from the mockup review. Matches the tokens used to
 render the mockups in scratchpad/mockup/gen_mockups.py so the built app and
 the approved mockups agree.
 """
+import os
 from pathlib import Path
 from PyQt5.QtGui import QFont, QFontDatabase
+
+from shared.user_prefs import user_prefs
+
+#: The menus look like the stock game's (Settings > Menu Style, ui/skin.py).
+#: Fixed for the whole run: every module takes its colours when imported.
+MENU_STYLE = user_prefs.menu_style
+STOCK = (os.environ.get("R08_MENU_STYLE") or MENU_STYLE) == "stock"
 
 # ── Colour Palette ────────────────────────────────────────────────────────────
 
 # "Pitch at night": near-black, more saturated greens, like turf under
 # floodlights, lifting toward a lit-grass green for highlights.
 BG_BASE       = "#050f05"
+# What a screen's own body is filled with: the skin lets its photo through.
+BG_PAGE       = BG_BASE
+# Panels drawn over another screen: never see-through
+BG_SOLID      = "#091406"
+# Text and marks on an accent-filled button; empty tracks; selected table rows
+ON_ACCENT     = BG_BASE
+TRACK_BG      = "#10200c"
+ROW_SELECTED  = "#173d16"
+ROW_LINE      = "#0f240c"
+MOMENT_BG, MOMENT_GLOW = "#040a04", 46
 BG_PANEL      = "#091406"
 BG_CARD       = "#091a09"
 BG_RAISED     = "#10200c"
@@ -102,6 +120,65 @@ FG_MUTED      = "#5d7266"
 DANGER        = "#5c1020"
 DANGER_LITE   = "#ff6b8a"
 
+if STOCK:
+    # The stock menus' own language: silver text on see-through black over a
+    # photo, thin lines dying away at their ends, white for what is selected.
+    # Red is the "08" of the logo, and what deletes.
+    BG_PAGE = "transparent"
+    BG_BASE = "#0a0a0a"
+    BG_SOLID = "#0e0e0e"
+    BG_PANEL = "#8c000000"
+    BG_CARD = "#8c000000"
+    BG_RAISED = "#1cffffff"
+    BG_HIGHLIGHT = "#3cffffff"
+    PRIMARY, PRIMARY_LITE, PRIMARY_DARK = "#5c5c5c", "#767676", "#3c3c3c"
+    ON_ACCENT = "#ffffff"
+    TRACK_BG = "#262626"
+    ROW_SELECTED = "#4c4c4c"
+    ROW_LINE = "#1effffff"
+    MOMENT_BG, MOMENT_GLOW = "#000000", 16
+    DROPDOWN_BG = "#0e0e0e"
+    DROPDOWN_ROW = "#1c1c1c"
+    DROPDOWN_FOCUS = "#484848"
+    DROPDOWN_BORDER = "#6e6e6e"
+    DROPDOWN_DISABLED_BG = "#141414"
+    DROPDOWN_TEXT = "#ffffff"
+    DROPDOWN_SUBDUED_TEXT = DROPDOWN_LABEL = "#d2d2d2"
+    DROPDOWN_DISABLED_TEXT = DROPDOWN_ARROW = "#7a7a7a"
+    DROPDOWN_FOCUS_TEXT = DROPDOWN_FOCUS_RAIL = DROPDOWN_VALUE = "#ffffff"
+    DROPDOWN_TAG = DROPDOWN_SUBTITLE = DROPDOWN_TITLE = "#bfbfbf"
+    DROPDOWN_SUBDUED_RAIL = "#5a5a5a"
+    SQUAD_PICKER_ACTIVE_BG = "#5a5a5a"
+    SQUAD_PICKER_INACTIVE_BG = "#161616"
+    SQUAD_PICKER_ACTIVE_TEXT = "#ffffff"
+    SQUAD_PICKER_INACTIVE_TEXT = "#bfbfbf"
+    SQUAD_PICKER_BORDER = "#3a3a3a"
+    SQUAD_PICKER_DIVIDER = "#3a3a3a"
+    LIST_BG = "#111111"
+    LIST_ROW = "#191919"
+    LIST_SELECTED = "#5e5e5e"
+    LIST_HOVER = "#333333"
+    LIST_BORDER = "#2a2a2a"
+    LIST_TEXT = "#ffffff"
+    LIST_SUBDUED_TEXT = LIST_SUBTITLE = "#bfbfbf"
+    LIST_TAG = "#d2d2d2"
+    BORDER = "#24ffffff"
+    BORDER_EM = "#6effffff"
+    DIVIDER = "#1effffff"
+    ACCENT = "#e6e6e6"
+    ACCENT_LITE = "#ffffff"
+    ACCENT_DARK = "#8c8c8c"
+    ACCENT_DIM = "#4c4c4c"
+    GREEN_2 = "#4c4c4c"
+    INFO = EXPERT = "#d2d2d2"
+    BLOCKED = "#5a5a5a"
+    FG_PRIMARY = "#ffffff"
+    FG_SECONDARY = "#d2d2d2"
+    FG_TERTIARY = "#bfbfbf"
+    FG_MUTED = "#8c8c8c"
+else:
+    PRIMARY, PRIMARY_LITE, PRIMARY_DARK = ACCENT, ACCENT_LITE, ACCENT_DARK
+
 # Back-compat aliases (old code / widgets still reference these names)
 BG_HIGH = BG_HIGHLIGHT
 
@@ -115,6 +192,14 @@ _FONT_FILES = [
     "Barlow-Regular.ttf",
     "Barlow-Medium.ttf",
 ]
+if STOCK:
+    # Jost, a Futura like the stock menus' font, fitted to Barlow's widths and
+    # line heights (tools/make_stock_menu_fonts.py): same layouts either way.
+    _FONT_FILES += [
+        "R08MenuCondensed-Regular.ttf", "R08MenuCondensed-SemiBold.ttf", "R08MenuCondensed-Bold.ttf",
+        "R08Menu-Regular.ttf", "R08Menu-Medium.ttf", "R08MenuWide-Bold.ttf",
+        "R08MenuNarrow-SemiBold.ttf", "R08MenuNarrow-Bold.ttf", "R08MenuBook-SemiBold.ttf", "R08MenuBook-Bold.ttf",
+    ]
 
 _fonts_registered = False
 
@@ -134,6 +219,10 @@ def register_fonts():
 
 FONT_DISPLAY = "Barlow Condensed"
 FONT_BODY    = "Barlow"
+# The stock menus' entries and page titles, at the font's natural width
+FONT_MENU    = FONT_DISPLAY
+if STOCK:
+    FONT_DISPLAY, FONT_BODY, FONT_MENU = "R08 Menu Condensed", "R08 Menu", "R08 Menu Wide"
 # Fallback stacks for QSS (font-family accepts a comma list)
 FONT_DISPLAY_STACK = f"'{FONT_DISPLAY}', 'DejaVu Sans Condensed', sans-serif"
 FONT_BODY_STACK    = f"'{FONT_BODY}', 'DejaVu Sans', sans-serif"
@@ -183,9 +272,10 @@ T_SETTING_TAB   = 15
 FOCUS_RING = f"2px solid {ACCENT}"
 
 # ── Gradient helpers (for QSS) ────────────────────────────────────────────────
+_GRAD_TOP = "#000000" if STOCK else "#050b08"
 GRAD_HEADER = (
     f"qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-    f" stop:0 #050b08, stop:1 {BG_PANEL})"
+    f" stop:0 {_GRAD_TOP}, stop:1 {BG_PANEL})"
 )
 GRAD_PANEL = (
     f"qlineargradient(x1:0, y1:0, x2:0, y2:1,"
@@ -193,9 +283,9 @@ GRAD_PANEL = (
 )
 GRAD_ACCENT_BTN = (
     f"qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-    f" stop:0 {ACCENT_LITE}, stop:0.5 {ACCENT}, stop:1 {ACCENT_DARK})"
+    f" stop:0 {PRIMARY_LITE}, stop:0.5 {PRIMARY}, stop:1 {PRIMARY_DARK})"
 )
 GRAD_ACCENT_BTN_HOVER = (
     f"qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-    f" stop:0 #ff7a7a, stop:0.5 {ACCENT_LITE}, stop:1 {ACCENT})"
+    f" stop:0 {'#8a8a8a' if STOCK else '#ff7a7a'}, stop:0.5 {PRIMARY_LITE}, stop:1 {PRIMARY})"
 )

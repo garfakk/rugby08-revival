@@ -8,9 +8,9 @@ from PyQt5.QtCore import (
 
 from shared.config import config
 from app.screen_base import Screen
-from ui import motion
+from ui import motion, skin
 from ui.broadcast import display_label, HintBar, MenuTile
-from ui.theme import BG_BASE, ACCENT
+from ui.theme import BG_PAGE, ACCENT, STOCK
 
 
 class MainMenuScreen(Screen):
@@ -25,7 +25,12 @@ class MainMenuScreen(Screen):
         root.setSpacing(0)
 
         body = QWidget()
-        body.setStyleSheet(f"background: {BG_BASE};")
+        body.setStyleSheet(f"background: {BG_PAGE};")
+        self._tiles = []
+        if STOCK:
+            self._build_stock(root, body)
+            self._finish_build(root, body)
+            return
         bl = QHBoxLayout(body)
         bl.setContentsMargins(120, 0, 120, 0)
         self._body_layout = bl
@@ -49,6 +54,16 @@ class MainMenuScreen(Screen):
         menu_col.setSpacing(10)
         menu_col.addStretch(1)
 
+        self._add_tiles(menu_col)
+        menu_col.addStretch(1)
+        menu_w = QWidget()
+        menu_w.setLayout(menu_col)
+        menu_w.setMinimumWidth(440)
+        menu_w.setMaximumWidth(560)
+        bl.addWidget(menu_w)
+        self._finish_build(root, body)
+
+    def _add_tiles(self, menu_col):
         items = [
             ("QUICK MATCH", "", lambda: self.mw.show_match_setup(new=True), False),
             ("GAME MODES", "", self.mw.show_game_modes, False),
@@ -57,20 +72,29 @@ class MainMenuScreen(Screen):
             ("ABOUT", "", self.mw.show_about, False),
             ("EXIT", "", self.mw.close, False),
         ]
-        self._tiles = []
         for title_txt, sub_txt, slot, soon in items:
             tile = MenuTile(title_txt, sub_txt, soon=soon)
             tile.activated.connect(slot)
             self.focus.register(tile)
             menu_col.addWidget(tile)
             self._tiles.append(tile)
-        menu_col.addStretch(1)
-        menu_w = QWidget()
-        menu_w.setLayout(menu_col)
-        menu_w.setMinimumWidth(440)
-        menu_w.setMaximumWidth(560)
-        bl.addWidget(menu_w)
 
+    def _build_stock(self, root, body):
+        """The stock main menu: title bar with the game's logo, the entries in
+        a panel under it (xml/frontend main_menu_pc.rfe)."""
+        self._title_bar = skin.TitleBar()
+        root.addWidget(self._title_bar)
+        menu_col = QVBoxLayout()
+        menu_col.setSpacing(0)
+        self._add_tiles(menu_col)
+        self._panel = skin.MenuPanel(self._tiles, top=60)
+        self._panel.setLayout(menu_col)
+        bl = QHBoxLayout(body)
+        bl.setContentsMargins(0, 0, 0, 0)
+        bl.addWidget(self._panel, 0, Qt.AlignLeft | Qt.AlignTop)
+        self._logo = skin.TitleLogo(self)
+
+    def _finish_build(self, root, body):
         root.addWidget(body, stretch=1)
 
         self.hintbar = HintBar()
@@ -79,12 +103,16 @@ class MainMenuScreen(Screen):
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
+        if STOCK:
+            for part in (self._title_bar, self._panel, self._logo):
+                part.fit(self.height())
+            return
         side = max(32, min(120, (self.width() - 980) // 2))
         self._body_layout.setContentsMargins(side, 0, side, 0)
 
     # ── entrance ─────────────────────────────────────────────────────────
-    ENTRANCE_MS = 520      # per-tile slide+fade
-    ENTRANCE_STAGGER = 95  # gap between consecutive tiles starting
+    ENTRANCE_MS = 300 if STOCK else 520        # per-tile slide+fade
+    ENTRANCE_STAGGER = 50 if STOCK else 95     # gap between consecutive tiles starting
 
     def play_entrance(self):
         """Slide + fade the menu tiles in one after another, top to bottom.

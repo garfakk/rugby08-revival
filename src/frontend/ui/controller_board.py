@@ -13,7 +13,8 @@ from PyQt5.QtWidgets import QWidget
 
 from app import gamepad
 from app.input import Action, KEYMAP
-from ui.theme import (ACCENT, AWAY_TINT, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY,
+from ui import skin
+from ui.theme import (STOCK, ACCENT, AWAY_TINT, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY,
                       FONT_BODY, FONT_DISPLAY, HOME_TINT)
 
 KBD = "kbd"
@@ -215,12 +216,14 @@ class ControllerBoard(QWidget):
     def paintEvent(self, _event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        for i, zone in enumerate(ZONES):
+        for i, zone in enumerate(ZONES if not STOCK else ()):      # stock: just the devices
             self._paint_lane(p, i, zone)
         self._paint_tracks(p)
         for device, rect in self._chip_rects().items():
             self._paint_chip(p, device, rect)
-        if self.hasFocus():
+        if self.hasFocus() and STOCK:
+            skin.fading_line(p, 0, self.height() - 2, self.width(), 2, "#ffffff", solid=0.1)
+        elif self.hasFocus():
             p.setPen(QPen(QColor(ACCENT), 2))
             p.setBrush(Qt.NoBrush)
             p.drawRoundedRect(QRectF(self.rect()).adjusted(1, 1, -1, -1), 8, 8)

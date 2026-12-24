@@ -23,7 +23,7 @@ from ui.broadcast import (
 from ui.dropdown import PopupList
 from ui.side_panel import SidePanelSlide
 from ui.theme import (
-    BG_BASE, BG_CARD, BG_RAISED, BG_HIGHLIGHT, BORDER, BG_PANEL,
+    BG_PAGE, BG_CARD, BG_RAISED, BG_HIGHLIGHT, BORDER, BG_PANEL,
     ACCENT, WARN, HOME_TINT, FG_PRIMARY, FG_SECONDARY, FG_MUTED,
     FONT_DISPLAY, BTN_HEIGHT,
 )
@@ -166,7 +166,7 @@ class SquadEditorScreen(Screen):
         root.addWidget(header)
 
         body = QWidget()
-        body.setStyleSheet(f"background: {BG_BASE};")
+        body.setStyleSheet(f"background: {BG_PAGE};")
         bl = QHBoxLayout(body)
         bl.setContentsMargins(60, 20, 60, 16)
         bl.setSpacing(24)

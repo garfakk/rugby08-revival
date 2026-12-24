@@ -21,9 +21,9 @@ from app import variants as V
 from app.game_data import frontend_logo
 from app.input import KEYMAP, Action
 from ui.broadcast import draw_frame, eyebrow_label, tracked_font
-from ui.theme import (ACCENT, ACCENT_DIM, AWAY_TINT, BG_BASE, BG_CARD, BG_HIGHLIGHT, BG_PANEL,
-                      BG_RAISED, BORDER, DANGER_LITE, FG_MUTED, FG_PRIMARY, FG_SECONDARY,
-                      FG_TERTIARY, FONT_BODY, FONT_DISPLAY, GREEN, HOME_TINT, INFO, T_LABEL, WARN)
+from ui.theme import (STOCK, ROW_LINE, ROW_SELECTED, ACCENT, ACCENT_DIM, AWAY_TINT, BG_BASE, BG_CARD, BG_HIGHLIGHT,
+                      BG_PANEL, BG_RAISED, BORDER, DANGER_LITE, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY,
+                      FONT_BODY, FONT_DISPLAY, GREEN, HOME_TINT, INFO, T_LABEL, WARN)
 from ui.widgets import ArrowsPassOn
 
 # ── colours with a meaning across the mode ───────────────────────────────
@@ -377,7 +377,7 @@ class ActivatableCard(QWidget):
         r = QRectF(self.rect())
         p.fillRect(r, QColor(BG_HIGHLIGHT if hot or self.selected else BG_CARD))
         stripe = ACCENT if (self.hasFocus() or self.selected) else self._stripe
-        if stripe:
+        if stripe and not STOCK:
             p.fillRect(QRectF(0, 0, 4, r.height()), QColor(stripe))
         draw_frame(p, self.rect(), ACCENT if self.hasFocus() else (BORDER if not self.selected else ACCENT_DIM))
 
@@ -621,7 +621,7 @@ class _TableDelegate(QStyledItemDelegate):
         selected = bool(option.state & QStyle.State_Selected)
         tint = index.data(_TINT_ROLE)
         if selected:
-            p.fillRect(r, QColor("#173d16"))
+            p.fillRect(r, QColor(ROW_SELECTED))
         elif tint:
             c = QColor(tint)
             c.setAlpha(26)
@@ -747,7 +747,7 @@ class DataTable(QTableWidget):
             f"QTableWidget {{ background: {BG_PANEL}; color: {FG_PRIMARY}; border: 1px solid {BORDER};"
             f" font-family: '{FONT_BODY}'; font-size: {T_LABEL}pt; outline: 0; }}"
             f"QTableWidget:focus {{ border: 1px solid {ACCENT}; }}"
-            f"QTableWidget::item {{ padding: 0px 8px; border-bottom: 1px solid #0f240c; }}"
+            f"QTableWidget::item {{ padding: 0px 8px; border-bottom: 1px solid {ROW_LINE}; }}"
             f"QHeaderView::section {{ background: {BG_BASE}; color: {FG_TERTIARY};"
             f" font-family: '{FONT_DISPLAY}'; font-size: 9pt; font-weight: 700; letter-spacing: 1px;"
             f" border: none; border-bottom: 1px solid {BORDER}; padding: 6px 8px; }}")

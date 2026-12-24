@@ -40,7 +40,8 @@ from ui.dropdown import PopupList
 from ui.editor_kit import ConfirmDialog, Note, TabPage, TabStrip, compact_button
 from ui.overlay_nav import OverlayNav
 from ui.stat_compare import StatComparison
-from ui.theme import (ACCENT, AWAY_TINT, BG_BASE, BORDER_EM, BTN_HEIGHT, DANGER_LITE, EXPERT, FG_MUTED,
+from ui import stock_screens
+from ui.theme import (STOCK, ACCENT, AWAY_TINT, BG_PAGE, BORDER_EM, BTN_HEIGHT, DANGER_LITE, EXPERT, FG_MUTED,
                       FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, GREEN, INFO, WARN)
 from ui.widgets import style_button
 
@@ -153,7 +154,7 @@ class TournamentDashboardScreen(Screen):
 
         body = QWidget()
         body.setObjectName("dashBody")
-        body.setStyleSheet(f"QWidget#dashBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#dashBody {{ background: {BG_PAGE}; }}")
         bv = QVBoxLayout(body)
         bv.setContentsMargins(60, 14, 60, 8)
         bv.setSpacing(10)
@@ -189,6 +190,8 @@ class TournamentDashboardScreen(Screen):
 
         self.hints = HintBar()
         root.addWidget(self.hints)
+        if STOCK:
+            stock_screens.dashboard(self, body, bv)
         self._update_hints()
 
     def _build_home(self, v):
@@ -424,8 +427,10 @@ class TournamentDashboardScreen(Screen):
         self._pending = None
         clear_layout(self.header_holder)
         t = session.t
-        self.header_holder.addWidget(page_header(t.name, on_back=self._leave, back_text="‹ BACK TO MAIN MENU",
-                                                 icon=competition_emblem(self.ds, t.template, 52)))
+        self.header = page_header(t.name, on_back=self._back if STOCK else self._leave,
+                                  back_text="‹ BACK" if STOCK else "‹ BACK TO MAIN MENU",
+                                  icon=None if STOCK else competition_emblem(self.ds, t.template, 52))
+        self.header_holder.addWidget(self.header)
         self._has_bracket = any(s.kind == "knockout" for s in t.stages)
         self.view_btns[BRACKET].setVisible(self._has_bracket)
         self._has_table = any(s.kind == "round_robin" for s in t.stages)
@@ -449,7 +454,9 @@ class TournamentDashboardScreen(Screen):
         super().on_show()
         if self.session:
             self.refresh()
-            if self.tabs.index() == HOME and self.primary_btn.isVisible():
+            if STOCK:
+                stock_screens.focus_dashboard(self)
+            elif self.tabs.index() == HOME and self.primary_btn.isVisible():
                 self.primary_btn.setFocus()
             if self._pending:
                 before, done, game = self._pending
@@ -463,6 +470,8 @@ class TournamentDashboardScreen(Screen):
         self.refresh()
         motion.fade_in(self.stack.currentWidget(), ms=180)
         self._update_hints()
+        if STOCK:
+            stock_screens.focus_dashboard(self)
 
     def _go_tab(self, i):
         self.tabs.set_index(i)
@@ -474,7 +483,17 @@ class TournamentDashboardScreen(Screen):
         else:
             self.refresh()
 
+    def _back(self):
+        """Rugby 08 style: a page of the competition goes back to its menu."""
+        if STOCK and self.tabs.index() != HOME:
+            self.tabs.set_index(HOME)
+        else:
+            self._leave()
+
     def _squad_back(self):
+        if STOCK:
+            self._back()
+            return
         self.tabs.setFocus()
         self._update_hints()
 
@@ -489,19 +508,20 @@ class TournamentDashboardScreen(Screen):
             hints.append(("X", "change view"))
         elif self.tabs.index() == TEAM:
             hints.append(("↓", "edit the squad"))
-        elif self.tabs.index() == HOME and self.more_btn.isVisible():
+        elif self.tabs.index() == HOME and not self.more_btn.isHidden():
             hints.append(("Y", "more"))
         self.hints.set_hints(hints + [("B", "back")])
 
     def keyPressEvent(self, event):
         action = KEYMAP.get(event.key())
         if action == Action.BACK:
-            self._leave()
+            self._back()
             event.accept()
             return
         if action in (Action.TAB_PREV, Action.TAB_NEXT):
             self.tabs.step(1 if action == Action.TAB_NEXT else -1)
-            self.tabs.setFocus()        # what had it is on the tab just left
+            if not STOCK:
+                self.tabs.setFocus()    # what had it is on the tab just left
             event.accept()
             return
         if (action == Action.NAV_DOWN and self.tabs.index() == TEAM and self.squad.session
@@ -516,7 +536,7 @@ class TournamentDashboardScreen(Screen):
                                if self._view in shown else shown[0])
             event.accept()
             return
-        if action == Action.AUX and self.tabs.index() == HOME and self.more_btn.isVisible():
+        if action == Action.AUX and self.tabs.index() == HOME and not self.more_btn.isHidden():
             self._more_menu()
             event.accept()
             return
@@ -541,6 +561,8 @@ class TournamentDashboardScreen(Screen):
         self._dynamic = []
         i = self.tabs.index()
         self._refresh_home(animate)
+        if STOCK:
+            stock_screens.refresh_dashboard(self)
         if i == TEAM:
             self._refresh_team()
         elif i == COMP:

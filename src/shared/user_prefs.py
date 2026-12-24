@@ -38,6 +38,8 @@ _PREFS_FILE = os.path.join(PREFS_DIR, "user_prefs.ini")
 _SECTION = "prefs"
 # Settings > Controller > Controller Mode
 CONTROLLER_MODES = ("off", "fix", "layer")
+# Settings > Display > Menu Style: the mod's own look, or the stock game's
+MENU_STYLES = ("revival", "stock")
 # The coin toss before a match (Settings > Coin Toss) is not offered for now:
 # the setting is hidden and always off, whatever user_prefs.ini says.
 COIN_TOSS_OFFERED = False
@@ -186,6 +188,9 @@ class UserPrefs:
         # nearest season that has one (TeamDataLoader.borrow_kit).
         # Settings > Advanced > Seasons Without Kits.
         self.show_no_kit = False
+        # The menus' look: "revival", or "stock" = the original Rugby 08 menus'
+        # (ui/skin.py). Settings > Menu Style; applied at the next start.
+        self.menu_style = "revival"
         # Menu music turned off (ui/music.py track ids: the file name, "own/"
         # before it for the user's). Settings > Audio.
         self.music_off = set()
@@ -222,6 +227,8 @@ class UserPrefs:
             self.language = cp.get(_SECTION, "language", fallback=self.language).strip().lower() or "en"
             self.translate_game = cp.getboolean(_SECTION, "translate_game", fallback=self.translate_game)
             self.show_no_kit = cp.getboolean(_SECTION, "show_no_kit", fallback=self.show_no_kit)
+            style = cp.get(_SECTION, "menu_style", fallback=self.menu_style).strip().lower()
+            self.menu_style = style if style in MENU_STYLES else "revival"
             # raw and percent-encoded: a file name can hold anything
             self.music_off = {unquote(t) for t in cp.get(_SECTION, "music_off", fallback="", raw=True)
                               .replace("%%", "%").split() if t}
@@ -301,6 +308,7 @@ class UserPrefs:
                         "language": self.language,
                         "translate_game": str(self.translate_game),
                         "show_no_kit": str(self.show_no_kit),
+                        "menu_style": self.menu_style,
                         "music_off": " ".join(sorted(quote(t) for t in self.music_off)).replace("%", "%%"),
                         "wind_mode": self.wind_mode,
                         "lineout_jump": str(self.lineout_jump),

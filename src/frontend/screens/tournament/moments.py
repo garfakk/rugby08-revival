@@ -41,7 +41,7 @@ from app.input import KEYMAP, Action
 from app.tournament import engine, report, standings
 from ui import motion
 from ui.broadcast import tracked_font
-from ui.theme import (ACCENT, AWAY_TINT, BG_CARD, BORDER, DANGER_LITE, FG_MUTED,
+from ui.theme import (MOMENT_BG, MOMENT_GLOW, ACCENT, AWAY_TINT, BG_CARD, BORDER, DANGER_LITE, FG_MUTED,
                       FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_DISPLAY, GREEN, INFO, WARN)
 
 from .common import YOU_TINT, tournament_crest
@@ -381,11 +381,11 @@ class MomentOverlay(QWidget):
             w, h = self.width(), self.height()
             pix = QPixmap(max(1, int(w * dpr)), max(1, int(h * dpr)))
             pix.setDevicePixelRatio(dpr)
-            pix.fill(QColor(4, 10, 4))
+            pix.fill(QColor(MOMENT_BG))
             bp = QPainter(pix)
             glow = QRadialGradient(w / 2, h * 0.42, max(w, h) * 0.55)
             c = QColor(self.glow_color())
-            c.setAlpha(46)
+            c.setAlpha(MOMENT_GLOW)
             glow.setColorAt(0, c)
             glow.setColorAt(1, QColor(0, 0, 0, 0))
             bp.fillRect(QRectF(0, 0, w, h), glow)

@@ -214,7 +214,7 @@ class FacePicker(QWidget):
         self._search_timer.timeout.connect(self._apply_search)
 
         self.setGeometry(screen.rect())
-        self.card = Card(stripe=ACCENT)
+        self.card = Card(stripe=ACCENT, solid=True)
         self.card.setParent(self)
         self.card.setFixedSize(660, 600)
         v = QVBoxLayout(self.card)
@@ -291,7 +291,7 @@ class FacePicker(QWidget):
         self._preview_holder = None
         borrow = getattr(screen, "borrow_stage", None)
         if callable(borrow):
-            self._preview_holder = Card(stripe=ACCENT)
+            self._preview_holder = Card(stripe=ACCENT, solid=True)
             self._preview_holder.setParent(self)
             ph_v = QVBoxLayout(self._preview_holder)
             ph_v.setContentsMargins(14, 14, 14, 12)

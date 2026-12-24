@@ -47,8 +47,9 @@ from ui.editor_kit import (
 from ui.file_dialog import FileDialog
 from ui.form import SearchList
 from ui.team_sheet import POSITION_SHORT
+from ui import skin
 from ui.theme import (
-    BG_BASE, BG_PANEL, BORDER, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_DISPLAY,
+    BG_PAGE, BG_PANEL, BORDER, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_DISPLAY,
     GREEN, INFO, T_LABEL, WARN,
 )
 
@@ -161,7 +162,7 @@ class GameRosterScreen(Screen):
         root.addWidget(page_header("Game roster", on_back=self.leave))
         body = QWidget()
         body.setObjectName("rosterBody")
-        body.setStyleSheet(f"QWidget#rosterBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#rosterBody {{ background: {BG_PAGE}; }}")
         bv = QVBoxLayout(body)
         bv.setContentsMargins(32, 10, 32, 8)
         bv.setSpacing(8)
@@ -178,8 +179,8 @@ class GameRosterScreen(Screen):
         foot = QWidget()
         foot.setObjectName("rosterFoot")
         foot.setAttribute(Qt.WA_StyledBackground, True)
-        foot.setStyleSheet(f"QWidget#rosterFoot {{ background: {BG_PANEL};"
-                           f" border-top: 1px solid {BORDER}; }}")
+        bar = skin.bar_css("top", f"background: {BG_PANEL}; border-top: 1px solid {BORDER};")
+        foot.setStyleSheet(f"QWidget#rosterFoot {{ {bar} }}")
         foot.setFixedHeight(56)
         fh = QHBoxLayout(foot)
         fh.setContentsMargins(0, 0, 20, 0)

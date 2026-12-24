@@ -44,6 +44,7 @@ from shared.config import config
 from shared.game_profile import game_profile
 from shared.user_prefs import user_prefs
 from ui.theme import (
+    STOCK,
     BG_RAISED, BORDER, ACCENT, FG_PRIMARY, FG_SECONDARY, FG_MUTED,
     FONT_DISPLAY, FONT_BODY,
 )
@@ -598,7 +599,7 @@ class TrackMedal(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, False)
         rect = self.rect()
-        p.fillRect(rect, QColor(BG_RAISED))
+        p.fillRect(rect, QColor("#e6000000" if STOCK else BG_RAISED))
         draw_frame(p, rect, BORDER)
         p.fillRect(QRectF(0, 0, 4, self.height()), QColor(ACCENT))
 

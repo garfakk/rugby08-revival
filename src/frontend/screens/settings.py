@@ -41,7 +41,8 @@ from ui.pad_diagram import PadDiagram
 from ui.broadcast import HintBar, page_header
 from ui.editor_kit import TabStrip, TabPage, ConfirmDialog
 from ui.broadcast import eyebrow_label
-from ui.theme import ACCENT, BTN_HEIGHT_BACK, T_SETTING_TAB
+from ui import skin
+from ui.theme import STOCK, ACCENT, BTN_HEIGHT_BACK, MENU_STYLE, T_SETTING_TAB
 
 TABS = ("Display", "Audio", "Gameplay", "Controller", "Camera", "HUD", "Advanced")
 # The game's own option group (shared.game_profile.SECTIONS) on each tab
@@ -55,9 +56,12 @@ LOG_LEVELS = ["OFF", "DEBUG", "INFO", "WARNING", "ERROR"]
 CONTROL_KEYS = ("offload", "lineout")
 CONTROLLER_MODE_LABEL = "Controller Mode"
 CONTENT_WIDTH = 900     # the tabs and rows, centred
+FULL_WIDTH = 16777215   # Rugby 08 style: a strip across the screen
 PAD_CONTENT_WIDTH = 1240    # with the pad drawing beside the rows
 PAD_ROWS_MIN_WIDTH = 540    # the rows beside it, never cut
 # user_prefs.CONTROLLER_MODES, as the row shows them
+# user_prefs.MENU_STYLES, as the row shows them
+MENU_STYLE_CHOICES = (("revival", "Revival"), ("stock", "Rugby 08"))
 CONTROLLER_MODE_CHOICES = (("off", "Off"), ("fix", "Fix"), ("layer", "Pad Layer"))
 
 
@@ -112,8 +116,9 @@ class SettingsScreen(QWidget):
         root.addWidget(page_header("Settings", on_back=self._leave))
 
         content = self._content = QWidget()
-        content.setMaximumWidth(CONTENT_WIDTH)
+        content.setMaximumWidth(FULL_WIDTH if STOCK else CONTENT_WIDTH)
         content.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        skin.on_panel(content, "settingsPanel")
         cl = QVBoxLayout(content)
         cl.setContentsMargins(20, 20, 20, 24)
         cl.setSpacing(0)
@@ -180,7 +185,7 @@ class SettingsScreen(QWidget):
     def _show_pad_diagram(self):
         shown = TABS[self.stack.currentIndex()] == "Controller" and bool(self._pad_rows)
         self.pad_diagram.setVisible(shown)
-        self._content.setMaximumWidth(PAD_CONTENT_WIDTH if shown else CONTENT_WIDTH)
+        self._content.setMaximumWidth(FULL_WIDTH if STOCK else PAD_CONTENT_WIDTH if shown else CONTENT_WIDTH)
         self.stack.setMinimumWidth(PAD_ROWS_MIN_WIDTH if shown else 0)
 
     # ── pages ──
@@ -215,6 +220,10 @@ class SettingsScreen(QWidget):
             if title:
                 heading = eyebrow_label(title, color=ACCENT, size=11)
                 heading.setContentsMargins(17, 22 if rows else 16, 0, 8)
+                if STOCK:           # over the values, in the labels' grey
+                    heading.setAlignment(Qt.AlignHCenter)
+                    heading.setContentsMargins(0, 12, 0, 2)
+                    heading.setStyleSheet(heading.styleSheet().replace(ACCENT, "#8c8c8c"))
                 layout.addWidget(heading)
             for row in group:
                 row.installEventFilter(self)
@@ -239,7 +248,17 @@ class SettingsScreen(QWidget):
         # own, closest preset (main.MainWindow._pick_screen_ratio).
         rows.append(CycleRow("Screen Ratio", RATIO_CHOICES, user_prefs.screen_ratio_label(),
                               user_prefs.set_screen_ratio))
+        rows.append(self._style_row())
         return rows
+
+    def _style_row(self):
+        """The menus' look (ui/skin.py): applied at the next start, like the language."""
+        def _set(name):
+            user_prefs.menu_style = next(code for code, n in MENU_STYLE_CHOICES if n == name)
+            user_prefs.save()
+
+        return CycleRow("Menu Style", [n for _c, n in MENU_STYLE_CHOICES],
+                        dict(MENU_STYLE_CHOICES)[user_prefs.menu_style], _set)
 
     def _language_rows(self):
         """The program's language and whether the game's own texts follow it
@@ -262,12 +281,14 @@ class SettingsScreen(QWidget):
                 ToggleRow("Translate Game Texts", user_prefs.translate_game, _set_translate_game)]
 
     def _leave(self):
-        """Back: when the language picked is not the one running, offer to
-        restart now (LATER goes back, Esc stays here)."""
-        if user_prefs.language == i18n.language():
+        """Back: when the language or menu style picked is not the one running,
+        offer to restart now (LATER goes back, Esc stays here)."""
+        restyled = user_prefs.menu_style != MENU_STYLE
+        if user_prefs.language == i18n.language() and not restyled:
             self.back_callback()
             return
-        ConfirmDialog(self, "Restart to change the language?", "",
+        ConfirmDialog(self, "Restart to change the menu style?" if restyled
+                      else "Restart to change the language?", "",
                       [("LATER", "neutral", "later"), ("RESTART", "primary", "restart")],
                       lambda role: restart_app() if role == "restart"
                       else self.back_callback() if role == "later" else None)

@@ -4,7 +4,8 @@ from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout
 from app.screen_base import Screen
 from app.input import Action, KEYMAP
 from ui.broadcast import HintBar, MenuTile, page_header
-from ui.theme import BG_BASE
+from ui import skin
+from ui.theme import BG_PAGE, STOCK
 
 
 class GameModesScreen(Screen):
@@ -19,7 +20,7 @@ class GameModesScreen(Screen):
         root.addWidget(page_header("Game modes", on_back=self.on_back_cb))
 
         body = QWidget()
-        body.setStyleSheet(f"background: {BG_BASE};")
+        body.setStyleSheet(f"background: {BG_PAGE};")
         bl = QHBoxLayout(body)
         bl.setContentsMargins(80, 40, 80, 24)
 
@@ -36,9 +37,12 @@ class GameModesScreen(Screen):
             self.focus.register(tile)
             menu.addWidget(tile)
         menu.addStretch(2)
-        menu_w = QWidget()
-        menu_w.setLayout(menu)
-        bl.addWidget(menu_w, stretch=3)
+        if STOCK:
+            self._panel = skin.menu_panel(menu, bl)
+        else:
+            menu_w = QWidget()
+            menu_w.setLayout(menu)
+            bl.addWidget(menu_w, stretch=3)
         root.addWidget(body, stretch=1)
 
         self.hintbar = HintBar()

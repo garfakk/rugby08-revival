@@ -34,7 +34,9 @@ from app.state import controllers_for
 from ui.checklist import CheckList
 from ui.broadcast import Card, SelectorRow, HintBar, page_header, eyebrow_label, display_label
 from ui.editor_kit import Note
+from ui import stock_screens
 from ui.theme import (
+    STOCK,
     ACCENT, HOME_TINT, AWAY_TINT, BORDER, FG_MUTED, FG_PRIMARY, FG_SECONDARY, T_VALUE, BTN_HEIGHT, T_TITLE,
 )
 from screens.match_setup import FACE_YAW, MANNEQUIN_POOL, _load_crest
@@ -154,6 +156,7 @@ class _SideCard(QWidget):
         self._head_path = None
         self._skin_entry = None
         self._pix_cache = {}
+        self._crest_src, self._crest_size = QPixmap(), 96
         self.setObjectName(f"presentSide{side}")
         self.setStyleSheet(f"QWidget#{self.objectName()} {{ background: transparent; }}")
 
@@ -219,6 +222,11 @@ class _SideCard(QWidget):
     def restore_stage(self):
         """Puts the stage back in the card after the kickoff sequence took it
         out to animate it freely."""
+        if STOCK:
+            self.stage.setParent(self.pitch)
+            stock_screens.place_players(self)
+            self.stage.show()
+            return
         self.card.layout().insertWidget(3, self.stage)    # after eyebrow, identity, rule
         self.stage.setMinimumHeight(180)
 
@@ -237,8 +245,8 @@ class _SideCard(QWidget):
             self.crest.clear()
             self.crest.setText("NO CREST")
             self.crest.setStyleSheet(f"color: {FG_MUTED}; background: transparent;")
-        else:
-            self.crest.setPixmap(crest.scaled(96, 96, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+        self._crest_src = crest
+        self._apply_crest()
 
         kits = list(info.get("kits", {})) or [spec.kit or "default"]
         index = kits.index(spec.kit) if spec.kit in kits else 0
@@ -249,6 +257,11 @@ class _SideCard(QWidget):
         locked = spec.kit_locked or custom or len(kits) < 2
         self.kit_row.set_label("kit · custom" if custom else "kit · fixed" if spec.kit_locked else "kit")
         self.kit_row.set_disabled_visual(locked)
+
+    def _apply_crest(self):
+        if not self._crest_src.isNull():
+            self.crest.setPixmap(self._crest_src.scaled(self._crest_size, self._crest_size, Qt.KeepAspectRatio,
+                                                        Qt.SmoothTransformation))
 
     def set_controlled(self, controlled):
         self.eyebrow.setText(f"{self.side} · you".upper() if controlled else self.side.upper())
@@ -416,6 +429,8 @@ class MatchPresentationScreen(KickoffTransition, Screen):
         self.hintbar = HintBar()
         self.hintbar.set_hints([("A", "select"), ("B", "back")])
         root.addWidget(self.hintbar)
+        if STOCK:
+            stock_screens.presentation(self, body, bl, bottom)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -459,11 +474,13 @@ class MatchPresentationScreen(KickoffTransition, Screen):
             card.refresh_preview(load_3d=False)
         self._load_controllers()
         self._refresh_controlled()
+        if STOCK:
+            stock_screens.presentation_filled(self)
 
     def _load_controllers(self):
         p, board = self.p, self.controller_board
         show = p.controller_sides is not None
-        self.controls_card.setVisible(show)
+        (self.controller_board if STOCK else self.controls_card).setVisible(show)
         if not show:
             return
         board.set_teams({"home": self.home_card.name.text(), "away": self.away_card.name.text()},
@@ -521,15 +538,18 @@ class MatchPresentationScreen(KickoffTransition, Screen):
         return self.home_card, self.away_card
 
     def kt_fade_widgets(self):
-        return [*self.home_card.chrome(), *self.away_card.chrome(),
-                self.mid_card, self.controls_card, self.header_holder.itemAt(0).widget(),
-                self.hintbar, self.play_btn]
+        middle = [self.middle] if STOCK else [self.mid_card, self.controls_card, self.play_btn]
+        return [*self.home_card.chrome(), *self.away_card.chrome(), *middle, self.header_holder.itemAt(0).widget(),
+                self.hintbar]
 
     def on_show(self):
         super().on_show()
         self.reset_kickoff_visuals()
         for card in (self.home_card, self.away_card):
             card.refresh_preview()
+        if STOCK and self.step == stock_screens.INFO:
+            self.continue_btn.setFocus()
+            return
         self.play_btn.setFocus()
 
     # ── actions ──────────────────────────────────────────────────────────
@@ -538,5 +558,8 @@ class MatchPresentationScreen(KickoffTransition, Screen):
             self.p.on_kickoff()
 
     def _back(self):
+        if STOCK and self.step == stock_screens.SIDES and stock_screens.has_info(self.p):
+            stock_screens.presentation_step(self, stock_screens.INFO)
+            return
         if self.p and self.p.on_back:
             self.p.on_back()

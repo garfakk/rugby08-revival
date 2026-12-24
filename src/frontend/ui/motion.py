@@ -24,7 +24,7 @@ from PyQt5.QtGui import QColor, QPainter
 from PyQt5.QtWidgets import QWidget
 
 from shared.user_prefs import user_prefs
-from ui.theme import BG_BASE
+from ui.theme import BG_BASE, STOCK
 
 
 def enabled() -> bool:
@@ -176,7 +176,8 @@ class _Curtain(QWidget):
 
 def fade_in(widget, ms=220, delay=0, color=BG_BASE):
     """Fade a visible widget in from the background colour."""
-    if not enabled() or widget is None or not widget.isVisible():
+    # Rugby 08 menu style: a photo behind the screens, no plain colour to fade from
+    if STOCK or not enabled() or widget is None or not widget.isVisible():
         return None
     for old in widget.findChildren(_Curtain, options=Qt.FindDirectChildrenOnly):
         old._done()                           # a fade restarted: one curtain at a time

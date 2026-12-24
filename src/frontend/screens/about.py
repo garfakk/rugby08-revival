@@ -21,6 +21,7 @@ from app.input import Action, KEYMAP
 from app.screen_base import Screen
 from ui.broadcast import HintBar, display_label, eyebrow_label, page_header, scroll_wrap
 from ui.editor_kit import Note
+from ui import skin
 from ui.theme import (ACCENT, DIVIDER, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, INFO,
                       PAGE_MARGIN, T_LABEL, T_SMALL)
 
@@ -159,6 +160,7 @@ class AboutScreen(Screen):
         content = QWidget()
         content.setMaximumWidth(CONTENT_WIDTH)
         content.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+        skin.on_panel(content, "aboutPanel")
         cl = QVBoxLayout(content)
         cl.setContentsMargins(PAGE_MARGIN, 30, PAGE_MARGIN, 96)   # clear of the now-playing card
         cl.setSpacing(6)

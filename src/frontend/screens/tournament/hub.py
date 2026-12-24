@@ -22,8 +22,9 @@ from shared.user_prefs import user_prefs
 from ui import motion
 from ui.broadcast import HintBar, page_header, tracked_font
 from ui.editor_kit import ConfirmDialog
-from ui.theme import (ACCENT, AWAY_TINT, BG_BASE, BORDER, DANGER, DANGER_LITE, FG_MUTED, FG_PRIMARY, FG_SECONDARY,
-                      FG_TERTIARY, FONT_DISPLAY, GREEN, WARN)
+from ui import skin, stock_screens
+from ui.theme import (STOCK, TRACK_BG, ACCENT, AWAY_TINT, BG_BASE, BG_PAGE, BORDER, DANGER, DANGER_LITE, FG_MUTED,
+                      FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_DISPLAY, GREEN, WARN)
 
 from .common import (ActivatableCard, SectionTitle, clear_layout, competition_emblem, team_crest,
                      transparent)
@@ -175,7 +176,7 @@ class SaveCard(ActivatableCard):
         frac = 1.0 if s.get("champion") else (s.get("played") or 0) / total
         bar = QRectF(rx + 30, 42, 160, 6)
         p.setPen(Qt.NoPen)
-        p.setBrush(QColor("#10200c").lighter(140))
+        p.setBrush(QColor(TRACK_BG).lighter(140))
         p.drawRoundedRect(bar, 3, 3)
         p.setBrush(QColor(AWAY_TINT if s.get("champion") else ACCENT))
         p.drawRoundedRect(QRectF(bar.x(), bar.y(), max(6, bar.width() * frac), bar.height()), 3, 3)
@@ -192,11 +193,16 @@ class NewTile(ActivatableCard):
     def __init__(self, parent=None, title="NEW TOURNAMENT", glyph="+", subtitle="", stripe=GREEN):
         super().__init__(parent, stripe=stripe)
         self.title, self.glyph, self.subtitle = title, glyph, subtitle
-        self.setFixedHeight(84)
+        self.setFixedHeight(44 if STOCK else 84)
+
+    _entrance = 1.0
 
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
+        if STOCK:
+            skin.paint_tile(p, self)
+            return
         self.paint_background(p)
         h = self.height()
         c = QRectF(34, (h - 48) / 2, 48, 48)
@@ -241,7 +247,7 @@ class TournamentHubScreen(Screen):
 
         body = QWidget()
         body.setObjectName("hubBody")
-        body.setStyleSheet(f"QWidget#hubBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#hubBody {{ background: {BG_PAGE}; }}")
         bl = QHBoxLayout(body)
         bl.setContentsMargins(80, 28, 80, 24)
 
@@ -289,13 +295,17 @@ class TournamentHubScreen(Screen):
         hv.addStretch(1)
         scroll.setWidget(holder)
         scroll.viewport().setStyleSheet("background: transparent;")
-        bl.addStretch(1)
+        if not STOCK:
+            bl.addStretch(1)
         bl.addWidget(scroll, stretch=100)
-        bl.addStretch(1)
+        if not STOCK:
+            bl.addStretch(1)
         root.addWidget(body, stretch=1)
 
         self.hints = HintBar()
         root.addWidget(self.hints)
+        if STOCK:
+            stock_screens.hub(self, bl, top)
 
     # ── data ─────────────────────────────────────────────────────────────
     def on_show(self):

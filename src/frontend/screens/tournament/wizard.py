@@ -36,7 +36,8 @@ from shared.log import get_logger
 from ui import motion
 from ui.broadcast import Card, HintBar, display_label, eyebrow_label, page_header, tracked_font
 from ui.editor_kit import ChoiceField, FieldGrid, Note, TextField, compact_button
-from ui.theme import (ACCENT, BG_BASE, BG_PANEL, BORDER, BTN_HEIGHT, FG_MUTED, FG_PRIMARY,
+from ui import skin, stock_screens
+from ui.theme import (STOCK, ACCENT, BG_BASE, BG_PAGE, BG_PANEL, BORDER, BTN_HEIGHT, FG_MUTED, FG_PRIMARY,
                       FG_SECONDARY, FG_TERTIARY, FONT_DISPLAY, GREEN, WARN)
 
 from .common import (ActivatableCard, PixmapLabel, SectionTitle, YOU_TINT, clear_layout,
@@ -135,9 +136,16 @@ class CompetitionCard(ActivatableCard):
             name = name[:-len(label)].strip()
         return re.sub(r"\s+\d{4}(?:\s*[-/]\s*\d{2,4})?$", "", name) or name
 
+    _entrance = 1.0
+    title = property(lambda self: self._title())
+    subtitle = property(lambda self: "my tournament" if self.tpl.get("custom") else "")
+
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
+        if STOCK:
+            skin.paint_tile(p, self)
+            return
         self.paint_background(p)
         w, h = self.width(), self.height()
         p.drawPixmap(14, (h - 72) // 2, self._emblem)
@@ -230,11 +238,12 @@ class TournamentWizardScreen(Screen):
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
-        root.addWidget(page_header("New tournament", on_back=self._back_step))
+        self.header = page_header("New tournament", on_back=self._back_step)
+        root.addWidget(self.header)
 
         body = QWidget()
         body.setObjectName("wizBody")
-        body.setStyleSheet(f"QWidget#wizBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#wizBody {{ background: {BG_PAGE}; }}")
         bv = QVBoxLayout(body)
         bv.setContentsMargins(70, 14, 70, 16)
         bv.setSpacing(12)
@@ -263,6 +272,8 @@ class TournamentWizardScreen(Screen):
         self.hints = HintBar()
         self.hints.set_hints([("A", "select"), ("LB", "prev step"), ("RB", "next step"), ("START", "continue"), ("B", "back")])
         root.addWidget(self.hints)
+        if STOCK:
+            stock_screens.wizard(self, bv)
 
     def _page_competition(self):
         page = transparent(QWidget(), "wizP1")
@@ -380,8 +391,14 @@ class TournamentWizardScreen(Screen):
             card = CompetitionCard(self.ds, fam, eds)
             card.activated.connect(lambda fam=fam: self._pick_family(fam))
             self.focus.register(card)
-            self.comp_grid.addWidget(card, i // 2, i % 2)
+            if STOCK:           # one list; choosing goes on to the settings
+                card.activated.connect(lambda: self._go(1))
+                self.comp_grid.addWidget(card, i, 0)
+            else:
+                self.comp_grid.addWidget(card, i // 2, i % 2)
             self._comp_cards.append(card)
+        if STOCK:
+            stock_screens.wizard_cards(self)
         self.humans = []            # nobody's team until you take one
         self._build_groups({})
         self._go(0)
@@ -688,8 +705,10 @@ class TournamentWizardScreen(Screen):
         if changed and self.isVisible():
             motion.fade_in(self.stack.currentWidget(), ms=200)
         self._validate()
+        if STOCK:
+            stock_screens.wizard_page(self, page)
         # nothing picked yet: no card lit up as if it were (Screen.on_show)
-        first = {0: [c for c in self._comp_cards if c.selected][:1],
+        first = {0: ([c for c in self._comp_cards if c.selected] or (self._comp_cards if STOCK else []))[:1],
                  1: [self.edition], DRAW_PAGE: list(self.slot_fields.values())[:1]}.get(page) or []
         if first:
             first[0].setFocus()

@@ -22,7 +22,7 @@ from backend import game_specific_variables as gsv
 from app.screen_base import Screen
 from ui.broadcast import Card, SelectorRow, HintBar, page_header
 from ui.editor_kit import SectionCard, TextField, NumberField, SuggestField, compact_button, Note
-from ui.theme import BG_BASE, FG_MUTED
+from ui.theme import BG_PAGE, FG_MUTED
 
 
 class ScoreEventRow(QWidget):
@@ -273,10 +273,10 @@ class MissionEditorScreen(Screen):
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        scroll.setStyleSheet(f"QScrollArea {{ background: {BG_BASE}; border: none; }}")
-        scroll.viewport().setStyleSheet(f"background: {BG_BASE};")
+        scroll.setStyleSheet(f"QScrollArea {{ background: {BG_PAGE}; border: none; }}")
+        scroll.viewport().setStyleSheet(f"background: {BG_PAGE};")
         body = QWidget()
-        body.setStyleSheet(f"background: {BG_BASE};")
+        body.setStyleSheet(f"background: {BG_PAGE};")
         v = QVBoxLayout(body)
         v.setContentsMargins(40, 20, 40, 24)
         v.setSpacing(16)

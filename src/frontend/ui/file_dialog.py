@@ -54,7 +54,7 @@ class PadFileBrowser(QWidget):
         while not os.path.isdir(self.folder) and os.path.dirname(self.folder) != self.folder:
             self.folder = os.path.dirname(self.folder)
 
-        self.card = Card(stripe=ACCENT)
+        self.card = Card(stripe=ACCENT, solid=True)
         self.card.setParent(self)
         v = QVBoxLayout(self.card)
         v.setContentsMargins(24, 18, 24, 10)

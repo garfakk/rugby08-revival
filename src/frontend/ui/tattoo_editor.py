@@ -696,7 +696,7 @@ class TattooEditor(QWidget):
         self._stage_timer = QTimer(self, singleShot=True, interval=380, timeout=self._update_stage)
 
         self.setGeometry(screen.rect())
-        self.card = Card(stripe=ACCENT)
+        self.card = Card(stripe=ACCENT, solid=True)
         self.card.setParent(self)
         outer = QVBoxLayout(self.card)
         outer.setContentsMargins(16, 12, 16, 12)
@@ -1646,7 +1646,7 @@ class ImportDialog(QWidget):
         self.editor, self.data, self.on_done = editor, data, on_done
         self.takes_keys = True
         self.setGeometry(editor.rect())
-        self.card = Card(stripe=ACCENT)
+        self.card = Card(stripe=ACCENT, solid=True)
         self.card.setParent(self)
         self.card.setFixedSize(520, 470)
         v = QVBoxLayout(self.card)

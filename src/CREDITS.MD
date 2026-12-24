@@ -25,6 +25,7 @@ Credits:
     - Commentary encoder/decoder: port of utkdec.c from [vgmstream](https://github.com/vgmstream/vgmstream), based on Andrew D'Addesio's [utkencode](https://github.com/daddesio/utkencode) (public domain)
 - Fonts ([SIL Open Font License 1.1](https://openfontlicense.org) unless noted):
     - Interface: [Barlow and Barlow Condensed](https://github.com/jpt/barlow) by Jeremy Tribby
+    - Rugby 08 menu style: [Jost](https://github.com/indestructible-type/Jost) by Owen Earl (indestructible type), narrowed and renamed
     - Shirt names: Barlow Condensed, [Oswald](https://github.com/googlefonts/OswaldFont) (Vernon Adams), [Anton](https://github.com/googlefonts/AntonFont) (Vernon Adams), Bebas Neue (Dharma Type), Saira Condensed (Omnibus-Type), [Teko](https://github.com/googlefonts/teko) (Indian Type Foundry), [Graduate](https://github.com/etunni/graduate) (Eduardo Tunni), Alfa Slab One (José María Solé), Russo One (Jovanny Lemonad), Black Ops One (James Grieshaber, Eben Sorkin)
     - Tattoo lettering: Bebas Neue, [Playfair Display SC](https://github.com/clauseggers/Playfair-Display) (Claus Eggers Sørensen), [Bevan](https://github.com/googlefonts/BevanFont) (Vernon Adams); Yellowtail (Astigmatic), Permanent Marker and Rock Salt (Font Diner), [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - Music:

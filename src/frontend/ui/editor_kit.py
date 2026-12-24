@@ -31,8 +31,10 @@ from shared import kit_files
 from ui.broadcast import Card, HintBar, draw_frame, tracked_font, display_label, eyebrow_label, scroll_wrap
 from ui.dropdown import PopupList
 from ui.widgets import SettingRow, StyledButton
+from ui import skin
 from ui.theme import (
-    BG_BASE, BG_PANEL, BG_CARD, BG_RAISED, BG_HIGHLIGHT, BORDER, BORDER_EM,
+    STOCK,
+    BG_BASE, BG_PAGE, BG_PANEL, BG_CARD, BG_RAISED, BG_HIGHLIGHT, BORDER, BORDER_EM,
     ACCENT, ACCENT_DIM, WARN, INFO, GREEN, DANGER, DANGER_LITE, HOME_TINT,
     FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FG_MUTED, FONT_DISPLAY, FONT_BODY,
     T_DISPLAY, T_TITLE, T_SECTION, T_LABEL, T_VALUE, T_SMALL, EDITOR_ROW_H,
@@ -2458,9 +2460,14 @@ class TabStrip(QWidget):
             tr = r.adjusted(pad // 2, 0, -pad // 2 - (26 if self.counts[i] else 0), 0)
             p.drawText(tr, Qt.AlignLeft | Qt.AlignVCenter | Qt.TextDontClip, self.titles[i].upper())
             if on:
-                p.fillRect(QRectF(r.x() + 12, self.height() - 3, r.width() - 24, 3),
-                           QColor(ACCENT))
-                if focused:
+                if STOCK:
+                    skin.fading_line(p, r.x() + 4, self.height() - 3, r.width() - 8, 3, "#ffffff", solid=0.25)
+                    if focused:
+                        p.fillRect(r.adjusted(0, 0, 0, -3), QColor(255, 255, 255, 30))
+                else:
+                    p.fillRect(QRectF(r.x() + 12, self.height() - 3, r.width() - 24, 3),
+                               QColor(ACCENT))
+                if focused and not STOCK:
                     p.setPen(QPen(QColor(ACCENT), 1))
                     p.setBrush(Qt.NoBrush)
                     p.drawRect(r.adjusted(4, 4, -4, -6))
@@ -2488,8 +2495,8 @@ class TabPage(QScrollArea):
         self.setStyleSheet(f"QScrollArea {{ background: transparent; border: none; }}")
         self.body = QWidget()
         self.body.setObjectName("tabBody")
-        self.body.setStyleSheet(f"QWidget#tabBody {{ background: {BG_BASE}; }}")
-        self.viewport().setStyleSheet(f"background: {BG_BASE};")
+        self.body.setStyleSheet(f"QWidget#tabBody {{ background: {BG_PAGE}; }}")
+        self.viewport().setStyleSheet(f"background: {BG_PAGE};")
         self.layout_ = QVBoxLayout(self.body)
         self.layout_.setContentsMargins(0, 14, 6, 6)
         self.layout_.setSpacing(12)
@@ -2617,8 +2624,8 @@ class EditorHeader(QWidget):
         super().__init__(parent)
         self.setObjectName("editorHeader")
         self.setAttribute(Qt.WA_StyledBackground, True)
-        self.setStyleSheet(f"QWidget#editorHeader {{ background: {BG_PANEL};"
-                           f" border-bottom: 2px solid {ACCENT}; }}")
+        bar = skin.bar_css("bottom", f"background: {BG_PANEL}; border-bottom: 2px solid {ACCENT};")
+        self.setStyleSheet(f"QWidget#editorHeader {{ {bar} }}")
         self.setFixedHeight(60 if compact else 96)
         h = QHBoxLayout(self)
         h.setContentsMargins(24, 10, 24, 10)
@@ -2646,6 +2653,8 @@ class EditorHeader(QWidget):
         if compact:
             self.avatar.hide()
             self.title = display_label("—", T_TITLE, QFont.Bold, track=0.6, upper=False)
+            if STOCK:           # as every other screen's title
+                self.title = skin.SpacedTitle()
             h.addWidget(self.title, stretch=1, alignment=Qt.AlignVCenter)
         else:
             h.addWidget(self.avatar, alignment=Qt.AlignVCenter)
@@ -2726,8 +2735,8 @@ class EditorFooter(QWidget):
         super().__init__(parent)
         self.setObjectName("editorFooter")
         self.setAttribute(Qt.WA_StyledBackground, True)
-        self.setStyleSheet(f"QWidget#editorFooter {{ background: {BG_PANEL};"
-                           f" border-top: 1px solid {BORDER}; }}")
+        bar = skin.bar_css("top", f"background: {BG_PANEL}; border-top: 1px solid {BORDER};")
+        self.setStyleSheet(f"QWidget#editorFooter {{ {bar} }}")
         self.setFixedHeight(56)
         h = QHBoxLayout(self)
         h.setContentsMargins(0, 0, 20, 0)
@@ -2793,7 +2802,7 @@ class EditorShell(QWidget):
 
         body = QWidget()
         body.setObjectName("editorBody")
-        body.setStyleSheet(f"QWidget#editorBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#editorBody {{ background: {BG_PAGE}; }}")
         bh = QHBoxLayout(body)
         bh.setContentsMargins(20, 12, 20, 8)
         bh.setSpacing(20)
@@ -2861,7 +2870,7 @@ class EditorShell(QWidget):
             sep = QFrame()
             sep.setFrameShape(QFrame.VLine)
             sep.setFixedWidth(2)
-            sep.setStyleSheet(f"background: {ACCENT}; border: none;")
+            sep.setStyleSheet(f"background: {BORDER if STOCK else ACCENT}; border: none;")
             bl.addWidget(sep)
 
         self.right_layout = right = QVBoxLayout()
@@ -2946,7 +2955,7 @@ class ConfirmDialog(QWidget):
         self._done = False
         self._before = QApplication.focusWidget()       # gets the focus back
         self.setGeometry(screen.rect())
-        self.card = Card(stripe=ACCENT)
+        self.card = Card(stripe=ACCENT, solid=True)
         self.card.setParent(self)
         self.card.setFixedWidth(width)
         v = QVBoxLayout(self.card)
@@ -2973,6 +2982,7 @@ class ConfirmDialog(QWidget):
         self._place()
         self.show()
         self.raise_()
+        skin.play("alert")
         first = self._focusables()
         (first[0] if first else self.buttons[-1][0]).setFocus()
         screen.installEventFilter(self)

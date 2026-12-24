@@ -22,7 +22,7 @@ from PyQt5.QtWidgets import QWidget
 from PyQt5.QtGui import QPainter, QColor, QRadialGradient, QPixmap, QImage
 from PyQt5.QtCore import Qt, QTimer, QPointF, QRectF
 
-from ui.theme import BG_BASE
+from ui.theme import BG_BASE, STOCK
 
 _FLOOD_COLOR = (255, 214, 140)     # warm floodlight amber, matches the mockup
 _DRIFT_PERIOD_MS = 46_000          # one full drift cycle — slow, but paced to
@@ -95,7 +95,8 @@ class AtmosphereWidget(QWidget):
         self._timer = QTimer(self)
         self._timer.setTimerType(Qt.PreciseTimer)   # see PlayerView._timer
         self._timer.timeout.connect(self._tick)
-        self._timer.start(_TICK_MS)
+        if not STOCK:
+            self._timer.start(_TICK_MS)
 
     def _tick(self):
         self._phase = (self._phase + _TICK_MS / _DRIFT_PERIOD_MS) % 1.0
@@ -104,7 +105,7 @@ class AtmosphereWidget(QWidget):
 
     def showEvent(self, event):
         super().showEvent(event)
-        if not self._timer.isActive():
+        if not STOCK and not self._timer.isActive():
             self._timer.start(_TICK_MS)
 
     def hideEvent(self, event):
@@ -112,6 +113,8 @@ class AtmosphereWidget(QWidget):
         self._timer.stop()
 
     def paintEvent(self, event):
+        if STOCK:                   # the skin's photo is the background
+            return
         w, h = self.width(), self.height()
         p = QPainter(self)
         p.fillRect(self.rect(), QColor(BG_BASE))

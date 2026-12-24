@@ -30,7 +30,7 @@ from ui.editor_kit import SectionCard, Note, SegmentField, compact_button, Confi
 from ui.file_dialog import FileDialog
 from ui.form import SearchList
 from ui.theme import (
-    BG_BASE, GREEN, WARN, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_BODY,
+    BG_PAGE, GREEN, WARN, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_BODY,
     T_LABEL, T_VALUE,
 )
 
@@ -90,7 +90,7 @@ class UserEditsScreen(Screen):
 
         body = QWidget()
         body.setObjectName("editsBody")
-        body.setStyleSheet(f"QWidget#editsBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#editsBody {{ background: {BG_PAGE}; }}")
         h = QHBoxLayout(body)
         h.setContentsMargins(28, 20, 28, 14)
         h.setSpacing(20)

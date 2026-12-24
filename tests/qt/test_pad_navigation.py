@@ -12,6 +12,7 @@ from PyQt5.QtWidgets import (QAbstractButton, QAbstractSlider, QApplication, QLi
 import app.gamepad as gp
 from conftest import point_config
 from test_screens import FIXTURE_DATA, SCREENS, _wait
+from ui.theme import STOCK
 
 pytestmark = pytest.mark.qt
 
@@ -159,6 +160,7 @@ def test_every_button_is_reached_and_shows_it(window, pad, show, attr):
             assert _image(kind) != before, f"nothing shows the focus on {type(kind).__name__}"
 
 
+@pytest.mark.skipif(STOCK, reason="the Rugby 08 style has its own layout (test_stock_layouts.py)")
 def test_quick_match_columns_and_advanced_panel(window, pad):
     screen = _open(window, "show_match_setup", "screen_match_setup")
     pad.to_text("ADVANCED")

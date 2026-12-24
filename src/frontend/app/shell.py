@@ -33,6 +33,9 @@ class ScreenManager(QStackedWidget):
     def __init__(self):
         super().__init__()
         self._history = []
+        # the menu style's part in a switch (ui/skin.py): leaving(old, new)
+        # before it, arrived(old, new, what leaving gave) after it
+        self.leaving = self.arrived = None
 
     def show_screen(self, screen, push_history=True):
         current = self.currentWidget()
@@ -69,7 +72,11 @@ class ScreenManager(QStackedWidget):
         self.removeWidget(old)
 
     def _present(self, screen):
+        old = self.currentWidget()
+        left = self.leaving(old, screen) if self.leaving is not None else None
         present(self, screen)
+        if self.arrived is not None:
+            self.arrived(old, screen, left)
 
     def reset_history(self):
         self._history = []

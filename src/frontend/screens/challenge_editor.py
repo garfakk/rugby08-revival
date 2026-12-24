@@ -28,7 +28,7 @@ from ui.editor_kit import (
     SectionCard, TextField, NumberField, ChoiceField, SegmentField, SuggestField, FieldGrid,
     ConfirmDialog, Note, compact_button,
 )
-from ui.theme import BG_BASE, FG_MUTED, FG_SECONDARY, GREEN, WARN
+from ui.theme import BG_PAGE, FG_MUTED, FG_SECONDARY, GREEN, WARN
 from screens.mission_editor import ScoreEventRow, NisRow, ObjectiveRow
 
 
@@ -198,10 +198,10 @@ class ChallengeEditorScreen(Screen):
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        scroll.setStyleSheet(f"QScrollArea {{ background: {BG_BASE}; border: none; }}")
-        scroll.viewport().setStyleSheet(f"background: {BG_BASE};")
+        scroll.setStyleSheet(f"QScrollArea {{ background: {BG_PAGE}; border: none; }}")
+        scroll.viewport().setStyleSheet(f"background: {BG_PAGE};")
         body = QWidget()
-        body.setStyleSheet(f"background: {BG_BASE};")
+        body.setStyleSheet(f"background: {BG_PAGE};")
         v = QVBoxLayout(body)
         v.setContentsMargins(40, 20, 40, 24)
         v.setSpacing(16)

@@ -28,10 +28,11 @@ from PyQt5.QtGui import QFont, QColor, QPainter
 from PyQt5.QtCore import Qt, pyqtSignal, QEvent
 
 from ui.theme import (
+    ON_ACCENT, STOCK, PRIMARY, PRIMARY_DARK, PRIMARY_LITE,
     BG_BASE, BG_PANEL, BG_CARD, BG_RAISED, BG_HIGHLIGHT,
     BORDER, BORDER_EM, DIVIDER,
     ACCENT, ACCENT_LITE, ACCENT_DARK, ACCENT_DIM,
-    FG_PRIMARY, FG_SECONDARY, FG_MUTED,
+    FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FG_MUTED,
     DANGER, DANGER_LITE,
     FONT_DISPLAY, FONT_BODY,
     GRAD_HEADER, GRAD_ACCENT_BTN, GRAD_ACCENT_BTN_HOVER,
@@ -66,9 +67,9 @@ def _make_btn_stylesheet(bg, bg_h, bg_p, fg, fg_h, border, border_h):
 
 BUTTON_VARIANTS = {
     "primary": _make_btn_stylesheet(
-        bg=GRAD_ACCENT_BTN, bg_h=GRAD_ACCENT_BTN_HOVER, bg_p=ACCENT_DARK,
-        fg=BG_BASE, fg_h="#000000",
-        border=ACCENT_DARK, border_h=ACCENT_LITE,
+        bg=GRAD_ACCENT_BTN, bg_h=GRAD_ACCENT_BTN_HOVER, bg_p=PRIMARY_DARK,
+        fg=ON_ACCENT, fg_h="#ffffff" if STOCK else "#000000",
+        border=PRIMARY_DARK, border_h=PRIMARY_LITE,
     ),
     "ghost": _make_btn_stylesheet(
         bg="transparent", bg_h=ACCENT_DIM, bg_p=BG_CARD,
@@ -100,6 +101,22 @@ BUTTON_VARIANTS = {
 }
 
 
+if STOCK:
+    # no boxes: silver words, white and lit under the mouse
+    _FLAT = "transparent"
+    BUTTON_VARIANTS["primary"] = _make_btn_stylesheet(
+        bg="#22ffffff", bg_h="#3cffffff", bg_p=PRIMARY_DARK, fg="#ffffff", fg_h="#ffffff",
+        border=_FLAT, border_h=_FLAT)
+    BUTTON_VARIANTS["ghost"] = _make_btn_stylesheet(
+        bg=_FLAT, bg_h=BG_RAISED, bg_p=BG_HIGHLIGHT, fg=FG_SECONDARY, fg_h="#ffffff", border=_FLAT, border_h=_FLAT)
+    BUTTON_VARIANTS["neutral"] = _make_btn_stylesheet(
+        bg=BG_RAISED, bg_h=BG_HIGHLIGHT, bg_p=ACCENT_DIM, fg=FG_SECONDARY, fg_h="#ffffff",
+        border=_FLAT, border_h=_FLAT)
+    BUTTON_VARIANTS = {name: css.replace("letter-spacing: 2px", "letter-spacing: 0px")
+                       .replace(f"font-family: '{FONT_DISPLAY}'", "font-family: 'R08 Menu Book'")
+                       for name, css in BUTTON_VARIANTS.items()}
+
+
 def style_button(btn: QPushButton, variant: str = "primary") -> None:
     btn.setStyleSheet(BUTTON_VARIANTS.get(variant, BUTTON_VARIANTS["primary"]))
     btn.setCursor(Qt.PointingHandCursor)
@@ -122,6 +139,10 @@ class ArrowsPassOn:
         if self.hasFocus():
             p = QPainter(self)
             r = self.rect()
+            if STOCK:
+                from ui import skin
+                skin.focus_button(p, r)
+                return
             for x, y, w, h in ((0, 0, r.width(), 3), (0, r.height() - 3, r.width(), 3),
                                (0, 0, 3, r.height()), (r.width() - 3, 0, 3, r.height())):
                 p.fillRect(x, y, w, h, QColor(FG_PRIMARY))
@@ -250,7 +271,16 @@ class SettingRow(QWidget):
 
         self.label = QLabel(label)
         self.row.addWidget(self.label)
-        self.row.addStretch()
+        if STOCK:
+            self.setFixedHeight(self.STOCK_HEIGHT)
+            self.row.setContentsMargins(0, 0, 0, 0)
+            self.row.setSpacing(12)
+            self.label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            capitals = self.label.font()
+            capitals.setCapitalization(QFont.AllUppercase)
+            self.label.setFont(capitals)
+        else:
+            self.row.addStretch()
         self._paint_focus(False)
 
     def _own(self, control):
@@ -260,6 +290,30 @@ class SettingRow(QWidget):
         control.installEventFilter(self)
         control.setAttribute(Qt.WA_TranslucentBackground, True)
         self.row.addWidget(control)
+        if STOCK:
+            self.row.addStretch(1)
+
+    # Rugby 08 style: a line of the game's settings, the label up to SPLIT,
+    # right-aligned, the value after it and underlined with the focus
+    STOCK_HEIGHT, SPLIT = 42, 0.44
+
+    def _split_label(self):
+        self.label.setFixedWidth(int(self.width() * self.SPLIT))
+
+    def resizeEvent(self, event):
+        if STOCK:
+            self._split_label()
+        super().resizeEvent(event)
+
+    def paintEvent(self, event):
+        if not STOCK:
+            super().paintEvent(event)
+        elif self.hasFocus():
+            from PyQt5.QtGui import QPainter
+            from ui import skin
+            x = int(self.width() * self.SPLIT)
+            skin.fading_line(QPainter(self), x, self.height() - 4, min(self.width() - x, 340), 2,
+                             "#ffffff", solid=0.06)
 
     def eventFilter(self, obj, event):
         if event.type() == QEvent.MouseButtonPress:
@@ -271,6 +325,14 @@ class SettingRow(QWidget):
         super().mousePressEvent(event)
 
     def _paint_focus(self, focused):
+        if STOCK:
+            self.setStyleSheet("QWidget#settingRow { background: transparent; border: none; }")
+            self.label.setStyleSheet(f"color: {'#ffffff' if focused else FG_TERTIARY}; font-family: 'R08 Menu Book';"
+                                     f" font-weight: bold; font-size: {T_SETTING_LABEL - 1}pt;"
+                                     f" background: transparent;")
+            self._focus_changed(focused)
+            self.update()
+            return
         self.setStyleSheet(
             f"QWidget#settingRow {{ background-color: {BG_RAISED if focused else 'transparent'};"
             f" border: none; border-bottom: 1px solid {DIVIDER};"
@@ -313,6 +375,9 @@ class SettingRow(QWidget):
 
 
 def _value_style(color):
+    if STOCK:
+        return (f"color: {color}; font-family: 'R08 Menu Book'; font-size: {T_SETTING_VALUE + 2}pt;"
+                f" font-weight: bold; background: transparent; border: none;")
     return (f"color: {color}; font-family: '{FONT_DISPLAY}'; font-size: {T_SETTING_VALUE + 1}pt;"
             f" font-weight: bold; letter-spacing: 1px; background: transparent; border: none;")
 
@@ -336,8 +401,8 @@ class _Switch(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         r = self.rect().adjusted(1, 1, -1, -1)
-        p.setPen(QPen(QColor(ACCENT if self.on else BORDER), 1))
-        p.setBrush(QColor(ACCENT if self.on else BG_BASE))
+        p.setPen(QPen(QColor(PRIMARY if self.on else BORDER), 1))
+        p.setBrush(QColor(PRIMARY if self.on else BG_BASE))
         p.drawRoundedRect(r, r.height() / 2, r.height() / 2)
         d = r.height() - 6
         x = r.right() - d - 2 if self.on else r.left() + 3
@@ -357,12 +422,18 @@ class ToggleRow(SettingRow):
         h = QHBoxLayout(box)
         h.setContentsMargins(0, 0, 0, 0)
         h.setSpacing(12)
-        h.addStretch()
+        if not STOCK:
+            h.addStretch()
         self._text = QLabel()
         h.addWidget(self._text)
         self._switch = _Switch()
         self._switch.clicked.connect(self._toggle)
         h.addWidget(self._switch)
+        if STOCK:           # the word says it, as in the game
+            self._switch.hide()
+            self._text.setCursor(Qt.PointingHandCursor)
+            self._text.mousePressEvent = lambda _e: self._toggle()
+            h.addStretch()
         self._own(box)
         self._refresh()
 
@@ -408,11 +479,16 @@ class RemovableRow(ToggleRow):
         # a long name is cut at the control, it never widens the page
         self._name = label
         self.label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
-        self.row.setStretch(0, 1)
-        self.row.setStretch(1, 0)
+        if not STOCK:
+            self.row.setStretch(0, 1)
+            self.row.setStretch(1, 0)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
+        if STOCK:
+            self.label.setText(self.label.fontMetrics().elidedText(self._name, Qt.ElideRight,
+                                                                   self.label.width() - 4))
+            return
         margins = self.row.contentsMargins()
         room = self.width() - margins.left() - margins.right() - self.CONTROL_WIDTH - 2 * self.row.spacing()
         self.label.setText(self.label.fontMetrics().elidedText(self._name, Qt.ElideRight, max(0, room)))
@@ -446,8 +522,10 @@ class _Stepper(QWidget):
             arrow.mousePressEvent = lambda _e, d=delta: on_step(d)
             self._arrows.append(arrow)
         h.addWidget(self._arrows[0])
-        h.addWidget(center, 1)
+        h.addWidget(center, 0 if STOCK else 1)
         h.addWidget(self._arrows[1])
+        if STOCK:
+            h.addStretch(1)
         self.set_focused(False)
 
     def set_focused(self, focused):
@@ -507,11 +585,14 @@ class ActionRow(SettingRow):
         box.setFixedWidth(self.CONTROL_WIDTH)
         h = QHBoxLayout(box)
         h.setContentsMargins(0, 0, 0, 0)
-        h.addStretch()
+        if not STOCK:
+            h.addStretch()
         self.button = StyledButton(button_text, "neutral")
         self.button.setFixedHeight(36)
         self.button.clicked.connect(self.activate)
         h.addWidget(self.button)
+        if STOCK:
+            h.addStretch()
         self._own(box)
 
     def activate(self):

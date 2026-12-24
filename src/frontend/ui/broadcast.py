@@ -20,14 +20,17 @@ from ui.theme import (
     SQUAD_PICKER_BORDER, SQUAD_PICKER_DIVIDER,
     BORDER, BORDER_EM, ACCENT, WARN,
     HOME_TINT, AWAY_TINT, GREEN, BLOCKED,
-    FG_PRIMARY, FG_SECONDARY, FG_MUTED,
-    FONT_DISPLAY, FONT_BODY,
+    FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FG_MUTED,
+    FONT_DISPLAY, FONT_BODY, FONT_MENU, STOCK, BG_SOLID,
 )
+from ui import skin
 from ui.icons import arrow, gamepad_icon, keyboard_icon, link_icon
 from shared.user_prefs import user_prefs
 
 
 def tracked_font(family, size, weight=QFont.Normal, track=1.0):
+    if STOCK:
+        family, track = skin.face(family, size, track)
     f = QFont(family, size, weight)
     f.setStyleStrategy(QFont.PreferAntialias)
     f.setLetterSpacing(QFont.AbsoluteSpacing, track)
@@ -63,6 +66,8 @@ def display_label(text, size, weight=QFont.Bold, track=1.0, color=FG_PRIMARY,
                   family=FONT_DISPLAY, upper=True):
     """QLabel that actually renders at the size asked for, with letter
     spacing (which QSS can't express) coming from the QFont."""
+    if STOCK:
+        family, track = skin.face(family, size, track)
     lbl = _DisplayLabel(text.upper() if upper else text)
     font = tracked_font(family, size, weight, track)
     lbl.setFont(font)
@@ -89,13 +94,14 @@ def page_header(title: str, right: str = None, on_back=None,
                 icon=None, back_text: str = "‹ BACK") -> QWidget:
     """`icon`: a QPixmap (a competition's logo…) drawn before the title;
     `back_text`: the BACK button's label."""
-    header = QWidget()
+    header = skin.HeaderBar() if STOCK else QWidget()
     header.setFixedHeight(76)
     header.setObjectName("pageHeader")
     # Scoped by #pageHeader: an unscoped border/background rule set via
     # setStyleSheet() on a container cascades to unstyled QLabel children in
     # Qt (they pick up the parent's border) — scoping avoids that.
-    header.setStyleSheet(f"QWidget#pageHeader {{ background: {BG_PANEL}; border-bottom: 3px solid {ACCENT}; }}")
+    bar = skin.bar_css("bottom", f"background: {BG_PANEL}; border-bottom: 3px solid {ACCENT};")
+    header.setStyleSheet(f"QWidget#pageHeader {{ {bar} }}")
     hl = QHBoxLayout(header)
     hl.setContentsMargins(28, 0, 28, 0)
 
@@ -103,6 +109,8 @@ def page_header(title: str, right: str = None, on_back=None,
     stripe.setFixedWidth(6)
     stripe.setStyleSheet(f"background: {ACCENT};")
     hl.addWidget(stripe)
+    if STOCK:
+        stripe.hide()
     hl.addSpacing(14)
 
     # A real, clickable button — the hint bar's "B  BACK" is only a legend
@@ -123,13 +131,19 @@ def page_header(title: str, right: str = None, on_back=None,
         hl.addWidget(logo, alignment=Qt.AlignVCenter)
         hl.addSpacing(14)
 
-    tcol = QVBoxLayout()
-    tcol.setSpacing(0)
-    tcol.addStretch(1)
-    tcol.addWidget(display_label(title, 24, QFont.Bold, track=1.2))
-    tcol.addStretch(1)
-    hl.addLayout(tcol)
-    hl.addStretch(1)
+    if STOCK:
+        hl.addStretch(1)
+        header.title = display_label(skin.spaced(title), 13, QFont.Bold, track=0.0, color=skin.LINE, family=FONT_MENU)
+        header.title.setAlignment(Qt.AlignCenter)
+        header.centre(header.title)
+    else:
+        tcol = QVBoxLayout()
+        tcol.setSpacing(0)
+        tcol.addStretch(1)
+        tcol.addWidget(display_label(title, 24, QFont.Bold, track=1.2))
+        tcol.addStretch(1)
+        hl.addLayout(tcol)
+        hl.addStretch(1)
 
     if right:
         right_lbl = display_label(right, 12, QFont.DemiBold, track=1.4, color=FG_SECONDARY)
@@ -152,6 +166,8 @@ def draw_frame(p, rect, color, width=1):
     app runs under a fractional QT_SCALE_FACTOR (see main.py), where a 1px
     pen on an integer edge lands between device pixels and can vanish
     entirely; a filled strip always covers at least one whole pixel."""
+    if STOCK and width == 1 and skin.frame(p, rect, color):
+        return
     r = QRectF(rect)
     c = QColor(color)
     x, y, w, h = r.x(), r.y(), r.width(), r.height()
@@ -168,9 +184,12 @@ class Card(QFrame):
     fill — the border stays fully opaque so the panel still reads as a
     distinct surface, not just a tinted region."""
 
-    def __init__(self, stripe: str = None, parent=None, translucent: bool = False):
+    def __init__(self, stripe: str = None, parent=None, translucent: bool = False,
+                 solid: bool = False):
+        """`solid`: a dialog over another screen, never see-through."""
         super().__init__(parent)
         self._stripe = stripe
+        self._solid = solid
         self._bg_opacity = 1.0
         self._translucent = translucent
         self.setAutoFillBackground(False)
@@ -206,8 +225,10 @@ class Card(QFrame):
     # 3D player stage) stays fully opaque.
     bg_opacity = pyqtProperty(float, _get_bg_opacity, _set_bg_opacity)
 
+    bare = False        # True: only holds its children, draws nothing
+
     def paintEvent(self, event):
-        if self._bg_opacity <= 0.0:
+        if self._bg_opacity <= 0.0 or self.bare:
             return
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, False)
@@ -215,9 +236,14 @@ class Card(QFrame):
         fill = QColor(BG_CARD)
         if self._translucent:
             fill.setAlpha(CARD_TRANSLUCENT_ALPHA)
+        if self._solid:
+            p.fillRect(self.rect(), QColor(BG_SOLID))
         p.fillRect(self.rect(), fill)
         draw_frame(p, self.rect(), BORDER)
-        if self._stripe:
+        if self._stripe and STOCK:
+            if self._stripe != ACCENT:       # a side's colour: along the top line
+                skin.fading_line(p, 0, 0, self.width(), 3, self._stripe, solid=0.35)
+        elif self._stripe:
             p.fillRect(QRectF(0, 0, 4, self.height()), QColor(self._stripe))
 
 
@@ -267,7 +293,7 @@ class SelectorRow(QWidget):
             self.setFixedHeight(44)
             self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         else:
-            self.setMinimumHeight(64)
+            self.setMinimumHeight(38 if STOCK else 64)
             self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self._label = label
         self._values = list(values) if values else []
@@ -305,7 +331,7 @@ class SelectorRow(QWidget):
             self.setFixedHeight(44)
         else:
             self.setMaximumHeight(16777215)
-            self.setMinimumHeight(64)
+            self.setMinimumHeight(38 if STOCK else 64)
         self.update()
     def set_inline(self, on: bool = True):
         """Compact rows only: label and value on one line ("SEASON 2008-2009"),
@@ -504,8 +530,46 @@ class SelectorRow(QWidget):
         else:
             self._step(1)
 
+    def _paint_stock(self, p):
+        """Rugby 08 style: a toggle (compact) or a line of a form."""
+        focused = self.hasFocus() and not self._mirror
+        warn = WARN if self._problem else None
+        free = not self._disabled and not self._mirror
+        text = self._display_text()
+        if self._popup_open:
+            p.fillRect(self.rect(), QColor(255, 255, 255, 30))
+        if self._compact:
+            if self.stock_align is None:            # in a panel of its own: named
+                skin.form_row(p, self.width(), self.height(), self._label, text, focused, free, warn=warn,
+                              split=0.42)
+                self._fw_click_boundary = self.width() * 0.42
+                return
+            if not self._use_popup() and len(self._values) <= 1:
+                arrows = ""
+            else:
+                arrows = "down" if self._use_popup() else "both"
+            named = f"{text} {self._label}" if self.stock_named else text
+            self._fw_click_boundary = skin.toggle(p, self.width(), self.height(), named, self.stock_align,
+                                                  focused, free, arrows, warn=warn)
+            return
+        w = self.width() - (46 if self._link is not None else 0)
+        status = self._status
+        if self._mirror:
+            status = (f". {self._mirror_target.upper()}", FG_MUTED)
+        skin.form_row(p, w, self.height(), self._label, text, focused, free, warn=warn, status=status)
+        if self._link is not None:
+            link_icon(p, w + 27, self.height() / 2, self._link, s=1.0, color=ACCENT if self._link else FG_MUTED)
+
+    # Rugby 08 style: where a compact row's value sits ("left", "right",
+    # "centre"; None: a line with its label), its label after the value
+    stock_align = None
+    stock_named = False
+
     def paintEvent(self, event):
         p = QPainter(self)
+        if STOCK:
+            self._paint_stock(p)
+            return
         if self._compact:
             self._paint_compact(p)
             return
@@ -735,8 +799,23 @@ class TeamNamePicker(QWidget):
         else:
             self.activated.emit()
 
+    stock_align = "centre"          # Rugby 08 style: "left" / "right" on the team select
+
+    def _paint_stock(self, p, px, sub=""):
+        name = self._display(self._values[self._index]) if self._values else "—"
+        room = self.height() - (20 if sub else 0)
+        skin.toggle(p, self.width(), room, name, self.stock_align, self.hasFocus(), px=px)
+        if sub:
+            p.setFont(skin.menu_font(12, bold=False))
+            p.setPen(QColor(FG_TERTIARY))
+            side = {"left": Qt.AlignLeft, "right": Qt.AlignRight}.get(self.stock_align, Qt.AlignHCenter)
+            p.drawText(QRectF(26, room, self.width() - 52, 18), side | Qt.AlignVCenter, sub.upper())
+
     def paintEvent(self, event):
         p = QPainter(self)
+        if STOCK:
+            self._paint_stock(p, 30, self._subtitle(self._values[self._index]) if self._values else "")
+            return
         focused = self.hasFocus()
         w, h = self.width(), self.height()
         ac = ACCENT if focused else FG_MUTED
@@ -771,6 +850,9 @@ class GroupPicker(TeamNamePicker):
 
     def paintEvent(self, event):
         p = QPainter(self)
+        if STOCK:
+            self._paint_stock(p, 18)
+            return
         focused = self.hasFocus()
         w, h = self.width(), self.height()
         ac = ACCENT if focused else FG_MUTED
@@ -884,6 +966,9 @@ class MenuTile(QWidget):
 
     def paintEvent(self, event):
         p = QPainter(self)
+        if STOCK:
+            skin.paint_tile(p, self)
+            return
         if self._entrance < 1.0:
             p.setOpacity(self._entrance)
             p.translate(self.ENTRANCE_SLIDE * (1.0 - self._entrance), 0)
@@ -998,6 +1083,7 @@ class HintBar(QWidget):
         self.setFixedHeight(44)
         self._hints = []   # list[(glyph, label)]
         self._framed = framed   # False inside a container that draws its own chrome
+        self.brand = True       # Rugby 08 style: the logo at the right end
 
     def set_hints(self, hints):
         self._hints = hints
@@ -1005,9 +1091,12 @@ class HintBar(QWidget):
 
     def paintEvent(self, event):
         p = QPainter(self)
-        p.fillRect(self.rect(), QColor(BG_PANEL))
-        if self._framed:
-            p.fillRect(QRectF(0, 0, self.width(), 2), QColor(ACCENT))
+        if STOCK and self._framed:
+            skin.paint_bar(p, self.rect(), "top")
+        else:
+            p.fillRect(self.rect(), QColor(BG_PANEL))
+            if self._framed:
+                p.fillRect(QRectF(0, 0, self.width(), 2), QColor(ACCENT))
         x = 24
         glyph_col = {"A": GREEN, "B": AWAY_TINT, "X": HOME_TINT, "Y": ACCENT,
                      "Q": ACCENT, "E": ACCENT}
@@ -1017,12 +1106,17 @@ class HintBar(QWidget):
             fm = p.fontMetrics()
             gw = max(20, fm.horizontalAdvance(glyph) + 10)
             gr = QRectF(x, 12, gw, 20)
-            p.setPen(QPen(col, 1.5))
-            p.drawRoundedRect(gr, 10, 10)
-            p.drawText(gr, Qt.AlignCenter, glyph)
+            if STOCK:
+                skin.pad_glyph(p, gr, glyph, col)
+            else:
+                p.setPen(QPen(col, 1.5))
+                p.drawRoundedRect(gr, 10, 10)
+                p.drawText(gr, Qt.AlignCenter, glyph)
             x += gw + 8
             p.setFont(tracked_font(FONT_DISPLAY, 13, QFont.DemiBold, track=1.0))
             p.setPen(QColor(FG_SECONDARY))
             lw = p.fontMetrics().horizontalAdvance(label.upper())
             p.drawText(QRectF(x, 12, lw + 4, 20), Qt.AlignVCenter | Qt.AlignLeft, label.upper())
             x += lw + 30
+        if STOCK and self._framed and self.brand:
+            skin.brand(p, self.rect(), x)

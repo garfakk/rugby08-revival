@@ -191,7 +191,8 @@ from shared.user_prefs import user_prefs
 from shared.game_profile import game_profile
 from app.display import native_resolution, native_screen_ratio, screen_pixels
 from app.gamepad import GamepadNavigator, open_source as open_gamepads, key_target
-from ui.theme import BG_BASE
+from ui import skin
+from ui.theme import BG_BASE, STOCK
 from ui.music import MenuMusic, TrackMedal
 
 # Every screen is designed and hand-tuned around roughly a 16:9 desktop
@@ -230,9 +231,12 @@ class MainWindow(QMainWindow):
         self.screens = ScreenManager()
         self.screens.setMaximumWidth(MAX_CONTENT_WIDTH)
         self.screens.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        letterbox = QWidget()
-        letterbox.setAttribute(Qt.WA_StyledBackground, True)
-        letterbox.setStyleSheet(f"background: {BG_BASE};")
+        if STOCK:
+            letterbox = self._backdrop = skin.Backdrop()
+        else:
+            letterbox = QWidget()
+            letterbox.setAttribute(Qt.WA_StyledBackground, True)
+            letterbox.setStyleSheet(f"background: {BG_BASE};")
         lb = QHBoxLayout(letterbox)
         lb.setContentsMargins(0, 0, 0, 0)
         # Stretch factor deliberately huge: addStretch()'s spacers carry an
@@ -249,6 +253,8 @@ class MainWindow(QMainWindow):
         self._intro = None
         self.track_medal = None
         self.music = None
+        if STOCK:
+            skin.dress(self, self.screens, self._backdrop)
         self._menus_ready = False
         self._intro_done = False
         self._boot_done = False

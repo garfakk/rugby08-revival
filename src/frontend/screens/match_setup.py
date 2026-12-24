@@ -49,7 +49,10 @@ from ui.broadcast import (
     Card, SelectorRow, TeamNamePicker, GroupPicker, HintBar,
     page_header, eyebrow_label, display_label, scroll_wrap,
 )
+from ui import stock_screens
 from ui.theme import (
+    STOCK,
+    BG_SOLID,
     BG_PANEL, BORDER,
     ACCENT, HOME_TINT, AWAY_TINT,
     FG_MUTED, BTN_HEIGHT, EXPERT,
@@ -317,6 +320,10 @@ class TeamColumn(QWidget):
 
     def fit_height(self):
         h = self._card_height()
+        if STOCK:
+            if hasattr(self, "pitch"):
+                stock_screens.fit_column(self, h)
+            return
         if h <= 0:
             return
         crest = max(64, int(h * self.CREST_SHARE))
@@ -329,6 +336,11 @@ class TeamColumn(QWidget):
     def restore_stage(self):
         """Puts the stage back between the two chrome wrappers after the
         kickoff sequence reparented it."""
+        if STOCK:
+            self.stage.setParent(self.pitch)
+            stock_screens.place_players(self)
+            self.stage.show()
+            return
         self.card.layout().insertWidget(1, self.stage)
         self._apply_stage_height()
 
@@ -377,7 +389,10 @@ class TeamColumn(QWidget):
         self.group_picker.setVisible(not classic)
         self.season_row2.setVisible(not classic)
         # no subtitle under the name in the groups picker: no room kept for it
-        self.name_picker.setFixedHeight(78 if classic else 54)
+        if STOCK:
+            self.fit_height()
+        else:
+            self.name_picker.setFixedHeight(78 if classic else 54)
         slot = self._slot()
         if before == style or not slot.team_id:
             self.name_picker.update()
@@ -910,7 +925,11 @@ class MatchSetupScreen(KickoffTransition, Screen):
         # change to trigger it.
         self.home_col._refresh_kit_preview()
         self.away_col._refresh_kit_preview()
-        self.play_btn.setFocus()
+        if STOCK:
+            stock_screens.match_step(self, stock_screens.TEAMS)
+            self.continue_btn.setFocus()
+        else:
+            self.play_btn.setFocus()
 
     def _sync_referees(self):
         """The referee choices again (the referee editor may have changed
@@ -1129,6 +1148,8 @@ class MatchSetupScreen(KickoffTransition, Screen):
         self.advanced_panel.setParent(self)
         self.advanced_panel.hide()
         self._advanced_slide = SidePanelSlide(self.advanced_panel, self._advanced_rect)
+        if STOCK:
+            stock_screens.match_setup(self)
 
     def _build_mid_column(self):
         wrap = QWidget()
@@ -1248,9 +1269,9 @@ class MatchSetupScreen(KickoffTransition, Screen):
         return wrap
 
     def _build_advanced_panel(self):
-        panel = Card()
+        panel = Card(solid=True)
         panel.setObjectName("advancedPanel")
-        panel.setStyleSheet(f"QWidget#advancedPanel {{ background: {BG_PANEL}; border-left: 3px solid {ACCENT}; }}")
+        panel.setStyleSheet(f"QWidget#advancedPanel {{ background: {BG_SOLID}; border-left: 3px solid {ACCENT}; }}")
         outer = QVBoxLayout(panel)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
@@ -1275,8 +1296,8 @@ class MatchSetupScreen(KickoffTransition, Screen):
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
         body = QWidget()
-        body.setStyleSheet(f"background: {BG_PANEL};")
-        scroll.viewport().setStyleSheet(f"background: {BG_PANEL};")
+        body.setStyleSheet(f"background: {BG_SOLID};")
+        scroll.viewport().setStyleSheet(f"background: {BG_SOLID};")
         v = QVBoxLayout(body)
         v.setContentsMargins(34, 0, 34, 26)
         v.setSpacing(14)
@@ -1618,7 +1639,9 @@ class MatchSetupScreen(KickoffTransition, Screen):
         if hasattr(self, "_backdrop"):
             self._backdrop.setGeometry(self.rect())
             self._backdrop.lower()
-        if hasattr(self, "_body_layout"):
+        if STOCK and hasattr(self, "stadium_page"):
+            stock_screens.fit_match(self)
+        elif hasattr(self, "_body_layout"):
             compact = self.height() < self.COMPACT_BELOW_H
             # 80 px sides on a big screen, down to 16 on a small one
             side = max(16, min(80, (self.width() - 1200) // 4))
@@ -1879,6 +1902,8 @@ class MatchSetupScreen(KickoffTransition, Screen):
     def _update_hints(self):
         if self._advanced_open:
             self.hintbar.set_hints([("A", "change"), ("B", "close panel")])
+        elif STOCK and getattr(self, "stock_step", None) == stock_screens.STADIUM:
+            self.hintbar.set_hints([("A", "select"), ("START", "advanced"), ("B", "back")])
         else:
             self.hintbar.set_hints([
                 ("A", "select"), ("X", "home squad"), ("Y", "away squad"),
@@ -1895,7 +1920,16 @@ class MatchSetupScreen(KickoffTransition, Screen):
             self.open_squad_editor("away"); event.accept(); return
         if action == Action.BACK and self._advanced_open:
             self.toggle_advanced(); event.accept(); return
+        if action == Action.BACK and self._to_team_select():
+            event.accept(); return
         super().keyPressEvent(event)
+
+    def _to_team_select(self):
+        """Rugby 08 style: back from the stadium select to the teams."""
+        if not STOCK or self.stock_step != stock_screens.STADIUM:
+            return False
+        stock_screens.match_step(self, stock_screens.TEAMS)
+        return True
 
     def _on_back_clicked(self):
         """The header's mouse-clickable back button — same precedence as
@@ -1903,6 +1937,8 @@ class MatchSetupScreen(KickoffTransition, Screen):
         it's open, only leave the screen once it isn't."""
         if self._advanced_open:
             self.toggle_advanced()
+        elif self._to_team_select():
+            pass
         elif self.on_back_cb:
             self.on_back_cb()
 
@@ -1949,6 +1985,8 @@ class MatchSetupScreen(KickoffTransition, Screen):
         match_data = build_match_data(self.ds, cfg)
         if match_data is None:
             return
+        if STOCK:           # the players walk off from the team select
+            stock_screens.match_step(self, stock_screens.TEAMS)
         self.start_kickoff_sequence(match_data)
 
     def _begin_walk_off(self):

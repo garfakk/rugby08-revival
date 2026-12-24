@@ -13,9 +13,10 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QPolygonF
 from PyQt5.QtCore import Qt, QPoint, QPointF, QRect, QRectF, QEvent, QTimer, pyqtSignal
 
+from ui import skin
 from ui.broadcast import tracked_font, eyebrow_label, draw_frame
 from ui.theme import (
-    DROPDOWN_BG, DROPDOWN_BORDER, DROPDOWN_FOCUS, DROPDOWN_ROW,
+    STOCK, DROPDOWN_BG, DROPDOWN_BORDER, DROPDOWN_FOCUS, DROPDOWN_ROW,
     DROPDOWN_DISABLED_BG, DROPDOWN_TEXT, DROPDOWN_SUBDUED_TEXT,
     DROPDOWN_DISABLED_TEXT, DROPDOWN_FOCUS_TEXT, DROPDOWN_TAG,
     DROPDOWN_SUBTITLE, DROPDOWN_FOCUS_RAIL, DROPDOWN_SUBDUED_RAIL,
@@ -807,7 +808,7 @@ class DropdownRow(QWidget):
     def __init__(self, label, values=None, display=str, parent=None):
         super().__init__(parent)
         self.setFocusPolicy(Qt.StrongFocus)
-        self.setMinimumHeight(64)
+        self.setMinimumHeight(38 if STOCK else 64)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self._label = label
         self._values = list(values) if values else []
@@ -956,6 +957,11 @@ class DropdownRow(QWidget):
         p = QPainter(self)
         w, h = self.width(), self.height()
         focused = self.hasFocus()
+        if STOCK:
+            if self._popup_open:
+                p.fillRect(self.rect(), QColor(255, 255, 255, 30))
+            skin.form_row(p, w, h, self._label, self._display(self.current()) if self._values else "—", focused)
+            return
 
         # BG_RAISED at rest (not BG_CARD) — this control sits on a Card
         # that's filled with BG_CARD itself, so a BG_CARD fill here was

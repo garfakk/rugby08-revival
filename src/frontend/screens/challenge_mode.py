@@ -25,7 +25,8 @@ from screens.tournament.common import ActivatableCard, team_crest
 from ui.atmosphere import AtmosphereWidget
 from ui.broadcast import HintBar, eyebrow_label, page_header, tracked_font
 from ui.editor_kit import Note
-from ui.theme import (ACCENT, AWAY_TINT, BORDER, FG_MUTED, FG_PRIMARY, FG_SECONDARY,
+from ui import stock_screens
+from ui.theme import (STOCK, ACCENT, AWAY_TINT, BORDER, FG_MUTED, FG_PRIMARY, FG_SECONDARY,
                       FG_TERTIARY, FONT_BODY, FONT_DISPLAY, HOME_TINT, WARN)
 
 CREST = 64
@@ -61,7 +62,7 @@ class ChallengeCard(ActivatableCard):
 
     def __init__(self, ds, number, data, problems, parent=None):
         super().__init__(parent, stripe=WARN if problems else None)
-        self.setFixedHeight(156)
+        self.setFixedHeight(118 if STOCK else 156)
         self.data = data
         self.number = number
         self.problems = problems
@@ -80,6 +81,9 @@ class ChallengeCard(ActivatableCard):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
+        if STOCK:
+            stock_screens.paint_challenge(p, self)
+            return
         self.paint_background(p)
         d, w, h = self.data, self.width(), self.height()
         hot = self.hasFocus() or self.underMouse()
@@ -172,7 +176,7 @@ class ChallengeModeScreen(Screen):
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
-        root.addWidget(page_header("Challenge Mode", on_back=self.on_back_cb))
+        root.addWidget(page_header("Select challenge" if STOCK else "Challenge Mode", on_back=self.on_back_cb))
 
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
@@ -191,6 +195,10 @@ class ChallengeModeScreen(Screen):
         bl.addWidget(Note("A match already under way, with the score, clock and squads set. "
                           "Pick a difficulty and half length, then finish it.",
                           color=FG_SECONDARY))
+        if STOCK:
+            self.count_label.setMaximumHeight(0)
+            bl.itemAt(1).widget().hide()
+            bl.setContentsMargins(80, 0, 80, 14)
         bl.addSpacing(14)
         self.list_layout = QVBoxLayout()
         self.list_layout.setSpacing(12)

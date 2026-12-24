@@ -5,8 +5,9 @@ Builds the application-wide QSS from theme tokens.
 Applied once via app.setStyleSheet(APP_STYLESHEET).
 """
 
+from ui import skin
 from ui.theme import (
-    BG_BASE, BG_PANEL, BG_CARD, BG_RAISED, BG_HIGHLIGHT,
+    BG_PAGE, BG_PANEL, BG_CARD, BG_RAISED, BG_HIGHLIGHT,
     BORDER, BORDER_EM,
     ACCENT, ACCENT_LITE, ACCENT_DARK, ACCENT_DIM,
     FG_PRIMARY, FG_SECONDARY, FG_MUTED,
@@ -19,7 +20,7 @@ APP_STYLESHEET = f"""
 
 /* ── Base ───────────────────────────────────────────────────────────────── */
 QWidget {{
-    background-color: {BG_BASE};
+    background-color: {BG_PAGE};
     color: {FG_PRIMARY};
     font-family: {FONT_BODY_STACK};
     font-size: 10pt;
@@ -172,4 +173,4 @@ QScrollArea {{
     background: transparent;
 }}
 
-"""
+""" + skin.stylesheet()

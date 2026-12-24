@@ -20,7 +20,7 @@ from ui import StyledButton
 from ui.broadcast import Card, HintBar, page_header, eyebrow_label, display_label, label_css
 from ui.checklist import CheckList
 from ui.theme import (
-    BG_BASE, ACCENT, GREEN, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_MUTED, FONT_DISPLAY, BTN_HEIGHT,
+    BG_PAGE, ACCENT, GREEN, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_MUTED, FONT_DISPLAY, BTN_HEIGHT,
 )
 
 # The result's team keys, by side
@@ -51,7 +51,7 @@ class ChallengeResultScreen(Screen):
 
         body = QWidget()
         body.setObjectName("challengeResultBody")
-        body.setStyleSheet(f"QWidget#challengeResultBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#challengeResultBody {{ background: {BG_PAGE}; }}")
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QScrollArea.NoFrame)
@@ -114,7 +114,7 @@ class ChallengeResultScreen(Screen):
         # the actions stay in view, under the report
         foot = QWidget()
         foot.setObjectName("challengeResultFoot")
-        foot.setStyleSheet(f"QWidget#challengeResultFoot {{ background: {BG_BASE}; }}")
+        foot.setStyleSheet(f"QWidget#challengeResultFoot {{ background: {BG_PAGE}; }}")
         actions.setContentsMargins(80, 10, 80, 16)
         foot.setLayout(actions)
         root.addWidget(foot)

@@ -9,6 +9,7 @@ import copy
 import pytest
 from PyQt5.QtCore import Qt
 from PyQt5.QtTest import QTest
+from ui.theme import STOCK
 
 pytestmark = pytest.mark.qt
 
@@ -81,6 +82,7 @@ def expert(monkeypatch):
     monkeypatch.setattr(user_prefs, "expert_mode", True)
 
 
+@pytest.mark.skipif(STOCK, reason="the Rugby 08 style has its own layout (test_stock_layouts.py)")
 def test_home_shows_one_primary_action(dash, session, expert):
     session.advance_to_human()
     dash.refresh()
@@ -163,6 +165,7 @@ def test_more_menu_lists_the_secondary_actions(qapp, dash, session, expert):
     popup.close_popup()
 
 
+@pytest.mark.skipif(STOCK, reason="the Rugby 08 style has its own layout (test_stock_layouts.py)")
 def test_home_shows_the_rest_of_the_round(qapp, dash, session):
     """Home: the round next to NEXT MATCH, the round's other matches under
     the hero; no tags, no match details."""
@@ -175,6 +178,7 @@ def test_home_shows_the_rest_of_the_round(qapp, dash, session):
     assert not hasattr(dash, "details_btn") and not hasattr(dash.home_block, "tags")
 
 
+@pytest.mark.skipif(STOCK, reason="the Rugby 08 style has its own layout (test_stock_layouts.py)")
 def test_simulating_plays_the_matchday_recap(qapp, dash, session):
     session.advance_to_human()
     dash.refresh()
@@ -492,6 +496,7 @@ def test_more_play_from_a_given_minute(qapp, dash, session, monkeypatch):
     assert calls and calls[0][1] == (78, 3, 0)
 
 
+@pytest.mark.skipif(STOCK, reason="the Rugby 08 style has its own layout (test_stock_layouts.py)")
 def test_squad_tab_keyboard_and_picker(qapp, dash, session):
     """Down from the tab bar enters the team sheet; A opens the picker on
     that shirt; picking a player already in the 22 swaps the two shirts."""
@@ -755,6 +760,7 @@ def test_squad_loads_a_previous_match_lineup(qapp, dash, session):
     sq.toggle_panel("lineups")
 
 
+@pytest.mark.skipif(STOCK, reason="the Rugby 08 style has its own layout (test_stock_layouts.py)")
 def test_a_round_without_your_match_shows_on_home(qapp, ds, data_dir, no_motion):
     """A three-team pool: you rest one round. It plays no recap of its own;
     Home lists its results under "<round> · no match for you" until your

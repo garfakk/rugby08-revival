@@ -15,7 +15,7 @@ from PyQt5.QtGui import QColor, QFont, QFontMetricsF, QPainter, QPainterPath, QP
 from PyQt5.QtWidgets import QSizePolicy, QWidget
 
 from shared.pad_buttons import GAME_BUTTONS, button_map
-from ui.theme import ACCENT, BG_RAISED, DIVIDER, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FONT_DISPLAY
+from ui.theme import ACCENT, BG_RAISED, DIVIDER, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FONT_DISPLAY, STOCK
 
 CANVAS_W, CANVAS_H = 600.0, 250.0
 _S = 5.0                        # pad grid unit, in canvas pixels
@@ -23,8 +23,8 @@ _ORIGIN = QPointF(CANVAS_W / 2 - 24 * _S, 42.0)
 _LABEL_X = 150.0                # left labels end here, right labels start at the mirror
 _LABEL_GAP = 21.0               # least distance between two labels of a side
 
-_BODY = QColor("#1b2e1d")
-_PART = QColor("#2c4a2f")
+_BODY = QColor("#262626" if STOCK else "#1b2e1d")
+_PART = QColor("#4c4c4c" if STOCK else "#2c4a2f")
 _INK = QColor(FG_SECONDARY)
 
 # pad button -> (kind, x, y, w, h) on the pad grid (x, y the centre)

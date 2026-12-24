@@ -37,7 +37,7 @@ from ui.background import Job
 from ui.broadcast import HintBar, display_label, page_header, scroll_wrap
 from ui.editor_kit import ConfirmDialog, Note, SectionCard, compact_button
 from ui.file_dialog import FileDialog
-from ui.theme import (ACCENT, BG_BASE, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_BODY,
+from ui.theme import (TRACK_BG, ACCENT, BG_PAGE, DANGER_LITE, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_BODY,
                       GREEN, T_LABEL, WARN)
 
 RESTART = "Restart the mod to use it."
@@ -72,7 +72,7 @@ class _Bar(QWidget):
     def paintEvent(self, event):
         from PyQt5.QtGui import QColor, QPainter
         p = QPainter(self)
-        p.fillRect(self.rect(), QColor("#10200c"))
+        p.fillRect(self.rect(), QColor(TRACK_BG))
         p.fillRect(0, 0, int(self.width() * self._v), self.height(), QColor(ACCENT))
 
 
@@ -158,7 +158,7 @@ class UpdatesScreen(Screen):
 
         body = QWidget()
         body.setObjectName("updatesBody")
-        body.setStyleSheet(f"QWidget#updatesBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#updatesBody {{ background: {BG_PAGE}; }}")
         h = QHBoxLayout(body)
         h.setContentsMargins(28, 20, 28, 14)
         h.setSpacing(20)

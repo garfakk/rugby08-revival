@@ -22,8 +22,10 @@ from ui.broadcast import (
     Card, HintBar, page_header, eyebrow_label, display_label, label_css, scroll_wrap,
 )
 from ui.stat_compare import StatComparison
+from ui import stock_screens
 from ui.theme import (
-    BG_BASE, ACCENT, HOME_TINT, AWAY_TINT, FG_SECONDARY, FG_MUTED, FONT_DISPLAY, BTN_HEIGHT,
+    STOCK,
+    BG_PAGE, ACCENT, HOME_TINT, AWAY_TINT, FG_SECONDARY, FG_MUTED, FONT_DISPLAY, BTN_HEIGHT,
 )
 
 CREST = 80            # team crest box in the scoreline
@@ -327,7 +329,7 @@ class PostMatchScreen(Screen):
         root.addWidget(page_header("Full time"))
 
         body = QWidget()
-        body.setStyleSheet(f"background: {BG_BASE};")
+        body.setStyleSheet(f"background: {BG_PAGE};")
         bl = QVBoxLayout(body)
         bl.setContentsMargins(60, 12, 60, 10)
         bl.setSpacing(10)
@@ -348,6 +350,8 @@ class PostMatchScreen(Screen):
         self.hintbar = HintBar()
         self.hintbar.set_hints([("A", "main menu")])
         root.addWidget(self.hintbar)
+        if STOCK:
+            stock_screens.full_time(self, body)
 
     @property
     def stats(self):

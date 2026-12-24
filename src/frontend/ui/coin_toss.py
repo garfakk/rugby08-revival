@@ -784,7 +784,7 @@ class CoinTossOverlay(QWidget):
         row = QHBoxLayout()
         row.addStretch(1)
 
-        self.card = Card(stripe=ACCENT)
+        self.card = Card(stripe=ACCENT, solid=True)
         self.card.setFixedWidth(740)
         v = QVBoxLayout(self.card)
         v.setContentsMargins(30, 18, 30, 22)

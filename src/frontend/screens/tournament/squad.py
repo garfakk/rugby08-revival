@@ -42,7 +42,7 @@ from ui.editor_kit import (ChoiceField, ConfirmDialog, FieldGrid, FormDialog, No
 from ui.side_panel import SidePanelSlide
 from ui.team_sheet import (MATCH_SHEET_ROWS, POSITION_NAMES, FITS, STAR, STAR_COLOR, PlayerPickerPopup,
                            SlotAvatar, StatsPanel, SubChip, is_star)
-from ui.theme import (ACCENT, BG_BASE, BG_PANEL, BG_RAISED, BORDER, BTN_HEIGHT, DANGER_LITE, FG_PRIMARY,
+from ui.theme import (ACCENT, BG_PAGE, BG_PANEL, BG_RAISED, BORDER, BTN_HEIGHT, DANGER_LITE, FG_PRIMARY,
                       FG_SECONDARY, FG_TERTIARY, T_LABEL, WARN)
 
 from .common import DataTable, PixmapLabel, Section, YOU_TINT, clear_layout, tournament_crest, transparent
@@ -184,7 +184,7 @@ class TournamentSquadScreen(Screen):
 
         body = QWidget()
         body.setObjectName("squadBody")
-        body.setStyleSheet(f"QWidget#squadBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#squadBody {{ background: {BG_PAGE}; }}")
         bl = QHBoxLayout(body)
         bl.setContentsMargins(*((0, 0, 0, 0) if self.embedded else (60, 20, 60, 16)))
         bl.setSpacing(24)
