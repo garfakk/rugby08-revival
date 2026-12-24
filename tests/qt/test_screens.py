@@ -59,6 +59,8 @@ SCREENS = [
     ("show_tournament_hub", "screen_tournament_hub"),
     ("show_tournament_wizard", "screen_tournament_wizard"),
     ("show_game_roster", "screen_game_roster"),
+    ("show_career_hub", "screen_career_hub"),
+    ("show_career_setup", "screen_career_setup"),
     ("show_settings", "screen_settings"),
     ("show_about", "screen_about"),
 ]

@@ -87,6 +87,10 @@ def _recover(t, day):
     t.components.pop("_rating_cache", None)
     if not t.options.get("fatigue", True):
         return
+    if t.options.get("career_recovery"):
+        # a career's tournaments share their players: the career recovers
+        # them once a week (app/career/calendar.py), not each tournament per day
+        return
     for p in t.players.values():
         f = p.components.get("fatigue")
         if not f or not f.get("level"):

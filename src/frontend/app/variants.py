@@ -105,6 +105,21 @@ def pick_season(seasons, wanted) -> str:
         return keys[-1]
 
 
+def previous_season(seasons, wanted, ok=None) -> str:
+    """The latest season at or before `wanted` (passing `ok(season)` when
+    given), else the earliest later one, else "": a career season the data
+    lacks plays with the team as it last was."""
+    keys = sorted((s for s in seasons if str(s).isdigit() and (ok is None or ok(s))), key=int)
+    if not keys:
+        return ""
+    try:
+        w = int(wanted)
+    except (TypeError, ValueError):
+        return keys[-1]
+    earlier = [s for s in keys if int(s) <= w]
+    return earlier[-1] if earlier else keys[0]
+
+
 def team_season(teams, team_id, season, variant=DEFAULT, exact=False) -> dict:
     """Resolved block of `team_id` for `season` / `variant`.
 

@@ -261,6 +261,10 @@ class MainWindow(QMainWindow):
         self.tournament = None
         self._tournament_fixture = None
         self._tournament_force = None
+        # Career mode: the open career (None outside the mode) and, while one
+        # of its matches runs in the game, (tournament, fixture)
+        self.career = None
+        self._career_match = None
         # The window and the intro splash come up at once; the data and the
         # screens are built behind it, one step per event-loop turn so the
         # splash keeps animating (see _boot_steps).
@@ -719,7 +723,8 @@ class MainWindow(QMainWindow):
         yield
         self.screen_about = AboutScreen(self.show_main)
         self.screen_game_modes = GameModesScreen(self.show_main, self.show_challenge_mode,
-                                                 self.show_tournament_hub)
+                                                 self.show_tournament_hub, self.show_career_hub,
+                                                 on_world_league=self.show_world_league_hub)
         self.screen_ingame = GameWidget(self.show_main, self.show_match_setup,
                                          result_callback=self.show_post_match,
                                          on_loading_end=self.music.stop_loading)
@@ -815,6 +820,9 @@ class MainWindow(QMainWindow):
         self.screen_tournament_intro = TournamentIntroScreen(self.data, self._open_intro_session)
         self.screen_tournament = TournamentDashboardScreen(
             self.data, self.leave_tournament, on_play=self.play_tournament_match)
+        # Career mode's screens are built the first time it is opened
+        # (_career_screens), not at start-up
+        self._drop_career_screens()
 
     # ── data update installed: reload without a restart ────────────────────
     def reload_data(self, on_done=None):
@@ -891,6 +899,11 @@ class MainWindow(QMainWindow):
 
     # ── Navigation ─────────────────────────────────────────────────────────
     def show_main(self):
+        if self.career and self._career_match:
+            # Left the game screen mid career match: forfeited
+            self._record_career_result(getattr(self, "_last_match_data", None), None)
+            self.show_career("")
+            return
         if self.tournament and self._tournament_fixture:
             # Left the game screen mid tournament match (no result came
             # back): the match is forfeited.
@@ -1148,6 +1161,181 @@ class MainWindow(QMainWindow):
     def show_game_roster(self):
         self.screens.show_screen(self.screen_game_roster)
 
+    # ── Career mode ────────────────────────────────────────────────────────
+    def _career_screens(self):
+        """Built on first use, on the current data (a data reload drops them)."""
+        if getattr(self, "screen_career", None) is None:
+            from screens.career import CareerDashboardScreen, CareerHubScreen, CareerSetupScreen
+            self.screen_career_hub = CareerHubScreen(
+                self.data, self.show_main_game_modes, on_new=self.show_career_setup, on_open=self.open_career)
+            self.screen_career_setup = CareerSetupScreen(
+                self.data, lambda: self.screens.go_back(default=self.screen_career_hub),
+                on_created=self.open_career)
+            self.screen_career = CareerDashboardScreen(self.data, self.leave_career,
+                                                       on_play=self.play_career_match)
+            for screen in (self.screen_career_hub, self.screen_career_setup, self.screen_career):
+                self.screens.addWidget(screen)
+
+    def _drop_career_screens(self):
+        for name in ("screen_career_hub", "screen_career_setup", "screen_career"):
+            old = getattr(self, name, None)
+            if old is not None:
+                self.screens.removeWidget(old)
+                old.deleteLater()
+            setattr(self, name, None)
+
+    def show_career_hub(self, mode=None):
+        """The career hub; `mode` "career" or "world_league" (None: the one
+        last shown, after leaving a career of it)."""
+        self._career_screens()
+        if self.career:
+            mode = mode or self.career.career.mode
+            self.career.close()
+        self.career = None
+        self.screen_career_hub.set_mode(mode or "career")
+        self.screens.show_screen(self.screen_career_hub, push_history=False)
+        self.screens.reset_history()
+
+    def show_world_league_hub(self):
+        self.show_career_hub("world_league")
+
+    def show_career_setup(self):
+        self._career_screens()
+        self.screen_career_setup.set_mode(self.screen_career_hub.mode)
+        self.screens.show_screen(self.screen_career_setup)
+
+    def open_career(self, session, message=""):
+        """Hub (load) or setup (new) -> the dashboard; BACK goes to the hub."""
+        self._career_screens()
+        self.career = session
+        self.screen_career.set_session(session, message)
+        self.screens.show_screen(self.screen_career, push_history=False)
+        self.screens.reset_history()
+
+    def show_career(self, message=None):
+        self._career_screens()
+        if message is not None:
+            self.screen_career.set_message(message)
+        self.screens.show_screen(self.screen_career, push_history=False)
+        self.screens.reset_history()
+
+    def leave_career(self):
+        """Dashboard -> the career hub (the career is saved at every step)."""
+        self.show_career_hub()
+
+    def play_career_match(self, session, t, fixture):
+        """Career Home PLAY MATCH -> the pre-match presentation -> kick off.
+        BACK from the presentation leaves the match to play."""
+        from app.match_data_builder import build_match_data
+        from app.tournament import calendar, report, weather
+        from screens.tournament.common import competition_emblem
+        from app.career.dressing import on_show as sponsors_on_show
+        cfg, repairs = session.begin_game(t, fixture)
+        if repairs:
+            log.info("Career: selection repaired before kick-off: %s", repairs)
+
+        def kits(slot):
+            return list(slot.kits(self.data))
+
+        def side(slot):
+            return SideSpec(slot.team_id, slot.season, slot.kit_key(self.data),
+                            variant=slot.variant, kit_variant=slot.kit_variant)
+
+        def set_kit(name, key):
+            slot = cfg.home if name == "home" else cfg.away
+            keys = kits(slot)
+            if key in keys:
+                slot.kit_index = keys.index(key)
+
+        def kickoff():
+            if user_prefs.coin_toss:
+                from ui.coin_toss import toss_for_match
+                toss_for_match(self.screen_presentation, self.data, cfg, launch)
+            else:
+                launch(cfg)
+
+        def launch(cfg):
+            match_data = session.finish_match_data(build_match_data(self.data, cfg))
+            if not match_data:
+                session.abandon_game()
+                self.show_career("Couldn't set up this match.")
+                return
+            self._career_match = (t, fixture)
+            self.start_match(match_data)
+
+        def back():
+            session.abandon_game()
+            self.show_career()
+
+        def edit_squad(name):
+            from app.tournament import bridge
+            slot = cfg.home if name == "home" else cfg.away
+            tid = slot.team_id
+            players, lineup, to_pid = bridge.editable_squad(t, fixture, tid)
+            team_session = session.team_session(t)
+
+            def close():
+                self.screens.go_back(default=self.screen_presentation)
+                QTimer.singleShot(0, lambda: (self.screens.removeWidget(widget), widget.deleteLater()))
+
+            def confirm(result):
+                pids = [to_pid[int(src)] for src in result.get("players_id", []) if int(src) in to_pid]
+                roles = {k: to_pid[int(v)] for k, v in (result.get("roles") or {}).items()
+                         if v is not None and int(v) in to_pid}
+                team_session.set_match_selection(tid, pids, roles=roles,
+                                                 set_plays=dict(result.get("set_plays") or {}))
+                slot.lineup, slot.players = bridge.side_lineup(t, fixture, tid)
+                close()
+            widget = SquadEditorScreen(name, t.team_name(tid), players, lineup,
+                                       on_confirm=confirm, on_discard=close)
+            self.screens.show_screen(widget)
+
+        managed = {name for name, tid in (("home", fixture.home), ("away", fixture.away)) if t.teams[tid].human}
+        info = session.career.data["match_info"].get(fixture.id) or {}
+        venue = info.get("stadium") or report.venue_name(self.data, fixture) or \
+            (cfg.stadium or {}).get("data", {}).get("name", "")
+        crowd = (f"Crowd: {info['attendance']:,} ({info.get('crowd')})"
+                 if info.get("attendance") is not None else "")
+        stage = fixture.label or fixture.round_name
+        self.screen_presentation.present(Presentation(
+            title=t.name, eyebrow=stage or t.template.get("name", "career"),
+            title_icon=competition_emblem(self.data, t.template, 52),
+            heading=report.fixture_caption(t, fixture),
+            details=[f"Date: {calendar.short_date(calendar.fixture_date(t, fixture))}",
+                     f"Stadium: {venue}" if venue else "",
+                     f"Weather: {weather.forecast(t, fixture, self.data)['summary']}",
+                     crowd,
+                     f"Pitch: {info['condition']}" if info.get("condition") else "",
+                     *(f"{what.capitalize()}: {who}" for what, who in sponsors_on_show(session.career, fixture).items()),
+                     f"Difficulty: {cfg.difficulty}"],
+            home=side(cfg.home), away=side(cfg.away),
+            on_kit=set_kit, on_kickoff=kickoff, on_back=back,
+            controlled=lambda: managed,
+            on_edit_squad=edit_squad,
+            controller_sides=managed, controllers=cfg.controllers,
+            on_controllers=lambda c: setattr(cfg, "controllers", c),
+            play_label="PERFORM TOSS" if user_prefs.coin_toss else "KICK OFF"))
+        self.screens.show_screen(self.screen_presentation)
+
+    def _record_career_result(self, match_data, result):
+        """A career match just ended in the game: record it, queue the recap."""
+        session = self.career
+        t, fixture = self._career_match
+        self._career_match = None
+        from screens.tournament import moments
+        before = moments.snapshot(t)
+        played_before = {f.id for f in t.fixtures if f.played}
+        if not result or result.get("finished") is False:
+            humans = [tid for tid in (fixture.home, fixture.away) if t.teams[tid].human]
+            if not humans:
+                session.abandon_game()
+                return
+            session.forfeit(t, fixture, humans[0] if len(humans) == 1 else None)
+        else:
+            session.finish_game(t, fixture, result)
+        done = [f for f in t.fixtures if f.played and f.id not in played_before]
+        self.screen_career.queue_moments(t, before, done, game=(match_data, result))
+
     def open_player(self, pid, season=None):
         """Team editor → player editor; BACK returns to the team."""
         self.screens.show_screen(self.screen_player_editor)
@@ -1205,6 +1393,10 @@ class MainWindow(QMainWindow):
             self.screen_challenge_result.set_result(match_data, result)
             self.screens.show_screen(self.screen_challenge_result, push_history=False)
             self.screens.reset_history()
+            return
+        if self.career and self._career_match:
+            self._record_career_result(match_data, result)
+            self.show_career("")
             return
         if self.tournament and self._tournament_fixture:
             # no full-time screen: the dashboard's full-time recap shows the

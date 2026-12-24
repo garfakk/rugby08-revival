@@ -238,7 +238,7 @@ def _build_team_match_data(ds: DataStore, slot: TeamSlot, is_home: bool) -> dict
         player = slot.players.get(int(player_id))
         if player is None:
             continue
-        selected_players.append(_player_to_match_data(player, slot.season))
+        selected_players.append(_player_to_match_data(player, slot.age_season or slot.season))
         if style["enabled"]:
             shirt_texts.append(shirt_names.shirt_text(player, style["text"], style["case"]))
 

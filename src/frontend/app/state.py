@@ -433,6 +433,9 @@ class TeamSlot:
     kit_override: dict = field(default_factory=dict)
     lineup: dict = field(default_factory=dict)
     players: dict = field(default_factory=dict)
+    # The season players' ages are counted in ("" = `season`): a career
+    # plays years past the data season its kits come from.
+    age_season: str = ""
 
     def info(self, ds) -> dict:
         """The resolved team block for this slot ({} when unset)."""
