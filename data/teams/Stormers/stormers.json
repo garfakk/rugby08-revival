@@ -1647,6 +1647,103 @@
     "158587"
    ],
    "primaryStadium": "56"
+  },
+  "2027": {
+   "name": "Stormers",
+   "type": "club",
+   "category": "URC",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#09267a"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#372a2c"
+    }
+   },
+   "roles": {
+    "captain": "157080",
+    "viceCaptain": "156429",
+    "longGK": "156457",
+    "shortGK": "156457",
+    "longPunt": "156457",
+    "shortPunt": "156457",
+    "kickoff": "156457"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "154090",
+    "158072",
+    "157626",
+    "157976",
+    "158603",
+    "160668",
+    "156429",
+    "154087",
+    "157053",
+    "156457",
+    "157260",
+    "157080",
+    "154083",
+    "157051",
+    "153776",
+    "160765",
+    "153784",
+    "166935",
+    "158010",
+    "160962",
+    "154079",
+    "166931",
+    "161002",
+    "157983",
+    "158587",
+    "154049",
+    "160654",
+    "166932",
+    "160667",
+    "143310",
+    "145407",
+    "160766",
+    "157601",
+    "157710",
+    "158111",
+    "160873",
+    "144395",
+    "166936",
+    "166937",
+    "161016",
+    "156262",
+    "163560",
+    "144490",
+    "160703",
+    "166933",
+    "160767",
+    "166934",
+    "157982",
+    "160963",
+    "160985"
+   ],
+   "primaryStadium": "56"
   }
  }
 }

@@ -1892,6 +1892,106 @@
     "158195"
    ],
    "primaryStadium": "thomond_park"
+  },
+  "2027": {
+   "name": "Munster",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#ce0b0b",
+     "model3d": {
+      "collar": "stand"
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2023/away_front.webp",
+     "backKitFile": "kits_2023/away_back.webp",
+     "previewFile": "kits_2023/away_preview.png",
+     "color": "#20446b",
+     "model3d": {
+      "collar": "stand"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156229",
+    "shortGK": "156229",
+    "longPunt": "157047",
+    "shortPunt": "156229",
+    "kickoff": "157047"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "146241",
+    "157860",
+    "145023",
+    "157711",
+    "158161",
+    "153394",
+    "152542",
+    "142303",
+    "144337",
+    "156229",
+    "152540",
+    "155675",
+    "157047",
+    "152797",
+    "153398",
+    "157887",
+    "152525",
+    "160749",
+    "158128",
+    "160712",
+    "158148",
+    "166916",
+    "157845",
+    "152521",
+    "152345",
+    "152526",
+    "142292",
+    "160687",
+    "166921",
+    "166917",
+    "152530",
+    "158163",
+    "160939",
+    "158196",
+    "158129",
+    "161004",
+    "166918",
+    "146252",
+    "166919",
+    "155782",
+    "152336",
+    "157865",
+    "166920",
+    "158000",
+    "158195",
+    "158073",
+    "158209"
+   ],
+   "primaryStadium": "thomond_park"
   }
  }
 }

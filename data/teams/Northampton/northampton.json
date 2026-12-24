@@ -1953,6 +1953,116 @@
    "shirtNames": {
     "enabled": true
    }
+  },
+  "2027": {
+   "name": "Northampton",
+   "type": "club",
+   "category": "Premiership",
+   "group": "england",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#141412",
+     "shirtName": {
+      "area": [
+       0.08,
+       0.3331,
+       0.84,
+       0.068
+      ],
+      "color": "#e6e7e6",
+      "enabled": true
+     }
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#e2e0dd",
+     "shirtName": {
+      "area": [
+       0.08,
+       0.3059,
+       0.84,
+       0.098
+      ],
+      "color": "#002460"
+     }
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "156437",
+    "shortGK": "156437",
+    "longPunt": "156437",
+    "shortPunt": "156437",
+    "kickoff": "156437"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152503",
+    "157748",
+    "152359",
+    "152506",
+    "154219",
+    "152432",
+    "144761",
+    "152333",
+    "10072",
+    "156437",
+    "152468",
+    "152782",
+    "158066",
+    "160991",
+    "158094",
+    "144440",
+    "157993",
+    "166910",
+    "160663",
+    "152470",
+    "166911",
+    "160860",
+    "160627",
+    "152749",
+    "160642",
+    "158095",
+    "152473",
+    "166912",
+    "160732",
+    "166915",
+    "158919",
+    "166913",
+    "158156",
+    "142313",
+    "152466",
+    "160662",
+    "156417",
+    "160892",
+    "166914",
+    "160992",
+    "161003"
+   ],
+   "primaryStadium": "10",
+   "shirtNames": {
+    "enabled": true
+   }
   }
  }
 }

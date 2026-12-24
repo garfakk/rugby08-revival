@@ -1804,6 +1804,101 @@
     "153284"
    ],
    "primaryStadium": "firhill_arena"
+  },
+  "2027": {
+   "name": "Glasgow",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#121313"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#07a7e1"
+    }
+   },
+   "roles": {
+    "captain": "",
+    "viceCaptain": "",
+    "longGK": "144596",
+    "shortGK": "144596",
+    "longPunt": "146458",
+    "shortPunt": "146458",
+    "kickoff": "146458"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "152462",
+    "158201",
+    "145737",
+    "156451",
+    "158126",
+    "158165",
+    "146498",
+    "145053",
+    "144596",
+    "163567",
+    "152788",
+    "146622",
+    "152781",
+    "160914",
+    "146458",
+    "154011",
+    "145341",
+    "157919",
+    "157980",
+    "160994",
+    "158125",
+    "144827",
+    "166963",
+    "160669",
+    "153791",
+    "160776",
+    "153405",
+    "145373",
+    "160916",
+    "160644",
+    "156439",
+    "166964",
+    "144816",
+    "166965",
+    "157248",
+    "158202",
+    "160938",
+    "153785",
+    "166968",
+    "158051",
+    "166966",
+    "144930",
+    "160913",
+    "160709",
+    "160719",
+    "155780",
+    "166967",
+    "157744"
+   ],
+   "primaryStadium": "firhill_arena"
   }
  }
 }

@@ -1817,6 +1817,97 @@
     "163563"
    ],
    "primaryStadium": "cardiff_arms_park"
+  },
+  "2027": {
+   "name": "Cardiff",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#121313"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#131313"
+    }
+   },
+   "roles": {
+    "captain": "157218",
+    "viceCaptain": "",
+    "longGK": "153437",
+    "shortGK": "153437",
+    "longPunt": "153437",
+    "shortPunt": "153437",
+    "kickoff": "153437"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "158160",
+    "157218",
+    "146270",
+    "152472",
+    "157225",
+    "153435",
+    "157800",
+    "145526",
+    "160708",
+    "153437",
+    "160726",
+    "157577",
+    "145061",
+    "144918",
+    "158120",
+    "155313",
+    "157880",
+    "154259",
+    "166927",
+    "153087",
+    "157575",
+    "156460",
+    "166928",
+    "156414",
+    "157138",
+    "146704",
+    "160641",
+    "160674",
+    "146778",
+    "156450",
+    "145501",
+    "158206",
+    "156442",
+    "152916",
+    "166930",
+    "155374",
+    "153003",
+    "154239",
+    "160921",
+    "146511",
+    "158019",
+    "158127",
+    "156453",
+    "166929"
+   ],
+   "primaryStadium": "cardiff_arms_park"
   }
  }
 }

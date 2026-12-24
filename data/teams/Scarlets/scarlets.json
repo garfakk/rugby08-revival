@@ -1754,6 +1754,97 @@
     "160759"
    ],
    "primaryStadium": "parc_y_scarlets"
+  },
+  "2027": {
+   "name": "Scarlets",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#bd2231"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#1e4e5e"
+    }
+   },
+   "roles": {
+    "captain": "153441",
+    "viceCaptain": "144584",
+    "longGK": "144584",
+    "shortGK": "144584",
+    "longPunt": "156454",
+    "shortPunt": "144584",
+    "kickoff": "156454"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "156433",
+    "145287",
+    "144664",
+    "145418",
+    "158026",
+    "153441",
+    "155970",
+    "166951",
+    "144584",
+    "161027",
+    "147120",
+    "154260",
+    "156454",
+    "160702",
+    "156461",
+    "156449",
+    "160977",
+    "160677",
+    "160759",
+    "146776",
+    "146009",
+    "158042",
+    "160891",
+    "166948",
+    "155867",
+    "160872",
+    "160866",
+    "161073",
+    "166949",
+    "155850",
+    "158121",
+    "157779",
+    "153960",
+    "157642",
+    "158139",
+    "146567",
+    "146291",
+    "160724",
+    "144892",
+    "157783",
+    "160760",
+    "157400",
+    "144573",
+    "166950"
+   ],
+   "primaryStadium": "parc_y_scarlets"
   }
  }
 }

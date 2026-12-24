@@ -1589,6 +1589,103 @@
     "160715"
    ],
    "primaryStadium": "57"
+  },
+  "2027": {
+   "name": "Lions",
+   "type": "club",
+   "category": "URC",
+   "group": "southern_hemisphere",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#c81c1f"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#131413"
+    }
+   },
+   "roles": {
+    "captain": "157965",
+    "viceCaptain": "",
+    "longGK": "157926",
+    "shortGK": "157926",
+    "longPunt": "157926",
+    "shortPunt": "157926",
+    "kickoff": "157926"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "160773",
+    "158014",
+    "160768",
+    "153807",
+    "157915",
+    "161031",
+    "158141",
+    "157965",
+    "157916",
+    "157926",
+    "158009",
+    "166959",
+    "157936",
+    "158053",
+    "158137",
+    "161026",
+    "158008",
+    "156799",
+    "157928",
+    "158056",
+    "166953",
+    "157716",
+    "160881",
+    "158181",
+    "160910",
+    "157268",
+    "157252",
+    "166954",
+    "166955",
+    "160658",
+    "158175",
+    "166956",
+    "154055",
+    "160736",
+    "160958",
+    "160617",
+    "158138",
+    "166962",
+    "166957",
+    "160769",
+    "160771",
+    "158064",
+    "166958",
+    "160772",
+    "160625",
+    "166960",
+    "166952",
+    "157971",
+    "161013",
+    "166961"
+   ],
+   "primaryStadium": "57"
   }
  }
 }

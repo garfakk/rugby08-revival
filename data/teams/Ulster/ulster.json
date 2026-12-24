@@ -1765,6 +1765,98 @@
     "160711"
    ],
    "primaryStadium": "ravenhill_stadium"
+  },
+  "2027": {
+   "name": "Ulster",
+   "type": "club",
+   "category": "URC",
+   "group": "other_european",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2024/home_front.webp",
+     "backKitFile": "kits_2024/home_back.webp",
+     "previewFile": "kits_2024/home_preview.png",
+     "color": "#e6e6e5"
+    },
+    "away": {
+     "frontKitFile": "kits_2024/away_front.webp",
+     "backKitFile": "kits_2024/away_back.webp",
+     "previewFile": "kits_2024/away_preview.png",
+     "color": "#0a4f8a"
+    }
+   },
+   "roles": {
+    "captain": "10645",
+    "viceCaptain": "152531",
+    "longGK": "152532",
+    "shortGK": "152532",
+    "longPunt": "142304",
+    "shortPunt": "160751",
+    "kickoff": "142304"
+   },
+   "setPlays": {
+    "left": "",
+    "up": "",
+    "right": "",
+    "down": ""
+   },
+   "players": [
+    "157883",
+    "152520",
+    "142295",
+    "10645",
+    "152527",
+    "152531",
+    "157901",
+    "157697",
+    "152532",
+    "160751",
+    "160632",
+    "142304",
+    "152665",
+    "152541",
+    "157861",
+    "157848",
+    "158039",
+    "160700",
+    "142299",
+    "166938",
+    "158210",
+    "160986",
+    "146089",
+    "157886",
+    "158179",
+    "160905",
+    "157925",
+    "166941",
+    "157780",
+    "160714",
+    "157934",
+    "166940",
+    "160941",
+    "160899",
+    "158134",
+    "157986",
+    "152667",
+    "160637",
+    "158154",
+    "160699",
+    "166939",
+    "157973",
+    "152669",
+    "160691",
+    "160634"
+   ],
+   "primaryStadium": "ravenhill_stadium"
   }
  }
 }
