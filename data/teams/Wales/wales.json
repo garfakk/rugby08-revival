@@ -1561,7 +1561,8 @@
     "156389",
     "142987"
    ],
-   "primaryStadium": "32"
+   "primaryStadium": "32",
+   "noKit": true
   },
   "2012": {
    "name": "Wales",
@@ -1643,7 +1644,8 @@
     "110002",
     "143711"
    ],
-   "primaryStadium": "32"
+   "primaryStadium": "32",
+   "noKit": true
   },
   "2014": {
    "name": "Wales",
@@ -1724,7 +1726,8 @@
     "143192",
     "144584"
    ],
-   "primaryStadium": "32"
+   "primaryStadium": "32",
+   "noKit": true
   },
   "2015": {
    "name": "Wales",
@@ -1812,7 +1815,8 @@
     "157406",
     "156495"
    ],
-   "primaryStadium": "32"
+   "primaryStadium": "32",
+   "noKit": true
   },
   "2017": {
    "name": "Wales",
@@ -1897,7 +1901,8 @@
     "152928",
     "152922"
    ],
-   "primaryStadium": "32"
+   "primaryStadium": "32",
+   "noKit": true
   },
   "2021": {
    "name": "Wales",
@@ -1991,7 +1996,8 @@
     "146160",
     "145501"
    ],
-   "primaryStadium": "32"
+   "primaryStadium": "32",
+   "noKit": true
   },
   "2027": {
    "name": "Wales",

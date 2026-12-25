@@ -1385,7 +1385,8 @@
     "143840",
     "142914"
    ],
-   "primaryStadium": "39"
+   "primaryStadium": "39",
+   "noKit": true
   },
   "2012": {
    "name": "Italy",
@@ -1475,7 +1476,8 @@
     "146974",
     "142687"
    ],
-   "primaryStadium": "stadio_olimpico"
+   "primaryStadium": "stadio_olimpico",
+   "noKit": true
   },
   "2013": {
    "name": "Italy",
@@ -1557,7 +1559,8 @@
     "144991",
     "143035"
    ],
-   "primaryStadium": "stadio_olimpico"
+   "primaryStadium": "stadio_olimpico",
+   "noKit": true
   },
   "2014": {
    "name": "Italy",
@@ -1639,7 +1642,8 @@
     "120326",
     "143035"
    ],
-   "primaryStadium": "stadio_olimpico"
+   "primaryStadium": "stadio_olimpico",
+   "noKit": true
   },
   "2015": {
    "name": "Italy",
@@ -1726,7 +1730,8 @@
     "160479",
     "156867"
    ],
-   "primaryStadium": "stadio_olimpico"
+   "primaryStadium": "stadio_olimpico",
+   "noKit": true
   },
   "2017": {
    "name": "Italy",

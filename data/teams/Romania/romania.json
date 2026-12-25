@@ -937,7 +937,8 @@
     "155163",
     "155157"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2012": {
    "name": "Romania",
@@ -1023,7 +1024,8 @@
     "154923",
     "154942"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2021": {
    "name": "Romania",
@@ -1200,7 +1202,8 @@
     "154934",
     "154936"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2013": {
    "name": "Romania",
@@ -1287,7 +1290,8 @@
     "161923",
     "161922"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2011": {
    "name": "Romania",
@@ -1371,7 +1375,8 @@
     "161983",
     "161984"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2015": {
    "name": "Romania",
@@ -1457,7 +1462,8 @@
     "161984",
     "161923"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2014": {
    "name": "Romania",
@@ -1543,7 +1549,8 @@
     "161984",
     "161923"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2025": {
    "name": "Romania",
@@ -1629,7 +1636,8 @@
     "155164",
     "163079"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2026": {
    "name": "Romania",
@@ -1717,7 +1725,8 @@
     "163079",
     "163121"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2027": {
    "name": "Romania",

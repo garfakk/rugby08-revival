@@ -1210,7 +1210,8 @@
     "156635",
     "152932"
    ],
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2012": {
    "name": "Ospreys",
@@ -1300,7 +1301,8 @@
     "156599",
     "156598"
    ],
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2013": {
    "name": "Ospreys",
@@ -1393,7 +1395,8 @@
     "156241",
     "156930"
    ],
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2014": {
    "name": "Ospreys",
@@ -1487,7 +1490,8 @@
     "158988",
     "160445"
    ],
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2015": {
    "name": "Ospreys",
@@ -1583,7 +1587,8 @@
     "157013",
     "157146"
    ],
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2025": {
    "name": "Ospreys",
@@ -1676,7 +1681,8 @@
     "157836",
     "158191"
    ],
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2026": {
    "name": "Ospreys",
@@ -1769,7 +1775,8 @@
     "157836",
     "160728"
    ],
-   "primaryStadium": "swansea"
+   "primaryStadium": "swansea",
+   "noKit": true
   },
   "2027": {
    "name": "Ospreys",

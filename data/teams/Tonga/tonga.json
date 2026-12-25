@@ -403,7 +403,8 @@
     "148218",
     "148230"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2012": {
    "name": "Tonga",
@@ -496,7 +497,8 @@
     "168006",
     "168007"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2016": {
    "enabled": true,
@@ -747,7 +749,8 @@
     "155124",
     "155125"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2025": {
    "name": "Tonga",
@@ -822,7 +825,8 @@
     "144257",
     "146425"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2017": {
    "name": "Tonga",
@@ -904,7 +908,8 @@
     "155003",
     "155004"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2018": {
    "enabled": true,
@@ -1076,7 +1081,8 @@
     "154028",
     "155027"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2022": {
    "name": "Tonga",
@@ -1320,7 +1326,8 @@
     "155008",
     "114893"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2014": {
    "name": "Tonga",
@@ -1401,7 +1408,8 @@
     "162290",
     "155024"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2011": {
    "name": "Tonga",
@@ -1487,7 +1495,8 @@
     "160250",
     "156106"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2015": {
    "name": "Tonga",
@@ -1565,7 +1574,8 @@
     "155001",
     "154031"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2026": {
    "name": "Tonga",
@@ -1642,7 +1652,8 @@
     "144960",
     "153665"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2027": {
    "name": "Tonga",

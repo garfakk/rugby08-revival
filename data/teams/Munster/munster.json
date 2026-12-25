@@ -1388,7 +1388,8 @@
     "153587",
     "144454"
    ],
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2012": {
    "name": "Munster",
@@ -1490,7 +1491,8 @@
     "155525",
     "160069"
    ],
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2014": {
    "name": "Munster",
@@ -1592,7 +1594,8 @@
     "152662",
     "160284"
    ],
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2015": {
    "name": "Munster",
@@ -1694,7 +1697,8 @@
     "155150",
     "131418"
    ],
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2025": {
    "name": "Munster",
@@ -1794,7 +1798,8 @@
     "160748",
     "160749"
    ],
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2026": {
    "name": "Munster",
@@ -1892,7 +1897,8 @@
     "158128",
     "158195"
    ],
-   "primaryStadium": "thomond_park"
+   "primaryStadium": "thomond_park",
+   "noKit": true
   },
   "2027": {
    "name": "Munster",

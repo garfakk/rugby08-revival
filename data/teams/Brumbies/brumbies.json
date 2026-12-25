@@ -897,7 +897,8 @@
     "158593",
     "158639"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2011": {
    "name": "Brumbies",
@@ -978,7 +979,8 @@
     "145194",
     "155550"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2012": {
    "name": "Brumbies",
@@ -1054,7 +1056,8 @@
     "160325",
     "153949"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2013": {
    "name": "Brumbies",
@@ -1136,7 +1139,8 @@
     "160191",
     "158575"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2014": {
    "name": "Brumbies",
@@ -1223,7 +1227,8 @@
     "154648",
     "156068"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2015": {
    "name": "Brumbies",
@@ -1307,7 +1312,8 @@
     "155556",
     "160419"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2017": {
    "name": "Brumbies",
@@ -1394,7 +1400,8 @@
     "158649",
     "158580"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2025": {
    "name": "Brumbies",
@@ -1474,7 +1481,8 @@
     "160803",
     "156040"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   },
   "2026": {
    "name": "Brumbies",
@@ -1553,7 +1561,8 @@
     "160803",
     "160832"
    ],
-   "primaryStadium": "4"
+   "primaryStadium": "4",
+   "noKit": true
   }
  }
 }

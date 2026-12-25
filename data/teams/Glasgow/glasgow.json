@@ -1214,7 +1214,8 @@
     "153027",
     "152783"
    ],
-   "primaryStadium": "firhill_arena"
+   "primaryStadium": "firhill_arena",
+   "noKit": true
   },
   "2012": {
    "name": "Glasgow",
@@ -1310,7 +1311,8 @@
     "143552",
     "143473"
    ],
-   "primaryStadium": "firhill_arena"
+   "primaryStadium": "firhill_arena",
+   "noKit": true
   },
   "2013": {
    "name": "Glasgow",
@@ -1413,7 +1415,8 @@
     "145217",
     "163565"
    ],
-   "primaryStadium": "firhill_arena"
+   "primaryStadium": "firhill_arena",
+   "noKit": true
   },
   "2014": {
    "name": "Glasgow",
@@ -1514,7 +1517,8 @@
     "160285",
     "153292"
    ],
-   "primaryStadium": "firhill_arena"
+   "primaryStadium": "firhill_arena",
+   "noKit": true
   },
   "2015": {
    "name": "Glasgow",
@@ -1616,7 +1620,8 @@
     "160285",
     "160495"
    ],
-   "primaryStadium": "firhill_arena"
+   "primaryStadium": "firhill_arena",
+   "noKit": true
   },
   "2025": {
    "name": "Glasgow",
@@ -1710,7 +1715,8 @@
     "160719",
     "153006"
    ],
-   "primaryStadium": "firhill_arena"
+   "primaryStadium": "firhill_arena",
+   "noKit": true
   },
   "2026": {
    "name": "Glasgow",
@@ -1803,7 +1809,8 @@
     "153403",
     "153284"
    ],
-   "primaryStadium": "firhill_arena"
+   "primaryStadium": "firhill_arena",
+   "noKit": true
   },
   "2027": {
    "name": "Glasgow",

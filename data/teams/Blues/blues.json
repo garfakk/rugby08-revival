@@ -949,7 +949,8 @@
     "157078",
     "155672"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2011": {
    "name": "Blues",
@@ -1034,7 +1035,8 @@
     "154671",
     "160170"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2012": {
    "name": "Blues",
@@ -1131,7 +1133,8 @@
     "160169",
     "155567"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2013": {
    "name": "Blues",
@@ -1227,7 +1230,8 @@
     "160177",
     "156162"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2014": {
    "name": "Blues",
@@ -1323,7 +1327,8 @@
     "145468",
     "155496"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2015": {
    "name": "Blues",
@@ -1423,7 +1428,8 @@
     "155654",
     "156147"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2017": {
    "name": "Blues",
@@ -1518,7 +1524,8 @@
     "158673",
     "153309"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2025": {
    "name": "Blues",
@@ -1602,7 +1609,8 @@
     "160818",
     "155888"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2026": {
    "name": "Blues",
@@ -1686,7 +1694,8 @@
     "155903",
     "160816"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   }
  }
 }

@@ -876,7 +876,8 @@
     "157396",
     "158636"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2011": {
    "name": "Lions",
@@ -964,7 +965,8 @@
     "160174",
     "156620"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2012": {
    "name": "Lions",
@@ -1056,7 +1058,8 @@
     "148173",
     "11318"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2014": {
    "name": "Lions",
@@ -1145,7 +1148,8 @@
     "145095",
     "157155"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2015": {
    "name": "Lions",
@@ -1236,7 +1240,8 @@
     "156179",
     "157252"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2017": {
    "name": "Lions",
@@ -1330,7 +1335,8 @@
     "156194",
     "158636"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2013": {
    "name": "Lions",
@@ -1407,7 +1413,8 @@
     "156960",
     "153807"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2025": {
    "name": "Lions",
@@ -1500,7 +1507,8 @@
     "160629",
     "158056"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2026": {
    "name": "Lions",
@@ -1593,7 +1601,8 @@
     "157980",
     "160715"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2027": {
    "name": "Lions",

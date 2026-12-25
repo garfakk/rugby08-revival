@@ -443,7 +443,8 @@
     "158504",
     "167200"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2011": {
    "name": "Agen",
@@ -529,7 +530,8 @@
     "158490",
     "160154"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2012": {
    "name": "Agen",
@@ -616,7 +618,8 @@
     "153045",
     "160243"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2013": {
    "name": "Agen",
@@ -704,7 +707,8 @@
     "161123",
     "156740"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   }
  }
 }

@@ -1268,7 +1268,8 @@
    "primaryStadium": "10",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2012": {
    "name": "Northampton",
@@ -1381,7 +1382,8 @@
    "primaryStadium": "10",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2013": {
    "name": "Northampton",
@@ -1491,7 +1493,8 @@
    "primaryStadium": "10",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "Northampton",
@@ -1605,7 +1608,8 @@
    "primaryStadium": "10",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2015": {
    "name": "Northampton",
@@ -1718,7 +1722,8 @@
    "primaryStadium": "10",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2025": {
    "name": "Northampton",
@@ -1837,7 +1842,8 @@
    "primaryStadium": "10",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2026": {
    "name": "Northampton",
@@ -1949,7 +1955,8 @@
    "primaryStadium": "10",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2027": {
    "name": "Northampton",

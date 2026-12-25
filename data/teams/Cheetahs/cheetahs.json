@@ -612,7 +612,8 @@
     "160589",
     "160551"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2023": {
    "name": "Cheetahs",
@@ -958,7 +959,8 @@
     "160171",
     "160207"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2012": {
    "name": "Cheetahs",
@@ -1043,7 +1045,8 @@
     "156199",
     "156160"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2013": {
    "name": "Cheetahs",
@@ -1138,7 +1141,8 @@
     "157069",
     "156203"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2015": {
    "name": "Cheetahs",
@@ -1235,7 +1239,8 @@
     "156094",
     "160404"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2017": {
    "name": "Cheetahs",
@@ -1329,7 +1334,8 @@
     "157055",
     "157712"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   }
  }
 }

@@ -1443,7 +1443,8 @@
     "167166",
     "146163"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   },
   "2026": {
    "name": "Japan",
@@ -1534,7 +1535,8 @@
     "167195",
     "146144"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   },
   "2019": {
    "name": "Japan",
@@ -1624,7 +1626,8 @@
     "144927",
     "154574"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   },
   "2011": {
    "name": "Japan",

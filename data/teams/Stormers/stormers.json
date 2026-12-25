@@ -524,7 +524,8 @@
     "156084",
     "156194"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2018": {
    "name": "Stormers",
@@ -801,7 +802,8 @@
     "157911",
     "158699"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2016": {
    "name": "Stormers",
@@ -889,7 +891,8 @@
     "158627",
     "168110"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2011": {
    "name": "Stormers",
@@ -978,7 +981,8 @@
     "156086",
     "156770"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2012": {
    "name": "Stormers",
@@ -1072,7 +1076,8 @@
     "142740",
     "109876"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2013": {
    "name": "Stormers",
@@ -1166,7 +1171,8 @@
     "156749",
     "144785"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2014": {
    "name": "Stormers",
@@ -1269,7 +1275,8 @@
     "156084",
     "154615"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2015": {
    "name": "Stormers",
@@ -1369,7 +1376,8 @@
     "157188",
     "158627"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2017": {
    "name": "Stormers",
@@ -1471,7 +1479,8 @@
     "144490",
     "168108"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2025": {
    "name": "Stormers",
@@ -1565,7 +1574,8 @@
     "157980",
     "154079"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2026": {
    "name": "Stormers",
@@ -1657,7 +1667,8 @@
     "160985",
     "158587"
    ],
-   "primaryStadium": "56"
+   "primaryStadium": "56",
+   "noKit": true
   },
   "2027": {
    "name": "Stormers",

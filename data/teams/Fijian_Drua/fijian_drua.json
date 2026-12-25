@@ -349,7 +349,8 @@
     "155645",
     "156035"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2026": {
    "name": "Fijian Drua",
@@ -436,7 +437,8 @@
     "155930",
     "161096"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   }
  }
 }

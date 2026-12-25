@@ -1223,7 +1223,8 @@
     "160745",
     "160614"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2026": {
    "name": "Zebre",
@@ -1314,7 +1315,8 @@
     "161020",
     "158124"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2027": {
    "name": "Zebre",

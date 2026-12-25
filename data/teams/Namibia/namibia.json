@@ -683,7 +683,8 @@
     "162367",
     "162373"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2016": {
    "enabled": true,
@@ -1213,7 +1214,8 @@
     "162373",
     "162375"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2017": {
    "name": "Namibia",
@@ -1297,7 +1299,8 @@
     "154618",
     "154619"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2026": {
    "name": "Namibia",
@@ -1373,7 +1376,8 @@
     "144868",
     "146520"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2014": {
    "name": "Namibia",
@@ -1456,7 +1460,8 @@
     "162588",
     "162362"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2015": {
    "name": "Namibia",
@@ -1548,7 +1553,8 @@
     "162642",
     "162589"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2025": {
    "name": "Namibia",
@@ -1628,7 +1634,8 @@
     "163102",
     "163103"
    ],
-   "primaryStadium": "37"
+   "primaryStadium": "37",
+   "noKit": true
   },
   "2013": {
    "name": "Namibia",

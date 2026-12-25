@@ -360,7 +360,8 @@
     "145233",
     "144204"
    ],
-   "primaryStadium": "49"
+   "primaryStadium": "49",
+   "noKit": true
   },
   "2026": {
    "name": "Moana Pasifika",
@@ -451,7 +452,8 @@
     "161043",
     "154345"
    ],
-   "primaryStadium": "49"
+   "primaryStadium": "49",
+   "noKit": true
   }
  }
 }

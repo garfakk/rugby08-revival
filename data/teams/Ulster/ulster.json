@@ -1287,7 +1287,8 @@
     "156945",
     "145239"
    ],
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2012": {
    "name": "Ulster",
@@ -1392,7 +1393,8 @@
     "156716",
     "156906"
    ],
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2014": {
    "name": "Ulster",
@@ -1494,7 +1496,8 @@
     "157110",
     "108526"
    ],
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2015": {
    "name": "Ulster",
@@ -1593,7 +1596,8 @@
     "157239",
     "156842"
    ],
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2025": {
    "name": "Ulster",
@@ -1686,7 +1690,8 @@
     "158193",
     "160752"
    ],
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2026": {
    "name": "Ulster",
@@ -1781,7 +1786,8 @@
     "160691",
     "160711"
    ],
-   "primaryStadium": "ravenhill_stadium"
+   "primaryStadium": "ravenhill_stadium",
+   "noKit": true
   },
   "2027": {
    "name": "Ulster",

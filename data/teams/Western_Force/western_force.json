@@ -752,7 +752,8 @@
     "155549",
     "153101"
    ],
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2012": {
    "name": "Western Force",
@@ -841,7 +842,8 @@
     "155617",
     "156977"
    ],
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2013": {
    "name": "Western Force",
@@ -935,7 +937,8 @@
     "146216",
     "155579"
    ],
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2014": {
    "name": "Western Force",
@@ -1032,7 +1035,8 @@
     "160329",
     "156185"
    ],
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2015": {
    "name": "Western Force",
@@ -1124,7 +1128,8 @@
     "155643",
     "160400"
    ],
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2017": {
    "name": "Western Force",
@@ -1300,7 +1305,8 @@
     "160808",
     "155935"
    ],
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2026": {
    "name": "Western Force",
@@ -1381,7 +1387,8 @@
     "155656",
     "155996"
    ],
-   "primaryStadium": "31"
+   "primaryStadium": "31",
+   "noKit": true
   },
   "2021": {
    "name": "Western Force",

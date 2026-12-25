@@ -669,7 +669,8 @@
     "146803",
     "146807"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2026": {
    "name": "Portugal",
@@ -763,7 +764,8 @@
     "167955",
     "167953"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2016": {
    "name": "Portugal",
@@ -919,7 +921,8 @@
     "158982",
     "158983"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2019": {
    "name": "Portugal",

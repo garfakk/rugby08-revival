@@ -515,7 +515,8 @@
     "156055",
     "155484"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2018": {
    "name": "Hurricanes",
@@ -785,7 +786,8 @@
     "153961",
     "157752"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2021": {
    "name": "Hurricanes",
@@ -869,7 +871,8 @@
     "153961",
     "157752"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2016": {
    "name": "Hurricanes",
@@ -963,7 +966,8 @@
     "154890",
     "154649"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2011": {
    "name": "Hurricanes",
@@ -1048,7 +1052,8 @@
     "153818",
     "158561"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2012": {
    "name": "Hurricanes",
@@ -1133,7 +1138,8 @@
     "158561",
     "156618"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2013": {
    "name": "Hurricanes",
@@ -1218,7 +1224,8 @@
     "153952",
     "160166"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2014": {
    "name": "Hurricanes",
@@ -1307,7 +1314,8 @@
     "156132",
     "154695"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2015": {
    "name": "Hurricanes",
@@ -1397,7 +1405,8 @@
     "155594",
     "155020"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2017": {
    "name": "Hurricanes",
@@ -1492,7 +1501,8 @@
     "11273",
     "155693"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2025": {
    "name": "Hurricanes",
@@ -1576,7 +1586,8 @@
     "155924",
     "155964"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   },
   "2026": {
    "name": "Hurricanes",
@@ -1663,7 +1674,8 @@
     "156448",
     "155954"
    ],
-   "primaryStadium": "50"
+   "primaryStadium": "50",
+   "noKit": true
   }
  }
 }

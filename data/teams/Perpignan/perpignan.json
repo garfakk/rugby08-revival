@@ -654,7 +654,8 @@
     "166975",
     "166970"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2012": {
    "name": "Perpignan",
@@ -753,7 +754,8 @@
     "153238",
     "153508"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2013": {
    "name": "Perpignan",
@@ -845,7 +847,8 @@
     "155433",
     "153866"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2025": {
    "name": "Perpignan",
@@ -1538,7 +1541,8 @@
     "153868",
     "153602"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2027": {
    "name": "Perpignan",

@@ -1208,7 +1208,8 @@
     "156763",
     "156790"
    ],
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2012": {
    "name": "Dragons",
@@ -1309,7 +1310,8 @@
     "156868",
     "160288"
    ],
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2013": {
    "name": "Dragons",
@@ -1404,7 +1406,8 @@
     "160272",
     "160288"
    ],
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2014": {
    "name": "Dragons",
@@ -1500,7 +1503,8 @@
     "160272",
     "157109"
    ],
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2015": {
    "name": "Dragons",
@@ -1598,7 +1602,8 @@
     "160503",
     "157137"
    ],
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2025": {
    "name": "Dragons",
@@ -1694,7 +1699,8 @@
     "157782",
     "157872"
    ],
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2026": {
    "name": "Dragons",
@@ -1790,7 +1796,8 @@
     "157022",
     "166889"
    ],
-   "primaryStadium": "35"
+   "primaryStadium": "35",
+   "noKit": true
   },
   "2027": {
    "name": "Dragons",

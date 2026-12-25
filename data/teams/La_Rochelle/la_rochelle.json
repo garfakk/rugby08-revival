@@ -188,7 +188,8 @@
     "167041",
     "152966"
    ],
-   "primaryStadium": "stade_marcel_deflandre"
+   "primaryStadium": "stade_marcel_deflandre",
+   "noKit": true
   },
   "2016": {
    "name": "La Rochelle",
@@ -291,7 +292,8 @@
     "156283",
     "152406"
    ],
-   "primaryStadium": "stade_marcel_deflandre"
+   "primaryStadium": "stade_marcel_deflandre",
+   "noKit": true
   },
   "2017": {
    "enabled": true,
@@ -681,7 +683,8 @@
     "101588",
     "152975"
    ],
-   "primaryStadium": "stade_marcel_deflandre"
+   "primaryStadium": "stade_marcel_deflandre",
+   "noKit": true
   },
   "2021": {
    "name": "La Rochelle",
@@ -775,7 +778,8 @@
     "152975",
     "155150"
    ],
-   "primaryStadium": "stade_marcel_deflandre"
+   "primaryStadium": "stade_marcel_deflandre",
+   "noKit": true
   },
   "2022": {
    "name": "La Rochelle",
@@ -1139,7 +1143,8 @@
     "167211",
     "146350"
    ],
-   "primaryStadium": "stade_marcel_deflandre"
+   "primaryStadium": "stade_marcel_deflandre",
+   "noKit": true
   },
   "2026": {
    "name": "La Rochelle",
@@ -1236,7 +1241,8 @@
     "142283",
     "167428"
    ],
-   "primaryStadium": "stade_marcel_deflandre"
+   "primaryStadium": "stade_marcel_deflandre",
+   "noKit": true
   },
   "2009": {
    "name": "La Rochelle",
@@ -1329,7 +1335,8 @@
     "155110",
     "155112"
    ],
-   "primaryStadium": "stade_marcel_deflandre"
+   "primaryStadium": "stade_marcel_deflandre",
+   "noKit": true
   },
   "2010": {
    "name": "La Rochelle",

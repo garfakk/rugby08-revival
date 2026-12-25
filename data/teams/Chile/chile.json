@@ -208,7 +208,8 @@
     "158875",
     "158882"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2016": {
    "name": "Chile",
@@ -280,7 +281,8 @@
     "162067",
     "162068"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2025": {
    "name": "Chile",
@@ -354,7 +356,8 @@
     "162172",
     "162176"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2020": {
    "name": "Chile",
@@ -433,7 +436,8 @@
     "162761",
     "162058"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2022": {
    "name": "Chile",
@@ -508,7 +512,8 @@
     "162175",
     "163060"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2026": {
    "name": "Chile",
@@ -590,7 +595,8 @@
     "163097",
     "158920"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2017": {
    "name": "Chile",
@@ -679,7 +685,8 @@
     "158886",
     "162057"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2018": {
    "name": "Chile",
@@ -774,7 +781,8 @@
     "163386",
     "158882"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2019": {
    "name": "Chile",
@@ -866,7 +874,8 @@
     "163385",
     "163386"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2021": {
    "name": "Chile",
@@ -940,7 +949,8 @@
     "158875",
     "162175"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2013": {
    "name": "Chile",

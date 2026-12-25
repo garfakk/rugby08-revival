@@ -401,7 +401,8 @@
    "primaryStadium": "11",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   }
  }
 }

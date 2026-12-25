@@ -186,7 +186,8 @@
     "157390",
     "166999"
    ],
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2015": {
    "name": "Lyon",
@@ -276,7 +277,8 @@
     "153413",
     "150993"
    ],
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2017": {
    "enabled": true,
@@ -637,7 +639,8 @@
     "153816",
     "153817"
    ],
-   "primaryStadium": "72"
+   "primaryStadium": "72",
+   "noKit": true
   },
   "2021": {
    "name": "Lyon",
@@ -725,7 +728,8 @@
     "156327",
     "156325"
    ],
-   "primaryStadium": "72"
+   "primaryStadium": "72",
+   "noKit": true
   },
   "2022": {
    "name": "Lyon",
@@ -1002,7 +1006,8 @@
     "145239",
     "153855"
    ],
-   "primaryStadium": "72"
+   "primaryStadium": "72",
+   "noKit": true
   },
   "2026": {
    "name": "Lyon",
@@ -1095,7 +1100,8 @@
     "167252",
     "167420"
    ],
-   "primaryStadium": "72"
+   "primaryStadium": "72",
+   "noKit": true
   },
   "2016": {
    "name": "Lyon",
@@ -1185,7 +1191,8 @@
     "150955",
     "168095"
    ],
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2027": {
    "name": "Lyon",

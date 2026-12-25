@@ -401,7 +401,8 @@
     "154275",
     "148059"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2022": {
    "name": "Samoa",
@@ -577,7 +578,8 @@
     "142502",
     "148076"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2012": {
    "name": "Samoa",
@@ -671,7 +673,8 @@
     "160417",
     "167985"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2013": {
    "name": "Samoa",
@@ -758,7 +761,8 @@
     "156969",
     "160417"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2014": {
    "name": "Samoa",
@@ -855,7 +859,8 @@
     "167999",
     "167997"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2016": {
    "enabled": true,
@@ -1035,7 +1040,8 @@
     "154665",
     "156969"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2020": {
    "enabled": true,
@@ -1206,7 +1212,8 @@
     "154679",
     "154690"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2018": {
    "name": "Samoa",
@@ -1589,7 +1596,8 @@
     "154688",
     "162207"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2015": {
    "name": "Samoa",
@@ -1676,7 +1684,8 @@
     "162656",
     "153467"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2025": {
    "name": "Samoa",
@@ -1759,7 +1768,8 @@
     "162207",
     "163106"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2027": {
    "name": "Samoa",

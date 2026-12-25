@@ -1212,7 +1212,8 @@
     "153418",
     "143355"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2012": {
    "name": "South Africa",
@@ -1315,7 +1316,8 @@
     "121416",
     "143355"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2013": {
    "name": "South Africa",
@@ -1401,7 +1403,8 @@
     "143560",
     "142740"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2014": {
    "name": "South Africa",
@@ -1495,7 +1498,8 @@
     "142740",
     "143926"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2015": {
    "name": "South Africa",
@@ -1591,7 +1595,8 @@
     "143638",
     "154075"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2017": {
    "name": "South Africa",
@@ -1686,7 +1691,8 @@
     "144550",
     "143882"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2021": {
    "name": "South Africa",
@@ -1778,7 +1784,8 @@
     "154085",
     "154086"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2025": {
    "name": "South Africa",
@@ -1877,7 +1884,8 @@
     "154088",
     "157920"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2026": {
    "name": "South Africa",
@@ -1975,7 +1983,8 @@
     "145678",
     "145094"
    ],
-   "primaryStadium": "57"
+   "primaryStadium": "57",
+   "noKit": true
   },
   "2027": {
    "name": "South Africa",

@@ -1056,7 +1056,8 @@
     "156987",
     "160513"
    ],
-   "primaryStadium": "7"
+   "primaryStadium": "7",
+   "noKit": true
   },
   "2011": {
    "name": "London Irish",
@@ -1173,7 +1174,8 @@
    "primaryStadium": "7",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2012": {
    "name": "London Irish",
@@ -1296,7 +1298,8 @@
    "primaryStadium": "7",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2013": {
    "name": "London Irish",
@@ -1415,7 +1418,8 @@
    "primaryStadium": "7",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "London Irish",
@@ -1535,7 +1539,8 @@
    "primaryStadium": "7",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2015": {
    "name": "London Irish",
@@ -1657,7 +1662,8 @@
    "primaryStadium": "7",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   }
  }
 }

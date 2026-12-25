@@ -862,7 +862,8 @@
     "154081",
     "154058"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2011": {
    "name": "Bulls",
@@ -944,7 +945,8 @@
     "160181",
     "154333"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2012": {
    "name": "Bulls",
@@ -1027,7 +1029,8 @@
     "156047",
     "160161"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2013": {
    "name": "Bulls",
@@ -1116,7 +1119,8 @@
     "157009",
     "158587"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2014": {
    "name": "Bulls",
@@ -1207,7 +1211,8 @@
     "153419",
     "153798"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2015": {
    "name": "Bulls",
@@ -1301,7 +1306,8 @@
     "153419",
     "156979"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2017": {
    "name": "Bulls",
@@ -1404,7 +1410,8 @@
     "156967",
     "156979"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2025": {
    "name": "Bulls",
@@ -1497,7 +1504,8 @@
     "157982",
     "158015"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2026": {
    "name": "Bulls",
@@ -1589,7 +1597,8 @@
     "160624",
     "157636"
    ],
-   "primaryStadium": "55"
+   "primaryStadium": "55",
+   "noKit": true
   },
   "2027": {
    "name": "Bulls",

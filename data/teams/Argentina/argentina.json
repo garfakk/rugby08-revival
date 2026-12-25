@@ -1118,7 +1118,8 @@
     "153972",
     "153115"
    ],
-   "primaryStadium": "estadio_jose_amalfitani"
+   "primaryStadium": "estadio_jose_amalfitani",
+   "noKit": true
   },
   "2012": {
    "name": "Argentina",
@@ -1648,7 +1649,8 @@
     "142353",
     "145024"
    ],
-   "primaryStadium": "estadio_jose_amalfitani"
+   "primaryStadium": "estadio_jose_amalfitani",
+   "noKit": true
   },
   "2011": {
    "name": "Argentina",
@@ -1715,7 +1717,8 @@
     "147169",
     "153270"
    ],
-   "primaryStadium": "estadio_jose_amalfitani"
+   "primaryStadium": "estadio_jose_amalfitani",
+   "noKit": true
   },
   "2027": {
    "name": "Argentina",

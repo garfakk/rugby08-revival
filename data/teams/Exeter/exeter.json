@@ -1114,7 +1114,8 @@
     "159005",
     "158251"
    ],
-   "primaryStadium": "sandy_park"
+   "primaryStadium": "sandy_park",
+   "noKit": true
   },
   "2012": {
    "name": "Exeter",
@@ -1199,7 +1200,8 @@
     "156661",
     "157559"
    ],
-   "primaryStadium": "sandy_park"
+   "primaryStadium": "sandy_park",
+   "noKit": true
   },
   "2013": {
    "name": "Exeter",
@@ -1287,7 +1289,8 @@
     "153602",
     "157559"
    ],
-   "primaryStadium": "sandy_park"
+   "primaryStadium": "sandy_park",
+   "noKit": true
   },
   "2014": {
    "name": "Exeter",
@@ -1370,7 +1373,8 @@
     "156828",
     "156983"
    ],
-   "primaryStadium": "sandy_park"
+   "primaryStadium": "sandy_park",
+   "noKit": true
   },
   "2015": {
    "name": "Exeter",
@@ -1459,7 +1463,8 @@
     "157035",
     "145463"
    ],
-   "primaryStadium": "sandy_park"
+   "primaryStadium": "sandy_park",
+   "noKit": true
   },
   "2025": {
    "name": "Exeter",
@@ -1572,7 +1577,8 @@
    "primaryStadium": "sandy_park",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2026": {
    "name": "Exeter",
@@ -1684,7 +1690,8 @@
    "primaryStadium": "sandy_park",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2027": {
    "name": "Exeter",

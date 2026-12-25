@@ -972,7 +972,8 @@
     "154997",
     "145257"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2011": {
    "name": "Crusaders",
@@ -1057,7 +1058,8 @@
     "160167",
     "156690"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2012": {
    "name": "Crusaders",
@@ -1142,7 +1144,8 @@
     "160305",
     "155565"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2013": {
    "name": "Crusaders",
@@ -1228,7 +1231,8 @@
     "160388",
     "155615"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2014": {
    "name": "Crusaders",
@@ -1318,7 +1322,8 @@
     "144406",
     "153955"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2015": {
    "name": "Crusaders",
@@ -1407,7 +1412,8 @@
     "160544",
     "153658"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2017": {
    "name": "Crusaders",
@@ -1503,7 +1509,8 @@
     "155668",
     "144500"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2025": {
    "name": "Crusaders",
@@ -1589,7 +1596,8 @@
     "156038",
     "160833"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   },
   "2026": {
    "name": "Crusaders",
@@ -1676,7 +1684,8 @@
     "153955",
     "155969"
    ],
-   "primaryStadium": "48"
+   "primaryStadium": "48",
+   "noKit": true
   }
  }
 }

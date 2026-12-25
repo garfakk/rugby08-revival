@@ -1584,7 +1584,8 @@
     "142764",
     "143473"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2012": {
    "name": "Scotland",
@@ -1675,7 +1676,8 @@
     "143312",
     "142516"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2014": {
    "name": "Scotland",
@@ -1758,7 +1760,8 @@
     "144591",
     "147032"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2015": {
    "name": "Scotland",
@@ -1848,7 +1851,8 @@
     "153010",
     "157132"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2017": {
    "name": "Scotland",
@@ -1936,7 +1940,8 @@
     "144591",
     "156820"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2021": {
    "name": "Scotland",
@@ -2036,7 +2041,8 @@
     "153789",
     "152789"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2027": {
    "name": "Scotland",

@@ -1068,7 +1068,8 @@
     "158382",
     "152450"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2012": {
    "name": "Brive",
@@ -1154,7 +1155,8 @@
     "154164",
     "160083"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2015": {
    "name": "Brive",

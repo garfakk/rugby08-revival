@@ -942,7 +942,8 @@
     "158561",
     "160547"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2011": {
    "name": "Highlanders",
@@ -1030,7 +1031,8 @@
     "156115",
     "156116"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2012": {
    "name": "Highlanders",
@@ -1121,7 +1123,8 @@
     "154215",
     "160175"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2013": {
    "name": "Highlanders",
@@ -1219,7 +1222,8 @@
     "160314",
     "156117"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2014": {
    "name": "Highlanders",
@@ -1315,7 +1319,8 @@
     "158663",
     "154682"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2015": {
    "name": "Highlanders",
@@ -1412,7 +1417,8 @@
     "157075",
     "153951"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2017": {
    "name": "Highlanders",
@@ -1511,7 +1517,8 @@
     "157075",
     "155654"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2025": {
    "name": "Highlanders",
@@ -1598,7 +1605,8 @@
     "160826",
     "156031"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   },
   "2026": {
    "name": "Highlanders",
@@ -1681,7 +1689,8 @@
     "161048",
     "156003"
    ],
-   "primaryStadium": "51"
+   "primaryStadium": "51",
+   "noKit": true
   }
  }
 }

@@ -1243,7 +1243,8 @@
     "160124",
     "147098"
    ],
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2012": {
    "name": "Cardiff",
@@ -1346,7 +1347,8 @@
     "152930",
     "156856"
    ],
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2013": {
    "name": "Cardiff",
@@ -1446,7 +1448,8 @@
     "156856",
     "160253"
    ],
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2014": {
    "name": "Cardiff",
@@ -1545,7 +1548,8 @@
     "157095",
     "158317"
    ],
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2015": {
    "name": "Cardiff",
@@ -1641,7 +1645,8 @@
     "160366",
     "160444"
    ],
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2025": {
    "name": "Cardiff",
@@ -1729,7 +1734,8 @@
     "160664",
     "152758"
    ],
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2026": {
    "name": "Cardiff",
@@ -1820,7 +1826,8 @@
     "160927",
     "163563"
    ],
-   "primaryStadium": "cardiff_arms_park"
+   "primaryStadium": "cardiff_arms_park",
+   "noKit": true
   },
   "2027": {
    "name": "Cardiff",

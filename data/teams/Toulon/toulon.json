@@ -821,7 +821,8 @@
     "153558",
     "156385"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2012": {
    "name": "Toulon",
@@ -915,7 +916,8 @@
     "163405",
     "145719"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2013": {
    "name": "Toulon",
@@ -999,7 +1001,8 @@
     "154532",
     "155049"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2015": {
    "name": "Toulon",
@@ -1094,7 +1097,8 @@
     "154338",
     "142313"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2016": {
    "name": "Toulon",
@@ -1277,7 +1281,8 @@
     "154369",
     "154370"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2021": {
    "name": "Toulon",
@@ -1369,7 +1374,8 @@
     "146665",
     "154376"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2025": {
    "name": "Toulon",
@@ -1464,7 +1470,8 @@
     "167391",
     "167255"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2026": {
    "name": "Toulon",
@@ -1562,7 +1569,8 @@
     "167267",
     "167417"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2008": {
    "name": "Toulon",
@@ -1654,7 +1662,8 @@
     "154420",
     "154512"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2014": {
    "name": "Toulon",
@@ -1740,7 +1749,8 @@
     "144782",
     "155049"
    ],
-   "primaryStadium": "68"
+   "primaryStadium": "68",
+   "noKit": true
   },
   "2027": {
    "name": "Toulon",

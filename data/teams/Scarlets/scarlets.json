@@ -1208,7 +1208,8 @@
     "156722",
     "156705"
    ],
-   "primaryStadium": "parc_y_scarlets"
+   "primaryStadium": "parc_y_scarlets",
+   "noKit": true
   },
   "2012": {
    "name": "Scarlets",
@@ -1305,7 +1306,8 @@
     "146459",
     "157335"
    ],
-   "primaryStadium": "parc_y_scarlets"
+   "primaryStadium": "parc_y_scarlets",
+   "noKit": true
   },
   "2013": {
    "name": "Scarlets",
@@ -1399,7 +1401,8 @@
     "157011",
     "146459"
    ],
-   "primaryStadium": "parc_y_scarlets"
+   "primaryStadium": "parc_y_scarlets",
+   "noKit": true
   },
   "2014": {
    "name": "Scarlets",
@@ -1489,7 +1492,8 @@
     "156773",
     "160254"
    ],
-   "primaryStadium": "parc_y_scarlets"
+   "primaryStadium": "parc_y_scarlets",
+   "noKit": true
   },
   "2015": {
    "name": "Scarlets",
@@ -1583,7 +1587,8 @@
     "153436",
     "157217"
    ],
-   "primaryStadium": "parc_y_scarlets"
+   "primaryStadium": "parc_y_scarlets",
+   "noKit": true
   },
   "2025": {
    "name": "Scarlets",
@@ -1667,7 +1672,8 @@
     "157783",
     "160760"
    ],
-   "primaryStadium": "parc_y_scarlets"
+   "primaryStadium": "parc_y_scarlets",
+   "noKit": true
   },
   "2026": {
    "name": "Scarlets",
@@ -1760,7 +1766,8 @@
     "145374",
     "160759"
    ],
-   "primaryStadium": "parc_y_scarlets"
+   "primaryStadium": "parc_y_scarlets",
+   "noKit": true
   },
   "2027": {
    "name": "Scarlets",

@@ -256,7 +256,8 @@
     "158954",
     "158374"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2026": {
    "name": "Montauban",
@@ -346,7 +347,8 @@
     "163449",
     "152448"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   }
  }
 }

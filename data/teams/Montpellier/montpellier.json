@@ -285,7 +285,8 @@
     "156375",
     "153483"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2011": {
    "name": "Montpellier",
@@ -385,7 +386,8 @@
     "153490",
     "153503"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2012": {
    "name": "Montpellier",
@@ -480,7 +482,8 @@
     "166977",
     "147553"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2015": {
    "name": "Montpellier",
@@ -576,7 +579,8 @@
     "155403",
     "162541"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2016": {
    "name": "Montpellier",
@@ -678,7 +682,8 @@
     "153586",
     "155399"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2017": {
    "enabled": true,
@@ -1034,7 +1039,8 @@
     "152499",
     "156220"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2021": {
    "name": "Montpellier",
@@ -1120,7 +1126,8 @@
     "154840",
     "156309"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2022": {
    "name": "Montpellier",
@@ -1400,7 +1407,8 @@
     "155919",
     "146436"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2026": {
    "name": "Montpellier",
@@ -1491,7 +1499,8 @@
     "146332",
     "167447"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2008": {
    "name": "Montpellier",
@@ -1676,7 +1685,8 @@
     "144905",
     "155437"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2013": {
    "name": "Montpellier",
@@ -1753,7 +1763,8 @@
     "154905",
     "160112"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2027": {
    "name": "Montpellier",

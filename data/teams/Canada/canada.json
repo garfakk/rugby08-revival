@@ -681,7 +681,8 @@
     "162448",
     "153734"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2012": {
    "name": "Canada",
@@ -759,7 +760,8 @@
     "153738",
     "162455"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2014": {
    "name": "Canada",
@@ -843,7 +845,8 @@
     "153060",
     "162455"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2016": {
    "name": "Canada",
@@ -939,7 +942,8 @@
     "167752",
     "167759"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2017": {
    "name": "Canada",
@@ -1014,7 +1018,8 @@
     "162455",
     "144373"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2020": {
    "enabled": true,
@@ -1173,7 +1178,8 @@
     "154127",
     "146563"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2025": {
    "name": "Canada",
@@ -1262,7 +1268,8 @@
     "144156",
     "144476"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2026": {
    "name": "Canada",
@@ -1338,7 +1345,8 @@
     "167191",
     "167192"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2011": {
    "name": "Canada",
@@ -1417,7 +1425,8 @@
     "162389",
     "154117"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2013": {
    "name": "Canada",
@@ -1505,7 +1514,8 @@
     "162456",
     "153060"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2015": {
    "name": "Canada",
@@ -1590,7 +1600,8 @@
     "163525",
     "153060"
    ],
-   "primaryStadium": "44"
+   "primaryStadium": "44",
+   "noKit": true
   },
   "2027": {
    "name": "Canada",

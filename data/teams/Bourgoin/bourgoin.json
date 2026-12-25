@@ -342,7 +342,8 @@
     "160135",
     "160136"
    ],
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   }
  }
 }

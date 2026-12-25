@@ -466,7 +466,8 @@
     "154545",
     "145636"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2021": {
    "name": "Castres",
@@ -558,7 +559,8 @@
     "153058",
     "154976"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2022": {
    "name": "Castres",
@@ -915,7 +917,8 @@
     "154904",
     "147560"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2012": {
    "name": "Castres",
@@ -1010,7 +1013,8 @@
     "116925",
     "153466"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2015": {
    "name": "Castres",
@@ -1102,7 +1106,8 @@
     "160464",
     "153046"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2016": {
    "name": "Castres",
@@ -1197,7 +1202,8 @@
     "153046",
     "11705"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2017": {
    "enabled": true,
@@ -1379,7 +1385,8 @@
     "146404",
     "163069"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2026": {
    "name": "Castres",
@@ -1472,7 +1479,8 @@
     "153550",
     "153629"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2008": {
    "name": "Castres",
@@ -1649,7 +1657,8 @@
     "158446",
     "152868"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2014": {
    "name": "Castres",
@@ -1739,7 +1748,8 @@
     "152500",
     "145636"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2027": {
    "name": "Castres",

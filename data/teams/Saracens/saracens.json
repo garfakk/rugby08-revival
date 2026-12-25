@@ -1347,7 +1347,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2012": {
    "name": "Saracens",
@@ -1441,7 +1442,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2013": {
    "name": "Saracens",
@@ -1540,7 +1542,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "Saracens",
@@ -1642,7 +1645,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2015": {
    "name": "Saracens",
@@ -1742,7 +1746,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2025": {
    "name": "Saracens",
@@ -1857,7 +1862,8 @@
    "primaryStadium": "barnet_copthall",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2026": {
    "name": "Saracens",
@@ -1966,7 +1972,8 @@
    "primaryStadium": "barnet_copthall",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2027": {
    "name": "Saracens",

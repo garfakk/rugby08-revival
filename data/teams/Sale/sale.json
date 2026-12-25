@@ -1358,7 +1358,8 @@
    "primaryStadium": "75",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2012": {
    "name": "Sale",
@@ -1481,7 +1482,8 @@
    "primaryStadium": "75",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2013": {
    "name": "Sale",
@@ -1603,7 +1605,8 @@
    "primaryStadium": "75",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "Sale",
@@ -1719,7 +1722,8 @@
    "primaryStadium": "75",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2015": {
    "name": "Sale",
@@ -1835,7 +1839,8 @@
    "primaryStadium": "75",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2025": {
    "name": "Sale",
@@ -1943,7 +1948,8 @@
    "primaryStadium": "salford_city_stadium",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2026": {
    "name": "Sale",
@@ -2058,7 +2064,8 @@
    "primaryStadium": "salford_city_stadium",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2027": {
    "name": "Sale",

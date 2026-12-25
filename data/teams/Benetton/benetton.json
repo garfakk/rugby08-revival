@@ -1138,7 +1138,8 @@
     "158834",
     "152882"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2012": {
    "name": "Benetton",
@@ -1236,7 +1237,8 @@
     "153303",
     "152751"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2013": {
    "name": "Benetton",
@@ -1337,7 +1339,8 @@
     "158834",
     "143282"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2014": {
    "name": "Benetton",
@@ -1436,7 +1439,8 @@
     "156892",
     "158841"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2015": {
    "name": "Benetton",
@@ -1533,7 +1537,8 @@
     "160338",
     "142610"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2025": {
    "name": "Benetton",
@@ -1626,7 +1631,8 @@
     "146196",
     "160784"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2026": {
    "name": "Benetton",
@@ -1722,7 +1728,8 @@
     "160988",
     "155745"
    ],
-   "primaryStadium": "40"
+   "primaryStadium": "40",
+   "noKit": true
   },
   "2027": {
    "name": "Benetton",

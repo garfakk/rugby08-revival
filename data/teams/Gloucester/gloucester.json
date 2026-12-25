@@ -1409,7 +1409,8 @@
    "primaryStadium": "kingsholm",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2012": {
    "name": "Gloucester",
@@ -1529,7 +1530,8 @@
    "primaryStadium": "kingsholm",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2013": {
    "name": "Gloucester",
@@ -1647,7 +1649,8 @@
    "primaryStadium": "kingsholm",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "Gloucester",
@@ -1767,7 +1770,8 @@
    "primaryStadium": "kingsholm",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2015": {
    "name": "Gloucester",
@@ -1889,7 +1893,8 @@
    "primaryStadium": "kingsholm",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2025": {
    "name": "Gloucester",
@@ -1997,7 +2002,8 @@
    "primaryStadium": "kingsholm",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2026": {
    "name": "Gloucester",
@@ -2112,7 +2118,8 @@
    "primaryStadium": "kingsholm",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2027": {
    "name": "Gloucester",

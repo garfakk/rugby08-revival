@@ -348,7 +348,8 @@
     "153942",
     "160566"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2017": {
    "name": "Southern Kings",
@@ -445,7 +446,8 @@
     "160599",
     "160404"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   }
  }
 }

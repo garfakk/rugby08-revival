@@ -839,7 +839,8 @@
     "158559",
     "160473"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2011": {
    "name": "Sharks",
@@ -917,7 +918,8 @@
     "154078",
     "156134"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2012": {
    "name": "Sharks",
@@ -995,7 +997,8 @@
     "154524",
     "156608"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2013": {
    "name": "Sharks",
@@ -1085,7 +1088,8 @@
     "156251",
     "153942"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2014": {
    "name": "Sharks",
@@ -1174,7 +1178,8 @@
     "156975",
     "144170"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2015": {
    "name": "Sharks",
@@ -1268,7 +1273,8 @@
     "155471",
     "157176"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2017": {
    "name": "Sharks",
@@ -1363,7 +1369,8 @@
     "157622",
     "157700"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2025": {
    "name": "Sharks",
@@ -1457,7 +1464,8 @@
     "157271",
     "163560"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2026": {
    "name": "Sharks",
@@ -1554,7 +1562,8 @@
     "157977",
     "160856"
    ],
-   "primaryStadium": "58"
+   "primaryStadium": "58",
+   "noKit": true
   },
   "2027": {
    "name": "Sharks",

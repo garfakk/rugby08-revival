@@ -201,7 +201,8 @@
     "158901",
     "158887"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2010": {
    "name": "Russia",
@@ -271,7 +272,8 @@
     "161792",
     "161777"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2018": {
    "name": "Russia",
@@ -346,7 +348,8 @@
     "158928",
     "162644"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2011": {
    "name": "Russia",
@@ -431,7 +434,8 @@
     "162417",
     "162418"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2012": {
    "name": "Russia",
@@ -502,7 +506,8 @@
     "162411",
     "161778"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2013": {
    "name": "Russia",
@@ -575,7 +580,8 @@
     "162600",
     "162417"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2014": {
    "name": "Russia",
@@ -666,7 +672,8 @@
     "162620",
     "162608"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2015": {
    "name": "Russia",
@@ -743,7 +750,8 @@
     "162648",
     "162647"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2017": {
    "name": "Russia",
@@ -820,7 +828,8 @@
     "162704",
     "162705"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2016": {
    "name": "Russia",
@@ -898,7 +907,8 @@
     "162157",
     "162722"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2021": {
    "name": "Russia",
@@ -994,7 +1004,8 @@
     "163088",
     "163091"
    ],
-   "primaryStadium": "38"
+   "primaryStadium": "38",
+   "noKit": true
   },
   "2008": {
    "name": "Russia",

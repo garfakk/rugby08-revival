@@ -510,7 +510,8 @@
     "143530",
     "153808"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2018": {
    "name": "Waratahs",
@@ -775,7 +776,8 @@
     "158709",
     "155786"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2021": {
    "name": "Waratahs",
@@ -860,7 +862,8 @@
     "155786",
     "144471"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2016": {
    "name": "Waratahs",
@@ -943,7 +946,8 @@
     "157167",
     "154705"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2011": {
    "name": "Waratahs",
@@ -1032,7 +1036,8 @@
     "156780",
     "153090"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2012": {
    "name": "Waratahs",
@@ -1119,7 +1124,8 @@
     "156169",
     "155521"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2013": {
    "name": "Waratahs",
@@ -1209,7 +1215,8 @@
     "144157",
     "157062"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2014": {
    "name": "Waratahs",
@@ -1299,7 +1306,8 @@
     "154202",
     "153252"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2015": {
    "name": "Waratahs",
@@ -1386,7 +1394,8 @@
     "154202",
     "145023"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2017": {
    "name": "Waratahs",
@@ -1476,7 +1485,8 @@
     "158678",
     "155652"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2025": {
    "name": "Waratahs",
@@ -1557,7 +1567,8 @@
     "155838",
     "155988"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   },
   "2026": {
    "name": "Waratahs",
@@ -1639,7 +1650,8 @@
     "161104",
     "155786"
    ],
-   "primaryStadium": "3"
+   "primaryStadium": "3",
+   "noKit": true
   }
  }
 }

@@ -1619,7 +1619,8 @@
     "155722",
     "153961"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2021": {
    "name": "New Zealand",
@@ -1796,7 +1797,8 @@
     "156006",
     "160817"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2026": {
    "name": "New Zealand",
@@ -1888,7 +1890,8 @@
     "144421",
     "146040"
    ],
-   "primaryStadium": "eden_park"
+   "primaryStadium": "eden_park",
+   "noKit": true
   },
   "2027": {
    "name": "New Zealand",

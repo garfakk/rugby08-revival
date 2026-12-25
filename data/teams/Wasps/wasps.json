@@ -1322,7 +1322,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2012": {
    "name": "Wasps",
@@ -1440,7 +1441,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2013": {
    "name": "Wasps",
@@ -1555,7 +1557,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "Wasps",
@@ -1671,7 +1674,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2015": {
    "name": "Wasps",
@@ -1785,7 +1789,8 @@
    "primaryStadium": "79",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   }
  }
 }

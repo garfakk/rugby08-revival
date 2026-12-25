@@ -910,7 +910,8 @@
     "160462",
     "153096"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2011": {
    "name": "Reds",
@@ -991,7 +992,8 @@
     "158560",
     "154681"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2012": {
    "name": "Reds",
@@ -1074,7 +1076,8 @@
     "158560",
     "153105"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2013": {
    "name": "Reds",
@@ -1153,7 +1156,8 @@
     "153329",
     "146630"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2014": {
    "name": "Reds",
@@ -1235,7 +1239,8 @@
     "155622",
     "154692"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2015": {
    "name": "Reds",
@@ -1327,7 +1332,8 @@
     "153975",
     "144467"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2017": {
    "name": "Reds",
@@ -1416,7 +1422,8 @@
     "152719",
     "156079"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2025": {
    "name": "Reds",
@@ -1497,7 +1504,8 @@
     "155946",
     "156015"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   },
   "2026": {
    "name": "Reds",
@@ -1577,7 +1585,8 @@
     "160806",
     "156022"
    ],
-   "primaryStadium": "2"
+   "primaryStadium": "2",
+   "noKit": true
   }
  }
 }

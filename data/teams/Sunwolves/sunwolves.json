@@ -444,7 +444,8 @@
     "154574",
     "154577"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   },
   "2017": {
    "name": "Sunwolves",
@@ -544,7 +545,8 @@
     "160569",
     "160571"
    ],
-   "primaryStadium": "japan_national_stadium"
+   "primaryStadium": "japan_national_stadium",
+   "noKit": true
   }
  }
 }

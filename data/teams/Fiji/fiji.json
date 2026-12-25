@@ -1429,7 +1429,8 @@
     "144964",
     "146034"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2026": {
    "name": "Fiji",
@@ -1513,7 +1514,8 @@
     "145627",
     "146613"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2011": {
    "name": "Fiji",
@@ -1597,7 +1599,8 @@
     "156910",
     "154152"
    ],
-   "primaryStadium": "62"
+   "primaryStadium": "62",
+   "noKit": true
   },
   "2013": {
    "name": "Fiji",

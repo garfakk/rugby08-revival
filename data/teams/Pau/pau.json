@@ -186,7 +186,8 @@
     "154286",
     "151689"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2017": {
    "enabled": true,
@@ -571,7 +572,8 @@
     "153604",
     "154287"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2021": {
    "name": "Pau",
@@ -665,7 +667,8 @@
     "153604",
     "153941"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2022": {
    "name": "Pau",
@@ -944,7 +947,8 @@
     "154406",
     "154407"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2026": {
    "name": "Pau",
@@ -1040,7 +1044,8 @@
     "167285",
     "154407"
    ],
-   "primaryStadium": "23"
+   "primaryStadium": "23",
+   "noKit": true
   },
   "2027": {
    "name": "Pau",

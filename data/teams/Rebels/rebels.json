@@ -770,7 +770,8 @@
     "152891",
     "163532"
    ],
-   "primaryStadium": "melbourne"
+   "primaryStadium": "melbourne",
+   "noKit": true
   },
   "2012": {
    "name": "Rebels",
@@ -858,7 +859,8 @@
     "160186",
     "156077"
    ],
-   "primaryStadium": "melbourne"
+   "primaryStadium": "melbourne",
+   "noKit": true
   },
   "2013": {
    "name": "Rebels",
@@ -955,7 +957,8 @@
     "142674",
     "158815"
    ],
-   "primaryStadium": "melbourne"
+   "primaryStadium": "melbourne",
+   "noKit": true
   },
   "2015": {
    "name": "Rebels",
@@ -1049,7 +1052,8 @@
     "144961",
     "144913"
    ],
-   "primaryStadium": "melbourne"
+   "primaryStadium": "melbourne",
+   "noKit": true
   },
   "2016": {
    "name": "Rebels",
@@ -1139,7 +1143,8 @@
     "160565",
     "160385"
    ],
-   "primaryStadium": "melbourne"
+   "primaryStadium": "melbourne",
+   "noKit": true
   },
   "2017": {
    "name": "Rebels",
@@ -1240,7 +1245,8 @@
     "155860",
     "144848"
    ],
-   "primaryStadium": "melbourne"
+   "primaryStadium": "melbourne",
+   "noKit": true
   }
  }
 }

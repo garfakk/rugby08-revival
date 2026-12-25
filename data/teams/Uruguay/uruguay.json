@@ -482,7 +482,8 @@
     "154824",
     "154797"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2022": {
    "name": "Uruguay",
@@ -742,7 +743,8 @@
     "144609",
     "159520"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2026": {
    "name": "Uruguay",
@@ -824,7 +826,8 @@
     "154773",
     "154779"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2018": {
    "enabled": true,
@@ -1168,7 +1171,8 @@
     "154800",
     "154814"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2013": {
    "name": "Uruguay",
@@ -1245,7 +1249,8 @@
     "163260",
     "163271"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2014": {
    "name": "Uruguay",
@@ -1329,7 +1334,8 @@
     "154800",
     "154797"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2015": {
    "name": "Uruguay",
@@ -1422,7 +1428,8 @@
     "163297",
     "163295"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2012": {
    "name": "Uruguay",
@@ -1501,7 +1508,8 @@
     "145337",
     "145119"
    ],
-   "primaryStadium": "43"
+   "primaryStadium": "43",
+   "noKit": true
   },
   "2011": {
    "name": "Uruguay",

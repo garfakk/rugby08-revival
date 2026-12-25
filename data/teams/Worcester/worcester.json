@@ -228,7 +228,8 @@
    "primaryStadium": "76",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2017": {
    "name": "Worcester",
@@ -1247,7 +1248,8 @@
    "primaryStadium": "76",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2013": {
    "name": "Worcester",
@@ -1360,7 +1362,8 @@
    "primaryStadium": "76",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "Worcester",
@@ -1477,7 +1480,8 @@
    "primaryStadium": "76",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   }
  }
 }

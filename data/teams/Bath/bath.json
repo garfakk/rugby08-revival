@@ -573,7 +573,8 @@
    "primaryStadium": "9",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2018": {
    "name": "Bath",
@@ -1407,7 +1408,8 @@
    "primaryStadium": "9",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2012": {
    "name": "Bath",
@@ -1526,7 +1528,8 @@
    "primaryStadium": "9",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2013": {
    "name": "Bath",
@@ -1647,7 +1650,8 @@
    "primaryStadium": "9",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "Bath",
@@ -1763,7 +1767,8 @@
    "primaryStadium": "9",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2015": {
    "name": "Bath",
@@ -1881,7 +1886,8 @@
    "primaryStadium": "9",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2025": {
    "name": "Bath",
@@ -1994,7 +2000,8 @@
    "shirtNames": {
     "enabled": true,
     "size": 43
-   }
+   },
+   "noKit": true
   },
   "2026": {
    "name": "Bath",
@@ -2104,7 +2111,8 @@
    "shirtNames": {
     "enabled": true,
     "size": 43
-   }
+   },
+   "noKit": true
   },
   "2027": {
    "name": "Bath",

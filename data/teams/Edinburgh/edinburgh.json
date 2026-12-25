@@ -1297,7 +1297,8 @@
     "157428",
     "144591"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2012": {
    "name": "Edinburgh",
@@ -1397,7 +1398,8 @@
     "155860",
     "157428"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2013": {
    "name": "Edinburgh",
@@ -1493,7 +1495,8 @@
     "160233",
     "157428"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2015": {
    "name": "Edinburgh",
@@ -1589,7 +1592,8 @@
     "144816",
     "153291"
    ],
-   "primaryStadium": "29"
+   "primaryStadium": "29",
+   "noKit": true
   },
   "2025": {
    "name": "Edinburgh",
@@ -1681,7 +1685,8 @@
     "160673",
     "146092"
    ],
-   "primaryStadium": "edinburgh"
+   "primaryStadium": "edinburgh",
+   "noKit": true
   },
   "2026": {
    "name": "Edinburgh",
@@ -1775,7 +1780,8 @@
     "157859",
     "161024"
    ],
-   "primaryStadium": "edinburgh"
+   "primaryStadium": "edinburgh",
+   "noKit": true
   },
   "2027": {
    "name": "Edinburgh",

@@ -554,7 +554,8 @@
     "153346",
     "153348"
    ],
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2021": {
    "name": "Oyonnax",
@@ -649,7 +650,8 @@
     "153345",
     "153348"
    ],
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2022": {
    "name": "Oyonnax",
@@ -732,7 +734,8 @@
     "155150",
     "153246"
    ],
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2023": {
    "name": "Oyonnax",
@@ -816,7 +819,8 @@
     "146565",
     "155150"
    ],
-   "primaryStadium": "22"
+   "primaryStadium": "22",
+   "noKit": true
   },
   "2014": {
    "name": "Oyonnax",

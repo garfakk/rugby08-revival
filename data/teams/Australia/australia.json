@@ -1026,7 +1026,8 @@
     "154096",
     "142381"
    ],
-   "primaryStadium": "1"
+   "primaryStadium": "1",
+   "noKit": true
   },
   "2012": {
    "name": "Australia",
@@ -1117,7 +1118,8 @@
     "147224",
     "142615"
    ],
-   "primaryStadium": "1"
+   "primaryStadium": "1",
+   "noKit": true
   },
   "2013": {
    "name": "Australia",
@@ -1202,7 +1204,8 @@
     "143530",
     "144314"
    ],
-   "primaryStadium": "1"
+   "primaryStadium": "1",
+   "noKit": true
   },
   "2014": {
    "enabled": true,
@@ -1378,7 +1381,8 @@
     "143228",
     "144057"
    ],
-   "primaryStadium": "1"
+   "primaryStadium": "1",
+   "noKit": true
   },
   "2017": {
    "name": "Australia",
@@ -1556,7 +1560,8 @@
     "144970",
     "157937"
    ],
-   "primaryStadium": "1"
+   "primaryStadium": "1",
+   "noKit": true
   },
   "2021": {
    "name": "Australia",
@@ -1738,7 +1743,8 @@
     "155865",
     "155944"
    ],
-   "primaryStadium": "1"
+   "primaryStadium": "1",
+   "noKit": true
   },
   "2026": {
    "name": "Australia",
@@ -1833,7 +1839,8 @@
     "145176",
     "144471"
    ],
-   "primaryStadium": "1"
+   "primaryStadium": "1",
+   "noKit": true
   },
   "2027": {
    "name": "Australia",

@@ -331,7 +331,8 @@
     "161858",
     "161862"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2022": {
    "name": "USA",
@@ -517,7 +518,8 @@
     "161864",
     "167989"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2014": {
    "name": "USA",
@@ -610,7 +612,8 @@
     "167050",
     "162258"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2015": {
    "name": "USA",
@@ -695,7 +698,8 @@
     "144834",
     "142699"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2016": {
    "enabled": true,
@@ -858,7 +862,8 @@
     "154726",
     "145072"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2018": {
    "enabled": true,
@@ -1125,7 +1130,8 @@
     "154753",
     "146185"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2025": {
    "name": "USA",
@@ -1216,7 +1222,8 @@
     "145244",
     "144614"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2026": {
    "name": "USA",
@@ -1306,7 +1313,8 @@
     "168032",
     "156445"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2019": {
    "enabled": true,
@@ -1488,7 +1496,8 @@
     "168015",
     "168016"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2011": {
    "name": "USA",
@@ -1577,7 +1586,8 @@
     "160158",
     "161868"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2013": {
    "name": "USA",
@@ -1671,7 +1681,8 @@
     "162258",
     "162259"
    ],
-   "primaryStadium": "45"
+   "primaryStadium": "45",
+   "noKit": true
   },
   "2027": {
    "name": "USA",

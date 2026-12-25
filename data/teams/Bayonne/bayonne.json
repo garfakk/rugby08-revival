@@ -268,7 +268,8 @@
     "153199",
     "152611"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2012": {
    "name": "Bayonne",
@@ -359,7 +360,8 @@
     "152636",
     "152866"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2015": {
    "name": "Bayonne",
@@ -450,7 +452,8 @@
     "167037",
     "158523"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2017": {
    "enabled": true,
@@ -629,7 +632,8 @@
     "146644",
     "160399"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2021": {
    "name": "Bayonne",
@@ -728,7 +732,8 @@
     "154838",
     "152961"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2023": {
    "enabled": true,
@@ -912,7 +917,8 @@
     "167241",
     "163143"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2026": {
    "name": "Bayonne",
@@ -1009,7 +1015,8 @@
     "167449",
     "167451"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2018": {
    "name": "Bayonne",
@@ -1104,7 +1111,8 @@
     "154839",
     "154840"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2019": {
    "name": "Bayonne",
@@ -1199,7 +1207,8 @@
     "154839",
     "154840"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2022": {
    "name": "Bayonne",
@@ -1297,7 +1306,8 @@
     "154902",
     "154903"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2008": {
    "name": "Bayonne",
@@ -1472,7 +1482,8 @@
     "152632",
     "153199"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2016": {
    "name": "Bayonne",
@@ -1572,7 +1583,8 @@
     "154839",
     "168091"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2013": {
    "name": "Bayonne",
@@ -1657,7 +1669,8 @@
     "152721",
     "161106"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2014": {
    "name": "Bayonne",
@@ -1736,7 +1749,8 @@
     "154336",
     "160105"
    ],
-   "primaryStadium": "30"
+   "primaryStadium": "30",
+   "noKit": true
   },
   "2027": {
    "name": "Bayonne",

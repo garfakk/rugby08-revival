@@ -116,7 +116,8 @@
    "shirtNames": {
     "enabled": true,
     "size": 36
-   }
+   },
+   "noKit": true
   },
   "2019": {
    "enabled": true,
@@ -1154,7 +1155,8 @@
     "167856",
     "167857"
    ],
-   "primaryStadium": "6"
+   "primaryStadium": "6",
+   "noKit": true
   },
   "2016": {
    "name": "Bristol",
@@ -1362,7 +1364,8 @@
    "primaryStadium": "ashton_gate",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2026": {
    "name": "Bristol",
@@ -1477,7 +1480,8 @@
    "primaryStadium": "ashton_gate",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2027": {
    "name": "Bristol",

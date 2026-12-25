@@ -1284,7 +1284,8 @@
     "126500",
     "152478"
    ],
-   "primaryStadium": "11"
+   "primaryStadium": "11",
+   "noKit": true
   },
   "2011": {
    "name": "Newcastle",
@@ -1403,7 +1404,8 @@
    "primaryStadium": "11",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2012": {
    "name": "Newcastle",
@@ -1522,7 +1524,8 @@
    "primaryStadium": "11",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2014": {
    "name": "Newcastle",
@@ -1639,7 +1642,8 @@
    "primaryStadium": "11",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2015": {
    "name": "Newcastle",
@@ -1763,7 +1767,8 @@
    "primaryStadium": "11",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2025": {
    "name": "Newcastle",
@@ -1874,7 +1879,8 @@
    "primaryStadium": "11",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2026": {
    "name": "Newcastle",
@@ -1989,7 +1995,8 @@
    "primaryStadium": "11",
    "shirtNames": {
     "enabled": true
-   }
+   },
+   "noKit": true
   },
   "2027": {
    "name": "Newcastle",

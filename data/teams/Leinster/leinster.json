@@ -1252,7 +1252,8 @@
     "156831",
     "168103"
    ],
-   "primaryStadium": "rds_arena"
+   "primaryStadium": "rds_arena",
+   "noKit": true
   },
   "2012": {
    "name": "Leinster",
@@ -1354,7 +1355,8 @@
     "156729",
     "153076"
    ],
-   "primaryStadium": "rds_arena"
+   "primaryStadium": "rds_arena",
+   "noKit": true
   },
   "2013": {
    "name": "Leinster",
@@ -1457,7 +1459,8 @@
     "156715",
     "156728"
    ],
-   "primaryStadium": "rds_arena"
+   "primaryStadium": "rds_arena",
+   "noKit": true
   },
   "2014": {
    "name": "Leinster",
@@ -1557,7 +1560,8 @@
     "142296",
     "156728"
    ],
-   "primaryStadium": "rds_arena"
+   "primaryStadium": "rds_arena",
+   "noKit": true
   },
   "2015": {
    "name": "Leinster",
@@ -1660,7 +1664,8 @@
     "157127",
     "156715"
    ],
-   "primaryStadium": "rds_arena"
+   "primaryStadium": "rds_arena",
+   "noKit": true
   },
   "2025": {
    "name": "Leinster",
@@ -1757,7 +1762,8 @@
     "160691",
     "160718"
    ],
-   "primaryStadium": "rds_arena"
+   "primaryStadium": "rds_arena",
+   "noKit": true
   },
   "2026": {
    "name": "Leinster",
@@ -1854,7 +1860,8 @@
     "152795",
     "161025"
    ],
-   "primaryStadium": "rds_arena"
+   "primaryStadium": "rds_arena",
+   "noKit": true
   },
   "2027": {
    "name": "Leinster",

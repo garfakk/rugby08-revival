@@ -962,7 +962,8 @@
     "158570",
     "158605"
    ],
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2013": {
    "name": "Chiefs",
@@ -1143,7 +1144,8 @@
     "154664",
     "156149"
    ],
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2012": {
    "name": "Chiefs",
@@ -1229,7 +1231,8 @@
     "160304",
     "158569"
    ],
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2014": {
    "name": "Chiefs",
@@ -1324,7 +1327,8 @@
     "155484",
     "160472"
    ],
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2015": {
    "name": "Chiefs",
@@ -1426,7 +1430,8 @@
     "160169",
     "155528"
    ],
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2017": {
    "name": "Chiefs",
@@ -1524,7 +1529,8 @@
     "155641",
     "160306"
    ],
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2025": {
    "name": "Chiefs",
@@ -1608,7 +1614,8 @@
     "155753",
     "155916"
    ],
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   },
   "2026": {
    "name": "Chiefs",
@@ -1693,7 +1700,8 @@
     "161056",
     "160802"
    ],
-   "primaryStadium": "52"
+   "primaryStadium": "52",
+   "noKit": true
   }
  }
 }
