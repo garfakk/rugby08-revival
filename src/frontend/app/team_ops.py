@@ -636,6 +636,14 @@ def referenced_assets(seasons):
     return sorted(p for p in paths if p)
 
 
+def pitch_flags(seasons):
+    """Relative paths of the optional fifth banner picture (the upright pitch
+    flag, mod_utils.pitch_flag_path) of every season's banner set."""
+    return sorted({V.resolve(info, vid).get("banners", "").replace("%", "5") for info in seasons.values()
+                   for vid in [V.DEFAULT] + V.variant_ids(info)
+                   if "%" in (V.resolve(info, vid).get("banners") or "")})
+
+
 def _expand(rel, spec):
     rel = (rel or "").strip()
     if not rel:
@@ -657,13 +665,14 @@ def create_team(teams_dir, folder_name, team_id, seasons, copy_from_folder=None,
     missing = []
     try:
         if copy_from_folder:
-            for rel in referenced_assets(seasons):
+            optional = pitch_flags(seasons)
+            for rel in referenced_assets(seasons) + optional:
                 src = os.path.join(copy_from_folder, rel)
                 if os.path.isfile(src):
                     dst = os.path.join(folder, rel)
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     (copy_file or shutil.copy2)(src, dst)
-                else:
+                elif rel not in optional:
                     missing.append(rel)
         json_path = os.path.join(folder, folder_name.lower().replace(" ", "_") + ".json")
         if os.path.exists(json_path):

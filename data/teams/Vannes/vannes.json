@@ -1,0 +1,96 @@
+{
+ "10203": {
+  "2027": {
+   "name": "Vannes",
+   "type": "club",
+   "category": "Top 14",
+   "group": "france",
+   "ball": "logos_1/ball_%.png",
+   "banners": "logos_1/banner_%.png",
+   "logos": {
+    "main": "logos_1/logo.png",
+    "frontend": "logos_1/logo_frontend.png",
+    "small": "logos_1/logo_small.png",
+    "left": "logos_1/logo_left.png",
+    "right": "logos_1/logo_right.png"
+   },
+   "kits": {
+    "home": {
+     "frontKitFile": "kits_2027/home_front.webp",
+     "backKitFile": "kits_2027/home_back.webp",
+     "previewFile": "",
+     "color": "#12256a"
+    },
+    "away": {
+     "frontKitFile": "kits_2027/away_front.webp",
+     "backKitFile": "kits_2027/away_back.webp",
+     "previewFile": "",
+     "color": "#e4e4e4"
+    }
+   },
+   "roles": {
+    "captain": "153138",
+    "viceCaptain": "",
+    "longGK": "144152",
+    "shortGK": "144152",
+    "longPunt": "144152",
+    "shortPunt": "144152",
+    "kickoff": "144152"
+   },
+   "setPlays": {
+    "up": "classic",
+    "down": "dummy_switch",
+    "left": "loop",
+    "right": "pocket"
+   },
+   "players": [
+    "11910",
+    "144141",
+    "153108",
+    "168111",
+    "145024",
+    "160534",
+    "153138",
+    "168112",
+    "145409",
+    "154768",
+    "157646",
+    "142357",
+    "168114",
+    "168117",
+    "144152",
+    "160796",
+    "153547",
+    "156957",
+    "168118",
+    "154019",
+    "154863",
+    "152968",
+    "152426",
+    "168113",
+    "168116",
+    "156342",
+    "168119",
+    "158531",
+    "155764",
+    "152401",
+    "168120",
+    "156343",
+    "155406",
+    "158734",
+    "168115",
+    "154176",
+    "155422",
+    "168124",
+    "168121",
+    "168122",
+    "153606",
+    "168123",
+    "159615",
+    "155623",
+    "158924"
+   ],
+   "primaryStadium": "23"
+  }
+ }
+}

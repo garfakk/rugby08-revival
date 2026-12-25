@@ -65,8 +65,10 @@ def close_tournament(career, t):
                 if (s.get("bonus") or {}).get("kind") == "title":
                     career.ledger(tid, s["bonus"]["amount"], "sponsor bonus")
         else:
-            career.news(f"{entry['team_name']}: {how.replace('_', ' ')} in the {t.name}"
-                        + (f" (place {place})" if how == "pool" else "") + ".", "season", [tid])
+            from .views import ordinal
+            where = {"runner_up": "runners-up", "semi_final": "out in the semi-final",
+                     "quarter_final": "out in the quarter-final"}.get(how) or (ordinal(place) if place else "knocked out")
+            career.news(f"{entry['team_name']}: {where}, {t.name}.", "season", [tid])
     # individual awards of the competition (every team)
     awards = career.data["awards"]
     awards[:] = [a for a in awards if a["tournament_id"] != t.id]

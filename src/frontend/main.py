@@ -723,8 +723,7 @@ class MainWindow(QMainWindow):
         yield
         self.screen_about = AboutScreen(self.show_main)
         self.screen_game_modes = GameModesScreen(self.show_main, self.show_challenge_mode,
-                                                 self.show_tournament_hub, self.show_career_hub,
-                                                 on_world_league=self.show_world_league_hub)
+                                                 self.show_tournament_hub, self.show_career_hub)
         self.screen_ingame = GameWidget(self.show_main, self.show_match_setup,
                                          result_callback=self.show_post_match,
                                          on_loading_end=self.music.stop_loading)
@@ -1184,28 +1183,20 @@ class MainWindow(QMainWindow):
                 old.deleteLater()
             setattr(self, name, None)
 
-    def show_career_hub(self, mode=None):
-        """The career hub; `mode` "career" or "world_league" (None: the one
-        last shown, after leaving a career of it)."""
+    def show_career_hub(self):
         self._career_screens()
         if self.career:
-            mode = mode or self.career.career.mode
             self.career.close()
         self.career = None
-        self.screen_career_hub.set_mode(mode or "career")
         self.screens.show_screen(self.screen_career_hub, push_history=False)
         self.screens.reset_history()
 
-    def show_world_league_hub(self):
-        self.show_career_hub("world_league")
-
     def show_career_setup(self):
         self._career_screens()
-        self.screen_career_setup.set_mode(self.screen_career_hub.mode)
         self.screens.show_screen(self.screen_career_setup)
 
     def open_career(self, session, message=""):
-        """Hub (load) or setup (new) -> the dashboard; BACK goes to the hub."""
+        """Hub (load) or setup (new) -> the dashboard."""
         self._career_screens()
         self.career = session
         self.screen_career.set_session(session, message)
@@ -1220,8 +1211,12 @@ class MainWindow(QMainWindow):
         self.screens.reset_history()
 
     def leave_career(self):
-        """Dashboard -> the career hub (the career is saved at every step)."""
-        self.show_career_hub()
+        """Dashboard -> main menu, as from a tournament (the career is saved
+        at every step)."""
+        if self.career:
+            self.career.close()
+        self.career = None
+        self.show_main()
 
     def play_career_match(self, session, t, fixture):
         """Career Home PLAY MATCH -> the pre-match presentation -> kick off.
@@ -1255,6 +1250,7 @@ class MainWindow(QMainWindow):
                 launch(cfg)
 
         def launch(cfg):
+            session.wear_kits(t, fixture, cfg)
             match_data = session.finish_match_data(build_match_data(self.data, cfg))
             if not match_data:
                 session.abandon_game()

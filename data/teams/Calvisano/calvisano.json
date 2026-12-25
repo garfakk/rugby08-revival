@@ -6,7 +6,7 @@
    "category": "Italy",
    "group": "other_european",
    "ball": "ball_1/ball_%.png",
-   "banners": "banners_1/banner_%.png",
+   "banners": "flags_1/banner_%.png",
    "logos": {
     "main": "logos_1/logo.png",
     "frontend": "logos_1/logo_frontend.png",
@@ -16,16 +16,24 @@
    },
    "kits": {
     "home": {
-     "frontKitFile": "",
-     "backKitFile": "",
-     "previewFile": "",
-     "color": ""
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#202020",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
     },
     "away": {
-     "frontKitFile": "",
-     "backKitFile": "",
-     "previewFile": "",
-     "color": ""
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d7d9d1",
+     "model3d": {
+      "fit": "loose",
+      "collar": "stand"
+     }
     }
    },
    "roles": {
@@ -53,7 +61,7 @@
    "category": "Italy",
    "group": "other_european",
    "ball": "ball_1/ball_%.png",
-   "banners": "banners_1/banner_%.png",
+   "banners": "flags_1/banner_%.png",
    "logos": {
     "main": "logos_1/logo.png",
     "frontend": "logos_1/logo_frontend.png",

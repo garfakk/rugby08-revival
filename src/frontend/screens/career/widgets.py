@@ -4,19 +4,18 @@ screens/career/widgets.py — pieces of the career dashboard:
   TrophyCard      one competition on the cabinet's shelf: its emblem, how
                   many titles and when, the best run when there is none
   season_review() the season just finished, shown after NEXT SEASON: four
-                  tiles (place, verdict or promotion, money or points,
-                  trophies or security), goals, comings and goings
+                  tiles (place, verdict or promotion, funds, trophies), goals, comings and goings
 """
 from PyQt5.QtCore import QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QPainter
 from PyQt5.QtWidgets import QGridLayout, QScrollArea, QVBoxLayout, QWidget
 
-from ui.broadcast import eyebrow_label, tracked_font
+from ui.broadcast import tracked_font
 from ui.editor_kit import ConfirmDialog, Note
-from ui.theme import (ACCENT, AWAY_TINT, BG_PANEL, BORDER, DANGER_LITE, FG_PRIMARY, FG_SECONDARY,
+from ui.theme import (AWAY_TINT, BG_PANEL, BORDER, DANGER_LITE, FG_PRIMARY, FG_SECONDARY,
                       FG_TERTIARY, FONT_DISPLAY, GREEN, WARN)
 
-from screens.tournament.common import competition_emblem
+from screens.tournament.common import competition_emblem, transparent
 
 RESULT_LABEL = {"winner": "champions", "runner_up": "runner-up", "semi_final": "semi-final",
                 "quarter_final": "quarter-final", "pool": "pool"}
@@ -100,21 +99,15 @@ def _line(v, text, color=FG_SECONDARY):
 def _review_tiles(s):
     """The four big numbers of a season review."""
     from .cards import money
-    if s.get("mode") == "world_league":
-        moved = s.get("moved")
-        return [{"label": s.get("division", ""), "value": ordinal(s["place"]) if s.get("place") else "–",
-                 "note": f"of {s.get('of')}", "tone": "good" if s.get("place") == 1 else ""},
-                {"label": "Next season", "value": {"up": "Promoted", "down": "Relegated"}.get(moved, "Stayed"),
-                 "note": s.get("new_division", ""), "tone": {"up": "good", "down": "bad"}.get(moved, "")},
-                {"label": "Points", "value": str(s.get("points", 0))},
-                {"label": "Job security", "value": f"{round(s.get('security', 0))}", "meter": s.get("security", 0) / 100,
-                 "tone": "bad" if s.get("security", 0) < 25 else "warn" if s.get("security", 0) < 45 else "good"}]
     b = s.get("board") or {}
     cash = (s.get("money") or {}).get("cash")
     verdict = b.get("verdict", "")
-    return [{"label": "League", "value": ordinal(s["user_place"]) if s.get("user_place") else "–",
+    return [{"label": s.get("division") or "League", "value": ordinal(s["user_place"]) if s.get("user_place") else "–",
              "note": f"champions {s['champion']}" if s.get("champion") else "",
              "tone": "good" if s.get("user_place") == 1 else ""},
+            {"label": "Next season", "value": {"up": "Promoted", "down": "Relegated"}.get(s.get("moved"), "Stayed"),
+             "note": s["new_division"], "tone": {"up": "good", "down": "bad"}.get(s.get("moved"), "")}
+            if s.get("new_division") else
             {"label": "Board", "value": verdict.capitalize() or "–",
              "tone": {"delighted": "good", "disappointed": "bad"}.get(verdict, "")},
             {"label": "Funds", "value": money(cash) if cash is not None else "–",
@@ -127,9 +120,7 @@ def season_review(screen, summary, club_name, on_close):
     goals met or missed, who came and went, who grew."""
     from .cards import TileRow
     s = summary or {}
-    content = QWidget()
-    content.setObjectName("seasonReview")
-    content.setStyleSheet("QWidget#seasonReview { background: transparent; }")
+    content = transparent(QWidget(), "seasonReview")
     v = QVBoxLayout(content)
     v.setContentsMargins(0, 0, 0, 0)
     v.setSpacing(6)
@@ -137,7 +128,7 @@ def season_review(screen, summary, club_name, on_close):
     tiles.set_tiles(_review_tiles(s))
     v.addWidget(tiles)
     v.addSpacing(6)
-    goals = s.get("goals") or (s.get("board") or {}).get("objectives") or []
+    goals = (s.get("board") or {}).get("objectives") or []
     for o in goals:
         _line(v, ("✔  " if o.get("met") else "✘  ") + o["text"], GREEN if o.get("met") else DANGER_LITE)
     if (s.get("board") or {}).get("sacked"):
@@ -164,8 +155,11 @@ def season_review(screen, summary, club_name, on_close):
     scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
     scroll.viewport().setStyleSheet("background: transparent;")
     scroll.setWidget(content)
-    scroll.setFixedHeight(min(content.sizeHint().height() + 8, max(220, screen.height() - 300)))
+    width = 820
+    v.activate()
+    # wrapped lines: their height at the dialog's own width
+    scroll.setFixedHeight(min(v.heightForWidth(width - 60) + 8, max(220, screen.height() - 300)))
     season = s.get("season", "")
     label = f"{int(season) - 1}-{str(season)[-2:]}" if str(season).isdigit() else season
     ConfirmDialog(screen, f"Season {label} · {club_name}", "", [("NEW SEASON", "primary", "ok")],
-                  lambda _r: on_close(), cancel_role="ok", content=scroll, width=820)
+                  lambda _r: on_close(), cancel_role="ok", content=scroll, width=width)

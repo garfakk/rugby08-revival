@@ -11,7 +11,7 @@ from datetime import date, timedelta
 
 from app.tournament import engine, manual, weather
 
-from . import board, cabinet, features, market
+from . import board, cabinet, cup, features, goals, ground, jobs, manager, market, staff, stories
 from . import club as C
 from . import players as P
 
@@ -42,11 +42,11 @@ def candidates(career):
 
 
 def human_fixture(career, t=None):
-    for tt in ([t] if t else career.tournaments):
-        f = engine.next_human_fixture(tt)
-        if f is not None:
-            return tt, f
-    return None, None
+    """Your next match (the earliest of your competitions'): (t, f)."""
+    # not engine.next_human_fixture: it knows its own competition's day only
+    found = [(tt, f) for tt in ([t] if t else career.tournaments) for f in tt.fixtures
+             if not f.played and f.ready and engine.is_human_fixture(tt, f)]
+    return min(found, key=lambda x: x[1].date or "9999", default=(None, None))
 
 
 def due_human(career):
@@ -61,9 +61,6 @@ def due_human(career):
 
 def window(career):
     """'summer' / 'winter' / None."""
-    if career.mode == "world_league":
-        from . import worldleague
-        return worldleague.window(career)
     d = career.today
     league = career.league
     first = min((_fdate(f) for f in league.fixtures if f.date), default=None) if league else None
@@ -84,7 +81,7 @@ def week_tick(career):
     T = career.T
     rng = career.rng("week", career.data["date"])
     load = T["training_load"]
-    wl = career.mode == "world_league"
+    faster = 1 + staff.perk_value(career, career.user_club, "recovery") / 100.0
     for pid, p in career.players.items():
         c = p.components.get("career")
         if not c or c.get("retired"):
@@ -93,6 +90,8 @@ def week_tick(career):
         f = p.components.get("fatigue")
         fitness = int(p.base.get("fitness") or 60)
         rec = T["fatigue_recovery"] + (fitness - 60) / 5.0 + T["fitness_effect"] * (C.skill(club, "fitness") - 10)
+        if p.team_id == career.user_club:
+            rec *= faster
         if f is not None:
             f["level"] = int(max(0, min(100, f.get("level", 0) - rec + load)))
         c["morale"] = round(c.get("morale", 60) + (60 - c.get("morale", 60)) * 0.05 * T["morale_drift"], 1)
@@ -104,29 +103,25 @@ def week_tick(career):
         if club["kind"] != "club":
             continue
         C.pitch_week(career, club)
-        if wl:
-            continue
         career.ledger(cid, -C.running_cost_week(career, cid), "wages & running costs")
         career.ledger(cid, C.merch_week(career, club), "merchandise")
         if career.today.day <= 7:
             # the first week of a month: a twelfth of the broadcast deal and
             # of every sponsor's fixed fee (bonuses are paid as they are won)
-            career.ledger(cid, T["broadcast"].get(club.get("category"), T["broadcast"]["default"]) / 12.0,
-                          "broadcast")
+            career.ledger(cid, C.tv_money(career, club) / 12.0, "broadcast")
             fixed = sum(float(s.get("fixed") or 0) for s in club.get("sponsors", []))
             if fixed:
                 career.ledger(cid, fixed / 12.0, "sponsors")
     features.straps_week(career, rng)
-    if not wl and career.user_club and career.today.month in (1, 4) and career.today.day <= 7:
+    if career.user_club and career.today.month in (1, 4) and career.today.day <= 7:
         ending = [career.players[q].name for q in career.clubs[career.user_club]["squad"]
                   if int(career.cc(q).get("contract", {}).get("until", 9999)) <= int(career.season)]
         if ending:
             career.news(f"Contracts ending this season: {', '.join(ending)}.", "contract", [career.user_club])
-    if wl:
-        from . import worldleague
-        worldleague.week(career, rng)
-    else:
-        market.week(career, rng)
+    ground.week(career)
+    market.week(career, rng)
+    stories.week(career, career.rng("story", career.data["date"]))
+    jobs.week(career, career.rng("jobs", career.data["date"]))
     career.set_today(career.today + timedelta(days=7))
 
 
@@ -146,6 +141,7 @@ def pre_match(career, t, f):
         info.update(att)
     else:
         info.update({"attendance": None, "fill": 0.9, "crowd": "full"})
+    info["fans"] = C.fans_in_colours(home, career.clubs.get(f.away) or {})
     career.data["match_info"][f.id] = info
     _mult, inj = C.condition_effect(cond)
     t.components["_injury_rate_base"] = t.components.get("_injury_rate_base", t.options.get("injury_rate", 1.0))
@@ -163,20 +159,16 @@ def post_match(career, t, f):
     T = career.T
     home, away = career.clubs.get(f.home) or {}, career.clubs.get(f.away) or {}
     winner = res.winner_id()
-    wl = career.mode == "world_league"
     if home.get("kind") == "club" and info.get("attendance") is not None:
-        if not wl:
-            career.ledger(f.home, info["gate"] + info["hospitality"] - info["costs"], "matchday")
+        career.ledger(f.home, info["gate"] + info["hospitality"] - info["costs"], "matchday")
         C.pitch_wear(career, home, info.get("forecast") or {})
         home.setdefault("fills", []).append(info.get("fill", 0))
         rec = career.data["records"].setdefault(f.home, {})
         if info["attendance"] > rec.get("attendance", {}).get("value", 0):
             rec["attendance"] = {"value": info["attendance"], "date": career.data["date"],
                                  "stadium": info.get("stadium")}
-    if away.get("kind") == "club" and not wl:
+    if away.get("kind") == "club":
         career.ledger(f.away, -T["travel_per_away"], "travel")
-    if not wl and career.user_club in (f.home, f.away) and career.data.get("sponsor_choice"):
-        C.choose_main_sponsor(career)            # not chosen by the first match: the best offer
     for side, club in ((res.home, home), (res.away, away)):
         if club.get("kind") != "club":
             continue
@@ -184,9 +176,12 @@ def post_match(career, t, f):
         club["popularity"] = round(max(5, min(100, club["popularity"] + (T["popularity_win"] if won else 0 if drew
                                                                           else T["popularity_loss"]))), 2)
         opp = away if club is home else home
-        if wl:
-            continue
-        board.match_result(career, side.team_id, won, drew, club["reputation"] >= opp.get("reputation", 75))
+        favourite = club["reputation"] >= opp.get("reputation", 75)
+        board.match_result(career, side.team_id, won, drew, favourite)
+        if side.team_id == career.user_club:
+            manager.match_played(career, f, favourite)
+            goals.settle(career, f)
+            stories.match_played(career, f)
         for s in club.get("sponsors", []):
             b = s.get("bonus") or {}
             amount = 0
@@ -201,9 +196,10 @@ def post_match(career, t, f):
     for side in (res.home, res.away):
         if side.team_id in career.human_ids():
             _records(career, side.team_id, res, winner == side.team_id, winner is None)
-    if wl:
+    if career.mode == "world_league":
         from . import worldleague
         worldleague.post_match(career, t, f)
+    cup.post_match(career, t, f)
     for tt in career.tournaments:
         if tt.finished and tt.id not in career.data.setdefault("closed", []):
             career.data["closed"].append(tt.id)
@@ -260,13 +256,16 @@ def _sim_day(career, t, include_human=False):
 
 def advance(career, include_human=False, max_steps=5000):
     """Play forward until a user's match is due (or, include_human, to the
-    end of the season). Returns {"stop": "human"|"season_end"|"stuck", ...}."""
+    end of the season, or the sack). Returns {"stop": "human"|"season_end"|
+    "sacked"|"stuck", ...}."""
     steps = 0
     while steps < max_steps:
         steps += 1
         if season_over(career):
             career.data["finished_season"] = True
             return {"stop": "season_end"}
+        if include_human and career.data.get("sacked"):
+            return {"stop": "sacked"}
         cands = candidates(career)
         if not cands:
             return {"stop": "stuck"}

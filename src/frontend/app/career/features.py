@@ -17,6 +17,7 @@ from app.tournament.strength import POSITION_WEIGHTS, group_of
 
 from . import club as C
 from . import players as P
+from . import staff
 from .model import CAREERS
 
 CURRENT = {}            # tournament id -> fixture being prepared / played
@@ -165,6 +166,7 @@ def _injury_bookkeeping(t, fixture, result, rng):
         med = C.skill(club, "medical") if club.get("kind") == "club" else 10
         fac = (club.get("facilities") or {}).get("medical", 0)
         scale = max(0.5, 1 - career.T["medical_effect"] * (med - 10) - 0.05 * fac)
+        scale *= 1 - staff.perk_value(career, side.team_id, "injuries") / 100.0
         for line in side.players:
             p = t.players.get(line.pid)
             if not p or not line.injured:
@@ -177,8 +179,9 @@ def _injury_bookkeeping(t, fixture, result, rng):
                 c.data["career_scaled"] = True
                 cc = _cc(p)
                 if cc is not None:
+                    side = c.data.setdefault("side", career.rng("side", fixture.id, p.pid).choice(("left", "right")))
                     cc.setdefault("look", {})["pending_injury"] = {
-                        "type": c.data.get("type", "injury"), "matches": c.matches_left or 1}
+                        "type": c.data.get("type", "injury"), "matches": c.matches_left or 1, "side": side}
 
 
 @on("match_completed", priority=85)
@@ -266,10 +269,15 @@ def straps_week(career, rng):
         look.pop("pending_injury", None)
         if not part:
             continue
-        side = rng.choice(("left", "right"))
+        side = pend.get("side") or rng.choice(("left", "right"))
         n = None if pend["type"] == "torn ACL" else pend["matches"] + rng.randint(2, 4)
         if part == "headgear":
             look["headgear_season"] = career.season
             continue
-        look.setdefault("straps", []).append({"part": part, "side": side, "matches_left": n, "why": pend["type"]})
+        # hurt again at the same place: one strap there
+        look["straps"] = [s for s in look.get("straps", []) if (s["part"], s["side"]) != (part, side)
+                          or s.get("matches_left") is None]
+        if any((s["part"], s["side"]) == (part, side) for s in look["straps"]):
+            continue
+        look["straps"].append({"part": part, "side": side, "matches_left": n, "why": pend["type"]})
         c["look"] = look

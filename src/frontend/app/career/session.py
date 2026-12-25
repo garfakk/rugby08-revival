@@ -23,7 +23,8 @@ from app.tournament.session import TournamentSession
 
 from shared.log import get_logger
 
-from . import api, calendar, dressing, features, looks, scoreline, tuning, world  # noqa: F401 (looks registers)
+from . import (api, calendar, dressing, features, ground, looks, players, scoreline, sponsors, staff,  # noqa: F401 (looks registers)
+               tuning, world)
 
 log = get_logger(__name__)
 from .model import CAREERS, Career
@@ -32,7 +33,16 @@ from .model import CAREERS, Career
 class CareerSession:
     def __init__(self, career: Career):
         self.career = career
-        features.rebuild_duty(career)
+        self._ready()
+
+    def _ready(self):
+        """What a career needs around it; a save made before the staff and
+        the stands gets them here."""
+        features.rebuild_duty(self.career)
+        staff.ensure(self.career)
+        ground.true_seats(self.career)
+        ground.ensure(self.career)
+        sponsors.ensure(self.career)
 
     # ── lifecycle ──
     @classmethod
@@ -99,7 +109,7 @@ class CareerSession:
             self.drop_snapshot(kind)
         self.close()
         self.career = Career.load(self.id, ds)
-        features.rebuild_duty(self.career)
+        self._ready()
         return True
 
     # ── queries ──
@@ -124,7 +134,8 @@ class CareerSession:
 
     def view(self, name, **kw):
         with self.career.lock:
-            return api.VIEWS[name](self.career, **kw)
+            with players.remembering():          # a view only reads
+                return api.VIEWS[name](self.career, **kw)
 
     def act(self, name, **kw) -> dict:
         return api.act(self.career, name, kw)
@@ -143,6 +154,7 @@ class CareerSession:
 
     def simulate_season(self) -> dict:
         self.snapshot("last_match")
+        sponsors.sign_all(self.career)
         r = calendar.advance(self.career, include_human=True)
         self.save()
         return r
@@ -184,27 +196,35 @@ class CareerSession:
         apply_match_day(cfg, info)
         # the home club's sponsors on the boards, pitch and pads (players'
         # looks come through the tournament look modifier, looks.py)
+        try:
+            self._dressed = dressing.prepare(career, f, cfg)
+        except Exception:                      # never stop a match for a decoration
+            log.exception("career: sponsor dressing failed")
+            self._dressed = None
         if career.mode == "world_league":
-            # the stock game's World League dressing and trophies
+            # the stock game's World League pads and trophies
             from . import worldleague
             worldleague.dress(cfg, t, info)
-            self._match_data_overrides = {}
-        else:
-            try:
-                self._match_data_overrides = dressing.prepare(career, f, cfg)
-            except Exception:                      # never stop a match for a decoration
-                log.exception("career: sponsor dressing failed")
-                self._match_data_overrides = {}
         from shared.user_prefs import user_prefs
         if user_prefs.wind_mode == "advanced" and cfg.wind_power is None:
             from app.game_data import random_wind
             cfg.wind_power, cfg.wind_dir_deg = random_wind(engine.fixture_rng(t, f, "wind"))
         return cfg, repairs
 
+    def wear_kits(self, t, f, cfg):
+        """The kits are picked: what is worn under them follows."""
+        try:
+            looks.wear_kits(self.career, t, f, cfg)
+        except Exception:                      # never stop a match for a decoration
+            log.exception("career: baselayer colours failed")
+
     def finish_match_data(self, match_data):
         """What the career changes in the built match (after build_match_data)."""
-        if match_data:
-            match_data.update(getattr(self, "_match_data_overrides", None) or {})
+        if match_data and getattr(self, "_dressed", None):
+            try:
+                dressing.paint_pitch(self._dressed, match_data)
+            except Exception:                  # never stop a match for a decoration
+                log.exception("career: pitch logos failed")
         return match_data
 
     def finish_game(self, t, f, game_result: dict):
@@ -265,8 +285,8 @@ def apply_match_day(cfg, info):
     attendance, the pitch texture of the pitch's condition."""
     if not info:
         return
-    if info.get("crowd"):
-        cfg.crowd_size = info["crowd"]
+    if info.get("fill"):
+        cfg.crowd_fill, cfg.crowd_fans = info["fill"], info.get("fans")
     if info.get("texture"):
         cfg.pitch_texture = info["texture"]
 

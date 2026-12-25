@@ -15,6 +15,8 @@ A layout is a list of logos, each {"kind", "x", "z", "size", "angle"}:
          line seen from the main stand), z along it
   size   metres, the logo's long side
   angle  degrees, 0 = the long side along the pitch
+  cell   optional, side logos: the part of pitch_logo_2 shown, (left, top,
+         right, bottom) in shares of the picture, instead of its half
 
 The model (ELF .o, olib) keeps its vertex and index buffers in .data, bound
 by relocated pointers with their counts beside them. `build` writes new
@@ -197,9 +199,13 @@ def clean(layout):
         if not isinstance(logo, dict) or logo.get("kind") not in KINDS:
             continue
         try:
-            out.append({"kind": logo["kind"], "x": float(logo.get("x", 0)), "z": float(logo.get("z", 0)),
-                        "size": max(0.5, min(60.0, float(logo.get("size", 8)))),
-                        "angle": (float(logo.get("angle", 0)) + 180) % 360 - 180})
+            entry = {"kind": logo["kind"], "x": float(logo.get("x", 0)), "z": float(logo.get("z", 0)),
+                     "size": max(0.5, min(60.0, float(logo.get("size", 8)))),
+                     "angle": (float(logo.get("angle", 0)) + 180) % 360 - 180}
+            if logo.get("cell") and logo["kind"] != "centre":
+                left, top, right, bottom = (float(v) for v in logo["cell"])
+                entry["cell"] = (left, top, right, bottom)
+            out.append(entry)
         except (TypeError, ValueError):
             continue
     return out[:MAX_LOGOS]
@@ -241,6 +247,10 @@ def _meshes(model, layout):
             x0, z0 = logo["x"] * UNITS_PER_M, logo["z"] * UNITS_PER_M
             base = len(verts)
             for x, y, z, u, v in t_verts:
+                if logo.get("cell"):
+                    left, top, right, bottom = logo["cell"]
+                    v = top + (v - (0.5 if logo["kind"] == "side_b" else 0.0)) * 2 * (bottom - top)
+                    u = left + u * (right - left)
                 rx, rz = _rot(x * scale, z * scale, logo["angle"])
                 verts.append((x0 + rx, y, z0 + rz, u, v))
             part = [base + i for i in t_strip]

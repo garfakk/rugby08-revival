@@ -302,7 +302,7 @@ def test_shirt_names_lettered_on_the_back_textures(tmp_path, monkeypatch, run_ma
 
 @pytest.mark.parametrize("match_type, flags, expected", [
     ("world_cup", None, True), ("world_cup", False, False),
-    ("exhibition", None, None), ("exhibition", True, True)])
+    ("exhibition", None, False), ("exhibition", True, True)])
 def test_world_cup_stadium_flags_default_on(ds, match_type, flags, expected):
     cfg = make_match_config(ds)
     cfg.match_type, cfg.stadium_flags = match_type, flags

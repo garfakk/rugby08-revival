@@ -144,13 +144,13 @@ Ball (2 images, 256×128), banners (4 images, 512×128) and the 3 small logos (1
 
 `Tools > Tournament editor` (or `CREATE YOUR OWN` in Tournament) builds a competition of your own; `New tournament` then lists it like the others, and `PLAY` in the editor opens it there. Each one is a file in `user_data/custom_tournaments/`.
 
-The list also has the game's own competitions (Six Nations 2024, Top 14...): open one to change its name, rules, look or teams (`⇄` swaps a team, it takes the other's games; a team the data lacks can be swapped in). Its format and calendar stay the real ones. `RESET` gives the original back. These edits are kept in `user_data/custom_tournaments/edits/`.
+The list also has the game's own competitions (Six Nations 2024, Top 14...): open one to change its name, rules, look or teams (`⇄` swaps a team, it takes the other's games; a team the data lacks can be swapped in). Its format and calendar stay the real ones. `RESET` gives the original back. `COPY` makes one of your own from it (a club league: its latest season), with its teams, pools, rules, play-offs and grounds, where everything can be changed; the matches are drawn up afresh. The Nations Championship can't be copied: its pools play each other. These edits are kept in `user_data/custom_tournaments/edits/`.
 
-`+ NEW` offers ready-made shapes (a Six Nations, a World Cup, a club league, a European cup, a knockout cup) already filled with the best teams of the data, or a blank one. Five tabs, and the right side always shows the shape, the numbers and what stops it being played:
+`+ NEW` offers ready-made shapes (a Six Nations, a World Cup, a club league, a European cup, a knockout cup) already filled with the best teams of the data, or a blank one. `NEXT` walks through the tabs; `+ RULES AND SCHEDULE` adds those two tabs and the finer settings (`FEWER OPTIONS` hides them). The right side always shows the shape, the numbers and what stops it being played; `FIX` goes to it:
 
-- `SETUP`: name, season (the squads that play), and the format: a league (optional play-offs, or every club of a data category, one edition per season), pools then knockouts, or a straight knockout cup, with how the knockouts go (who goes through, pairing, bronze final, a drawn game)
-- `TEAMS`: `+ ADD TEAMS` ticks several at once (type a name or a category, `ALL` ticks what the search shows). `AUTO-FILL…` takes the best or random teams of a source, `SHUFFLE` deals them again, `⇄` moves a team to another pool, `▲ ▼` order a cup's draw (seed 1 first), `✎` renames a pool
-- `RULES`: table points (presets or your own), tie-breakers in order, discipline, half length and injuries / fatigue / suspensions
+- `SETUP`: name, season (the squads that play), and the format: a league (optional play-offs, or every club of a data category, one edition per season), pools then knockouts, or a straight knockout cup, with how the knockouts go (who goes through, who meets who, bronze final, a drawn game)
+- `TEAMS`: click a crest to put a team in or take it out (the letter is its pool). `+ ADD TEAMS` ticks several at once (type a name or a category, `ALL` ticks what the search shows). `AUTO-FILL…` takes the best or random teams of a source, `SHUFFLE` deals them again, `⇄` moves a team to another pool, `▲ ▼` order a cup's draw (seed 1 first), `✎` renames a pool
+- `RULES`: table points (a preset, or `Custom` to set each one), tie-breakers in order, discipline, half length and injuries / fatigue / suspensions
 - `SCHEDULE`: home grounds or neutral stadiums, the final's stadium, when the first round is and the days between rounds
 - `LOOK`: description, the game's presentation, the look of a competition (ball, logos, pitch logo, boards), competition squads and kits, the trophy lift
 

@@ -1,39 +1,27 @@
 """
 career/dressing.py — the club's sponsors on show in the game.
 
-For a career club's home match, generated per match into the career's
-folder (never the data pack):
+For a match at a career club's own ground, generated per match into the
+career's folder (never the data pack). A spot with no deal stays blank.
 
-  ad boards     one ad per sponsor (the boards sponsor first), handed to the
-                match as an ads set (app/dressing: cfg.adboards)
-  pitch logo    the pitch-logo sponsor painted on the centre and 22 m logos
-                (match_data "pitch_logos")
-  post pads     the pads sponsor written along the stadium's own pads
+  ad boards     the main sponsor's and three more, handed to the match
+                as an ads set (app/dressing: cfg.adboards)
+  pitch logos   the competition's in the centre, the sponsors' where the
+                manager placed them (paint_pitch)
+  posts, grass  the manager's picks (ground.POSTS, GRASS)
+  post pads     the sponsor's name along the stadium's own pads
 
-A sponsor's look (colours, letters) comes from its name: the same brand
-always looks the same. A club with no sponsor keeps the stadium's dressing.
+A sponsor's logo is made from its name (brands.py).
 """
-import hashlib
 import os
 import shutil
 
 from PIL import Image, ImageDraw, ImageFont
 
-FONTS = ("Anton-Regular.ttf", "BebasNeue-Regular.ttf", "RussoOne-Regular.ttf", "Oswald-Variable.ttf",
-         "BarlowCondensed-ExtraBold.ttf", "AlfaSlabOne-Regular.ttf")
-BRAND_COLOURS = [((14, 40, 92), (255, 255, 255)), ((200, 16, 46), (255, 255, 255)), ((255, 204, 0), (20, 20, 20)),
-                 ((0, 122, 61), (255, 255, 255)), ((20, 20, 20), (255, 196, 0)), ((255, 255, 255), (10, 60, 140)),
-                 ((0, 156, 222), (255, 255, 255)), ((255, 102, 0), (255, 255, 255)), ((90, 30, 120), (255, 255, 255)),
-                 ((240, 240, 240), (190, 20, 30)), ((0, 70, 60), (230, 200, 120)), ((30, 30, 30), (255, 255, 255))]
+from . import balls, brands, ground, sponsors
+
 AD_SIZE = (768, 256)                 # one ad band of a board sheet is about 3:1
-PITCH_SIZES = {1: (256, 256), 2: (128, 128)}
-
-
-def brand(name):
-    """(background, text colour, font file) of a sponsor, from its name."""
-    h = int(hashlib.md5(name.encode("utf-8")).hexdigest(), 16)
-    bg, fg = BRAND_COLOURS[h % len(BRAND_COLOURS)]
-    return bg, fg, FONTS[(h // 97) % len(FONTS)]
+SHEET = 512                          # the pitch sponsors' picture
 
 
 def _font(file, px):
@@ -56,36 +44,31 @@ def _fit_text(draw, text, file, box_w, box_h):
     return f, draw.textbbox((0, 0), text, font=f)
 
 
-def word_mark(name, size, transparent=False, upper=True):
-    """The sponsor's name on its colours, centred, as large as fits."""
-    bg, fg, file = brand(name)
-    img = Image.new("RGBA", size, (0, 0, 0, 0) if transparent else bg + (255,))
-    draw = ImageDraw.Draw(img)
-    text = name.upper() if upper else name
-    w, h = size
-    f, (l, t, r, b) = _fit_text(draw, text, file, int(w * 0.9), int(h * 0.62))
-    draw.text(((w - (r - l)) / 2 - l, (h - (b - t)) / 2 - t), text, font=f, fill=fg + (255,))
-    return img
+def blank_colour(club):
+    """An unsold ad: a plain board in the club's colour."""
+    from .looks import hex_rgb
+    return hex_rgb(club.get("kit_color")) or (32, 36, 40)
 
 
-def pitch_mark(name, size):
-    """A painted-on-grass logo: the name in the brand's text colour inside a
-    ring, on a transparent ground."""
-    bg, fg, file = brand(name)
-    w, h = size
-    img = Image.new("RGBA", size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-    pad = max(2, w // 24)
-    draw.ellipse((pad, pad, w - pad, h - pad), fill=bg + (200,), outline=fg + (230,), width=max(2, w // 40))
-    text = name.split()[0].upper()
-    f, (l, t, r, b) = _fit_text(draw, text, file, int(w * 0.7), int(h * 0.3))
-    draw.text(((w - (r - l)) / 2 - l, (h - (b - t)) / 2 - t), text, font=f, fill=fg + (255,))
-    return img
+def board_images(club, size=AD_SIZE):
+    """The ads of the four boards, in order: a sponsor's, or a blank one."""
+    out = []
+    for spot in sponsors.BOARDS:
+        d = sponsors.deal(club, spot)
+        out.append(brands.board(d["name"], size) if d else Image.new("RGBA", size, blank_colour(club) + (255,)))
+    return out
 
 
-def _ordered(sponsors):
-    """Sponsors in board order: the boards deal first, then the bigger deals."""
-    return sorted(sponsors, key=lambda s: (s.get("slot") != "boards", -float(s.get("fixed") or 0)))
+def pitch_sheet(club):
+    """The pitch sponsors in one picture, a cell each (sponsors.cell); see-through
+    where none is sold."""
+    sheet = Image.new("RGBA", (SHEET, SHEET), (0, 0, 0, 0))
+    for i, spot in enumerate(sponsors.PITCH):
+        d = sponsors.deal(club, spot)
+        if d:
+            left, top, right, bottom = (round(v * SHEET) for v in sponsors.cell(i))
+            sheet.paste(brands.painted(d["name"], (right - left, bottom - top)), (left, top))
+    return sheet
 
 
 def match_folder(career):
@@ -94,8 +77,10 @@ def match_folder(career):
 
 
 def home_club(career, fixture):
+    """The club playing at its own ground (None at a neutral one)."""
     club = career.clubs.get(fixture.home) or {}
-    return club if club.get("kind") == "club" else None
+    here = club.get("kind") == "club" and str(fixture.stadium_id) == str(club.get("stadium_id"))
+    return club if here else None
 
 
 def on_show(career, fixture):
@@ -103,54 +88,113 @@ def on_show(career, fixture):
     club = home_club(career, fixture)
     if not club:
         return {}
-    sponsors = club.get("sponsors") or []
     out = {}
-    if sponsors:
-        out["ad boards"] = ", ".join(s["name"] for s in _ordered(sponsors))
-    for slot, label in (("pitch_logo", "pitch logo"), ("pads", "post pads")):
-        s = next((x for x in sponsors if x.get("slot") == slot), None)
-        if s:
-            out[label] = s["name"]
+    for label, spots in (("ad boards", sponsors.BOARDS), ("pitch", tuple(sponsors.PITCH)), ("post pads", ("pads",)),
+                         ("ball", ("ball",))):
+        names = [d["name"] for d in (sponsors.deal(club, s) for s in spots) if d]
+        if names:
+            out[label] = ", ".join(names)
     return out
+
+
+def dress(club, folder, pads_ref):
+    """Make the club's ads, pads, posts and pitch sheet in `folder` (emptied
+    first): {"ads", "pads", "posts", "sheet"} paths; None = the stadium's own."""
+    shutil.rmtree(folder, ignore_errors=True)
+    os.makedirs(os.path.join(folder, "ads"))
+    for i, image in enumerate(board_images(club)):
+        image.save(os.path.join(folder, "ads", f"ad_{i:02d}.png"))
+    sheet = os.path.join(folder, "pitch_logo_2.png")
+    pitch_sheet(club).save(sheet)
+    return {"ads": os.path.join(folder, "ads"), "pads": _pads(pads_ref, club, folder),
+            "posts": _posts(club, folder), "sheet": sheet}
 
 
 def prepare(career, fixture, cfg):
     """Generate this match's sponsor dressing and set it on `cfg`. Returns
-    the match_data overrides ({"pitch_logos": pattern} or {})."""
-    club = home_club(career, fixture)
-    sponsors = (club or {}).get("sponsors") or []
-    if not sponsors:
-        return {}
-    folder = match_folder(career)
-    shutil.rmtree(folder, ignore_errors=True)
-    os.makedirs(os.path.join(folder, "ads"))
-    # ad boards: every sponsor, at least three ads so the rows differ
-    names = [s["name"] for s in _ordered(sponsors)]
-    while len(names) < 3:
-        names += names
-    for i, name in enumerate(names[:9]):
-        word_mark(name, AD_SIZE).save(os.path.join(folder, "ads", f"ad_{i:02d}.png"))
-    cfg.adboards = os.path.join(folder, "ads")
-    overrides = {}
-    logo = next((s for s in sponsors if s.get("slot") == "pitch_logo"), None)
-    if logo:
-        for n, size in PITCH_SIZES.items():
-            pitch_mark(logo["name"], size).save(os.path.join(folder, f"pitch_logo_{n}.png"))
-        overrides["pitch_logos"] = os.path.join(folder, "pitch_logo_%.png")
-    pads = next((s for s in sponsors if s.get("slot") == "pads"), None)
-    if pads:
-        path = _pads(cfg, pads["name"], folder)
-        if path:
-            cfg.pads = path
-    return overrides
-
-
-def _pads(cfg, name, folder):
-    """The stadium's pads with the sponsor's name along the two pad textures."""
+    what paint_pitch needs once the match is built, or None."""
     from app import dressing as D
+    club = home_club(career, fixture)
+    if not club:
+        return None
+    made = dress(club, match_folder(career), D.resolve(cfg, "pads"))
+    cfg.adboards = made["ads"]
+    cfg.pads = made["pads"] or cfg.pads
+    cfg.posts = made["posts"] or cfg.posts
+    ball = balls.make(career, club, match_folder(career), cfg.ball_choice)
+    if ball:
+        cfg.ball_choice = {"path": ball}
+    g = club.get("ground") or {}
+    cfg.ad_motion = g.get("ads") or ""
+    cfg.mowing = looks_of_grass(g.get("grass"))
+    return {"club": club, "folder": match_folder(career)}
+
+
+def looks_of_grass(key):
+    return dict(ground.GRASS.get(key) or {}) or None
+
+
+def paint_pitch(made, match_data):
+    """The built match's pitch: the competition's logo in the centre, the
+    club's sponsors where they were placed."""
+    from shared.config import config
+    pattern = match_data.get("pitch_logos") or ""
+    centre = os.path.join(config.mod_data_directory, pattern.replace("%", "1")) if pattern else ""
+    has = os.path.isfile(centre)
+    out = os.path.join(made["folder"], "pitch_logo_1.png")
+    if has:
+        shutil.copyfile(centre, out)
+    else:
+        Image.new("RGBA", (256, 256), (0, 0, 0, 0)).save(out)
+    match_data.update(pitch_logos=os.path.join(made["folder"], "pitch_logo_%.png"),
+                      pitch_logo_sheet=os.path.join(made["folder"], "pitch_logo_2.png"),
+                      pitch_logo_layout=sponsors.layout(made["club"], has))
+
+
+def centre_logo(career):
+    """The picture of the league's own pitch logo ("" = none)."""
+    from app import competition_branding
+    tpl = career.league.template if career.league else {}
+    ds, key, season = career.ds, tpl.get("branding"), str(tpl.get("branding_season") or career.season)
+    seasons = (getattr(ds, "tournaments", None) or {}).get(key) or {}
+    if not seasons:
+        return ""
+    tid, info = competition_branding.resolve(ds, f"{key}:{season}" if season in seasons else key)
+    path = os.path.join(ds.tournaments_folder_path.get(tid, ""), (info or {}).get("pitch_logo", "").replace("%", "1"))
+    return path if tid and os.path.isfile(path) else ""
+
+
+def _posts(club, folder):
+    """The posts picked for the ground (ground.POSTS); None = the stadium's."""
+    look = ground.POSTS.get((club.get("ground") or {}).get("posts") or "")
+    if not look:
+        return None
+    if look.get("ref"):
+        return look["ref"]
+    from backend import stadium_dressing as SD
+    w, h = SD.POSTS_SIZE
+    white, colour = (240, 240, 240, 255), blank_colour(club) + (255,)
+    if min(colour[:3]) > 190:                          # a white kit: dark on white
+        colour = (25, 25, 25, 255)
+    im = Image.new("RGBA", (w, h), white if look["pattern"] == "hoops" else colour)
+    draw = ImageDraw.Draw(im)
+    if look["pattern"] == "hoops":
+        for y in range(60, h, 180):
+            draw.rectangle((0, y, w, y + 89), fill=colour)
+    else:
+        draw.rectangle(SD.XBAR_MIDDLE, fill=white)
+    out = os.path.join(folder, "posts.png")
+    im.save(out)
+    return out
+
+
+def _pads(pads_ref, club, folder):
+    """The stadium's pads with the sponsor's name along the two pad textures,
+    or plain in the club's colour."""
+    d = sponsors.deal(club, "pads")
     from backend import stadium_dressing as SD
     try:
-        images = SD.load(D.resolve(cfg, "pads"), "pads")
+        images = SD.load(pads_ref, "pads")
     except (OSError, ValueError):
         images = {}
     if not images.get("pada") and not images.get("padb"):
@@ -163,7 +207,7 @@ def _pads(cfg, name, folder):
         w, h = im.size
         # the pad wraps the post: the name runs up it, the picture's long side
         long_, short = (h, w) if h >= w else (w, h)
-        mark = word_mark(name, (long_, short))
+        mark = brands.board(d["name"], (long_, short)) if d else Image.new("RGBA", (long_, short), blank_colour(club) + (255,))
         if h >= w:
             mark = mark.transpose(Image.ROTATE_90)
         images[tag] = mark.resize(im.size)

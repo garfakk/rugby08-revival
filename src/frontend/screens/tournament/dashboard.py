@@ -32,7 +32,7 @@ from PyQt5.QtWidgets import (QApplication, QFrame, QGridLayout, QHBoxLayout, QSt
 
 from app.input import KEYMAP, Action
 from app.screen_base import Screen
-from app.tournament import calendar, engine, report, rules, standings, stats, weather
+from app.tournament import calendar, engine, report, rules, stats, weather
 from shared.user_prefs import user_prefs
 from ui import motion
 from ui.broadcast import Card, HintBar, display_label, eyebrow_label, label_css, page_header
@@ -48,8 +48,9 @@ from ui.widgets import style_button
 from . import moments
 from .bracket import BracketView
 from .common import (DataTable, FormStrip, NewsItem, PixmapLabel,
-                     ScoreCard, Section, SectionTitle, Tag, YOU_TINT, clear_layout,
-                     competition_emblem, hline, section, tournament_crest, transparent)
+                     ScoreCard, SectionTitle, Tag, YOU_TINT, clear_layout,
+                     competition_emblem, fill_fixtures, fixtures_table, hline, section, standings_table,
+                     tournament_crest, transparent, without_round)
 from .manual_result import ManualResultView
 from .pitch import LineupPitch
 from .prefs import PrefsPanel
@@ -66,15 +67,6 @@ HEADLINES_SHOWN = 3       # news items on Home
 _EXPERT_ACTIONS = {"simulate", "late_start", "forced", "sim_title", "sim_end", "undo_match"}
 
 
-def _without_round(f) -> str:
-    """The fixture's label less its round ("Pool A · Round 2" -> "Pool A"):
-    the round is the table's section header."""
-    suffix = f" · {f.round_name}"
-    if f.round_name and f.label == f.round_name:
-        return ""                  # a one-league stage: the round is all there is
-    return f.label[:-len(suffix)] if f.round_name and f.label.endswith(suffix) else f.label
-
-
 def team_form(t, team_id, n=5):
     """W/D/L of the team's last n played matches, oldest first."""
     out = []
@@ -85,23 +77,24 @@ def team_form(t, team_id, n=5):
     return out[-n:]
 
 
-class _TeamBlock(QWidget):
+class TeamBlock(QWidget):
     """One side of the hero card: crest, name, form."""
 
     CREST = 116
 
-    def __init__(self, side):
+    def __init__(self, side, crest=None, name_size=28):
         super().__init__()
+        self.CREST = crest or self.CREST
         transparent(self, f"hero{side}")
         self.side = side
         right = side == "away"
         h = QHBoxLayout(self)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(18)
+        h.setSpacing(18 if self.CREST > 90 else 12)
         self.crest = PixmapLabel(self.CREST)
         v = QVBoxLayout()
         v.setSpacing(6)
-        self.name = display_label("", 28, QFont.Bold, track=1.0)
+        self.name = display_label("", name_size, QFont.Bold, track=1.0)
         self.name.setWordWrap(True)
         self.form = FormStrip(cell=18, align_right=right)
         align = Qt.AlignRight if right else Qt.AlignLeft
@@ -239,8 +232,8 @@ class TournamentDashboardScreen(Screen):
         mv.setSpacing(12)
         teams = QHBoxLayout()
         teams.setSpacing(12)
-        self.home_block = _TeamBlock("home")
-        self.away_block = _TeamBlock("away")
+        self.home_block = TeamBlock("home")
+        self.away_block = TeamBlock("away")
         teams.addWidget(self.home_block, stretch=1)
         vs = QVBoxLayout()
         vs.addStretch(1)
@@ -394,10 +387,7 @@ class TournamentDashboardScreen(Screen):
         fv = QVBoxLayout(fixtures_page)
         fv.setContentsMargins(0, 0, 0, 0)
         # a list to read, nothing to pick: a played match has its report icon
-        self.fixtures = DataTable(["Round", "Venue", "Home", "", "Away", ""], stretch_col=2,
-                                  widths={0: 150, 1: 220, 3: 120, 4: 280, 5: 56},
-                                  header_align={2: Qt.AlignRight})
-        self.fixtures.set_static()
+        self.fixtures = fixtures_table()
         fv.addWidget(self.fixtures, stretch=1)
         # YOUR MATCHES: one roomy row per match, no round headers in between
         self.my_fixtures = DataTable(["Round", "Date", "Venue", "Home", "", "Away", "Result", ""],
@@ -670,7 +660,8 @@ class TournamentDashboardScreen(Screen):
             won = t.champion in humans
             final = next((f for f in reversed(t.fixtures) if f.final and f.result), None)
             info = [f"Final: {report.fixture_caption(t, final)} {final.result.score_text()}" if final else ""]
-            info += [f"{t.team_name(h)}: {report.campaign_summary(t, h)}" for h in humans if h != t.champion]
+            info += [f"{t.team_name(h)}: {report.campaign_summary(t, h)}" for h in humans
+                     if h != t.champion and len(humans) <= 3]
             self._show_message("tournament over", "champions" if not won else "★ you are champions",
                                t.team_name(t.champion), "  ·  ".join(x for x in info if x),
                                tournament_crest(self.ds, t, t.champion, 120))
@@ -689,7 +680,8 @@ class TournamentDashboardScreen(Screen):
                 title, info = "spectator mode", "Simulate to see who wins."
             elif not alive:
                 title = "your campaign is over"
-                info = "  ·  ".join([f"{t.team_name(h)}: {report.campaign_summary(t, h)}" for h in humans]
+                info = "  ·  ".join([f"{t.team_name(h)}: {report.campaign_summary(t, h)}" for h in humans
+                                     if len(humans) <= 3]
                                     + ["Simulate the rest to find the winner."])
             else:
                 title, info = "waiting for the draw", "The other matches decide your next opponent."
@@ -751,7 +743,7 @@ class TournamentDashboardScreen(Screen):
         humans = set(self._human_ids())
         cards = []
         for i, g in enumerate(games[:ROUND_SHOWN]):
-            card = ScoreCard(self.ds, t, g, highlight=humans, caption=_without_round(g))
+            card = ScoreCard(self.ds, t, g, highlight=humans, caption=without_round(g))
             card.activated.connect(lambda fid=g.id: self._report(fid))
             self._register_dynamic(card)
             self.rest_grid.addWidget(card, i // 2, i % 2)
@@ -773,7 +765,7 @@ class TournamentDashboardScreen(Screen):
         cards = []
         for i, g in enumerate(others[:ROUND_SHOWN]):
             # the round is the section's title: the card only says the pool
-            card = ScoreCard(self.ds, t, g, highlight=humans, caption=_without_round(g))
+            card = ScoreCard(self.ds, t, g, highlight=humans, caption=without_round(g))
             card.activated.connect(lambda fid=g.id: self._report(fid))
             self._register_dynamic(card)
             self.round_grid.addWidget(card, i // 2, i % 2)
@@ -826,47 +818,7 @@ class TournamentDashboardScreen(Screen):
         self.side_holder.addWidget(table)
 
     def _standings_table(self, t, stage, group, compact=False):
-        humans = set(self._human_ids())
-        qualify = int(stage.spec.get("qualify", 0))
-        bonus = standings.has_bonus(t.template.get("points"))
-        if compact:
-            cols = ["#", "Team", "P", "+/-", "Pts", "Form"]
-            widths = {0: 42, 2: 36, 3: 52, 4: 48, 5: 106}
-        else:
-            # no BP column for a competition without bonus points (Six Nations before 2017)
-            cols = ["#", "Team", "P", "W", "D", "L", "PF", "PA", "+/-", "BP", "Pts", "Form"]
-            widths = {0: 42, 2: 36, 3: 36, 4: 36, 5: 36, 6: 46, 7: 46, 8: 54, 9: 40, 10: 50, 11: 110}
-            if not bonus:
-                cols.remove("BP")
-                widths = {0: 42, 2: 36, 3: 36, 4: 36, 5: 36, 6: 46, 7: 46, 8: 54, 9: 50, 10: 110}
-        centred = {i: Qt.AlignHCenter for i, c in enumerate(cols) if c not in ("Team", "Form")}
-        table = DataTable(cols, stretch_col=1, widths=widths, header_align=centred)
-        rows, tint, rules = [], {}, set()
-        tab = standings.group_table(t, stage, group)
-        for i, r in enumerate(tab):
-            crest = tournament_crest(self.ds, t, r.team_id, 22)
-            name = {"text": t.team_name(r.team_id), "icon": crest,
-                    "bold": r.team_id in humans, "color": YOU_TINT if r.team_id in humans else None}
-            pos = {"text": i + 1, "color": GREEN if i < qualify else FG_TERTIARY, "align": Qt.AlignHCenter}
-            pts = {"text": r.points, "bold": True, "align": Qt.AlignHCenter}
-            diff = {"text": f"{r.points_diff:+d}", "align": Qt.AlignHCenter,
-                    "color": GREEN if r.points_diff > 0 else (FG_TERTIARY if r.points_diff == 0 else WARN)}
-            form = {"text": "", "form": "".join(r.form[-5:])}
-            c = lambda v: {"text": v, "align": Qt.AlignHCenter}  # noqa: E731
-            if compact:
-                rows.append([pos, name, c(r.played), diff, pts, form])
-            else:
-                row = [pos, name, c(r.played), c(r.won), c(r.drawn), c(r.lost), c(r.points_for),
-                       c(r.points_against), diff, c(r.bonus), pts, form]
-                rows.append(row if bonus else row[:9] + row[10:])
-            if r.team_id in humans:
-                tint[i] = YOU_TINT
-            if qualify and i == qualify - 1 and i < len(tab) - 1:
-                rules.add(i)
-        table.set_rows(rows, keys=[r.team_id for r in tab], tint=tint, rules=rules)
-        table.fit_height()
-        self._register_dynamic(table)
-        return table
+        return self._register_dynamic(standings_table(self.ds, t, stage, group, self._human_ids(), compact))
 
     def _refresh_standings(self):
         clear_layout(self.standings_holder)
@@ -935,45 +887,8 @@ class TournamentDashboardScreen(Screen):
         if self._mine_only:
             self._refresh_my_fixtures()
             return
-        t = self.t
-        humans = set(self._human_ids())
-        rows, keys = [], []
-        day = None
-        for f in sorted(t.fixtures, key=lambda f: f.day):      # stable: keeps pool order within a day
-            if f.day != day:
-                day = f.day
-                state = "current" if day == t.day and not t.finished else ""
-                when = calendar.short_date(calendar.fixture_date(t, f))
-                title = f.round_name or f"Round {day + 1}"
-                rows.append(Section(title + (f" · {when}" if when else ""), state, gap=bool(rows)))
-                keys.append(None)
-            score = (f.result.score_text() if f.result else "v")
-            win = f.result.winner_id() if f.result else None
-            home_name = t.team_name(f.home) if f.home else _ref(t, f.home_ref)
-            away_name = t.team_name(f.away) if f.away else _ref(t, f.away_ref)
-            rows.append([
-                {"text": _without_round(f), "color": FG_TERTIARY},
-                {"text": report.venue_name(self.ds, f), "color": FG_TERTIARY},
-                {"text": home_name, "icon": tournament_crest(self.ds, t, f.home, 22),
-                 "align": Qt.AlignRight, "bold": f.home in humans or (win is not None and win == f.home),
-                 "color": YOU_TINT if f.home in humans else FG_MUTED if not f.home else None},
-                {"text": score, "align": Qt.AlignHCenter, "bold": bool(f.result),
-                 "color": (INFO if f.result.source == "real" else FG_PRIMARY) if f.result else FG_MUTED},
-                {"text": away_name, "icon": tournament_crest(self.ds, t, f.away, 22),
-                 "bold": f.away in humans or (win is not None and win == f.away),
-                 "color": YOU_TINT if f.away in humans else FG_MUTED if not f.away else None},
-                "",
-            ])
-            keys.append(f.id)
-        # no row tint for your matches: the teams you control are in bold, in blue
-        self.fixtures.set_rows(rows, keys=keys)
-        self.fixtures.fit_column(0, minimum=300)      # the venue well clear of the round
+        fill_fixtures(self.fixtures, self.ds, self.t, self._human_ids())
         self._add_report_buttons(self.fixtures)
-        # the next match in view, nothing highlighted
-        nxt = next((f for f in sorted(t.fixtures, key=lambda f: f.day)
-                    if not f.played and f.id in keys), None)
-        if nxt and self.fixtures.current_key() is None:
-            self.fixtures.scroll_to_key(nxt.id)
 
     def _add_report_buttons(self, table):
         """The report icon in the last column of every played match

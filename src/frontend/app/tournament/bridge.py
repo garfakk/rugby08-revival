@@ -20,7 +20,7 @@ from shared.log import get_logger
 from app import competition_branding
 from app.state import MatchConfig
 
-from . import rules, trophy, weather
+from . import calendar, rules, trophy, weather
 from .engine import kit_variant
 from .effects import MatchContext, effective_record, effective_stats, is_available
 from .model import MatchResult, PlayerLine, SideResult
@@ -178,6 +178,8 @@ def to_match_config(ds, t, fixture) -> MatchConfig:
                                           [slot.kit(ds).get("color") for slot in (cfg.home, cfg.away)])
     cfg.match_type = game_match_type(tpl, fixture)
     cfg.match_subtype = _game_stage(t, fixture, cfg.match_type)
+    day = calendar.fixture_date(t, fixture) if fixture.final else None
+    cfg.occasion = f"Final {day.year if day else ''}".strip() if fixture.final else ""
     if tpl.get("trophy_lift", True):
         if fixture.final:
             cfg.trophy_lift = "on"

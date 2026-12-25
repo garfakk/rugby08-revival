@@ -6,7 +6,7 @@
    "category": "Italy",
    "group": "other_european",
    "ball": "logos_1/ball_%.png",
-   "banners": "logos_1/banner_%.png",
+   "banners": "flags_1/banner_%.png",
    "logos": {
     "main": "logos_1/logo.png",
     "frontend": "logos_1/logo_frontend.png",
@@ -77,7 +77,7 @@
     "158803",
     "158816",
     "158817",
-    "158804"
+    "157322"
    ],
    "enabled": true,
    "primaryStadium": "40"

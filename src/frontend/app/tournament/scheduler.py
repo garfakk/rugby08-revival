@@ -194,8 +194,8 @@ def cross_pairs(groups) -> list:
 def round_robin(teams, legs=1) -> list:
     """Berger/circle-method rounds: [[(home, away), ...], ...]. An odd team
     count gets a bye each round (that team simply has no fixture). Home and
-    away alternate as evenly as the method allows; a second leg mirrors the
-    first with venues swapped."""
+    away alternate as evenly as the method allows; each further leg mirrors
+    the one before with venues swapped."""
     teams = list(teams)
     if len(teams) < 2:
         return []
@@ -220,8 +220,9 @@ def round_robin(teams, legs=1) -> list:
                 pairs.append((a, b) if i % 2 else (b, a))
         rounds.append(pairs)
         rotating = rotating[-1:] + rotating[:-1]
-    if legs >= 2:
-        rounds += [[(b, a) for a, b in rnd] for rnd in rounds]
+    first = list(rounds)
+    for leg in range(1, int(legs)):
+        rounds += [[(b, a) for a, b in rnd] for rnd in first] if leg % 2 else first
     return rounds
 
 

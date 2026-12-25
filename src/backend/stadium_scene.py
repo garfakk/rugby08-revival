@@ -24,6 +24,7 @@ import os
 import struct
 
 import numpy as np
+from PIL import Image
 
 from backend import mod_utils as mu
 from shared.log import get_logger
@@ -254,6 +255,60 @@ def read_lights(big):
     return out
 
 
+def _picture(block):
+    """A texture of the scene; the clear texels of a DXT1 one stay clear
+    (people, rails: mod_utils reads DXT1 as solid)."""
+    im = mu.fsh_entry_image(block).convert("RGBA")
+    if block[0] == mu.FSH_CODE_DXT1:
+        n = ((im.width + 3) // 4) * ((im.height + 3) // 4)
+        raw = np.frombuffer(block[16:16 + n * 8], np.uint8).reshape(n, 8).astype(np.uint32)
+        three = (raw[:, 0] | raw[:, 1] << 8) <= (raw[:, 2] | raw[:, 3] << 8)
+        bits = raw[:, 4] | raw[:, 5] << 8 | raw[:, 6] << 16 | raw[:, 7] << 24
+        clear = three[:, None] & ((bits[:, None] >> (np.arange(16, dtype=np.uint32) * 2) & 3) == 3)
+        if clear.any():
+            across, down = (im.width + 3) // 4, (im.height + 3) // 4
+            mask = clear.reshape(down, across, 4, 4).transpose(0, 2, 1, 3).reshape(down * 4, across * 4)
+            px = np.array(im)
+            px[mask[:im.height, :im.width]] = 0
+            im = Image.fromarray(px, "RGBA")
+    return im
+
+
+def event_tag(meshes):
+    """The texture tag of the World Cup 2007 banner some grounds carry, laid
+    on the halfway spot and hung from the roof beside the teams' flags (Baus,
+    Bwal); None without one. The game shows it with the stadium flags only."""
+    tags = {m.shapename for m in meshes}
+    if not {"Baus", "Bwal"} & tags:
+        return None
+    for m in meshes:
+        if not m.shapename or m.shapename in ("Baus", "Bwal") or not m.positions:
+            continue
+        at = np.abs(np.asarray(m.positions, np.float32))
+        if at[:, 1].max() < 10 and max(at[:, 0].max(), at[:, 2].max()) < 1100:
+            return m.shapename
+    return None
+
+
+def set_event_banner(path, image):
+    """The scene pack at `path` with `image` as its event banner. False when
+    the ground has none."""
+    from backend import stadium_dressing
+    from shared.omodel.bigfile import BigArchive, pack_big
+    from shared.omodel.olib import parse_o
+    big = BigArchive.open(path)
+    model, sheet = big.find("Stadium.o"), big.find("Textures.fsh")
+    tag = event_tag(parse_o(big.read(model))) if model and sheet else None
+    if not tag:
+        return False
+    data = big.read(sheet)
+    entries = [(t, stadium_dressing._block(b, image) if t == tag else b) for t, b in mu.fsh_entries(data)]
+    new = mu.build_fsh(data[12:16], entries)
+    with open(path, "wb") as fh:
+        fh.write(pack_big([(n, new if n == sheet else big.read(n)) for n in big.entries]))
+    return True
+
+
 def _long_edges(pos, tris, limit=1500.0):
     if not len(tris):
         return 0
@@ -378,14 +433,17 @@ def read(path):
             meshes = parse_o(big.read(name))
         except ValueError:
             continue                       # no geometry (PitchFinal.o, a bare root)
+        banner = event_tag(meshes) if name == "Stadium.o" else None
         for m in meshes:
-            if not m.positions or not m.triangles:
+            if not m.positions or not m.triangles or (banner and m.shapename == banner):
                 continue
             pos = np.asarray(m.positions, dtype=np.float32)
             nrm = np.asarray(m.normals, dtype=np.float32) if len(m.normals) == len(m.positions) \
                 else np.tile(np.array([0, 1, 0], np.float32), (len(pos), 1))
             uv = np.asarray(m.uvs, dtype=np.float32) if len(m.uvs) == len(m.positions) \
                 else np.zeros((len(pos), 2), np.float32)
+            if name == "Stadium.o" and not m.shapename and len(pos) <= 12 and np.abs(pos[:, 0]).max() < 160:
+                continue                       # the planes between the posts, never drawn by the game
             col = _colours(m, len(pos))
             buf = np.concatenate([pos, nrm, uv, col], axis=1).astype(np.float32)
             if name == "sky.o":
@@ -407,7 +465,7 @@ def read(path):
     if fsh:
         for tag, block in mu.fsh_entries(big.read(fsh)):
             try:
-                textures[tag] = mu.fsh_entry_image(block).convert("RGBA")
+                textures[tag] = _picture(block)
             except ValueError as e:
                 log.debug(f"scene texture {tag}: {e}")
     for tag, img in line_textures().items():
@@ -494,7 +552,8 @@ def _ads_templates():
 
 # a team banners file's pictures, in order, and the stadium tags each one
 # dresses for the home (h) / away (a) side; the pitch flag (Baus home, Bwal
-# away) is the second flag, as a match builds its "_wcb" (mod_utils.complete_banners)
+# away) is the optional fifth picture, else the second flag, as a match builds
+# its "_wcb" (mod_utils.pitch_flag_path, complete_banners)
 BANNER_TAGS = (("fl", "A"), ("fl", "B"), ("bn", "A"), ("bn", "B"))
 
 
@@ -510,6 +569,12 @@ def team_textures(home, away):
                 out[f"{side}{kind}{letter}"] = img
         if len(pics) > 1 and pics[1] is not None:
             out[flag] = pics[1]
+        upright = mu.pitch_flag_path(ref) if ref else ""
+        if upright:
+            try:
+                out[flag] = Image.open(upright).convert("RGBA")
+            except OSError as e:
+                log.warning(f"pitch flag {upright}: {e}")
     return out
 
 

@@ -358,6 +358,9 @@ def _stadium_stripes(cfg, stadium_files):
     (backend pitch_stripes): {"scene": game path of the scene pack, "values":
     {"opacity", "brightness"}}; None when it keeps the pack's own."""
     info = (cfg.stadium or {}).get("data") or {}
+    if cfg.mowing:
+        scene = _scene(cfg)
+        return {"scene": scene, "values": pitch_stripes.clean(cfg.mowing)} if scene else None
     values = pitch_stripes.clean(((info.get("stripes") or {}).get(cfg.environment)))
     scene = (info.get("scenes") or {}).get(cfg.environment)
     game_path = next((g for g, f in stadium_files.items() if f == scene), None) if scene else None
@@ -405,35 +408,78 @@ def _pitch_lines(cfg):
     return {"scene": slot["scenes"].get(env) or f"stadiums/{slot['file']}.{env}", "style": style}
 
 
+def _scene(cfg):
+    """The game path of the match's scene pack (stadium, environment); None
+    when the stadium has no slot."""
+    info = (cfg.stadium or {}).get("data") or {}
+    try:
+        slot = gsv.STADIUM_SLOTS.get(int(info.get("game_id")))
+    except (TypeError, ValueError):
+        slot = None
+    return slot and (slot["scenes"].get(cfg.environment) or f"stadiums/{slot['file']}.{cfg.environment}")
+
+
+def _ad_motion(cfg):
+    """{"ad_motion": {"scene", "mode"}} when the match sets it, else {}."""
+    scene = _scene(cfg) if cfg.ad_motion else None
+    return {"ad_motion": {"scene": scene, "mode": cfg.ad_motion}} if scene else {}
+
+
 def _crowd(cfg):
     """The crowd of this match (backend crowd): {"scene" (game path of the
     scene pack of the environment), "size", "colours" (bool), "mood"}; None
     when it is the game's own (always, while crowd.OPTIONS_ENABLED is off,
-    and outside expert mode)."""
+    and outside expert mode). A career match brings its attendance: "fill"
+    and "shares" (cfg.crowd_fill, crowd_fans), for everyone."""
+    if cfg.crowd_fill is not None:
+        scene = _scene(cfg)
+        return scene and {"scene": scene, "size": "full", "fill": cfg.crowd_fill, "colours": bool(cfg.crowd_fans),
+                          "shares": cfg.crowd_fans, "mood": "normal"}
     from backend import crowd
     from shared.user_prefs import user_prefs
     if not crowd.OPTIONS_ENABLED or not user_prefs.expert_mode:
         return None
     if cfg.crowd_size == "full" and not cfg.crowd_colours and cfg.crowd_mood == "normal":
         return None
-    info = (cfg.stadium or {}).get("data") or {}
-    try:
-        slot = gsv.STADIUM_SLOTS.get(int(info.get("game_id")))
-    except (TypeError, ValueError):
-        slot = None
-    if not slot:
-        return None
-    env = cfg.environment
-    return {"scene": slot["scenes"].get(env) or f"stadiums/{slot['file']}.{env}",
-            "size": cfg.crowd_size, "colours": bool(cfg.crowd_colours), "mood": cfg.crowd_mood}
+    scene = _scene(cfg)
+    return scene and {
+            "scene": scene, "size": cfg.crowd_size, "colours": bool(cfg.crowd_colours), "mood": cfg.crowd_mood}
 
 
 def _stadium_flags(cfg):
-    """Any World Cup match left on "stock" (quick match, tournament,
-    challenge) gets the World Cup stadium dressing; an explicit off is kept."""
-    if cfg.stadium_flags is None and cfg.match_type == "world_cup":
-        return True
+    """The flags some grounds hang from the roof, and lay on the pitch: a
+    World Cup match and a final left on "stock" get them, any other match
+    none. An explicit on or off is kept."""
+    if cfg.stadium_flags is None:
+        return cfg.match_type == "world_cup" or bool(cfg.occasion)
     return cfg.stadium_flags
+
+
+def _sleeve_patch(cfg, ds):
+    """{"sleeve_patch": {"image", "badge"}}: the player's own picture, the
+    competition's patch or a badge of its logo (Settings > Sleeve Patch);
+    {} = the kits as they are."""
+    from shared.user_prefs import user_prefs
+    mode, own = user_prefs.sleeve_patch, user_prefs.sleeve_patch_file
+    if mode == "own":
+        return {"sleeve_patch": {"image": own, "badge": False}} if os.path.isfile(own) else {}
+    tid, info = competition_branding.resolve(ds, getattr(cfg, "tournament_logo_choice", "") or "")
+    for key in ("patch", "logo") if mode == "competition" else ():
+        rel = _tournament_asset_path(ds, tid, (info or {}).get(key, ""))
+        if rel:
+            return {"sleeve_patch": {"image": os.path.join(config.mod_data_directory, rel), "badge": key == "logo"}}
+    return {}
+
+
+def _event_banner(cfg, ds):
+    """{"event_banner": {"scene", "image"}}: the competition's own banner
+    instead of the game's World Cup 2007 one, when the flags are out; {}
+    otherwise."""
+    scene = _scene(cfg) if _stadium_flags(cfg) else None
+    if not scene:
+        return {}
+    from app import event_banner
+    return {"event_banner": {"scene": scene, "image": event_banner.for_match(ds, cfg)}}
 
 
 def _anthem_code(info: dict):
@@ -620,6 +666,9 @@ def build_match_data(ds: DataStore, cfg: MatchConfig):
         "pitch_texture": "default" if own_pitch else pitch_name(cfg),   # the game takes only its own names
         "own_pitch": own_pitch,
         "crowd": _crowd(cfg),
+        **_ad_motion(cfg),
+        **_event_banner(cfg, ds),
+        **_sleeve_patch(cfg, ds),
         "rain": cfg.rain,
         "fog": cfg.fog if cfg.fog in gsv.fog_levels else "off",
         "ball": selected_ball,

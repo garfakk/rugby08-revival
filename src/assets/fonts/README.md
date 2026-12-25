@@ -34,3 +34,9 @@ Used by the player editor's tattoo editor (`src/frontend/app/tattoos/motifs.py`,
 | slab | tattoo/Bevan-Regular.ttf | OFL 1.1 (`licenses/bevan_OFL.txt`) |
 
 Apache 2.0 text: `licenses/tattoo_Apache-2.0.txt`.
+
+# Sponsor logo fonts
+
+Used for the career mode's made-up sponsors (`src/frontend/app/career/brands.py`),
+in `brands/`: DM Serif Display, Kanit, Pacifico, Poppins, Righteous, Varela Round,
+all from Google Fonts under the SIL Open Font License 1.1 (texts in `licenses/`).

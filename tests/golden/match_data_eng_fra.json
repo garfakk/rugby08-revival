@@ -46,7 +46,7 @@
  "snow_intensity": null,
  "stadium": 1,
  "stadium_files": {},
- "stadium_flags": null,
+ "stadium_flags": false,
  "stadium_name": null,
  "stadium_screen": null,
  "stadium_stripes": null,

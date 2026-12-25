@@ -19,7 +19,7 @@ styled = pytest.mark.skipif(not STOCK, reason="needs the Rugby 08 style from the
 
 
 @pytest.mark.skipif(STOCK, reason="already in the style")
-@pytest.mark.parametrize("file", ["test_menu_style.py", "test_stock_layouts.py"])
+@pytest.mark.parametrize("file", ["test_menu_style.py", "test_stock_layouts.py", "test_career_screens.py"])
 def test_in_its_own_process(tmp_path, file):
     env = dict(os.environ, R08_MENU_STYLE="stock", QT_QPA_PLATFORM="offscreen", R08_GL_FALLBACK_TRIED="1")
     done = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",

@@ -9,6 +9,7 @@ units, of which 348 lie between the two black bars):
     match_setup    Team Select (two strips across the screen, the devices in
                    the middle), then Stadium Select (a panel bottom left)
     dashboard      a competition's menu: the next match over a list
+    career         the same for a career
     wizard         the competitions as a list, the emblem of the one selected
 
     presentation   the match before a challenge or a tournament game, as the
@@ -495,29 +496,16 @@ class NextMatch(QWidget):
                                  Qt.AlignLeft | Qt.AlignVCenter, text, color)
 
 
-def dashboard(screen, body, body_layout):
-    """The competition's pages behind a menu, as in the game, not tabs."""
-    from screens.tournament import dashboard as d
+def _menu(screen, body_layout, items, beside=None):
+    """The next match over a list of entries, on the first page of `screen`
+    (its `pages`, `stack` and `tabs`), in place of the tabs. `items`:
+    (key, title, action); `beside`: a widget at the right of the list."""
     screen.tabs.hide()
     body_layout.setContentsMargins(0, 0, 0, 0)
     body_layout.setSpacing(0)
-    page = screen.pages[d.HOME].layout_
-    # what the mod's home shows goes on existing, unseen: its buttons are
-    # what the menu presses
-    unseen = QWidget(screen)
-    unseen.hide()
-    keep = QVBoxLayout(unseen)
-    page.removeWidget(screen.banner)
-    while page.count():
-        item = page.takeAt(0)
-        if item.layout() is not None:
-            item.layout().setParent(None)
-            keep.addLayout(item.layout())
-        elif item.widget() is not None:
-            keep.addWidget(item.widget())
+    page = screen.pages[0].layout_
     page.setContentsMargins(0, 0, 0, 0)
     page.setSpacing(0)
-    page.addWidget(screen.banner)
     screen.next_match = NextMatch()
     page.addWidget(screen.next_match)
 
@@ -531,30 +519,145 @@ def dashboard(screen, body, body_layout):
             action()
         screen.menu[key] = tile = entry(title, go, screen.focus)
         pv.addWidget(tile)
-
-    item("play", "Next match", lambda: screen.primary_btn.click())
-    item("squad", "Starting XV", lambda: screen._go_tab(d.TEAM))
-    item("fixtures", "Fixtures", lambda: screen._open_view(d.FIXTURES))
-    item("table", "Standings", lambda: screen._open_view(d.TABLE))
-    item("bracket", "Finals", lambda: screen._open_view(d.BRACKET))
-    item("stats", "Statistics", lambda: screen._go_tab(d.STATS))
-    item("news", "News", lambda: screen._go_tab(d.NEWS))
-    item("rules", "Rules", lambda: screen._go_tab(d.RULES))
-    item("prefs", "Settings", lambda: screen._go_tab(d.PREFS))
-    item("more", "More", lambda: screen._more_menu())
-    item("quit", "Quit", lambda: screen._leave())
+    for one in items:
+        item(*one)
     screen.menu_at = "play"
     screen.menu_panel = panel
     page.addSpacing(10)
-    page.addWidget(panel, 0, Qt.AlignHCenter)
+    if beside is None:
+        page.addWidget(panel, 0, Qt.AlignHCenter)
+    else:
+        row = box(QHBoxLayout, None, (60, 0, 60, 0), 24)
+        row.addStretch(1)
+        row.addWidget(panel, 0, Qt.AlignTop)
+        side = box(QHBoxLayout, None)
+        side.addWidget(beside, 0, Qt.AlignRight | Qt.AlignTop)
+        row.addLayout(side, 1)
+        page.addLayout(row)
     page.addStretch(1)
     for i, p in enumerate(screen.pages):
-        if i != d.HOME:
+        if i:
             m = p.layout_.contentsMargins()
             p.layout_.setContentsMargins(60, m.top(), 60, m.bottom())
+    Resized(screen, lambda: fit_dashboard(screen))
+
+
+def _unseen(screen):
+    """Where what the mod's home shows goes on existing: its buttons are
+    what the menu presses."""
+    holder = QWidget(screen)
+    holder.hide()
+    return holder, QVBoxLayout(holder)
+
+
+def dashboard(screen, body, body_layout):
+    """The competition's pages behind a menu, as in the game, not tabs."""
+    from screens.tournament import dashboard as d
+    page = screen.pages[d.HOME].layout_
+    unseen, keep = _unseen(screen)
+    page.removeWidget(screen.banner)
+    while page.count():
+        item = page.takeAt(0)
+        if item.layout() is not None:
+            item.layout().setParent(None)
+            keep.addLayout(item.layout())
+        elif item.widget() is not None:
+            keep.addWidget(item.widget())
+    page.addWidget(screen.banner)
+    _menu(screen, body_layout, [
+        ("play", "Next match", lambda: screen.primary_btn.click()),
+        ("squad", "Starting XV", lambda: screen._go_tab(d.TEAM)),
+        ("fixtures", "Fixtures", lambda: screen._open_view(d.FIXTURES)),
+        ("table", "Standings", lambda: screen._open_view(d.TABLE)),
+        ("bracket", "Finals", lambda: screen._open_view(d.BRACKET)),
+        ("stats", "Statistics", lambda: screen._go_tab(d.STATS)),
+        ("news", "News", lambda: screen._go_tab(d.NEWS)),
+        ("rules", "Rules", lambda: screen._go_tab(d.RULES)),
+        ("prefs", "Settings", lambda: screen._go_tab(d.PREFS)),
+        ("more", "More", lambda: screen._more_menu()),
+        ("quit", "Quit", lambda: screen._leave())])
     for b in screen.view_btns:                  # the menu opens each view
         b.setParent(unseen)
-    Resized(screen, lambda: fit_dashboard(screen))
+
+
+# ── A career's menu ──────────────────────────────
+def career(screen, body_layout):
+    """As a competition's menu; the numbers of the mod's home at its right."""
+    from screens.career import dashboard as d
+    from screens.career.tabs import season as v
+    unseen, keep = _unseen(screen)
+    home = screen.home
+    tiles = home.tiles
+    tiles.setParent(None)
+    tiles.stand_up(200)
+    screen.pages[d.HOME].layout_.removeWidget(home)
+    keep.addWidget(home)
+    _menu(screen, body_layout, [
+        ("play", "Next match", lambda: home.primary_btn.click()),
+        ("simulate", "Simulate", lambda: home.sim_btn.click()),
+        ("goal", "Match goal", lambda: screen.pick_goal()),
+        ("story", "Story", lambda: screen.open_story()),
+        ("jobs", "Job offers", lambda: screen.job_offers()),
+        ("squad", "Starting XV", lambda: screen._go_tab(d.SQUAD)),
+        ("transfers", "Transfers", lambda: screen._go_tab(d.TRANSFERS)),
+        ("club", "Club", lambda: screen._go_tab(d.CLUB)),
+        ("nation", "Nation", lambda: screen._go_tab(d.NATION)),
+        ("fixtures", "Fixtures", lambda: screen.open_view(v.FIXTURES)),
+        ("table", "Standings", lambda: screen.open_view(v.TABLE)),
+        ("bracket", "Finals", lambda: screen.open_view(v.BRACKET)),
+        ("trophies", "Trophies", lambda: screen.open_view(v.TROPHIES)),
+        ("news", "News", lambda: screen.open_view(v.NEWS)),
+        ("career", "Career", lambda: screen.open_view(v.CAREER)),
+        ("more", "More", lambda: screen.more_menu()),
+        ("quit", "Quit", lambda: screen._leave())], beside=tiles)
+    for b in screen.season.view_btns:
+        b.setParent(unseen)
+    Resized(screen.stack, lambda: fit_dashboard(screen))        # a message over the pages
+
+
+def refresh_career(screen):
+    from screens.career import dashboard as d
+    from screens.career.tabs import season as v
+    from screens.tournament.common import competition_emblem, tournament_crest
+    home, strip, menu = screen.home, screen.next_match, screen.menu
+    t, f = home.shown
+    if f is not None:
+        strip.emblem = competition_emblem(screen.ds, t.template, 160)
+        strip.home, strip.away = [(t.team_name(tid), tournament_crest(screen.ds, t, tid, 128))
+                                  for tid in (f.home, f.away)]
+        strip.lines = [f.label, home.venue.text()]
+    else:
+        league = screen.career.league
+        strip.emblem = competition_emblem(screen.ds, league.template, 160) if league else None
+        strip.home = strip.away = None
+        strip.lines = [(home.eyebrow.text(), 0.1, skin.TEXT), (home.title.text(), 0.19, "#ffffff"),
+                       (home.info.text(), 0.085, skin.LINE)]
+    waiting = screen.waiting
+    count = lambda title, tab: f"{title}  ({waiting[tab]})" if waiting.get(tab) else title  # noqa: E731
+    menu["play"].title = home.primary_btn.text()
+    menu["play"].setVisible(not home.primary_btn.isHidden())
+    menu["simulate"].setVisible(not home.sim_btn.isHidden())
+    menu["jobs"].setVisible(screen.has_job_offers())
+    goal = [g.data["text"] for g in home.goals if g.selected and g.data and not g.isHidden()]
+    menu["goal"].setVisible(bool(goal) and not home.goal_row.isHidden())
+    menu["goal"].title = f"GOAL: {goal[0].upper()}" if goal else "GOAL"
+    story = screen.career.data.get("story")
+    menu["story"].setVisible(bool(story))
+    menu["story"].title = story["title"].upper() if story else "STORY"
+    for key, title, tab in (("transfers", "TRANSFERS", d.TRANSFERS), ("club", "CLUB", d.CLUB),
+                            ("nation", "NATION", d.NATION)):
+        menu[key].title = count(title, tab)
+        menu[key].setVisible(tab not in screen.tabs.hidden)
+        menu[key].update()
+    shown = screen.season.views_shown()
+    for key, view in (("table", v.TABLE), ("bracket", v.BRACKET)):
+        menu[key].setVisible(view in shown)
+    names = {d.SQUAD: "Starting XV", d.TRANSFERS: "Transfers", d.CLUB: "Club", d.NATION: "Nation",
+             d.SEASON: {v.TABLE: "Standings", v.FIXTURES: "Fixtures", v.BRACKET: "Finals", v.TROPHIES: "Trophies",
+                        v.NEWS: "News", v.CAREER: "Career"}[screen.season.view]}
+    set_title(screen.header, f"{screen.title()} {names.get(screen.tabs.index(), '')}".strip())
+    fit_dashboard(screen)
+    strip.update()
 
 
 def fit_dashboard(screen):
@@ -562,9 +665,9 @@ def fit_dashboard(screen):
     if room <= 0:
         return
     shown = sum(not t.isHidden() for t in screen.menu.values()) or 1
-    strip = round(room * 0.31)
+    strip = max(round(room * 0.2), min(round(room * 0.31), room - 34 - 24 * shown))      # a long menu: less of it
     screen.next_match.setFixedHeight(strip)
-    each = max(24, min(round(25 * room / BODY), (room - strip - 10 - 24) // shown))
+    each = max(19, min(round(25 * room / BODY), (room - strip - 10 - 24) // shown))
     for tile in screen.menu.values():
         tile.setFixedHeight(each)
     screen.menu_panel.setFixedWidth(max(380, round(screen.width() * 0.42)))
@@ -618,7 +721,7 @@ def focus_dashboard(screen):
 
 # ── The saved tournaments ────────────────────────────────────────────────
 def hub(screen, body_layout, top):
-    """NEW TOURNAMENT in the menu's panel, the saves under it."""
+    """NEW TOURNAMENT (NEW CAREER) in the menu's panel, the saves under it."""
     body_layout.setContentsMargins(0, 0, 0, 14)
     screen._scroll.setMaximumWidth(16777215)
     holder = screen._scroll.widget()

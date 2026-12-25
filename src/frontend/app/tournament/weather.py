@@ -269,6 +269,10 @@ def _fog(rng, temp, precip, heavy, night, wet_season, roof_closed) -> str:
     return "light" if level_roll < 0.45 else "medium" if level_roll < 0.85 else "thick"
 
 
+# up to a temperature (°C), the share of the players in a baselayer
+BASELAYER_SHARES = ((0, 0.9), (4, 0.7), (8, 0.4), (11, 0.15))
+
+
 def forecast(t, fixture, ds=None) -> dict:
     """The fixture's weather (see the module docstring). Keys: date, temp,
     precip ("none"/"rain"/"snow"), heavy, night, environment, pitch,
@@ -332,14 +336,9 @@ def forecast(t, fixture, ds=None) -> dict:
 
     fog = _fog(rng, temp, precip, heavy, night, wet_season, roof_closed)
 
-    if temp <= 4:
-        baselayers = 0.7
-    elif temp <= 8:
-        baselayers = 0.45
-    elif temp <= 12:
-        baselayers = 0.2
-    else:
-        baselayers = 0.05
+    # with the wet the cold feels colder
+    feels = temp - (2.0 if precip != "none" and not roof_closed else 0.0)
+    baselayers = next((share for top, share in BASELAYER_SHARES if feels <= top), 0.0)
     words = [f"{round(temp)}°C"]
     if roof_closed:
         words.append("roof closed")
@@ -356,6 +355,6 @@ def forecast(t, fixture, ds=None) -> dict:
         "date": d.isoformat() if d else "", "temp": round(temp, 1), "precip": precip, "heavy": heavy,
         "night": night, "environment": environment, "condition": condition, "roof_closed": roof_closed,
         "pitch": pitch_texture(condition, environment, region_of(climate), allowed_textures(stadium)), "breath": temp <= BREATH,
-        "baselayers": baselayers, "gloves": 0.25 if temp <= 2 else 0.0, "fog": fog,
+        "baselayers": baselayers, "gloves": 0.3 if feels <= 2 else 0.1 if feels <= 5 else 0.0, "fog": fog,
         "summary": " · ".join(words),
     }

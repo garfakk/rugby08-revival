@@ -1,0 +1,17 @@
+{
+ "37": {
+  "name": "Bloemfontein",
+  "country": "South Africa",
+  "game_id": 37,
+  "environments": [
+   "day",
+   "night"
+  ],
+  "scenes": {
+   "night": "bloemfontein.night.big"
+  },
+  "files": {
+   "xml/config/stadiuminfo.xml": "stadiuminfo.xml"
+  }
+ }
+}

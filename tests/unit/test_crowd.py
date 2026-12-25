@@ -141,3 +141,9 @@ def test_half_a_stadium_keeps_about_half_its_crowd(tmp_path, monkeypatch):
     assert 0.4 < after / before < 0.6
     assert thin.read("Crowd.fsh") == archive.read("Crowd.fsh")
     assert not crowd.apply(str(path), "full")
+
+
+def test_a_fill_is_split_between_blocks_and_seats():
+    for fill in (0.1, 0.35, 0.6, 0.85, 1.0):
+        panels, fans = crowd.split_fill(fill)
+        assert abs(panels * fans - fill) < 1e-9 and fill <= fans <= 1 and panels <= 1

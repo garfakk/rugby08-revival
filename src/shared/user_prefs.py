@@ -146,6 +146,10 @@ class UserPrefs:
         # Settings > Advanced > Use dgVoodoo2: "on" / "off", or "" = on when
         # dgVoodoo2 is found (backend.mod_utils.dgvoodoo_wanted).
         self.use_dgvoodoo = ""
+        # Settings > Advanced > Sleeve Patch: "" none, "competition" the
+        # match's competition's, "own" the picture sleeve_patch_file
+        self.sleeve_patch = ""
+        self.sleeve_patch_file = ""
         self.lineout_maul_key = "space"
         self.lineout_maul_button = "rb"
         # Settings > Controller > Controller Mode (CONTROLLER_MODES):
@@ -241,6 +245,10 @@ class UserPrefs:
             self.use_dgvoodoo = cp.get(_SECTION, "use_dgvoodoo", fallback="").strip().lower()
             if self.use_dgvoodoo not in ("on", "off"):
                 self.use_dgvoodoo = ""
+            self.sleeve_patch = cp.get(_SECTION, "sleeve_patch", fallback="").strip().lower()
+            if self.sleeve_patch not in ("competition", "own"):
+                self.sleeve_patch = ""
+            self.sleeve_patch_file = cp.get(_SECTION, "sleeve_patch_file", fallback="", raw=True).strip()
             self.lineout_maul_key = cp.get(_SECTION, "lineout_maul_key",
                                            fallback=self.lineout_maul_key).strip().lower() or "space"
             self.lineout_maul_button = cp.get(_SECTION, "lineout_maul_button",
@@ -314,6 +322,8 @@ class UserPrefs:
                         "lineout_jump": str(self.lineout_jump),
                         "tactics_mod": str(self.tactics_mod),
                         "use_dgvoodoo": self.use_dgvoodoo,
+                        "sleeve_patch": self.sleeve_patch,
+                        "sleeve_patch_file": self.sleeve_patch_file.replace("%", "%%"),
                         "lineout_maul_key": self.lineout_maul_key,
                         "lineout_maul_button": self.lineout_maul_button,
                         "controller_mode": self.controller_mode,

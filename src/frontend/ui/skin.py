@@ -52,6 +52,7 @@ PHOTOS = {
     "ChallengeModeScreen": 2, "ChallengeResultScreen": 13,
     "TournamentHubScreen": 8, "TournamentWizardScreen": 8, "TournamentIntroScreen": 6,
     "TournamentDashboardScreen": 6,
+    "CareerHubScreen": 8, "CareerSetupScreen": 8, "CareerDashboardScreen": 6,
     "TeamEditorScreen": 10, "PlayerEditorScreen": 10, "SquadEditorScreen": 10,
     "GameRosterScreen": 10, "ChallengeEditorScreen": 10, "TournamentEditorScreen": 10,
     "StadiumEditorScreen": 7, "RefereeEditorScreen": 10, "UserEditsScreen": 10,

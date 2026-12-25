@@ -40,6 +40,21 @@ def test_roof_flag_is_the_teams_flag():
     assert r > 150 and g < 80 and b < 80
 
 
+def test_pitch_flag_picture(tmp_path):
+    import shutil
+    from backend import game_files_processor as gfp
+    from backend.mod_utils import pitch_flag_path
+    pattern = str(tmp_path / "banner_%.png")
+    assert pitch_flag_path(pattern) == "" and pitch_flag_path("x.fsh") == ""
+    Image.new("RGB", WCB_SIZE, (30, 30, 200)).save(tmp_path / "banner_5.png")
+    built = tmp_path / "banners.fsh"
+    shutil.copy(TEMPLATE, built)
+    gfp._add_roof_flag(str(built), pitch_flag_path(pattern))
+    img = fsh_entry_image(dict(fsh_entries(built.read_bytes()))["_wcb"]).convert("RGB")
+    r, g, b = img.getpixel((100, 200))
+    assert b > 150 and r < 80 and g < 80
+
+
 def test_existing_roof_flag_is_kept():
     full = complete_banners(_template())
     assert complete_banners(full) is full

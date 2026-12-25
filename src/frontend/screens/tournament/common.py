@@ -20,6 +20,7 @@ from PyQt5.QtWidgets import (QAbstractItemView, QApplication, QFrame, QHBoxLayou
 from app import variants as V
 from app.game_data import frontend_logo
 from app.input import KEYMAP, Action
+from app.tournament import standings
 from ui.broadcast import draw_frame, eyebrow_label, tracked_font
 from ui.theme import (STOCK, ROW_LINE, ROW_SELECTED, ACCENT, ACCENT_DIM, AWAY_TINT, BG_BASE, BG_CARD, BG_HIGHLIGHT,
                       BG_PANEL, BG_RAISED, BORDER, DANGER_LITE, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY,
@@ -910,3 +911,110 @@ class DataTable(QTableWidget):
             event.ignore()
         else:
             super().keyPressEvent(event)
+
+
+# ── tables of a competition ──────────────────────────────────────────────
+def standings_table(ds, t, stage, group, humans, compact=False, up=None, down=0, form=True, only=None):
+    """A league table: crest and name, the numbers, the last five results.
+    `up`: how many go through (None: the stage's own), under a rule; `down`:
+    how many at the foot are relegated; `only`: a function picking the rows
+    shown out of all of them (a short table)."""
+    humans = set(humans)
+    qualify = int(stage.spec.get("qualify", 0)) if up is None else up
+    bonus = standings.has_bonus(t.template.get("points"))
+    # (title, width, cell)
+    cell = lambda v, **kw: dict({"text": v, "align": Qt.AlignHCenter}, **kw)  # noqa: E731
+    diff = lambda r: cell(f"{r.points_diff:+d}", color=GREEN if r.points_diff > 0 else (  # noqa: E731
+        FG_TERTIARY if r.points_diff == 0 else WARN))
+    cols = [("P", 42, lambda r: cell(r.played))]
+    if not compact:
+        cols += [("W", 42, lambda r: cell(r.won)), ("D", 42, lambda r: cell(r.drawn)),
+                 ("L", 42, lambda r: cell(r.lost)), ("PF", 56, lambda r: cell(r.points_for)),
+                 ("PA", 56, lambda r: cell(r.points_against))]
+    cols.append(("+/-", 62, diff))
+    if bonus and not compact:           # none for a competition without them (Six Nations before 2017)
+        cols.append(("BP", 40, lambda r: cell(r.bonus)))
+    cols.append(("Pts", 48 if compact else 50, lambda r: cell(r.points, bold=True)))
+    if form:
+        cols.append(("Form", 106 if compact else 110, lambda r: {"text": "", "form": "".join(r.form[-5:])}))
+    names = ["#", "Team"] + [c[0] for c in cols]
+    table = DataTable(names, stretch_col=1, widths={0: 42, **{i: c[1] for i, c in enumerate(cols, 2)}},
+                      header_align={i: Qt.AlignHCenter for i, n in enumerate(names) if n not in ("Team", "Form")})
+    tab = list(enumerate(standings.group_table(t, stage, group)))
+    total, shown = len(tab), only(tab) if only else tab
+    rows, tint, rules = [], {}, set()
+    for at, (i, r) in enumerate(shown):
+        mine = r.team_id in humans
+        pos = cell(i + 1, color=GREEN if i < qualify else DANGER_LITE if i >= total - down else FG_TERTIARY)
+        rows.append([pos, {"text": t.team_name(r.team_id), "icon": tournament_crest(ds, t, r.team_id, 22),
+                           "bold": mine, "color": YOU_TINT if mine else None}] + [c[2](r) for c in cols])
+        if mine:
+            tint[at] = YOU_TINT
+        if i < total - 1 and ((qualify and i == qualify - 1) or (down and i == total - down - 1)):
+            rules.add(at)
+    table.set_rows(rows, keys=[r.team_id for _i, r in shown], tint=tint, rules=rules)
+    table.fit_height()
+    return table
+
+
+def without_round(f) -> str:
+    """The fixture's label less its round ("Pool A · Round 2" -> "Pool A"):
+    the round is the table's section header."""
+    suffix = f" · {f.round_name}"
+    if f.round_name and f.label == f.round_name:
+        return ""                  # a one-league stage: the round is all there is
+    return f.label[:-len(suffix)] if f.round_name and f.label.endswith(suffix) else f.label
+
+
+def fixtures_table():
+    """An empty fixtures list, for fill_fixtures: a list to read, nothing to
+    pick (a played match has its report icon)."""
+    table = DataTable(["Round", "Venue", "Home", "", "Away", ""], stretch_col=2,
+                      widths={0: 150, 1: 220, 3: 120, 4: 280, 5: 56}, header_align={2: Qt.AlignRight})
+    table.set_static()
+    return table
+
+
+def fill_fixtures(table, ds, t, humans):
+    """Every match of the competition under its round, the next one in view."""
+    from app.tournament import calendar, report
+    humans = set(humans)
+    rows, keys = [], []
+    day = None
+    fixtures = sorted(t.fixtures, key=lambda f: f.day)          # stable: keeps pool order within a day
+    for f in fixtures:
+        if f.day != day:
+            day = f.day
+            state = "current" if day == t.day and not t.finished else ""
+            when = calendar.short_date(calendar.fixture_date(t, f))
+            title = f.round_name or f"Round {day + 1}"
+            rows.append(Section(title + (f" · {when}" if when else ""), state, gap=bool(rows)))
+            keys.append(None)
+        win = f.result.winner_id() if f.result else None
+
+        def team(tid, ref, **kw):
+            return dict({"text": t.team_name(tid) if tid else ref_label(t, ref),
+                         "icon": tournament_crest(ds, t, tid, 22),
+                         "bold": tid in humans or (win is not None and win == tid),
+                         "color": YOU_TINT if tid in humans else FG_MUTED if not tid else None}, **kw)
+        rows.append([
+            {"text": without_round(f), "color": FG_TERTIARY},
+            {"text": report.venue_name(ds, f), "color": FG_TERTIARY},
+            team(f.home, f.home_ref, align=Qt.AlignRight),
+            {"text": f.result.score_text() if f.result else "v", "align": Qt.AlignHCenter, "bold": bool(f.result),
+             "color": (INFO if f.result.source == "real" else FG_PRIMARY) if f.result else FG_MUTED},
+            team(f.away, f.away_ref),
+            "",
+        ])
+        keys.append(f.id)
+    # no row tint for your matches: the teams you control are in bold, in blue
+    table.set_rows(rows, keys=keys)
+    # the venue well clear of the round, where that leaves the home side its name
+    narrow = table.window().width() < 1200
+    for col, width in {1: 180, 4: 200}.items() if narrow else {1: 220, 4: 280}.items():
+        table.setColumnWidth(col, width)
+    table.fit_column(0, minimum=130 if narrow else 300)
+    # the next match in view, nothing highlighted
+    nxt = next((f for f in fixtures if not f.played), None)
+    if nxt and table.current_key() is None:
+        table.scroll_to_key(nxt.id)

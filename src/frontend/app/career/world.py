@@ -18,6 +18,7 @@ from app.tournament import reputation as REP
 from app.tournament.model import PlayerState, TeamEntry, Tournament, SCHEMA_VERSION
 
 from . import club as C
+from . import sponsors
 from . import players as P
 from .data import wrap
 from .model import Career, new_data, saturday_on_or_after
@@ -138,6 +139,7 @@ def _category_country(category, stadium):
 # ── creation ──────────────────────────────────────────────────────────────
 
 def create(ds, setup, tuning_values, seed=None) -> Career:
+    from . import cup
     ds = wrap(ds)
     seed = int(seed if seed is not None else random.randrange(1, 2 ** 31))
     if setup.get("league") and not setup.get("league_family"):          # "top_14@2024"
@@ -163,15 +165,9 @@ def create(ds, setup, tuning_values, seed=None) -> Career:
     q = lambda x: round(ovrs[int(len(ovrs) * x)], 1)
     data["league_ovr"] = {"p05": q(0.05), "p25": q(0.25), "median": q(0.5), "p90": q(0.9)}
     _calibrate_wages(career)
-    for cid, club in career.clubs.items():
-        club["tracks"] = C.initial_tracks(club, rng)
-        C.apply_tracks(club, career.T)
-        club["pitch"] = {"health": 78.0 + rng.uniform(-6, 8)}
-        weekly = C.running_cost_week(career, cid)
-        club["finance"] = {"cash": round(weekly * career.T["starting_cash_weeks"] * (club["reputation"] / 80.0)),
-                           "season": {}, "history": []}
-        club["sponsors"] = []
-        P.assign_roles(career, cid)
+    for cid in career.clubs:
+        start_club(career, cid, rng)
+    cup.ensure_guests(career, rng)           # before the nations: their players are at their clubs
     if setup.get("role") in ("national", "both") and setup.get("nation"):
         _ensure_nation(career, setup["nation"], season, rng)
     for cid in career.human_ids():
@@ -179,7 +175,7 @@ def create(ds, setup, tuning_values, seed=None) -> Career:
             career.clubs[cid]["human"] = True
     for cid, club in career.clubs.items():
         if club["kind"] == "club":
-            C.fill_sponsors(career, cid, rng)
+            sponsors.fill(career, cid, rng)
     if "internationals" not in setup:
         setup["internationals"] = auto_internationals(career)
         data["setup"] = setup
@@ -188,6 +184,19 @@ def create(ds, setup, tuning_values, seed=None) -> Career:
     board.season_start(career)
     career.news(f"Welcome. Pre-season {first}-{season} starts. The summer transfer window is open.", "welcome")
     return career
+
+
+def start_club(career, cid, rng):
+    """A club's upgrades, pitch and first funds (its wages are known)."""
+    club = career.clubs[cid]
+    club["tracks"] = C.initial_tracks(club, rng)
+    C.apply_tracks(club, career.T)
+    club["pitch"] = {"health": 78.0 + rng.uniform(-6, 8)}
+    weekly = C.running_cost_week(career, cid)
+    club["finance"] = {"cash": round(weekly * career.T["starting_cash_weeks"] * (club["reputation"] / 80.0)),
+                       "season": {}, "history": []}
+    club["sponsors"] = []
+    P.assign_roles(career, cid)
 
 
 def auto_internationals(career):
@@ -276,20 +285,23 @@ def _add_club(career, tid, season, rng, team_names, kind="club"):
     return club
 
 
-def _calibrate_wages(career, only=None):
-    """League wage factor so an average club pays payroll_share_of_cap of
-    the cap; richer (higher reputation) clubs pay a little more."""
+def _calibrate_wages(career, groups=None):
+    """Wage factors so an average club pays payroll_share_of_cap of the cap;
+    richer (higher reputation) clubs pay a little more. `groups`: lists of
+    club ids counted apart (the World League's divisions)."""
+    rng = career.rng("wages")
+    for ids in groups or [career.league_clubs()]:
+        _calibrate_group(career, [career.clubs[c] for c in ids], rng)
+
+
+def _calibrate_group(career, clubs, rng):
     T = career.T
-    clubs = [c for c in career.clubs.values() if c["kind"] == "club"]
     if not clubs:
         return
     raw = {c["id"]: sum(P.raw_wage(T, career.players[pid], career.today) for pid in c["squad"]) for c in clubs}
     avg_raw = sum(raw.values()) / len(raw)
     avg_rep = sum(c["reputation"] for c in clubs) / len(clubs)
-    rng = career.rng("wages")
     for c in clubs:
-        if only and c["id"] != only:
-            continue
         league_factor = c["cap"] * T["payroll_share_of_cap"] / max(1.0, avg_raw)
         c["wage_factor"] = round(league_factor * (1 + (c["reputation"] - avg_rep) / 60.0), 4)
         for pid in c["squad"]:
@@ -321,7 +333,13 @@ def _ensure_nation(career, nid, season, rng):
 # ── seasons ───────────────────────────────────────────────────────────────
 
 def build_season(career):
-    """The current season's tournaments: the league, then the internationals."""
+    """The current season's tournaments: the league, the Champions Cup when
+    the league has one, then the internationals."""
+    from . import cup
+    if career.mode == "world_league":
+        from . import worldleague
+        worldleague.build_season(career)
+        return
     ds = career.ds
     season = career.season
     setup = career.data["setup"]
@@ -356,6 +374,9 @@ def build_season(career):
             career.user_nation in ts for g in parts.values() for ts in g.values()) else []
         tours.append(build_tournament(career, tpl2, season, parts, humans, international=True))
     career.tournaments = tours
+    champions = cup.build(career)
+    if champions is not None:
+        tours.insert(1, champions)
     refresh_kits(career)
     for nid, c in career.clubs.items():
         if c["kind"] == "nation":
@@ -480,7 +501,7 @@ def switch_club(career, new_cid):
     old = career.user_club
     career.data["setup"]["club"] = new_cid
     for cid, club in career.clubs.items():
-        club["human"] = cid == new_cid
+        club["human"] = cid in career.human_ids()
     for t in career.tournaments:
         for tid, entry in t.teams.items():
             if tid not in (old, new_cid):

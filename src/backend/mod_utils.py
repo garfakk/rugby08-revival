@@ -560,6 +560,13 @@ def _wcb_block(pixels):
   return header + pixels + name
 
 
+def pitch_flag_path(pattern):
+  """The upright flag picture (256x512) of a "banner_%.png" set: its optional
+  fifth file. "" when the set has none (its second flag is used then)."""
+  path = pattern.replace("%", "5") if "%" in pattern else ""
+  return path if path and os.path.isfile(path) else ""
+
+
 def complete_banners(data, flag=None):
   """`data` (a team banners FSH) with the roof-flag texture "_wcb": made from
   `flag` (a PIL image) or, by default, the file's own "_flB" flag banner.

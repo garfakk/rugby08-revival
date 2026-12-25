@@ -8,6 +8,7 @@ component (career.cc(pid)) holds the rest:
   fam {position: 0..100}, season {apps, minutes...}, look {...}
 """
 import math
+from contextlib import contextmanager
 from datetime import date
 
 from app.game_data import POSITIONS
@@ -60,8 +61,29 @@ def overall(p, pos=None) -> float:
     return slot_rating(base_ratings(p), pos or position(p))
 
 
+_KNOWN = None           # {player: best_overall} inside a remembering() block
+
+
 def best_overall(p) -> float:
-    return max([overall(p, pos) for pos in p.positions] or [overall(p)])
+    if _KNOWN is not None and id(p) in _KNOWN:
+        return _KNOWN[id(p)]
+    value = max([overall(p, pos) for pos in p.positions] or [overall(p)])
+    if _KNOWN is not None:
+        _KNOWN[id(p)] = value
+    return value
+
+
+@contextmanager
+def remembering():
+    """Overalls are worked out once in the block: for reading many players,
+    never around something that changes ratings."""
+    global _KNOWN
+    before = _KNOWN
+    _KNOWN = {} if before is None else before
+    try:
+        yield
+    finally:
+        _KNOWN = before
 
 
 def suitability(p, pos) -> float:
@@ -119,7 +141,11 @@ def release_fee(career, p) -> float:
     yl = years_left(career, p) + 1          # this season counts
     f = T["fee_factor"]
     factor = f["u25"] if a < 25 else f["25_29"] if a <= 29 else f["30_32"] if a <= 32 else f["33"]
-    fee = c["contract"]["wage"] * yl * factor
+    # he is worth what he'd earn today: an old, low contract makes no bargain
+    worth = c["contract"].get("wage", 0)
+    if p.team_id in career.clubs:
+        worth = max(worth, wage(career, p, p.team_id))
+    fee = worth * yl * factor
     if yl <= 1:
         fee *= T["fee_last_year"]
     if c.get("listed"):
@@ -228,6 +254,9 @@ def progress_player(career, p, rng, staff=None, facilities=None) -> dict:
     morale = c.get("morale", 60)
     morale_f = 0.3 if morale > 70 else (-0.6 if morale < 30 else 0.0)
     fac = 1.0 + 0.05 * (facilities or {}).get("training", 0)
+    if p.team_id and p.team_id == career.user_club:
+        from . import staff as people
+        fac *= 1 + people.perk_value(career, p.team_id, "growth") / 100.0
     pull = max(0.0, c.get("potential", ovr) - ovr) * T["potential_pull"] if a <= 27 else 0.0
     out = {}
     for gname, keys in GROUPS:

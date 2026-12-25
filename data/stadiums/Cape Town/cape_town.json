@@ -4,7 +4,12 @@
     "country": "South Africa",
     "game_id": 56,
     "scenes": {
-      "day": "cape_town.day.big"
+      "day": "cape_town.day.big",
+      "night": "cape_town.night.big",
+      "overcast": "cape_town.overcast.big"
+    },
+    "files": {
+      "xml/config/stadiuminfo.xml": "stadiuminfo.xml"
     }
   }
 }

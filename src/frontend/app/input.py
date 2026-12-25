@@ -119,11 +119,12 @@ def nearest_in_direction(current, candidates, direction: Action):
 
 
 def _scroll_area(widget, within=None):
-    """The outermost scroll area holding `widget` (inside `within`, if given)."""
-    from PyQt5.QtWidgets import QScrollArea
+    """The outermost scroll area (or table with widgets in its rows) holding
+    `widget` (inside `within`, if given)."""
+    from PyQt5.QtWidgets import QAbstractScrollArea
     found, parent = None, widget.parentWidget()
     while parent is not None and parent is not within:
-        if isinstance(parent, QScrollArea):
+        if isinstance(parent, QAbstractScrollArea):
             found = parent
         parent = parent.parentWidget()
     return found
@@ -175,9 +176,11 @@ def reading_order(widgets, within=None):
 def reveal(widget, margin=20):
     """Scroll every scroll area holding `widget` so it is in view: focus moved
     by the arrows or a pad lands on widgets a mouse user would scroll to."""
-    from PyQt5.QtWidgets import QScrollArea
+    from PyQt5.QtWidgets import QAbstractItemView, QScrollArea
     parent = widget.parentWidget()
     while parent is not None:
+        if isinstance(parent, QAbstractItemView) and widget.parentWidget() is parent.viewport():
+            parent.scrollTo(parent.indexAt(widget.geometry().center()))
         if isinstance(parent, QScrollArea) and parent.widget() is not None \
                 and parent.widget().isAncestorOf(widget):
             parent.ensureWidgetVisible(widget, margin, margin)

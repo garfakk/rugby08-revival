@@ -10,7 +10,7 @@ from datetime import date
 
 from app.tournament import standings
 
-from . import board, market
+from . import board, cup, ground, jobs, manager, market, sponsors, staff
 from . import club as C
 from . import players as P
 from . import world
@@ -27,7 +27,11 @@ def league_table(career):
 
 
 def _final_places(career):
-    """Club id -> final place (play-off results first, then the table)."""
+    """Club id -> final place (play-off results first, then the table; a World
+    League club's: in its division)."""
+    if career.mode == "world_league":
+        from . import worldleague as WL
+        return {cid: i + 1 for d in WL.DIVISIONS for i, cid in enumerate(WL.places(career, d))}
     t = career.league
     tab = [r.team_id for r in league_table(career)]
     order = []
@@ -70,21 +74,24 @@ def run(career):
     rng = career.rng("rollover", career.season)
     season = career.season
     places = _final_places(career)
-    n = len(places)
-    summary = {"season": season, "places": {career.clubs[k]["name"]: v for k, v in places.items()},
+    size = {cid: len(career.peers(cid)) for cid in places}
+    n = size.get(career.user_club, len(places))
+    expected = {cid: board.expected_place(career, cid) for cid in places}
+    wl = career.mode == "world_league"
+    if wl:
+        from . import worldleague
+    summary = {"mode": career.mode, "season": season, "places": {career.clubs[k]["name"]: v for k, v in places.items()},
                "champion": career.clubs.get(career.league.champion, {}).get("name")}
     summary["won"] = [t.name for t in career.tournaments if t.champion and t.champion in career.human_ids()]
     # money
     for cid, place in places.items():
         club = career.clubs[cid]
-            # broadcast and the sponsors' fixed fees are paid monthly (calendar.week_tick)
-        career.ledger(cid, T["merit_per_place"] * (n - place), "league merit")
-        if place == 1:
-            career.ledger(cid, T["title_prize"], "prize money")
-        elif place == 2:
-            career.ledger(cid, T["final_prize"], "prize money")
-        elif place <= 4:
-            career.ledger(cid, T["semi_prize"], "prize money")
+        share = T["wl"]["prize_share"][worldleague.division_of(career, cid)] if wl else 1.0
+        # broadcast and the sponsors' fixed fees are paid monthly (calendar.week_tick)
+        career.ledger(cid, T["merit_per_place"] * (size[cid] - place) * share, "league merit")
+        prize = T["title_prize"] if place == 1 else T["final_prize"] if place == 2 else T["semi_prize"] if place <= 4 else 0
+        if prize:
+            career.ledger(cid, prize * share, "prize money")
         for s in club.get("sponsors", []):
             b = s.get("bonus") or {}
             if b.get("kind") == "top6" and place <= 6:
@@ -94,9 +101,13 @@ def run(career):
     if career.user_club:
         review = board.season_review(career, career.user_club, places.get(career.user_club, n))
         summary["board"] = review
-        if review and review["sacked"]:
-            career.data["sacked"] = True
-            career.news("The board has sacked you. Career over (Hardcore).", "board")
+    if wl:
+        worldleague.move_clubs(career, summary)
+    if review:
+        review["confidence"] = career.clubs[career.user_club]["board"]["confidence"]
+        review["sacked"] = review["sacked"] or (career.sackable and review["confidence"] < T["board_sack"])
+        if review["sacked"]:
+            jobs.sack(career)
     # finance history
     for cid, club in career.clubs.items():
         if club["kind"] == "club":
@@ -151,7 +162,8 @@ def run(career):
             yp = P.youth_player(career, cid, pos, rng, templates)
             c = career.cc(yp.pid)
             c["potential"] = round(min(97, c["potential"] + 0.4 * (C.skill(club, "academy") - 10)
-                                       + 2 * (club.get("facilities") or {}).get("academy", 0)))
+                                       + 2 * (club.get("facilities") or {}).get("academy", 0)
+                                       + staff.perk_value(career, cid, "youth")))
             club["squad"].append(yp.pid)
             names.append(f"{yp.name} ({pos.replace('_', ' ')})")
         if cid == career.user_club:
@@ -174,26 +186,26 @@ def run(career):
     for cid, club in career.clubs.items():
         if club["kind"] == "club":
             C.finish_works(career, cid)
+    ground.season_start(career)
+    cup.summer(career, rng, templates)
     # sponsors
     for cid, club in career.clubs.items():
         if club["kind"] != "club":
             continue
-        kept = []
-        for s in club.get("sponsors", []):
-            if int(s.get("until", 0)) >= int(career.season) and not (places.get(cid, 1) > n - 2 and rng.random() < 0.4):
-                kept.append(s)
-            elif cid == career.user_club and s["slot"] == C.MAIN_SLOT:
-                summary.setdefault("sponsors_left", []).append(s["name"])
-                career.news(f"Main sponsor {s['name']} leaves: choose a new one.", "sponsor", [cid])
-        club["sponsors"] = kept
-        C.fill_sponsors(career, cid, rng)
+        left = sponsors.season_start(career, cid, rng, places.get(cid, 1) > size.get(cid, n) - 2)
+        if left:
+            summary["sponsors_left"] = left
         C.auto_price(career, club)
         # reputation follows results, popularity drifts back
-        exp = board.expected_place(career, cid)
+        exp = expected.get(cid, 0)
         club["reputation"] = round(max(55, min(95, club["reputation"] + (exp - places.get(cid, exp)) * 0.35)), 1)
         club["popularity"] = round(club["popularity"] + (20 + (club["reputation"] - 60) * 2.0 - club["popularity"]) * 0.2, 1)
     for cid, club in career.clubs.items():
-        if club["kind"] != "club" or cid == career.user_club:
+        if club["kind"] != "club":
+            continue
+        if cid == career.user_club:                   # players know what a rich club can pay
+            if club["finance"]["cash"] > C.payroll(career, cid):
+                club["wage_factor"] = round(club["wage_factor"] * (1 + 2 * T["ai_wage_adjust"]), 4)
             continue
         pay = max(1.0, C.payroll(career, cid))
         if club["finance"]["cash"] > pay * 0.5:
@@ -220,6 +232,8 @@ def run(career):
             pos = next((q for q in SLOT_POSITIONS if group_of(q) == g), "centre")
             yp = P.youth_player(career, cid, pos, rng, templates)
             club["squad"].append(yp.pid)
+    if wl and career.data["setup"].get("star_draft", True):
+        worldleague.star_moves(career, T["wl"]["summer_gap"], yours=False)
     if career.user_club:
         me = career.clubs[career.user_club]
         floor = T.get("user_squad_floor", 28)
@@ -239,15 +253,28 @@ def run(career):
         if career.clubs[cid]["kind"] == "club":
             P.assign_roles(career, cid)
     # archive + next season
+    if wl:
+        worldleague.refresh_lines(career)
     summary["user_place"] = places.get(career.user_club) if career.user_club else None
     summary["user_cash"] = career.clubs[career.user_club]["finance"]["cash"] if career.user_club else None
     summary["league_avg_ovr"] = round(sum(P.best_overall(career.players[q]) for c in career.clubs.values()
                                           if c["kind"] == "club" for q in c["squad"]) /
                                       max(1, sum(len(c["squad"]) for c in career.clubs.values() if c["kind"] == "club")), 2)
+    career.data["last_places"] = places
+    if not career.user_club:
+        summary["user_place"] = None
+    summary["league"] = career.league.name.rsplit(" ", 1)[0]
+    manager.season_ended(career, summary)
     career.data["history"].append(summary)
     career.data["finished_season"] = False
     career.data["match_info"] = {}
     career.data["closed"] = []
+    career.data["goal"] = career.data["bet"] = None
+    career.data["rested"] = {}
+    staff.season_start(career)
+    C.rich_season(career)
+    if cup.plays(career):
+        cup.ensure_guests(career, rng)
     world.build_season(career)
     from .features import rebuild_duty
     rebuild_duty(career)

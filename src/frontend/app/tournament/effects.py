@@ -55,6 +55,7 @@ class ConditionKind:
 
 _conditions: dict = {}
 _modifiers: dict = {}        # name -> (priority, fn)
+_in_order: list = []         # their functions, lowest priority first
 _availability: dict = {}     # name -> fn
 _looks: dict = {}            # name -> (priority, fn)
 _components: dict = {}       # name -> (scope, default_factory)
@@ -70,6 +71,7 @@ def condition_kind(kind) -> Optional[ConditionKind]:
 
 def register_stat_modifier(name, fn, priority=50):
     _modifiers[name] = (priority, fn)
+    _in_order[:] = [f for _p, f in sorted(_modifiers.values(), key=lambda m: m[0])]
 
 
 def register_availability_rule(name, fn):
@@ -118,7 +120,7 @@ def effective_stats(t, player, ctx: MatchContext = None) -> dict:
     """Ratings after every modifier, clamped to the game's 1..99."""
     stats = base_ratings(player)
     ctx = ctx or MatchContext(team_id=player.team_id)
-    for _priority, fn in sorted(_modifiers.values(), key=lambda m: m[0]):
+    for fn in _in_order:
         fn(t, player, stats, ctx)
     return {k: max(1, min(99, int(round(v)))) for k, v in stats.items()}
 

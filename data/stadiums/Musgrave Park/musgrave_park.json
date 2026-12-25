@@ -1,0 +1,25 @@
+{
+ "musgrave_park": {
+  "name": "Musgrave Park",
+  "country": "Ireland",
+  "game_id": 24,
+  "environments": [
+   "day",
+   "overcast",
+   "night",
+   "cold"
+  ],
+  "scenes": {
+   "day": "musgrave_park.day.big",
+   "night": "musgrave_park.night.big",
+   "cold": "musgrave_park.cold.big"
+  },
+  "files": {
+   "frontend/textures/stadiums/irishpark.d.fsh": "musgrave_park.d.fsh",
+   "frontend/textures/stadiums/irishpark.n.fsh": "musgrave_park.n.fsh",
+   "frontend/textures/stadiums/irishpark.o.fsh": "musgrave_park.o.fsh",
+   "frontend/textures/stadiums/irishpark.c.fsh": "musgrave_park.c.fsh",
+   "xml/config/stadiuminfo.xml": "stadiuminfo.xml"
+  }
+ }
+}

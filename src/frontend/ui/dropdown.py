@@ -242,7 +242,9 @@ class OptionRow(QWidget):
             avail -= tag_w + 8
         p.setFont(tracked_font(FONT_DISPLAY, 13, QFont.DemiBold, track=0.4))
         p.setPen(QColor(text_col))
-        elided = p.fontMetrics().elidedText(self.text, Qt.ElideRight, int(avail))
+        # "Rugby World Cup 2023" in a narrow list keeps its year
+        mode = Qt.ElideMiddle if self.list_style and self.text[-2:].isdigit() else Qt.ElideRight
+        elided = p.fontMetrics().elidedText(self.text, mode, int(avail))
         p.drawText(self.rect().adjusted(x0, 0, 0, 0), Qt.AlignLeft | Qt.AlignVCenter, elided)
         if self.subtitle:
             used = p.fontMetrics().horizontalAdvance(elided) + 10

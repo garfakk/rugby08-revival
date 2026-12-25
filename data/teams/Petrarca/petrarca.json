@@ -6,7 +6,7 @@
    "category": "Italy",
    "group": "other_european",
    "ball": "logos_1/ball_%.png",
-   "banners": "logos_1/banner_%.png",
+   "banners": "flags_1/banner_%.png",
    "logos": {
     "main": "logos_1/logo.png",
     "frontend": "logos_1/logo_frontend.png",
@@ -52,27 +52,30 @@
    "players": [
     "156839",
     "158773",
-    "158769",
+    "158292",
     "156060",
-    "158774",
+    "147465",
     "143362",
     "158778",
-    "158781",
+    "158780",
     "158782",
     "147448",
     "158795",
     "156404",
-    "158788",
+    "158790",
     "155110",
     "155549",
     "158772",
     "158766",
     "158768",
     "158775",
-    "158780",
+    "153272",
     "158783",
     "158784",
-    "158292",
+    "158769",
+    "158774",
+    "158781",
+    "158788",
     "158777",
     "158796",
     "158785",
@@ -82,12 +85,9 @@
     "158770",
     "158771",
     "158776",
-    "147465",
     "158779",
-    "153272",
     "158787",
     "158789",
-    "158790",
     "158792",
     "158793",
     "158794"
@@ -101,7 +101,7 @@
    "category": "Italy",
    "group": "other_european",
    "ball": "ball_1/ball_%.png",
-   "banners": "banners_1/banner_%.png",
+   "banners": "flags_1/banner_%.png",
    "logos": {
     "main": "logos_2/logo.png",
     "frontend": "logos_2/logo_frontend.png",
@@ -111,16 +111,22 @@
    },
    "kits": {
     "home": {
-     "frontKitFile": "",
-     "backKitFile": "",
-     "previewFile": "",
-     "color": ""
+     "frontKitFile": "kits_2009/home_front.webp",
+     "backKitFile": "kits_2009/home_back.webp",
+     "previewFile": "kits_2009/home_preview.png",
+     "color": "#171717",
+     "model3d": {
+      "collar": "stand"
+     }
     },
     "away": {
-     "frontKitFile": "",
-     "backKitFile": "",
-     "previewFile": "",
-     "color": ""
+     "frontKitFile": "kits_2009/away_front.webp",
+     "backKitFile": "kits_2009/away_back.webp",
+     "previewFile": "kits_2009/away_preview.png",
+     "color": "#d9d9d7",
+     "model3d": {
+      "collar": "stand"
+     }
     }
    },
    "roles": {

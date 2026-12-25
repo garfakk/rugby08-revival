@@ -156,8 +156,18 @@ class SaveCard(ActivatableCard):
             p.drawText(QRectF(x, 66, w - x - 20, 24), Qt.AlignLeft | Qt.AlignVCenter, "SAVE CAN'T BE READ")
             return
         cx = x
-        for crest, team in zip(self._crests, s.get("humans") or []):
+        many = len(self._crests) > 2           # crests alone, as many as fit
+        room = max(1, int((w - 220 - x) // 38))
+        if len(self._crests) > room:
+            p.setFont(tracked_font(FONT_DISPLAY, 12, QFont.Bold, 0.6))
+            p.setPen(QColor(FG_SECONDARY))
+            p.drawText(QRectF(x + room * 38, 68, 60, 30), Qt.AlignLeft | Qt.AlignVCenter,
+                       f"+{len(self._crests) - room}")
+        for crest, team in list(zip(self._crests, s.get("humans") or []))[:room]:
             p.drawPixmap(int(cx), 68, crest)
+            if many:
+                cx += 38
+                continue
             p.setFont(tracked_font(FONT_DISPLAY, 12, QFont.Bold, 0.6))
             p.setPen(QColor(FG_SECONDARY))
             tw = p.fontMetrics().horizontalAdvance(team.upper())

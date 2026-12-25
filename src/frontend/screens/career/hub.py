@@ -1,9 +1,11 @@
 """
-screens/career/hub.py — Career mode's (or the World League's) front door:
-NEW, then the saved ones of that mode, newest first (club, nation or
+screens/career/hub.py — Career mode's front door: NEW, then
+the saved careers, newest first (club, nation or
 division, season, date in the career, last played), each with a delete
 zone. Pad: A open, X delete, Y new, B back.
 """
+from datetime import date
+
 from PyQt5.QtCore import QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QPainter
 from PyQt5.QtWidgets import QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
@@ -11,23 +13,29 @@ from PyQt5.QtWidgets import QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
 from app.career.session import CareerSession
 from app.input import KEYMAP, Action
 from app.screen_base import Screen
+from app.tournament.calendar import short_date
 from shared.log import get_logger
-from ui import motion
+from ui import motion, stock_screens
 from ui.broadcast import HintBar, page_header, tracked_font
 from ui.editor_kit import ConfirmDialog
-from ui.theme import BG_BASE, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_DISPLAY, WARN
+from ui.theme import BG_PAGE, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_DISPLAY, STOCK, WARN
 
-from screens.tournament.common import ActivatableCard, SectionTitle, clear_layout, transparent
+from screens.tournament.common import ActivatableCard, SectionTitle, clear_layout, team_crest, transparent
 from screens.tournament.hub import DeleteZone, NewTile, relative_time
 
 log = get_logger(__name__)
 
 
 class CareerCard(ActivatableCard):
-    def __init__(self, save, parent=None):
+    """One saved career, as the tournaments' cards: the crest, its name, the
+    team(s); the season and the date on the right, and when it was last played."""
+
+    def __init__(self, ds, save, parent=None):
         super().__init__(parent)
         self.save = save
-        self.setFixedHeight(96)
+        self.setFixedHeight(108)
+        crests = save.get("crests") or []
+        self._crest = team_crest(ds, *crests[0], 76) if crests else None
         self.delete_zone = DeleteZone(self)
         self.delete_zone.setToolTip("Delete this career")
 
@@ -38,33 +46,42 @@ class CareerCard(ActivatableCard):
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
+        p.setRenderHint(QPainter.SmoothPixmapTransform)
         self.paint_background(p)
-        s = self.save
-        w = self.width() - DeleteZone.WIDTH
+        s, w = self.save, self.width() - DeleteZone.WIDTH
         x = 28
+        if self._crest is not None:
+            p.drawPixmap(20, (self.height() - 76) // 2, self._crest)
+            x = 116
         p.setFont(tracked_font(FONT_DISPLAY, 20, QFont.Bold, 0.8))
         p.setPen(QColor(FG_PRIMARY))
-        p.drawText(QRectF(x, 12, w - x - 300, 30), Qt.AlignLeft | Qt.AlignVCenter,
-                   p.fontMetrics().elidedText(s.get("name", "").upper(), Qt.ElideRight, w - x - 300))
+        p.drawText(QRectF(x, 20, w - x - 270, 30), Qt.AlignLeft | Qt.AlignVCenter,
+                   p.fontMetrics().elidedText(s.get("name", "").upper(), Qt.ElideRight, w - x - 270))
         if s.get("error"):
             p.setPen(QColor(WARN))
             p.setFont(tracked_font(FONT_DISPLAY, 11, QFont.DemiBold, 1.4))
-            p.drawText(QRectF(x, 50, w - x, 24), Qt.AlignLeft | Qt.AlignVCenter, "SAVE CAN'T BE READ")
+            p.drawText(QRectF(x, 60, w - x, 24), Qt.AlignLeft | Qt.AlignVCenter, "SAVE CAN'T BE READ")
             return
-        teams = "  ·  ".join(n for n in (s.get("club"), s.get("nation"), s.get("division")) if n)
+        # the club once: not again under a save named after it
+        name = s.get("name", "").upper()
+        league = "World League" if s.get("division") else ""
+        teams = [n for n in (s.get("club"), s.get("nation"), league, s.get("division")) if n and n.upper() not in name]
         p.setFont(tracked_font(FONT_DISPLAY, 12, QFont.Bold, 0.6))
         p.setPen(QColor(FG_SECONDARY))
-        p.drawText(QRectF(x, 50, w - x - 300, 26), Qt.AlignLeft | Qt.AlignVCenter, teams.upper())
-        rx = w - 300
-        p.setFont(tracked_font(FONT_DISPLAY, 11, QFont.Bold, 1.2))
+        p.drawText(QRectF(x, 58, w - x - 270, 26), Qt.AlignLeft | Qt.AlignVCenter, "  ·  ".join(teams).upper())
+        season = str(s.get("season") or "")
+        p.setFont(tracked_font(FONT_DISPLAY, 10, QFont.Bold, 1.4))
         p.setPen(QColor(FG_TERTIARY))
-        season = s.get("season")
-        if season:
-            p.drawText(QRectF(rx, 14, 280, 20), Qt.AlignRight | Qt.AlignVCenter,
-                       f"SEASON {int(season) - 1}-{str(season)[-2:]}  ·  {s.get('date', '')}")
+        try:
+            when = short_date(date.fromisoformat(s.get("date", "")[:10]))
+        except ValueError:
+            when = ""
+        if season.isdigit():
+            p.drawText(QRectF(w - 270, 26, 250, 18), Qt.AlignRight | Qt.AlignVCenter,
+                       "  ·  ".join(b for b in (f"{int(season) - 1}-{season[-2:]}", when) if b).upper())
         p.setFont(tracked_font(FONT_DISPLAY, 10, QFont.DemiBold, 1.0))
         p.setPen(QColor(FG_MUTED))
-        p.drawText(QRectF(rx, 56, 280, 22), Qt.AlignRight | Qt.AlignVCenter,
+        p.drawText(QRectF(w - 270, 60, 250, 24), Qt.AlignRight | Qt.AlignVCenter,
                    relative_time(s.get("updated")).upper())
 
 
@@ -77,31 +94,16 @@ class CareerHubScreen(Screen):
         self._saves = []
         self._cards = []
         self._selected = None
-        self.mode = "career"
         self._build()
-
-    def set_mode(self, mode):
-        """"career" or "world_league": the saves and the NEW tile of that mode."""
-        self.mode = mode
-        wl = mode == "world_league"
-        self.header_career.setVisible(not wl)
-        self.header_wl.setVisible(wl)
-        self.new_tile.title = "NEW WORLD LEAGUE" if wl else "NEW CAREER"
-        self.new_tile.update()
-        self.saves_title.set_title("your world leagues" if wl else "your careers")
 
     def _build(self):
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
-        self.header_career = page_header("Career", on_back=self.on_back_cb)
-        self.header_wl = page_header("World League", on_back=self.on_back_cb)
-        self.header_wl.hide()
-        root.addWidget(self.header_career)
-        root.addWidget(self.header_wl)
+        root.addWidget(page_header("Career", on_back=self.on_back_cb))
         body = QWidget()
         body.setObjectName("careerHubBody")
-        body.setStyleSheet(f"QWidget#careerHubBody {{ background: {BG_BASE}; }}")
+        body.setStyleSheet(f"QWidget#careerHubBody {{ background: {BG_PAGE}; }}")
         bl = QHBoxLayout(body)
         bl.setContentsMargins(80, 28, 80, 24)
         scroll = QScrollArea()
@@ -110,6 +112,7 @@ class CareerHubScreen(Screen):
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
         scroll.setMaximumWidth(1200)
+        self._scroll = scroll
         holder = transparent(QWidget(), "careerSaves")
         hv = QVBoxLayout(holder)
         hv.setContentsMargins(0, 0, 8, 0)
@@ -118,22 +121,35 @@ class CareerHubScreen(Screen):
         self.new_tile.activated.connect(self.on_new)
         self.new_tile.focused.connect(lambda: self._select(None))
         self.focus.register(self.new_tile)
-        hv.addWidget(self.new_tile)
+        self.create_tile = None
+        top = QHBoxLayout()
+        top.addWidget(self.new_tile)
+        hv.addLayout(top)
         hv.addSpacing(30)
+        section = transparent(QWidget(), "hub_careers")
+        sv = QVBoxLayout(section)
+        sv.setContentsMargins(0, 0, 0, 18)
+        sv.setSpacing(10)
         self.saves_title = SectionTitle("your careers")
-        hv.addWidget(self.saves_title)
+        sv.addWidget(self.saves_title)
         self.rows = QVBoxLayout()
         self.rows.setSpacing(10)
-        hv.addLayout(self.rows)
+        sv.addLayout(self.rows)
+        hv.addWidget(section)
+        self.sections = {"saves": (section, self.saves_title, self.rows)}
         hv.addStretch(1)
         scroll.setWidget(holder)
         scroll.viewport().setStyleSheet("background: transparent;")
-        bl.addStretch(1)
+        if not STOCK:
+            bl.addStretch(1)
         bl.addWidget(scroll, stretch=100)
-        bl.addStretch(1)
+        if not STOCK:
+            bl.addStretch(1)
         root.addWidget(body, stretch=1)
         self.hints = HintBar()
         root.addWidget(self.hints)
+        if STOCK:
+            stock_screens.hub(self, bl, top)
 
     def on_show(self):
         super().on_show()
@@ -142,20 +158,20 @@ class CareerHubScreen(Screen):
         motion.stagger_in([self.new_tile] + self._cards[:8], step=55)
 
     def reload(self):
-        self._saves = [s for s in CareerSession.list_saves() if (s.get("mode") or "career") == self.mode]
+        self._saves = CareerSession.list_saves()
         for w in self._cards:
             self.focus.unregister(w)
         self._cards = []
         clear_layout(self.rows)
         for s in self._saves:
-            card = CareerCard(s)
+            card = CareerCard(self.ds, s)
             card.activated.connect(lambda s=s: (self._select(s), self._continue()))
             card.focused.connect(lambda s=s: self._select(s))
             card.delete_zone.clicked.connect(lambda s=s, c=card: (c.setFocus(), self._select(s), self._delete()))
             self.rows.addWidget(card)
             self.focus.register(card)
             self._cards.append(card)
-        self.saves_title.setVisible(bool(self._cards))
+        self.sections["saves"][0].setVisible(bool(self._cards))
         self.saves_title.set_right(str(len(self._cards)))
         self._select(None, force=True)
 
@@ -169,7 +185,8 @@ class CareerHubScreen(Screen):
         self.new_tile.selected = s is None
         self.new_tile.update()
         self.hints.set_hints([("A", "continue"), ("X", "delete"), ("Y", "new"), ("B", "back")] if s
-                             else [("A", "new career"), ("B", "back")])
+                             else [("A", "new career"),
+                                   ("B", "back")])
 
     def keyPressEvent(self, event):
         action = KEYMAP.get(event.key())
@@ -206,5 +223,9 @@ class CareerHubScreen(Screen):
                 self._selected = None
                 self.reload()
                 (self._cards[0] if self._cards else self.new_tile).setFocus()
-        ConfirmDialog(self, "Delete career?", f"“{s['name']}” and every season of it will be lost.",
+            else:
+                card = next((c for c in self._cards if c.save is s), None)
+                if card is not None:
+                    card.setFocus()
+        ConfirmDialog(self, "Delete career?", f"“{s['name']}” and all its progress will be lost.",
                       [("CANCEL", "neutral", "cancel"), ("DELETE", "danger", "ok")], done)

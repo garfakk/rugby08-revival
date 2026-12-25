@@ -318,7 +318,7 @@ def test_a_data_competition_can_be_edited_and_reset(editor, qapp):
     assert editor.record_id == tid and editor.is_base()
     assert not editor.format_row.isVisible() or not editor.shell.tabs.isVisible()
     assert TE.TAB_SCHEDULE in editor.shell.tabs.hidden
-    assert not editor.dup_btn.isEnabled() and editor.del_btn.text() == "RESET"
+    assert editor.dup_btn.isEnabled() and editor.del_btn.text() == "RESET"
     import copy
     old = C.all_teams(editor.d)[0]
     new = "99999"                                   # a team of its own, outside the competition
@@ -380,3 +380,86 @@ def test_look_gallery_picks_the_competition_look(editor, qapp):
         _settle(qapp)
         assert editor.d["branding"] == looks[0]
         assert any(p.pix is not None for p in editor.look_graphics.pictures.values())
+
+
+def test_fix_goes_to_what_stops_it(editor, qapp):
+    from PyQt5.QtWidgets import QApplication
+    from screens import tournament_editor as TE
+    editor._create("blank")
+    _settle(qapp)
+    assert editor.shell.tabs.index() == TE.TAB_SETUP and editor.fix_btn.isVisible()
+    editor.fix_btn.click()
+    _settle(qapp)
+    assert editor.shell.tabs.index() == TE.TAB_TEAMS
+    assert QApplication.focusWidget() is editor.team_picker.search
+    editor._create("six_nations")
+    _settle(qapp)
+    assert editor.fix_btn.isVisible() == bool([i for i in editor.issues if i[2] != "info"])
+
+
+def test_points_in_detail_show_only_for_custom(editor, qapp):
+    editor._create("six_nations")
+    editor._set_more(True)
+    _settle(qapp)
+    assert editor.points_grid.isHidden() and editor.f_try_bonus.isHidden()
+    editor._on_points_preset("custom")
+    _settle(qapp)
+    assert not editor.points_grid.isHidden() and not editor.f_try_bonus.isHidden()
+    editor._set_more(False)
+
+
+def test_auto_fill_of_a_cup_offers_only_sizes_that_work(editor, qapp):
+    from app.tournament import custom as C
+    editor._create("knockout")
+    nine = [str(90000 + i) for i in range(9)]
+    editor._replace("nine", dict(editor.d, groups=[{"name": "", "teams": nine}]))
+    editor._ask_fill()
+    _settle(qapp)
+    count = editor._dialog.fields["count"]
+    assert count.options == C.CUP_SIZES and count.value() == 16
+    editor._dialog.choose("cancel")
+
+
+def test_tiles_show_the_pool_a_team_is_in(editor, qapp):
+    editor._create("world_cup")
+    _settle(qapp)
+    tid = editor.d["groups"][1]["teams"][0]
+    assert next(t for t in editor.team_picker.tiles if t.tid == tid).mark == "B"
+
+
+def test_copy_of_a_real_competition_is_yours_to_edit(editor, qapp):
+    from app.tournament import custom as C
+    tid = next(t for t in editor.list_ids() if editor.is_base(t) and editor._stock[t].get("participants")
+               and C.can_copy(editor._stock[t]))
+    editor.request_open(tid)
+    _settle(qapp)
+    editor.f_name.edited.emit("Renamed")                    # the copy takes the edits shown
+    _settle(qapp)
+    editor.duplicate_record()
+    _settle(qapp)
+    if editor._dialog is not None:
+        editor._dialog.choose("discard")
+        _settle(qapp)
+    assert not editor.is_base() and editor.record_id in editor._drafts
+    assert editor.d["name"] == "Renamed (copy)" and "base" not in editor.d
+    assert editor.format_row.isVisibleTo(editor.shell.page(0))
+    assert editor.save()
+    assert editor.record_id in C.load_all() and tid not in C.load_edits()
+
+
+def test_any_number_of_teams_can_be_yours(window, qapp):
+    wiz = window.screen_tournament_wizard
+    window.show_tournament_wizard() if hasattr(window, "show_tournament_wizard") else wiz.on_show()
+    fam = max(wiz.families, key=lambda f: wiz.families[f][0].team_count())
+    wiz._pick_family(fam)
+    _settle(qapp)
+    tids = [t.tid for t in wiz._team_tiles]
+    assert len(tids) >= 3
+    for tid in tids[:3]:
+        wiz._toggle_human(tid)
+    assert wiz.humans == tids[:3] and [t.tag for t in wiz._team_tiles[:3]] == ["YOU"] * 3
+    wiz.all_btn.click()
+    assert wiz.humans == tids and wiz.all_btn.text() == "NONE"
+    wiz.all_btn.click()
+    assert wiz.humans == []
+    window.show_main()

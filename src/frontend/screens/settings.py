@@ -81,6 +81,10 @@ def restart_app():
     app.quit()
 
 
+#: Settings > Advanced > Sleeve Patch (user_prefs.sleeve_patch)
+PATCHES = {"": "Off", "competition": "Competition", "own": "Own Picture"}
+
+
 class SettingsScreen(QWidget):
     def __init__(self, back_callback, on_windowed_mode_changed=None, music=None,
                  on_data_changed=None):
@@ -549,8 +553,36 @@ class SettingsScreen(QWidget):
                      style_label(user_prefs.match_picker), _set_picker),
             ToggleRow("Check For Updates", user_prefs.check_updates, _set_check_updates),
             CycleRow("Log Level", LOG_LEVELS, user_prefs.log_level or current, _set_log_level),
+            CycleRow("Sleeve Patch", list(PATCHES.values()), PATCHES[user_prefs.sleeve_patch], self._set_patch),
+            ActionRow("Sleeve Patch Picture", "CHOOSE…", self._pick_patch),
             self._dgvoodoo_row(),
         ]
+
+    def _set_patch(self, label):
+        user_prefs.sleeve_patch = next(k for k, v in PATCHES.items() if v == label)
+        user_prefs.save()
+
+    def _pick_patch(self):
+        """The picture of Sleeve Patch "Own Picture"."""
+        from PIL import Image
+        from ui.file_dialog import FileDialog
+        path, _ = FileDialog.getOpenFileName(self, "Sleeve patch", os.path.expanduser("~"),
+                                             "Pictures (*.png *.jpg *.jpeg *.webp)")
+        if not path:
+            return
+        try:
+            with Image.open(path) as im:
+                im.load()
+        except (OSError, ValueError):
+            ConfirmDialog(self, "Not added", "This picture can't be read.", [("OK", "primary", "ok")], lambda _r: None)
+            return
+        user_prefs.sleeve_patch, user_prefs.sleeve_patch_file = "own", path
+        user_prefs.save()
+        index = TABS.index("Advanced")
+        self._fill_page(index)
+        row = next((r for r in self._rows[index] if r.label.text() == "Sleeve Patch"), None)
+        if row is not None:
+            row.setFocus()
 
     def _set_show_no_kit(self, on):
         if user_prefs.show_no_kit == bool(on):
@@ -621,6 +653,7 @@ class SettingsScreen(QWidget):
             user_prefs.log_level = ""
             user_prefs.match_picker = DEFAULT_STYLE
             user_prefs.use_dgvoodoo = ""
+            user_prefs.sleeve_patch = ""
             user_prefs.save()
             setup_logging()
             self._set_show_no_kit(False)

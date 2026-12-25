@@ -396,14 +396,15 @@ class Tournament:
                           "teams": list(teams), "pid": pid})
 
     # ── serialisation ──
-    def to_dict(self):
+    def to_dict(self, players=True):
+        """`players` False: without them (a career saves its own, once)."""
         return {
             "schema_version": self.schema_version,
             "id": self.id, "name": self.name, "template_id": self.template_id,
             "season": self.season, "seed": self.seed, "template": self.template,
             "options": self.options,
             "teams": {k: v.to_dict() for k, v in self.teams.items()},
-            "players": {k: v.to_dict() for k, v in self.players.items()},
+            "players": {k: v.to_dict() for k, v in self.players.items()} if players else {},
             "stages": [s.to_dict() for s in self.stages],
             "fixtures": [f.to_dict() for f in self.fixtures],
             "day": self.day, "news": self.news, "stats": self.stats,

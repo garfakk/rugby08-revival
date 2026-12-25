@@ -10,7 +10,8 @@ tournament then offers it like any other competition.
 Layout (EditorScreen): your tournaments on the left (+ NEW shows the ready-
 made shapes to start from), five tabs in the middle, and a live preview on
 the right: the shape as a diagram, its numbers, what still stops it being
-played, and PLAY.
+played (FIX goes to it), and PLAY. The Rules and Schedule tabs and the
+finer settings show with + RULES AND SCHEDULE.
 
   SETUP     name, season, the format and how its knockouts go
   TEAMS     the pools (or the draw): add several at once, auto-fill, move, shuffle
@@ -23,8 +24,8 @@ from datetime import date, timedelta
 
 from PyQt5.QtCore import QRectF, Qt, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
-from PyQt5.QtWidgets import (QGridLayout, QHBoxLayout, QLineEdit, QScrollArea, QSizePolicy,
-                             QVBoxLayout, QWidget)
+from PyQt5.QtWidgets import (QGridLayout, QHBoxLayout, QLineEdit, QPushButton, QScrollArea,
+                             QSizePolicy, QVBoxLayout, QWidget)
 
 from app import competition_branding
 from app.challenges import HALF_LENGTHS
@@ -414,8 +415,10 @@ class TeamRow(QWidget):
 
 
 class TeamTile(ActivatableCard):
-    """A team to click in or out of the tournament: crest, name, ✓ when in."""
+    """A team to click in or out of the tournament: crest, name, and when it
+    is in a ✓ or its pool's letter (`mark`)."""
     W, H = 116, 86
+    mark = "✓"
 
     def __init__(self, tid, name, pix, parent=None):
         super().__init__(parent)
@@ -443,7 +446,7 @@ class TeamTile(ActivatableCard):
             p.drawEllipse(r)
             p.setPen(QColor(BG_BASE))
             p.setFont(tracked_font(FONT_DISPLAY, T_SMALL, QFont.Bold, 0))
-            p.drawText(r, Qt.AlignCenter, "✓")
+            p.drawText(r, Qt.AlignCenter, self.mark)
 
 
 class TeamPicker(QWidget):
@@ -506,7 +509,8 @@ class TeamPicker(QWidget):
         return self.search.text().casefold().strip()
 
     def set_tiles(self, rows, selected):
-        """rows: [(team id, name, crest pixmap)] in order."""
+        """rows: [(team id, name, crest pixmap)] in order; `selected`: {team
+        id: mark}."""
         for t in self.tiles:
             self._focus.unregister(t)
             t.setParent(None)
@@ -524,6 +528,7 @@ class TeamPicker(QWidget):
     def set_selected(self, selected):
         for t in self.tiles:
             t.selected = t.tid in selected
+            t.mark = selected.get(t.tid, "✓")
             t.update()
 
     def _layout(self):
@@ -647,9 +652,9 @@ class OrderedList(QWidget):
 # The screen
 # ═════════════════════════════════════════════════════════════════════════
 class TournamentEditorScreen(EditorScreen):
-    TAB_TITLES = ["Format", "Teams", "Rules", "Dates", "Look"]
+    TAB_TITLES = ["Setup", "Teams", "Rules", "Schedule", "Look"]
     RECORD_NOUN = "tournament"
-    LIST_PLACEHOLDER = "filter"
+    LIST_PLACEHOLDER = "search"
     PREVIEW_PANE = True
     GROUP_LABEL = "Format"
     SORTS = [("name", "name"), ("issues", "most issues")]
@@ -661,7 +666,7 @@ class TournamentEditorScreen(EditorScreen):
         self._teams_sig = None
         self._groups_holder_items = []
         self._starting = False
-        self._more = False           # MORE OPTIONS: the Rules and Dates tabs and the finer settings
+        self._more = False           # + RULES AND SCHEDULE: the Rules and Dates tabs and the finer settings
         self._pick_cache = {}        # (kind, season) -> team ids the picker offers
         self._pick_sig = None
         self._stock, self._edits = {}, {}
@@ -724,6 +729,8 @@ class TournamentEditorScreen(EditorScreen):
         bar = shell.list_layout.itemAt(0).layout()
         bar.addWidget(self.del_btn)
         self.focus.register(self.del_btn)
+        for b in (self.new_btn, self.dup_btn, self.del_btn):       # the three fit the narrowest list
+            b.setStyleSheet(b.styleSheet() + "QPushButton { padding: 4px 5px; }")
 
     def _load_stock(self):
         """The data's competitions, as the data has them (no edit), and the edits."""
@@ -756,8 +763,8 @@ class TournamentEditorScreen(EditorScreen):
             except Exception:
                 log.exception("checking %s", tid)
             rows.append({"id": tid, "text": d["name"] or "(no name)",
-                         "tag": "DRAFT" if tid in self._drafts else (f"{errors} TO FIX" if errors else ""),
-                         "color": WARN, "search": d["name"] + " " + C.FORMAT_LABELS[d["format"]],
+                         "tag": "DRAFT" if tid in self._drafts else (f"{errors} TO FIX" if errors else "MINE"),
+                         "color": WARN if errors or tid in self._drafts else GREEN, "search": d["name"] + " " + C.FORMAT_LABELS[d["format"]],
                          "group": C.FORMAT_LABELS[d["format"]], "errors": errors, "issues": errors})
         if hasattr(self, "del_btn"):
             self.del_btn.setEnabled(self.record_id is not None)
@@ -876,12 +883,17 @@ class TournamentEditorScreen(EditorScreen):
         self._sync_start()
         if key == "blank":
             self.f_name.setFocus()
-        self.shell.footer.set_status("Click teams in or out, then NEXT", FG_SECONDARY)
+        elif self.team_picker.tiles:
+            self.team_picker.tiles[0].setFocus()
+
+    def _can_copy(self):
+        return not self.is_base() or C.can_copy(self._stock[self.record_id])
 
     def duplicate_record(self):
-        if self.session is None or self.is_base():
+        if self.session is None or not self._can_copy():
             return
-        src = copy.deepcopy(self.session.working)
+        src = (C.copy_of_template(self.ds, self.record_id, self._base_template()) if self.is_base()
+               else copy.deepcopy(self.session.working))
 
         def go():
             src["name"] = (src["name"] or "Tournament") + " (copy)"
@@ -975,7 +987,7 @@ class TournamentEditorScreen(EditorScreen):
         self.table_card = SectionCard("League")
         grid = FieldGrid(columns=1)
         self.f_legs = self._field("legs", SegmentField(
-            "games", [1, 2], display=lambda v: {1: "1 leg", 2: "2 legs"}[v]), TAB_SETUP, grid)
+            "they meet", [1, 2], display=lambda v: C.LEGS_TEXT[v]), TAB_SETUP, grid)
         self.f_legs.edited.connect(lambda v: self._set("legs", int(v), "legs"))
         self.f_groups_n = self._field("group_count", NumberField("pools", lo=2, hi=16, allow_blank=False),
                                       TAB_SETUP, grid)
@@ -984,9 +996,9 @@ class TournamentEditorScreen(EditorScreen):
         grid = self.league_grid = FieldGrid(columns=1)
         self.f_teams_from = self._field("teams_from", SegmentField(
             "teams", ["pick", "category"],
-            display=lambda v: {"pick": "I pick them", "category": "a category"}[v]), TAB_SETUP, grid)
+            display=lambda v: {"pick": "I pick them", "category": "a whole league"}[v]), TAB_SETUP, grid)
         self.f_teams_from.edited.connect(lambda v: self._set("teams_from", v, "teams"))
-        self.f_category = self._field("category", ChoiceField("category", allow_blank=True,
+        self.f_category = self._field("category", ChoiceField("league", allow_blank=True,
                                       blank_label="choose…"), TAB_SETUP, grid)
         self.f_category.edited.connect(lambda v: self._set("category", v or "", "category"))
         self.table_card.add(grid)
@@ -1002,7 +1014,7 @@ class TournamentEditorScreen(EditorScreen):
         self.f_playoffs.edited.connect(lambda v: self._set("playoff_teams", int(v), "play-offs"))
         self.ko_card.add(grid)
         grid = self.qualify_grid = FieldGrid(columns=1)
-        self.f_qualify = self._field("qualify", NumberField("top per pool", lo=1, hi=8,
+        self.f_qualify = self._field("qualify", NumberField("through per pool", lo=1, hi=8,
                                      allow_blank=False), TAB_SETUP, grid)
         self.f_qualify.edited.connect(lambda v: v and self._set("qualify", int(v), "going through"))
         self.f_extra = self._field("best_extra", NumberField("+ best", lo=0, hi=15,
@@ -1011,11 +1023,11 @@ class TournamentEditorScreen(EditorScreen):
         self.ko_card.add(grid)
         grid = FieldGrid(columns=1)
         self.f_seeding = self._field("seeding", ChoiceField(
-            "pairing", list(C.SEEDINGS), allow_blank=False, display=lambda v: C.SEEDINGS[v]),
+            "who meets who", list(C.SEEDINGS), allow_blank=False, display=lambda v: C.SEEDINGS[v]),
             TAB_SETUP, grid)
         self.f_seeding.edited.connect(lambda v: self._set("seeding", v, "pairing"))
         self.f_ko_draw = self._field("knockout_draw", ChoiceField(
-            "a draw", list(C.KNOCKOUT_DRAWS), allow_blank=False,
+            "if level", list(C.KNOCKOUT_DRAWS), allow_blank=False,
             display=lambda v: C.KNOCKOUT_DRAWS[v]), TAB_SETUP, grid)
         self.f_ko_draw.edited.connect(lambda v: self._set("knockout_draw", v, "drawn knockout games"))
         self.f_third = self._field("third_place", SegmentField(
@@ -1042,7 +1054,7 @@ class TournamentEditorScreen(EditorScreen):
         page = self._page(TAB_TEAMS)
         bar = QHBoxLayout()
         bar.setSpacing(8)
-        self.fill_btn = compact_button("AUTO-FILL…", "primary")
+        self.fill_btn = compact_button("AUTO-FILL…")
         self.fill_btn.clicked.connect(self._ask_fill)
         self.shuffle_btn = compact_button("SHUFFLE")
         self.shuffle_btn.clicked.connect(self._shuffle)
@@ -1052,9 +1064,6 @@ class TournamentEditorScreen(EditorScreen):
             bar.addWidget(b)
             self.focus.register(b)
         bar.addStretch(1)
-        self.teams_count = Note("", color=FG_SECONDARY, size=T_LABEL + 1)
-        self.teams_count.setWordWrap(False)
-        bar.addWidget(self.teams_count)
         page.addLayout(bar)
         self.teams_note = Note("", color=FG_TERTIARY)
         page.addWidget(self.teams_note)
@@ -1178,7 +1187,9 @@ class TournamentEditorScreen(EditorScreen):
                 cat = next(iter(cats)) if len(cats) == 1 else ""
                 kind = f"cat:{cat}" if cat and f"cat:{cat}" in kinds else "clubs"
             tp.f_kind.set_value(kind)
-        selected = set(C.all_teams(d))
+        pools = d["format"] == "groups"
+        selected = {t: chr(ord("A") + i) if pools else "✓"
+                    for i, g in enumerate(d["groups"]) for t in g["teams"]}
         sig = (tp.f_kind.value(), tp.query(), d["season"])
         if force or sig != self._pick_sig:
             self._pick_sig = sig
@@ -1411,10 +1422,13 @@ class TournamentEditorScreen(EditorScreen):
         if d["format"] == "groups":
             label, size = "teams per pool", max(sizes + [4])
         elif d["format"] == "cup":
-            label, size = "teams", max(len(C.all_teams(d)), 8)
+            n = len(C.all_teams(d))
+            label, size = "teams", next((s for s in C.CUP_SIZES if s >= max(n, 8)), C.CUP_SIZES[-1])
         else:
             label, size = "teams", max(len(C.all_teams(d)), 8)
-        count = NumberField(label, lo=2, hi=64, allow_blank=False)
+        cup = d["format"] == "cup"
+        count = (SegmentField(label, C.CUP_SIZES) if cup            # a bracket only takes these
+                 else NumberField(label, lo=2, hi=64, allow_blank=False))
         count.set_value(size)
         source.set_value("clubs" if C.all_teams(d) and not set(C.teams_from_source(
             self.ds, "internationals", d["season"])) & set(C.all_teams(d)) else "internationals")
@@ -1424,7 +1438,7 @@ class TournamentEditorScreen(EditorScreen):
             self._dialog = None
             if role != "ok":
                 return
-            n = count.as_int() or size
+            n = (int(count.value()) if cup else count.as_int()) or size
             filled = C.auto_fill(self.ds, self.d, source.value(), n, best=how.value() == "best")
             added = len(C.all_teams(filled)) - len(C.all_teams(self.d))
             self._replace("auto-fill", filled)
@@ -1452,11 +1466,11 @@ class TournamentEditorScreen(EditorScreen):
         top.add(self.f_try_bonus)
         self.register_field("points.try_bonus", self.f_try_bonus, TAB_RULES)
         card.add(top)
-        grid = FieldGrid(columns=2)
+        grid = self.points_grid = FieldGrid(columns=2)         # shown for Custom
         self.f_pts = {}
         for key, label, hi in (("win", "win", 10), ("draw", "draw", 10), ("loss", "loss", 10),
-                               ("losing_bonus", "close loss ≤", 20),
-                               ("grand_slam", "slam", 10)):
+                               ("losing_bonus", "lose by up to", 20),
+                               ("grand_slam", "win every game", 10)):
             f = NumberField(label, lo=0, hi=hi, allow_blank=False)
             f.edited.connect(lambda v, k=key: self._set_point(k, int(v or 0)))
             grid.add(f)
@@ -1486,7 +1500,7 @@ class TournamentEditorScreen(EditorScreen):
         card.add(grid)
         page.addWidget(card)
 
-        card = SectionCard("Starting settings")
+        card = SectionCard("Match settings")
         grid = FieldGrid(columns=2)
         self.f_half = ChoiceField("half length", HALF_LENGTHS, allow_blank=False,
                                   display=lambda v: f"{v[:-1]} min" if str(v).endswith("m") else v)
@@ -1553,12 +1567,12 @@ class TournamentEditorScreen(EditorScreen):
         card = SectionCard("Where")
         grid = FieldGrid(columns=1)
         self.f_venue = self._field("venue", SegmentField(
-            "table games", ["home", "neutral"],
+            "league games", ["home", "neutral"],
             display=lambda v: {"home": "home ground", "neutral": "neutral"}[v]), TAB_SCHEDULE, grid)
         self.f_venue.edited.connect(lambda v: self._set("venue", v, "venue"))
         self.f_ko_venue = self._field("knockout_venue", SegmentField(
             "knockouts", ["home", "neutral"],
-            display=lambda v: {"home": "better seed hosts", "neutral": "neutral"}[v]),
+            display=lambda v: {"home": "better team at home", "neutral": "neutral"}[v]),
             TAB_SCHEDULE, grid)
         self.f_ko_venue.edited.connect(lambda v: self._set("knockout_venue", v, "knockout venue"))
         stadiums = sorted(self.ds.stadiums, key=lambda s: self._stadium_name(s).lower())
@@ -1626,8 +1640,6 @@ class TournamentEditorScreen(EditorScreen):
         from .tournament.look_preview import GraphicsStrip, LookGallery, LookStadium
         page = self._page(TAB_LOOK)
         card = SectionCard("Competition look")
-        card.add(Note("The logos, pitch logos, ball and stadium dressing of a real competition: "
-                      "click one to use it.", color=FG_SECONDARY))
         self.look_gallery = LookGallery(self.focus)
         self.look_gallery.picked.connect(lambda v: self._set("branding", v or "", "competition look"))
         # two rows tall: the pictures and the stadium stay in reach below
@@ -1653,7 +1665,7 @@ class TournamentEditorScreen(EditorScreen):
         self.look_stadium_card.add(self.look_stadium)
         page.addWidget(self.look_stadium_card)
 
-        # the finer settings (MORE OPTIONS)
+        # the finer settings (+ RULES AND SCHEDULE)
         self.look_more = card = SectionCard("More")
         grid = FieldGrid(columns=1)
         self.f_desc = self._field("description", TextField("description", max_bytes=200,
@@ -1702,18 +1714,8 @@ class TournamentEditorScreen(EditorScreen):
     def _build_preview(self):
         lay = self.shell.preview_layout
         lay.setSpacing(10)
-        head = QHBoxLayout()
-        head.setSpacing(12)
-        self.pv_emblem = PixmapLabel(56, placeholder_crest(56))
-        head.addWidget(self.pv_emblem)
-        col = QVBoxLayout()
-        col.setSpacing(2)
-        self.pv_name = Note("", color=FG_PRIMARY, size=14)
-        self.pv_sub = Note("", color=FG_TERTIARY)
-        col.addWidget(self.pv_name)
-        col.addWidget(self.pv_sub)
-        head.addLayout(col, stretch=1)
-        lay.addLayout(head)
+        self.pv_sub = Note("", color=FG_SECONDARY)
+        lay.addWidget(self.pv_sub)
         stats = QHBoxLayout()
         stats.setSpacing(8)
         self.pv_teams, self.pv_games, self.pv_rounds = StatTile("teams"), StatTile("games"), StatTile("rounds")
@@ -1737,31 +1739,44 @@ class TournamentEditorScreen(EditorScreen):
         scroll.viewport().setStyleSheet("background: transparent;")
         lay.addWidget(scroll, stretch=1)
         self.pv_status = Note("", color=GREEN, size=T_LABEL + 1)
-        lay.addWidget(self.pv_status)
-        from PyQt5.QtWidgets import QBoxLayout
-        steps = self._steps_box = QBoxLayout(QBoxLayout.LeftToRight)
-        steps.setSpacing(8)
-        self.more_btn = compact_button("MORE OPTIONS")
-        self.more_btn.setToolTip("Rules, dates and the finer settings")
+        status = QHBoxLayout()
+        status.setSpacing(8)
+        status.addWidget(self.pv_status, stretch=1)
+        self.fix_btn = compact_button("FIX")
+        self.fix_btn.clicked.connect(self._fix_first)
+        status.addWidget(self.fix_btn)
+        lay.addLayout(status)
+        self.more_btn = compact_button("+ RULES AND SCHEDULE")
         self.more_btn.clicked.connect(lambda: self._set_more(not self._more))
-        steps.addWidget(self.more_btn)
+        lay.addWidget(self.more_btn)
         self.next_btn = compact_button("NEXT  ›")
         self.next_btn.clicked.connect(self._next_step)
-        steps.addWidget(self.next_btn, stretch=1)
-        lay.addLayout(steps)
-        self.play_btn = compact_button("PLAY  ›", "primary")
-        self.play_btn.setMinimumHeight(44)
+        lay.addWidget(self.next_btn)
+        self.play_btn = compact_button("PLAY  ›", "primary", height=44)
         self.play_btn.clicked.connect(self._play)
         lay.addWidget(self.play_btn)
-        for b in (self.more_btn, self.next_btn, self.play_btn):
+        for b in (self.fix_btn, self.more_btn, self.next_btn, self.play_btn):
             self.focus.register(b)
 
-    # ── steps: format, teams, look (rules and dates with MORE OPTIONS) ────
+    def _fix_first(self):
+        """To the field of the issue the status line shows."""
+        for want in ("error", "warn"):
+            for key, _m, sev in self.issues:
+                if sev == want:
+                    self.reveal(key)
+                    return
+
+    def _focus_and_flash(self, w):
+        if w is self.groups_grid:            # not a field itself: to what fills the teams in
+            w = (self.team_picker.search if self.picker_card.isVisibleTo(self) else
+                 next((c for c in w.findChildren(QPushButton) if c.isVisibleTo(self)), w))
+        super()._focus_and_flash(w)
+
+    # ── steps: setup, teams, look (rules and schedule with the button) ───────
     def _set_more(self, on):
         if on == self._more:
             return
         self._more = on
-        self.more_btn.setText("FEWER OPTIONS" if on else "MORE OPTIONS")
         if self.session is not None:
             self.refresh_view()
         self._sync_next()
@@ -1778,6 +1793,8 @@ class TournamentEditorScreen(EditorScreen):
             self.shell.tabs.set_index(later[0])
 
     def _sync_next(self):
+        self.more_btn.setText("FEWER OPTIONS" if self._more else
+                              "+ RULES" if self.is_base() else "+ RULES AND SCHEDULE")
         tabs = self._shown_tabs()
         later = [t for t in tabs if t > self.shell.tabs.index()]
         self.next_btn.setVisible(bool(later))
@@ -1789,7 +1806,7 @@ class TournamentEditorScreen(EditorScreen):
         self._sync_next()
 
     def reveal(self, key):
-        """An issue on a tab MORE OPTIONS hides opens them first."""
+        """An issue on a hidden tab opens them first."""
         entry = self._field_for_key(key)
         tab = entry[0] if entry else self.tab_for_issue(key)
         if not self._more and (tab in (TAB_RULES, TAB_SCHEDULE)
@@ -1800,8 +1817,6 @@ class TournamentEditorScreen(EditorScreen):
     def _refresh_preview(self, d, issues):
         base = self.is_base()
         tpl = self._base_template() if base else C.compile_template(d, self.record_id or "preview")
-        self.pv_emblem.set_pixmap(competition_emblem(self.ds, tpl, 56))
-        self.pv_name.setText(d["name"] or "No name yet")
         if d["teams_from"] == "category":
             sub = f"every {d['category'] or '…'} club, each season"
         else:
@@ -1833,6 +1848,7 @@ class TournamentEditorScreen(EditorScreen):
         else:
             self.pv_status.setText("✓  Ready")
             self.pv_status.setStyleSheet(f"color: {GREEN}; background: transparent;")
+        self.fix_btn.setVisible(bool(errors or warns))
         self.play_btn.setEnabled(not errors and self.on_play is not None)
 
     def _play(self):
@@ -1871,7 +1887,7 @@ class TournamentEditorScreen(EditorScreen):
         more = self._more
         self.shell.tabs.set_hidden(sorted(({TAB_SCHEDULE} if base else set())
                                           | (set() if more else {TAB_RULES, TAB_SCHEDULE})))
-        discipline = list(C.DISCIPLINE_PRESETS) + ([C.ORIGINAL] if base else [])
+        discipline = list(C.DISCIPLINE_PRESETS) + ([C.ORIGINAL] if base or d.get("discipline_rules") else [])
         self.f_discipline.set_options(discipline)
 
         # setup
@@ -1911,7 +1927,6 @@ class TournamentEditorScreen(EditorScreen):
         # teams
         self._rebuild_groups()
         n = len(C.all_teams(d))
-        self.teams_count.setText("" if cat_mode else f"{n} team{'s' if n != 1 else ''}")
         for b in (self.fill_btn, self.shuffle_btn, self.clear_btn):
             b.setVisible(not cat_mode and not base)
         self.shuffle_btn.setEnabled(n > 1)
@@ -1932,6 +1947,9 @@ class TournamentEditorScreen(EditorScreen):
         for key, f in self.f_pts.items():
             f.set_value(p[key])
         self.f_try_bonus.set_value(p["try_bonus"])
+        custom = p["preset"] not in C.POINTS_PRESETS
+        self.f_try_bonus.setVisible(custom)
+        self.points_grid.setVisible(custom)
         self.points_example.setText(self._points_example(p))
         self.tb_list.set_values(d["tiebreakers"], list(C.TIEBREAKERS))
         self.f_discipline.set_value(d["discipline"])
@@ -1941,11 +1959,13 @@ class TournamentEditorScreen(EditorScreen):
 
         # schedule
         self.f_venue.set_value(d["venue"])
+        self.f_venue.setVisible(fmt != "cup")
+        self.f_venue.label = "pool games" if fmt == "groups" else "league games"
         self.f_ko_venue.set_value(d["knockout_venue"])
         self.f_ko_venue.setVisible(has_ko)
         self.f_final.set_value(d["final_stadium"])
         self.f_final.setVisible(has_ko)
-        neutral = d["venue"] == "neutral" or (has_ko and d["knockout_venue"] == "neutral")
+        neutral = (fmt != "cup" and d["venue"] == "neutral") or (has_ko and d["knockout_venue"] == "neutral")
         self.venue_card.setVisible(neutral)
         self.venue_list.set_values(d["venues"], sorted(self.ds.stadiums,
                                                        key=lambda s: self._stadium_name(s).lower()))
@@ -2046,11 +2066,11 @@ class TournamentEditorScreen(EditorScreen):
             self.shell.footer.save_btn.setEnabled(True)
             h.set_dirty(max(1, self.session.change_count()))
         h.avatar.setVisible(has)
-        h.issues_btn.setVisible(has)
+        h.issues_btn.setVisible(has and len(self.issues) > 1)        # one: the status line says it
         base = has and self.is_base()
         self.del_btn.setText("RESET" if base else "DELETE")
         self.del_btn.setEnabled(has and (not base or self.record_id in self._edits))
-        self.dup_btn.setEnabled(has and not base)
+        self.dup_btn.setEnabled(has and self._can_copy())
         self._sync_start()
 
     def on_show(self):
@@ -2073,8 +2093,6 @@ class TournamentEditorScreen(EditorScreen):
         self.shell.list_pane.setFixedWidth(230 if compact else 250)
         self.shell.preview_pane.setFixedWidth(240 if compact else 320)
         self.shell.tabs.set_metrics(11 if w < 1150 else 13, 8 if w < 1150 else 30)
-        from PyQt5.QtWidgets import QBoxLayout
-        self._steps_box.setDirection(QBoxLayout.TopToBottom if compact else QBoxLayout.LeftToRight)
 
     def pane(self):
         return "list" if self.session is None else super().pane()

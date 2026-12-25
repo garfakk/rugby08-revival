@@ -10,7 +10,7 @@ screens/tournament/wizard.py — Setting up a new tournament, in two steps:
                  match (difficulty, half length) and squad (injuries,
                  fatigue, suspensions) rows, as in Settings; the teams you
                  control (crest tiles, none taken to start with: click to
-                 take a team, again to leave it; two at most, P1 and P2).
+                 take a team, again to leave it; as many as you like).
                  The edition's draw is played as it is.
 
 A step bar on top (click a step, or LB / RB), the header's BACK going a step
@@ -49,7 +49,6 @@ log = get_logger(__name__)
 ON_OFF = ["on", "off"]
 STEPS = ["competition", "setup"]
 DRAW_PAGE = len(STEPS)      # the stack page EDIT THE DRAW opens (part of setup)
-MAX_HUMANS = 2
 NO_TEAM = "take a team"   # START needs one; not shown as a warning
 # Reality mode (app/tournament/reality.py) is not offered for now: off, the
 # field stays hidden and every new tournament is played without it.
@@ -176,7 +175,7 @@ class CompetitionCard(ActivatableCard):
 
 
 class TeamTile(ActivatableCard):
-    """Crest + name: a team you can control; `tag` = "P1" / "P2" when you do."""
+    """Crest + name: a team you can control; `tag` = "YOU" when you do."""
 
     def __init__(self, crest, name, parent=None):
         super().__init__(parent)
@@ -198,7 +197,7 @@ class TeamTile(ActivatableCard):
         if tag:
             r = QRectF((w - 44) / 2, 108, 44, 16)
             p.setPen(Qt.NoPen)
-            p.setBrush(QColor(YOU_TINT if tag == "P1" else GREEN))
+            p.setBrush(QColor(YOU_TINT))
             p.drawRoundedRect(r, 2, 2)
             p.setPen(QColor(BG_BASE))
             p.setFont(tracked_font(FONT_DISPLAY, 9, QFont.Bold, 1.2))
@@ -225,7 +224,7 @@ class TournamentWizardScreen(Screen):
         self.slot_crests = {}      # same key -> PixmapLabel
         self._comp_cards = []
         self._team_tiles = []
-        self.humans = []           # team ids you control, P1 first
+        self.humans = []           # team ids you control, in the order taken
         self.season = ""           # follows the edition (see _season_for)
         self._building = False
         self._step = 0
@@ -336,8 +335,14 @@ class TournamentWizardScreen(Screen):
         self.reality_note.setVisible(REALITY_OFFERED)
         v.addWidget(w)
 
+        top = QHBoxLayout()
         self.teams_title = SectionTitle("teams you control")
-        v.addWidget(self.teams_title)
+        top.addWidget(self.teams_title, stretch=1)
+        self.all_btn = compact_button("ALL", "neutral")
+        self.all_btn.clicked.connect(self._toggle_all)
+        self.focus.register(self.all_btn)
+        top.addWidget(self.all_btn)
+        v.addLayout(top)
         self.tiles_grid = QGridLayout()
         self.tiles_grid.setHorizontalSpacing(10)
         self.tiles_grid.setVerticalSpacing(10)
@@ -636,19 +641,26 @@ class TournamentWizardScreen(Screen):
             self._arrange_tiles()
 
     def _toggle_human(self, tid):
-        """Take a team, or leave it; with both taken, a third replaces P2."""
+        """Take a team, or leave it."""
         if tid in self.humans:
             self.humans.remove(tid)
-        elif len(self.humans) < MAX_HUMANS:
-            self.humans.append(tid)
         else:
-            self.humans[-1] = tid
+            self.humans.append(tid)
+        self._humans_changed()
+
+    def _toggle_all(self):
+        """Take every team, or leave them all once they are."""
+        teams = [tile.tid for tile in self._team_tiles]
+        self.humans = [] if len(self.humans) == len(teams) else teams
         self._humans_changed()
 
     def _humans_changed(self):
         for tile in self._team_tiles:
-            tile.tag = f"P{self.humans.index(tile.tid) + 1}" if tile.tid in self.humans else ""
+            tile.tag = "YOU" if tile.tid in self.humans else ""
             tile.update()
+        every = bool(self._team_tiles) and len(self.humans) == len(self._team_tiles)
+        self.all_btn.setText("NONE" if every else "ALL")
+        self.teams_title.set_right(str(len(self.humans)) if self.humans else "")
         self._validate()
 
     def _fill_defaults(self):

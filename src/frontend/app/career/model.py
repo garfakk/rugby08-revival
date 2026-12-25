@@ -14,8 +14,10 @@ import copy
 import json
 import os
 import random
+import shutil
 import threading
 import uuid
+from dataclasses import fields
 from datetime import date, datetime, timedelta
 
 from app.tournament.model import PlayerState, Tournament
@@ -23,7 +25,7 @@ from app.tournament.model import PlayerState, Tournament
 from . import saves_directory, tuning
 from .data import wrap
 
-SAVE_VERSION = 2
+SAVE_VERSION = 3
 CAREERS = {}            # id -> Career (open careers; modifiers find theirs by t.components["career"])
 
 
@@ -33,6 +35,13 @@ def _write(path, data):
     with open(tmp, "w", encoding="utf-8") as fh:
         fh.write(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     os.replace(tmp, path)
+
+
+def _plain(player):
+    """PlayerState.to_dict without its deep copy: written to the file at once."""
+    d = {f.name: getattr(player, f.name) for f in fields(player)}
+    d["conditions"] = [c.to_dict() for c in player.conditions]
+    return d
 
 
 class Career:
@@ -55,8 +64,23 @@ class Career:
 
     @property
     def mode(self):
-        """"career" or "world_league"."""
+        """"world_league" when that is the competition, else "career"."""
         return self.data["setup"].get("mode", "career")
+
+    @property
+    def sackable(self) -> bool:
+        setup = self.data["setup"]
+        return bool(setup.get("sackable", setup.get("preset") != "relaxed"))
+
+    def league_clubs(self):
+        return [cid for cid, c in self.clubs.items() if c["kind"] == "club"]
+
+    def peers(self, cid):
+        """The clubs `cid` is ranked with this season, itself included."""
+        for ids in ((self.data.get("wl") or {}).get("divisions") or {}).values():
+            if cid in ids:
+                return list(ids)
+        return self.league_clubs()
 
     @property
     def clubs(self):
@@ -136,11 +160,9 @@ class Career:
         with self.lock:
             tours = []
             for t in self.tournaments:
-                d = t.to_dict()
-                d["players"] = {}
-                tours.append(d)
+                tours.append(t.to_dict(players=False))
             out = {"data": self.data,
-                   "players": {k: v.to_dict() for k, v in self.players.items()},
+                   "players": {k: _plain(v) for k, v in self.players.items()},
                    "tournaments": tours}
             self.data["updated"] = datetime.now().isoformat(timespec="seconds")
             _write(os.path.join(self.directory(self.id), "career.json"), out)
@@ -148,17 +170,19 @@ class Career:
     def archive_season(self):
         tours = []
         for t in self.tournaments:
-            d = t.to_dict()
-            d["players"] = {}
-            tours.append(d)
+            tours.append(t.to_dict(players=False))
         _write(os.path.join(self.directory(self.id), f"season_{self.season}.json"), {"tournaments": tours})
 
     @classmethod
     def load(cls, cid, ds):
         if cid in CAREERS:
             return CAREERS[cid]
-        with open(os.path.join(cls.directory(cid), "career.json"), encoding="utf-8") as fh:
+        path = os.path.join(cls.directory(cid), "career.json")
+        with open(path, encoding="utf-8") as fh:
             raw = json.load(fh)
+        version = int(raw["data"].get("version", 1))
+        if version < SAVE_VERSION:
+            shutil.copyfile(path, os.path.join(cls.directory(cid), f"career_v{version}.json"))
         migrate(raw)
         players = {k: PlayerState.from_dict(v) for k, v in raw["players"].items()}
         tours = []
@@ -166,7 +190,10 @@ class Career:
             t = Tournament.from_dict(d)
             t.players = players
             tours.append(t)
-        return cls(raw["data"], players, tours, ds)
+        career = cls(raw["data"], players, tours, ds)
+        if version < 3:
+            _upgrade_v3(career)
+        return career
 
     @staticmethod
     def list_saves():
@@ -186,7 +213,10 @@ class Career:
                 nation = d["clubs"].get(d["setup"].get("nation") or "", {})
                 out.append({"id": d["id"], "name": d.get("name", d["id"]), "season": d["season"],
                             "date": d["date"], "club": club.get("name"), "nation": nation.get("name"),
-                            "club_id": d["setup"].get("club"), "mode": d["setup"].get("mode", "career"),
+                            "club_id": d["setup"].get("club"), "crests": [
+                                (tid, str(d["clubs"][tid].get("kit_season") or d["season"]))
+                                for tid in (d["setup"].get("club"), d["setup"].get("nation")) if tid in d["clubs"]],
+                            "mode": d["setup"].get("mode", "career"),
                             "division": _division_name(d),
                             "updated": d.get("updated", "")})
             except Exception as e:
@@ -195,7 +225,6 @@ class Career:
 
     @staticmethod
     def delete(cid):
-        import shutil
         CAREERS.pop(cid, None)
         saves = saves_directory()
         d = os.path.join(saves, cid)
@@ -231,7 +260,7 @@ def new_data(setup, seed, tuning_values) -> dict:
         "records": {},
         "history": [],
         "market": {"free_agents": [], "listed": [], "offers": []},
-        "sponsor_choice": [],
+        "job_offers": [],
         "match_info": {},
         "finished_season": False,
         "sacked": False,
@@ -252,7 +281,6 @@ def _v1_to_v2(raw):
         setup.pop(k, None)
     for k in ("rentals", "rental_count", "staff_pool", "sponsor_offers"):
         d.pop(k, None)
-    d["sponsor_choice"] = []
     d["tuning"]["training_load"] = 4
     m = d.setdefault("market", {})
     m.pop("scouted", None)
@@ -284,7 +312,28 @@ def _v1_to_v2(raw):
         c.pop("retrain", None)
 
 
-MIGRATIONS = {1: _v1_to_v2}
+def _v2_to_v3(raw):
+    """Version 2: the World League had its own rules (points, no contracts);
+    only a World League or a Hard career could sack you."""
+    d = raw["data"]
+    setup = d["setup"]
+    setup.setdefault("sackable", setup.get("mode") == "world_league" or setup.get("preset") == "hardcore")
+    d.setdefault("job_offers", [])
+    d["tuning"].pop("wl", None)
+
+
+def _upgrade_v3(career):
+    """The part of version 3 that needs the career opened."""
+    if career.mode == "world_league":
+        from . import worldleague
+        worldleague.upgrade(career)
+    if career.data.get("sacked") and not career.data["job_offers"]:
+        from . import jobs
+        career.data["sacked"] = False           # it used to be the end: now with offers
+        jobs.sack(career)
+
+
+MIGRATIONS = {1: _v1_to_v2, 2: _v2_to_v3}
 
 
 def migrate(raw):

@@ -7,7 +7,11 @@ each with a word to read it by.
   squad       the squad as rows (the team sheet is the tournament screen)
   player      one player: rating, form, contract, what can be done
   transfers   find players, your squad's contracts, offers for yours
-  club        funds and wages, the board, the four tracks, sponsors, ground
+  targets     your weak spots, three players for one of them
+  club        funds and wages, the board, the academy, sponsors
+  staff       your four people and who could replace them
+  ground      the stands, the pitch, the bigger grounds
+  hall        your own career: seasons, record, the players who played most
   season      every competition (table, fixtures), trophies, news
   nation      the national squad you pick
 """
@@ -15,7 +19,7 @@ from app.tournament import engine, simulator, standings
 from app.tournament.effects import MatchContext, describe_condition, effective_stats, unavailable_reason
 from app.tournament.strength import SLOT_POSITIONS, group_of, position_fit, slot_rating
 
-from . import board, cabinet, calendar, features, looks, market, world
+from . import board, cabinet, calendar, features, goals, ground, jobs, looks, manager, market, sponsors, staff, world
 from . import club as C
 from . import players as P
 
@@ -132,6 +136,7 @@ def match_preview(career, tid, fid):
     me = next((x for x in career.human_ids() if f.involves(x)), f.home)
     p_home = simulator.win_probability(t, f)
     out.update({"competition": t.name,
+                "rival": manager.is_rival_match(career, f), "goal": goals.current(career, t, f),
                 "win_probability": round(p_home if me == f.home else 1 - p_home, 3),
                 "forecast": (info.get("forecast") or {}).get("summary"), "condition": info.get("condition"),
                 "attendance": info.get("attendance"), "capacity": info.get("capacity"), "crowd": info.get("crowd"),
@@ -149,7 +154,7 @@ def home(career):
              else "match" if nxt else "wait")
     out = {"date": career.data["date"], "season": career.season, "window": calendar.window(career),
            "state": state, "mode": career.mode, "next": nxt, "tiles": tiles(career), "todo": todo(career),
-           "news": news(career, 3), "club": name(career, career.user_club) if career.user_club else None,
+           "story": career.data.get("story"), "news": news(career, 3), "club": name(career, career.user_club) if career.user_club else None,
            "nation": name(career, career.user_nation) if career.user_nation else None,
            "champions": [{"competition": tt.name, "champion": name(career, tt.champion)}
                          for tt in career.tournaments if tt.champion]}
@@ -170,7 +175,7 @@ def season_headline(career):
         pos = _final_places(career).get(career.user_club, pos)     # after the play-offs
     if not pos:
         return ""
-    text = f"{ordinal(pos)} in {t.name.rsplit(' ', 1)[0]}"
+    text = f"{t.name.rsplit(' ', 1)[0]}  ·  {ordinal(pos)}"
     div = t.template.get("wl_division")
     if div:
         k = int(career.T["wl"]["promote"])
@@ -187,9 +192,6 @@ def season_headline(career):
 
 def tiles(career):
     """Four numbers, each with a caption: [{label, value, note, tone}]."""
-    if career.mode == "world_league":
-        from . import worldleague
-        return worldleague.tiles(career)
     out = []
     cid = career.user_club
     if cid:
@@ -202,10 +204,17 @@ def tiles(career):
         out.append({"label": "Job security", "value": board.security_word(conf), "meter": conf / 100.0,
                     "tone": "bad" if conf < 25 else "warn" if conf < 45 else "good"})
         pos, n = place_of(career, career.league, cid)
+        if calendar.season_over(career):
+            from .rollover import _final_places
+            pos = _final_places(career).get(cid, pos)           # after the play-offs
         played = any(f.played for f in career.league.fixtures)
-        target = next((o["target"] for o in (club.get("board") or {}).get("objectives", []) if o["kind"] == "place"), None)
-        out.append({"label": "League", "value": ordinal(pos) if played and pos else "–",
-                    "note": f"target top {target}" if target else "",
+        goal = next((o for o in (club.get("board") or {}).get("objectives", []) if o["kind"] == "place"), {})
+        target, div = goal.get("target"), career.league.template.get("wl_division")
+        label, note = "League", f"target top {target}" if target else ""
+        if div:
+            from .worldleague import NAMES
+            label, note = NAMES[div], goal.get("text", "")
+        out.append({"label": label, "value": ordinal(pos) if played and pos else "–", "note": note,
                     "tone": ("good" if pos <= target else "warn") if played and pos and target else ""})
     if career.user_nation:
         nt = next((t for t in career.tournaments if career.user_nation in t.teams and not t.finished), None)
@@ -220,13 +229,16 @@ def tiles(career):
     return out[:4]
 
 
+def zones(career, tid):
+    """{"up", "down"}: how many of a World League division go up and down."""
+    div = career.tournament(tid).template.get("wl_division")
+    k = int(career.T["wl"]["promote"]) if div in ("elite", "d1", "d2", "d3") else 0
+    return {"up": 0 if div == "elite" else k, "down": 0 if div == "d3" else k}
+
+
 def mini_table(career):
     """The top 4 of your league and your row."""
-    if career.mode == "world_league":
-        from . import worldleague
-        t = worldleague.my_division_tournament(career)
-    else:
-        t = career.league if career.user_club else team_tournament(career, career.user_nation)
+    t = career.league if career.user_club else team_tournament(career, career.user_nation)
     if t is None:
         return None
     rows = table_rows(career, t)
@@ -234,29 +246,39 @@ def mini_table(career):
         return None
     mine = next((r for r in rows if r["mine"]), None)
     keep = rows[:4] if mine is None or mine["pos"] <= 4 else rows[:3] + [mine]
-    div = t.template.get("wl_division")
-    k = int(career.T["wl"]["promote"])
-    zones = {"up": 0 if div in (None, "elite") else k, "down": 0 if div in (None, "d3") else k, "n": len(rows)}
-    return {"name": t.name, "rows": keep, "zones": zones}
+    return {"id": t.id, "name": t.name, "rows": keep, "zones": zones(career, t.id)}
 
 
 def todo(career):
     """[{id, kind, text, tab, severity}]: what wants a decision."""
     out = []
-    if career.mode == "world_league":
-        from . import worldleague
-        return worldleague.todo(career)
     cid = career.user_club
-    if career.data.get("sponsor_choice"):
-        out.append({"id": "sponsor", "kind": "sponsor", "text": "Choose a main sponsor", "tab": "club",
+    job = len(jobs.offers(career))
+    if career.data.get("sacked"):
+        out.append({"id": "sacked", "kind": "job", "text": "Sacked: choose a new club", "tab": "home",
+                    "severity": "bad"})
+    elif job:
+        out.append({"id": "jobs", "kind": "job", "tab": "home", "severity": "info",
+                    "text": f"{job} job offer{'s' if job > 1 else ''}"})
+    story = career.data.get("story")
+    if story:
+        out.append({"id": "story", "kind": "story", "text": story["title"], "tab": "home", "severity": "warn"})
+    vacant = staff.free_jobs(career)
+    if vacant:
+        out.append({"id": "staff", "kind": "staff", "text": f"{staff.ROLES[vacant[0]]} needed", "tab": "club",
                     "severity": "warn"})
+    spots = sponsors.free(career)
+    if spots:
+        out.append({"id": "sponsor", "kind": "sponsor", "tab": "club", "severity": "warn",
+                    "text": f"{len(spots)} free sponsor spot{'s' if len(spots) > 1 else ''}"})
     offers = career.data["market"]["offers"]
     if offers:
         out.append({"id": "offers", "kind": "offers", "tab": "transfers", "severity": "warn",
                     "text": f"{len(offers)} offer{'s' if len(offers) > 1 else ''} for your players"})
     if cid:
         squad = career.clubs[cid]["squad"]
-        ending = [q for q in squad if int(career.cc(q).get("contract", {}).get("until", 9999)) <= int(career.season)]
+        ending = [q for q in squad if market.ends_this_season(career, career.players[q])
+                  and not career.cc(q).get("next")]
         if ending and (career.today.month <= 6 or career.today.month >= 12):
             out.append({"id": "contracts", "kind": "contracts", "tab": "transfers", "severity": "warn",
                         "text": f"{len(ending)} contract{'s' if len(ending) > 1 else ''} ending"})
@@ -267,8 +289,6 @@ def todo(career):
         if len(squad) < career.T["user_squad_floor"]:
             out.append({"id": "short", "kind": "short", "tab": "transfers", "severity": "warn",
                         "text": f"Squad short: {len(squad)} players"})
-    if career.user_nation and not cid:
-        pass
     return out
 
 
@@ -303,16 +323,22 @@ def player(career, pid):
               "mine": mine, "season_line": {"apps": line.get("apps", 0), "tries": line.get("tries", 0),
                                             "tackles": line.get("tackles", 0), "motm": line.get("motm", 0)},
               "boot_deal": c.get("boot_deal"), "actions": []})
-    if career.mode == "world_league":
-        from . import worldleague
-        b.update(worldleague.player_terms(career, p))
-        return b
     if mine:
         b["renew"] = market.renew_terms(career, pid)
-        b["actions"] = ["renew", "unlist" if c.get("listed") else "sell", "release"]
+        b["actions"] = (["renew"] if b["renew"]["ok"] else []) + ["release"] + (
+            [] if market.just_signed(career, pid) or c.get("next") else ["list"])
     elif career.user_club:
         b["sign"] = market.sign_terms(career, pid)
-        b["actions"] = ["sign"]
+        b["next"] = market.presign_terms(career, pid)
+        b["talks"] = market.talks(career, pid)
+        b["actions"] = (["offer"] if b["sign"]["fee"] else ["sign"]) if b["sign"]["ok"] else []
+        if b["talks"]["off"]:
+            b["actions"] = []
+        # less than his price can be offered with less than his price in the bank
+        elif b["sign"]["fee"] and not b["sign"]["ok"] and market.sign_terms(career, pid, fee=0)["ok"]:
+            b["actions"] = ["offer"]
+        if b["next"]["ok"]:
+            b["actions"].append("presign")
     return b
 
 
@@ -320,9 +346,6 @@ def player(career, pid):
 
 def transfers(career, position="", show="reach"):
     """show: "reach" (players you can sign now), "all", "free"."""
-    if career.mode == "world_league":
-        from . import worldleague
-        return worldleague.transfers(career, position, show)
     cid = career.user_club
     club = career.clubs[cid]
     find = market.listing(career, position, show, limit=80)
@@ -331,6 +354,17 @@ def transfers(career, position="", show="reach"):
             "wage_bill": C.payroll(career, cid), "wage_limit": C.payroll(career, cid) + C.cap_room(career, cid),
             "find": find, "mine": mine, "offers": career.data["market"]["offers"], "groups": POSITION_GROUPS,
             "group_names": GROUP_NAMES}
+
+
+def targets(career, group=""):
+    """Your weakest positions and three targets for `group` (the worst first)."""
+    spots = market.weak_spots(career)
+    names = [s["group"] for s in spots]
+    group = group if group in GROUP_NAMES else (names[0] if names else "prop")
+    room = career.data["setup"].get("preset") == "relaxed" or C.cap_room(career, career.user_club) > 100
+    return {"spots": spots, "group": group, "room": room, "groups": names + [g for g in POSITION_GROUPS if g not in names],
+            "group_names": GROUP_NAMES, "targets": market.targets(career, group),
+            "coming": [{"pid": p.pid, "name": p.name} for p in market.coming(career, career.user_club)]}
 
 
 # ── club ──────────────────────────────────────────────────────────────────
@@ -342,7 +376,8 @@ def club_view(career):
     lines = C.grouped(club["finance"].get("season", {}))
     conf = (club.get("board") or {}).get("confidence", 60)
     tracks = []
-    for key, (label, effect) in C.TRACKS.items():
+    for key in ("academy",):              # the rest is your staff and your ground
+        label, effect = C.TRACKS[key]
         lvl = int(club.get("tracks", {}).get(key, 0))
         building = C.track_building(club, key)
         tracks.append({"key": key, "label": label, "effect": effect, "level": lvl, "max": C.TRACK_MAX,
@@ -350,22 +385,13 @@ def club_view(career):
                        "cost": C.track_cost(T, key, lvl) if lvl < C.TRACK_MAX and not building else None,
                        "affordable": lvl < C.TRACK_MAX and not building and
                        club["finance"]["cash"] >= C.track_cost(T, key, lvl)})
-    main = C.main_sponsor(club)
-    others = [s for s in club.get("sponsors", []) if s["slot"] != C.MAIN_SLOT]
-    fills = club.get("fills") or []
-    st = career.ds.stadiums.get(str(club.get("stadium_id"))) or {}
     return {"funds": club["finance"]["cash"], "wage_bill": C.payroll(career, cid),
             "wage_limit": C.payroll(career, cid) + C.cap_room(career, cid),
             "security": conf, "security_word": board.security_word(conf),
             "objectives": (club.get("board") or {}).get("objectives", []),
             "money": [{"what": g, "amount": lines.get(g, 0)} for g in C.LEDGER_GROUPS if g in lines],
             "tracks": tracks,
-            "sponsor": {"main": main, "choice": career.data.get("sponsor_choice") or [],
-                        "others": [{"slot": C.SLOT_NAMES.get(s["slot"], s["slot"]), "name": s["name"]} for s in others]},
-            "ground": {"name": st.get("name", ""), "capacity": club.get("capacity"),
-                       "fill": round(sum(fills) / len(fills), 2) if fills else None,
-                       "price": club.get("ticket_price"), "pitch": round((club.get("pitch") or {}).get("health", 80)),
-                       "surface": C.surface(club)}}
+            "sponsors": sponsors.view(career)}
 
 
 # ── season ────────────────────────────────────────────────────────────────
@@ -383,12 +409,7 @@ def competitions(career):
         fixtures = [fixture_row(career, t, f) for f in t.fixtures]
         current = [x for x in fixtures if not x["played"]][:1]
         rnd = current[0]["round"] if current else (fixtures[-1]["round"] if fixtures else "")
-        zones = {}
-        if t.template.get("wl_division") in ("elite", "d1", "d2", "d3"):
-            k = int(career.T["wl"]["promote"])
-            zones = {"up": 0 if t.template["wl_division"] == "elite" else k,
-                     "down": 0 if t.template["wl_division"] == "d3" else k}
-        out.append({"id": t.id, "name": t.name, "finished": t.finished, "zones": zones,
+        out.append({"id": t.id, "name": t.name, "finished": t.finished, "zones": zones(career, t.id),
                     "champion": name(career, t.champion) if t.champion else None,
                     "mine": any(x in t.teams for x in career.human_ids()),
                     "tables": tables, "fixtures": fixtures, "round": rnd})
@@ -416,9 +437,12 @@ def nation(career):
     return {"nation": club["name"], "id": nid, "calls": club.get("calls", []),
             "pool": [dict(player_brief(career, t, p), club=name(career, p.team_id) if p.team_id else "abroad",
                           called=p.pid in club.get("calls", [])) for p in pool[:120]],
-            "fixtures": fixtures}
+            "fixtures": sorted(fixtures, key=lambda f: f["date"] or "")}
 
 
 VIEWS = {"home": home, "todo": todo, "squad": squad, "player": player, "transfers": transfers,
          "club": club_view, "season": season, "competitions": competitions, "nation": nation,
-         "cabinet": cabinet.view, "news": news}
+         "cabinet": cabinet.view, "news": news, "zones": zones,
+         "targets": targets, "staff": staff.view, "ground": ground.view, "grounds": ground.grounds,
+         "ground_look": ground.looks_view, "offers": sponsors.offers,
+         "hall": manager.hall}

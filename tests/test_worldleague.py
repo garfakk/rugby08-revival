@@ -97,17 +97,37 @@ class Start(unittest.TestCase):
         dates = [f.date for t in self.c.tournaments for f in t.fixtures if f.involves(self.c.user_club)]
         self.assertEqual(len(dates), len(set(dates)))
 
-    def test_locked_stars_and_costs(self):
+    def test_divisions_differ_in_strength(self):
         from app.career import worldleague as WL
+        at = [WL.strength(self.c, d) for d in WL.DIVISIONS]
+        for up, down in zip(at, at[1:]):
+            self.assertGreaterEqual(up - down, 1.0, at)
+        flat = make(star_draft=False)
+        try:
+            self.assertLess(WL.strength(flat, "elite") - WL.strength(flat, "d3"), at[0] - at[3])
+        finally:
+            drop(flat)
+
+    def test_stars_need_a_higher_division(self):
+        from app.career import market
         from app.career import players as P
         c = self.c
-        best = max(c.players.values(), key=P.best_overall)
-        self.assertIsNotNone(WL.locked(c, best))
-        t = WL.player_terms(c, best)
-        self.assertFalse(t["sign"]["ok"])
-        fa = [c.players[q] for q in c.data["market"]["free_agents"]]
-        cheap = min((p for p in fa if not WL.locked(c, p)), key=lambda p: WL.cost(c, p))
-        self.assertEqual(WL.cost(c, cheap), WL.value(c, cheap))      # free agents: no club premium
+        best = max((p for p in c.players.values() if p.team_id != c.user_club), key=P.best_overall)
+        terms = market.sign_terms(c, best.pid)
+        self.assertEqual((terms["ok"], terms["why"]), (False, "Elite clubs only"))
+        self.assertIsNone(market.division_needed(c, best, c.data["wl"]["divisions"]["elite"][0]))
+        self.assertTrue(market.listing(c, kind="reach", limit=5))
+
+    def test_every_club_has_money_and_contracts(self):
+        from app.career import club as C
+        c = self.c
+        for cid, club in c.clubs.items():
+            self.assertGreater(club["finance"]["cash"], 0, club["name"])
+            self.assertLess(0.5, C.payroll(c, cid) / club["cap"], club["name"])
+            self.assertTrue(all(c.cc(q)["contract"]["club"] == cid and c.cc(q)["contract"]["wage"] > 0
+                                for q in club["squad"]), club["name"])
+        self.assertEqual(c.clubs[c.user_club]["sponsors"], [])
+        self.assertTrue(c.clubs[c.user_club]["board"]["objectives"])
 
     def test_seed_determinism(self):
         c2 = make()
@@ -125,53 +145,34 @@ class Economy(unittest.TestCase):
     def tearDown(self):
         drop(self.c)
 
-    def test_buy_and_sell(self):
-        from app.career import worldleague as WL
-        c = self.c
-        me = c.user_club
-        c.data["wl"]["points"][me] = 500
-        fa = [c.players[q] for q in c.data["market"]["free_agents"] if not WL.locked(c, c.players[q])]
-        p = max(fa, key=lambda x: WL.value(c, x))
-        mine = c.clubs[me]["squad"]
-        out = min(mine, key=lambda q: WL.value(c, c.players[q]))
-        self.assertTrue(WL.sell(c, out)["ok"])
-        cost = WL.cost(c, p)
-        before = WL.points(c)
-        self.assertTrue(WL.buy(c, p.pid)["ok"])
-        self.assertEqual(WL.points(c), before - cost)
-        self.assertIn(p.pid, c.clubs[me]["squad"])
-        c.data["wl"]["points"][me] = 0
-        other = next(q for q in c.data["market"]["free_agents"] if not WL.locked(c, c.players[q]))
-        self.assertEqual(WL.buy(c, other)["text"], "Not enough points.")
-
-    def test_points_by_division(self):
-        from app.career import worldleague as WL
-        c = self.c
-        t = c.league
-        f = next(f for f in t.fixtures if f.involves(c.user_club))
+    def test_a_higher_division_pays_more(self):
         from app.career import calendar
-        before = dict(c.data["wl"]["points"])
-        calendar.simulate_fixture(c, t, f)
+        from app.career import club as C
+        from app.career import worldleague as WL
+        c = self.c
+        cash = [C.tv_money(c, c.clubs[c.data["wl"]["divisions"][d][0]]) for d in WL.DIVISIONS]
+        self.assertEqual(cash, sorted(cash, reverse=True))
+        f = next(f for f in c.league.fixtures if f.involves(c.user_club))
+        calendar.simulate_fixture(c, c.league, f)
         winner = f.result.winner_id()
-        for cid in (f.home, f.away):
-            self.assertGreaterEqual(c.data["wl"]["points"][cid], before[cid])
         if winner:
-            self.assertGreaterEqual(c.data["wl"]["points"][winner] - before[winner], c.T["wl"]["earn"]["d3"][0])
+            self.assertEqual(c.clubs[winner]["finance"]["season"]["prize money"], c.T["wl"]["win_money"]["d3"])
 
     def test_sacked_then_offers_then_switch(self):
+        from app.career import board, jobs
         from app.career import worldleague as WL
         c = self.c
-        c.data["wl"]["security"] = 1
-        c.data["wl"]["streak"] = -4
-        WL._security(c, "d3", False, False)
+        c.clubs[c.user_club]["board"].update(confidence=16, streak=-4)
+        board.match_result(c, c.user_club, False, False, True)
         self.assertTrue(c.data.get("sacked"))
-        offers = c.data["wl"]["job_offers"]
+        offers = jobs.offers(c)
         self.assertTrue(1 <= len(offers) <= 3)
         old = c.user_club
         o = offers[0]
-        self.assertTrue(WL.answer_job(c, o["id"])["ok"])
+        self.assertTrue(jobs.answer(c, o["id"])["ok"])
         self.assertEqual(c.user_club, o["club"])
         self.assertFalse(c.data.get("sacked"))
+        self.assertIsNotNone(next(x for x in c.clubs[old]["sponsors"] if x["slot"] == "shirt"))
         for t in c.tournaments:
             if o["club"] in t.teams:
                 self.assertTrue(t.teams[o["club"]].human)
@@ -199,11 +200,13 @@ class Seasons(unittest.TestCase):
             self.assertEqual(sorted(sum(div.values(), [])), sorted(sum((tables[d] for d in WL.DIVISIONS), [])))
             self.assertEqual(c.season, "2025")
             self.assertEqual(c.league.template["wl_division"], WL.my_division(c))
-            mx = c.T["wl"]["squad_max"]
             for cid, club in c.clubs.items():
-                self.assertLessEqual(len(club["squad"]), mx + 2, club["name"])
-                self.assertGreaterEqual(len(club["squad"]), c.T["wl"]["squad_min"] - 2, club["name"])
-            self.assertTrue(c.data["wl"]["goals"])
+                self.assertEqual(club["cap"], c.T["wl"]["cap"][WL.division_of(c, cid)])
+                self.assertGreaterEqual(len(club["squad"]), 28, club["name"])
+                self.assertEqual(len(club["squad"]), len(set(club["squad"])))
+                self.assertTrue(all(c.players[q].team_id == cid for q in club["squad"]), club["name"])
+            self.assertTrue(c.clubs[c.user_club]["board"]["objectives"])
+            self.assertIn("new_division", r["summary"])
             play_season(c)
         finally:
             drop(c)
@@ -244,5 +247,50 @@ class Session(unittest.TestCase):
             row = next(x for x in Career.list_saves() if x["id"] == sid)
             self.assertEqual(row["mode"], "world_league")
             self.assertEqual(row.get("division"), "Division 3")
+        finally:
+            s.close()
+
+    def test_points_save_becomes_a_money_career(self):
+        """A save of the old World League (points, no contracts) opens and plays on."""
+        import json
+
+        from app.career import club as C
+        from app.career.model import SAVE_VERSION, Career
+        from app.career.session import CareerSession
+        s = CareerSession.new(store(), dict(SETUP), seed=5)
+        cid = s.id
+        folder = Career.directory(cid)
+        path = os.path.join(folder, "career.json")
+        s.close()
+        raw = json.load(open(path, encoding="utf-8"))
+        d = raw["data"]
+        d["version"] = 2
+        d.pop("job_offers")
+        d["tuning"]["wl"] = {"clubs_per_division": 8, "earn": {}, "promote": 2}
+        d["wl"].update(points={k: 100 for k in d["clubs"]}, security=33.0, streak=-2, goals=[], job_offers=[], loyalty=1)
+        for club in d["clubs"].values():
+            club.pop("board")
+            club.pop("wage_factor")
+            club.update(sponsors=[], finance={"cash": 0, "season": {}, "history": []})
+        for p in raw["players"].values():
+            con = (p["components"].get("career") or {}).get("contract")
+            if con:
+                con.update(wage=0, until=9999)
+        json.dump(raw, open(path, "w", encoding="utf-8"))
+        s = CareerSession.load(cid, store())
+        try:
+            c = s.career
+            me = c.clubs[c.user_club]
+            self.assertEqual(c.data["version"], SAVE_VERSION)
+            self.assertTrue(os.path.isfile(os.path.join(folder, "career_v2.json")))      # the old one is kept
+            self.assertEqual((me["board"]["confidence"], me["board"]["streak"]), (33.0, -2))
+            self.assertGreater(me["finance"]["cash"], 2000)
+            self.assertGreater(C.payroll(c, c.user_club), 1000)
+            self.assertNotIn("points", c.data["wl"])
+            self.assertTrue(c.sackable)
+            for name in ("home", "transfers", "club", "season"):
+                self.assertTrue(s.view(name), name)
+            s.advance()
+            s.simulate(*s.due())
         finally:
             s.close()

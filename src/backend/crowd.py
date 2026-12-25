@@ -39,6 +39,9 @@ SOUND_CONSTANTS = "xml/sound/crowdconst.xml"
 
 # share of fans in home colours / away colours (the rest keep their own)
 HOME_SHARE, AWAY_SHARE = 0.55, 0.30
+# a match with its own attendance: the fans missing are partly empty seats
+# among the others, partly empty blocks (the ends and upper tiers)
+SCATTER = 0.4
 FAN_HALF_WIDTH = 12   # texels either side of a front-row fan's face he owns
 SHIRT_ROWS = 24      # a front-row fan's shirt: rows under his face
 MAX_PANEL = 1500.0   # longest edge of a crowd panel (game units, cm)
@@ -292,10 +295,10 @@ def paint_frame(rgba, owner, roles, home, away):
 SETS = ("lo", "me", "hi")      # the frames of one animation (same fans)
 
 
-def paint_crowd_fsh(blob, home, away, keep=1.0, seed=8):
+def paint_crowd_fsh(blob, home, away, keep=1.0, seed=8, shares=(HOME_SHARE, AWAY_SHARE)):
     """Crowd.fsh bytes with the fans in the teams' colours (home/away =
     [main, second] colours; a side with none keeps its fans' own clothes)
-    and only `keep` of them left. A fan keeps his colours and his seat all
+    and only `keep` of them left; `shares` of them are home and away fans. A fan keeps his colours and his seat all
     through his animation (lo / me / hi frames)."""
     from shared.omodel.fshlib import Fsh
     fsh = Fsh(blob)
@@ -308,9 +311,10 @@ def paint_crowd_fsh(blob, home, away, keep=1.0, seed=8):
         key = e.name[:2]
         if key not in refs:
             roles = []
-            for fan in found:
-                r = rng.random()
-                team = 0 if r < HOME_SHARE else 1 if r < HOME_SHARE + AWAY_SHARE else 2
+            # dealt out evenly: a frame has few fans
+            deck = rng.permutation(len(found)) + 0.5
+            for fan, r in zip(found, deck / max(1, len(found))):
+                team = 0 if r < shares[0] else 1 if r < shares[0] + shares[1] else 2
                 roles.append((team, rng.random() < 0.25, rng.random() >= keep, fan))
             # an empty front seat empties the back-row seat behind it too
             for i, (t, a_, gone, fan) in enumerate(roles):
@@ -411,11 +415,25 @@ def thin_stadium(blob, keep_pct, seed=5):
 
 # ── scene pack ──────────────────────────────────────────────────────────────
 
-def apply(path, size="full", home=None, away=None):
-    """Rewrite the scene pack at `path`: its stands `size` (SIZES) full and,
-    given the teams' colours, the fans in them. False when nothing changed."""
-    keep = SIZES.get(size, 100)
-    if keep >= 100 and not (home or away):
+def split_fill(fill):
+    """(share of the crowd panels, share of the fans on them) that leave the
+    stands `fill` (0..1) full."""
+    fill = max(0.05, min(1.0, fill))
+    fans_kept = 1 - (1 - fill) * SCATTER
+    return fill / fans_kept, fans_kept
+
+
+def apply(path, size="full", home=None, away=None, fill=None, shares=None):
+    """Rewrite the scene pack at `path`: its stands `size` (SIZES) full, or
+    exactly `fill` (0..1), and, given the teams' colours, the fans in them
+    (`shares`: how many wear the home and the away ones). False when nothing
+    changed."""
+    keep, fans_kept = SIZES.get(size, 100), 1.0
+    if fill is not None:
+        panels, fans_kept = split_fill(fill)
+        keep = panels * 100
+    paint = bool(home or away) or fans_kept < 1.0
+    if keep >= 100 and not paint:
         return False
     with open(path, "rb") as fh:
         archive = BigArchive(fh.read())
@@ -424,10 +442,11 @@ def apply(path, size="full", home=None, away=None):
         name = archive.find("Stadium.o")
         if name:
             changed[name] = thin_stadium(archive.read(name), keep)
-    if home or away:
+    if paint:
         name = archive.find("Crowd.fsh")
         if name:
-            changed[name] = paint_crowd_fsh(archive.read(name), home or [], away or [])
+            changed[name] = paint_crowd_fsh(archive.read(name), home or [], away or [], fans_kept,
+                                            shares=shares or (HOME_SHARE, AWAY_SHARE))
     if not changed:
         return False
     entries = [(n, changed.get(n) or archive.read(n)) for n in archive.entries]

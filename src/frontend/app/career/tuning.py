@@ -22,7 +22,8 @@ DEFAULTS = {
     "position_wage": {"fly_half": 1.25, "number_eight": 1.05, "openside_flanker": 1.05,
                       "tighthead_prop": 1.1, "hooker": 0.85, "scrum_half": 1.05},
     "fee_factor": {"u25": 2.0, "25_29": 1.6, "30_32": 0.8, "33": 0.3},
-    "fee_last_year": 0.35,               # fee multiplier when only this season is left
+    "fee_last_year": 0.5,               # fee multiplier when only this season is left
+    "fee_key": 1.3, "fee_star": 1.8,     # times this for his club's best 12, best 5
     "broadcast": {"Top 14": 2500, "Premiership": 2400, "URC": 2200, "default": 1500},
     "merit_per_place": 120,              # extra distribution per place above last
     "title_prize": 1500, "final_prize": 600, "semi_prize": 250,
@@ -41,7 +42,7 @@ DEFAULTS = {
     "season_ticket_share": 0.45,         # of capacity sold before the season at a discount
     "season_ticket_discount": 0.7,
     "per_head_cost": 4.0,                # stewarding, cleaning per spectator (own ground)
-    "hospitality_per_head": 3.5,         # extra revenue per spectator from hospitality level 1
+    "hospitality_per_head": 3.0,         # extra revenue per spectator from hospitality level 1
     "popularity_win": 0.6, "popularity_loss": -0.4, "popularity_title": 8,
 
     # ── squad life ──
@@ -75,35 +76,46 @@ DEFAULTS = {
     "groundsman_effect": 0.06,
 
     # ── sponsors ──
-    "sponsor_slots": {"shirt": 1000, "kit_supplier": 550, "naming": 1200, "boards": 350, "pitch_logo": 280,
-                      "pads": 110, "screen": 90},
-    "sponsor_bonus_share": 0.35,         # share of an offer's value put in performance clauses
+    "sponsor_spots": {"shirt": 1600, "board_1": 340, "board_2": 340, "board_3": 340, "pitch_1": 340,
+                      "pitch_2": 260, "pitch_3": 220, "pitch_4": 200, "pads": 240, "ball": 280},       # k a season at prestige 70
+    "led_boards": 1.25,                  # LED boards: times the ad boards' price
 
     # ── board ──
     "board_win": 1.5, "board_loss": -1.5, "board_sack": 15,
+    "board_streak": [1.0, 1.2, 1.5, 1.8, 2.0],      # times this for the 1st, 2nd... match of a run
+    "job_chance": [5, 15, 25, 40, 50],   # % a week in a window that a club wants you, by winning run
+    "job_bonus": [300, 800],             # what the new club adds to its funds for you
+
+    # ── match goals, stories, staff, ground ──
+    "goal_money": 30,                    # a sure goal pays this; a harder one up to 4 times
+    "story_every": 24,                   # days at least between two stories
+    "hospitality_cost": 0.09, "shop_cost": 450, "fans_cost": 550, "led_cost": 700,       # k (a seat; whole), +50 % a level
+    "hybrid_cost": 900, "new_ground_cost": 0.55,         # k; k a seat
+
+    "rich_wages": 0.2, "rich_wages_max": 0.25,       # your wage limit rises by this share of the funds; at most (of the limit)
+
+    # ── transfers ──
+    "patience": 3,                       # low offers a club listens to
+    "rival_bid": 0.35, "rival_signs": 0.3,       # chance another club wants him too; that it signs him, a week
+    "poach_week": 0.05,                  # chance a week (Feb-May) that a club signs one of your players out of contract
+    "ai_buys": 0.4,                     # chance a week in a window that an AI club buys from another
+
+    # ── Champions Cup prizes, k ──
+    "cup": {"match": 60, "pool_win": 120, "knockout_win": 300, "champion": 1000},
 
     # ── World League (the stock game's world_league_config, rugby-sized) ──
     "wl": {
         "clubs_per_division": 8, "promote": 2,
-        "start_points": 20,
-        # points per result by division: [win, draw, loss, loss by 7 or less]
-        "earn": {"elite": [12, 6, 0, 1], "d1": [10, 5, 0, 1], "d2": [8, 4, 0, 1], "d3": [6, 3, 0, 1]},
-        "cup_win": 15, "cup_try": 1,
-        "home_win": {"elite": 4, "d1": 3, "d2": 2, "d3": 1},
-        "loyalty": 5,
-        # value (points) by where his overall ranks in the world: [share of the
-        # world's players below him, value] (the best 3 % are worth 30)
-        "value_bands": [[0, 1], [0.3, 2], [0.5, 4], [0.7, 8], [0.8, 14], [0.87, 20], [0.93, 26], [0.97, 32]],
-        "buy_factor": 1.5, "sell_share": 0.5, "squad_min": 26, "squad_max": 34,
-        "security_start": {"elite": 40, "d1": 45, "d2": 50, "d3": 55},
-        "streak_win": {"elite": [1, 3, 4, 5, 6], "d1": [1, 3, 5, 7, 8], "d2": [2, 4, 6, 8, 10],
-                       "d3": [3, 4, 8, 10, 12]},
-        "streak_loss": {"elite": [3, 4, 7, 10, 15], "d1": [2, 4, 6, 8, 12], "d2": [1, 4, 5, 8, 10],
-                        "d3": [1, 3, 4, 5, 6]},
-        "profile_loss": 1.25,
-        "offer_chance": [5, 15, 25, 40, 50],
-        "offer_bonus": [11, 26],
-        "goal_met": 15, "goal_missed": -20, "promoted": 10, "relegated": -25,
+        "price_scale": 0.9,
+        # by division: the wage limit, TV money a season, prize money a win, share of the end-of-season prizes
+        "cap": {"elite": 11000, "d1": 9200, "d2": 7700, "d3": 6500},
+        "broadcast": {"elite": 2500, "d1": 2000, "d2": 1600, "d3": 1300},
+        "win_money": {"elite": 200, "d1": 150, "d2": 110, "d3": 80},
+        "prize_share": {"elite": 1.0, "d1": 0.7, "d2": 0.5, "d3": 0.35},
+        "cup_win": 150, "cup_try": 10,
+        "promoted": 10, "relegated": -20,    # job security
+        "draft_gap": 1.5,                    # how much stronger each division starts than the one below
+        "summer_gap": 1.2,                   # kept up by AI clubs' moves every summer
         "swaps_max": 14, "free_agent_pool": 200,
     },
 }

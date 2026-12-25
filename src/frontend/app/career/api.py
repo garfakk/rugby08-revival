@@ -5,7 +5,8 @@ views.py. Every action returns a plain dict and saves the career.
 from app.tournament import engine, lineups, selection
 from app.tournament.strength import SLOT_POSITIONS
 
-from . import calendar, features, market, rollover, scoreline, views, world
+from . import (calendar, features, goals, ground, jobs, market, rollover, scoreline, sponsors, staff, stories, views,
+               world)
 from . import club as C
 from .views import VIEWS  # noqa: F401  (the screens' views, one import)
 
@@ -75,12 +76,7 @@ def a_next_season(career):
     if not calendar.season_over(career):
         return {"ok": False, "text": "The season isn't over."}
     career.archive_season()
-    if career.mode == "world_league":
-        from . import worldleague
-        summary = worldleague.rollover(career)
-    else:
-        summary = rollover.run(career)
-    return {"ok": True, "summary": summary}
+    return {"ok": True, "summary": rollover.run(career)}
 
 
 def _entry(career, team):
@@ -138,9 +134,6 @@ def a_calls(career, players=None, auto=False):
 
 
 def a_bid(career, pid, years=2):
-    if career.mode == "world_league":
-        from . import worldleague
-        return worldleague.buy(career, pid)
     return market.bid(career, pid, int(years))
 
 
@@ -148,30 +141,67 @@ def a_renew(career, pid, years=2):
     return market.renew(career, pid, int(years))
 
 
-def a_sell(career, pid):
-    """World League: sold now for points; a career: put up for sale."""
-    if career.mode == "world_league":
-        from . import worldleague
-        return worldleague.sell(career, pid)
-    return market.set_listed(career, pid, True)
-
-
 def a_upgrade(career, track):
     return C.upgrade_track(career, career.user_club, track)
 
 
-def a_main_sponsor(career, offer=None):
-    return C.choose_main_sponsor(career, offer)
+def a_sponsor(career, spot, kind):
+    return sponsors.sign(career, spot, kind)
+
+
+def a_place_logo(career, spot, x, z, angle=0.0):
+    return sponsors.place(career, spot, x, z, angle)
+
+
+def a_ground_look(career, posts=None, grass=None, ball=None):
+    return ground.set_look(career, posts, grass, ball)
+
+
+def a_ads(career, mode):
+    return ground.set_ads(career, mode)
+
+
+def a_make_offer(career, pid, fee, years=2):
+    return market.offer(career, pid, fee, int(years))
+
+
+def a_presign(career, pid, years=2):
+    return market.presign(career, pid, int(years))
+
+
+def a_haggle(career, offer):
+    return market.haggle(career, offer)
+
+
+def a_goal(career, i):
+    return goals.pick(career, i)
+
+
+def a_story(career, choice):
+    return stories.answer(career, choice)
+
+
+def a_hire(career, role, i):
+    return staff.hire(career, role, i)
+
+
+def a_build(career, what):
+    return ground.build(career, what)
+
+
+def a_move(career, stadium):
+    return ground.move(career, stadium)
 
 
 def a_job(career, offer, accept=True):
-    from . import worldleague
-    return worldleague.answer_job(career, offer, bool(accept))
+    return jobs.answer(career, offer, bool(accept))
 
 
 ACTIONS = {
     "advance": a_advance, "week": a_week, "sim_match": a_sim_match, "sim_season": a_sim_season,
     "draft": a_draft, "submit": a_submit, "next_season": a_next_season, "select": a_select, "auto": a_auto,
-    "bid": a_bid, "renew": a_renew, "release": a_release, "list": a_list, "sell": a_sell, "offer": a_offer,
-    "upgrade": a_upgrade, "main_sponsor": a_main_sponsor, "calls": a_calls, "job": a_job,
+    "bid": a_bid, "renew": a_renew, "release": a_release, "list": a_list, "offer": a_offer,
+    "upgrade": a_upgrade, "sponsor": a_sponsor, "place_logo": a_place_logo, "ads": a_ads, "ground_look": a_ground_look, "calls": a_calls, "job": a_job,
+    "make_offer": a_make_offer, "presign": a_presign, "haggle": a_haggle, "goal": a_goal, "story": a_story,
+    "hire": a_hire, "build": a_build, "move": a_move,
 }

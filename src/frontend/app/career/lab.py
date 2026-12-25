@@ -14,7 +14,7 @@ attendance, league average overall, champion.
 """
 import copy
 
-from . import api, calendar, features, rollover, tuning, world
+from . import api, calendar, features, rollover, sponsors, tuning, world
 from . import club as C
 from . import players as P
 from .model import CAREERS
@@ -25,8 +25,7 @@ def _policy_season_start(career, policy):
     club = career.clubs[cid]
     T = career.T
     if policy == "good":
-        if career.data.get("sponsor_choice"):
-            api.a_main_sponsor(career)
+        sponsors.sign_all(career)
         for key in ("training", "medical", "academy", "stadium"):
             lvl = club["tracks"].get(key, 0)
             if lvl < C.TRACK_MAX and club["finance"]["cash"] > C.track_cost(T, key, lvl) * 3:

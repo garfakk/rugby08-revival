@@ -1,57 +1,80 @@
 """
 screens/career/tabs/transfers.py — Transfers: what you can spend, then one
-list at a time: FIND (players you can sign now, every player, or free
-agents, by position), YOUR SQUAD (contracts / values), OFFERS for yours.
-A row opens the player sheet (SIGN / RENEW / SELL / RELEASE).
+view at a time: TARGETS (your weak spots, three players for one of them), FIND (players you can sign now, every player, or free
+agents, by position), YOUR SQUAD (contracts), OFFERS for yours.
+A row opens the player sheet (OFFER / SIGN / RENEW / FOR SALE / RELEASE).
 """
-from PyQt5.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
+from PyQt5.QtCore import Qt
+from PyQt5.QtWidgets import QHBoxLayout, QHeaderView, QVBoxLayout, QWidget
 
-from ui.broadcast import SegmentedToggle
 from ui.editor_kit import ChoiceField, Note, SegmentField, compact_button
-from ui.theme import FG_MUTED, FG_TERTIARY, GREEN, WARN
+from ui.theme import FG_MUTED, FG_SECONDARY, FG_TERTIARY, GREEN, WARN
 
-from screens.tournament.common import DataTable, Section
+from screens.tournament.common import DataTable, Section, transparent
 
-from ..cards import Meter, TileRow, money
+from ..cards import TileRow, ViewRow, money
+from ..pieces import TargetCard
 
 SHOW = {"reach": "In reach", "all": "Everyone", "free": "Free agents"}
-FIND, MINE, OFFERS = range(3)
+TARGETS, FIND, MINE, OFFERS = range(4)
+POS_W = 136             # "loosehead prop"
+
+
+def centred(v, **kw):
+    return dict({"text": v, "align": Qt.AlignHCenter}, **kw)
 
 
 class TransfersTab(QWidget):
     def __init__(self, screen, parent=None):
         super().__init__(parent)
         self.screen = screen
+        self._columns = None
+        transparent(self, "careerTransfers")
         v = QVBoxLayout(self)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(10)
-        top = QHBoxLayout()
-        top.setSpacing(10)
-        self.tiles = TileRow(3, height=70)
-        top.addWidget(self.tiles, stretch=3)
-        self.wages = Meter("wage bill")
-        wbox = QWidget()
-        wl = QVBoxLayout(wbox)
-        wl.setContentsMargins(12, 14, 12, 0)
-        wl.addWidget(self.wages)
-        top.addWidget(wbox, stretch=2)
-        v.addLayout(top)
-        self.toggle = SegmentedToggle()
-        self.toggle.changed.connect(lambda _i: self.refresh())
-        v.addWidget(self.toggle)
-        filters = QHBoxLayout()
-        filters.setSpacing(10)
+        self.tiles = TileRow(3, height=66)
+        v.addWidget(self.tiles)
+        row = QHBoxLayout()
+        row.setSpacing(16)
+        self.view_row = ViewRow(["Targets", "Find", "Your squad", "Offers"], screen.focus)
+        self.view_row.picked.connect(self.set_view)
+        row.addWidget(self.view_row)
         self.position = ChoiceField("Position", allow_blank=True, blank_label="any")
-        self.show = SegmentField("Show", list(SHOW), display=SHOW.get)
-        self.show.set_value("reach")
-        for f in (self.position, self.show):
+        self.scope = SegmentField("Show", list(SHOW), display=SHOW.get)
+        self.scope.set_value("reach")
+        for f, stretch in ((self.position, 2), (self.scope, 3)):
+            f.label_width = 72
             f.edited.connect(lambda _v: self.refresh())
-            filters.addWidget(f, stretch=1)
+            row.addWidget(f, stretch=stretch)
             screen.focus.register(f)
-        v.addLayout(filters)
-        self.filters = filters
-        self.table = DataTable(["Name", "Pos", "Age", "Ovr", "Club", "Fee", "Wage"], stretch_col=0,
-                               widths={1: 120, 2: 56, 3: 56, 4: 170, 5: 90, 6: 90})
+        row.addStretch(0)
+        v.addLayout(row)
+        self.targets = transparent(QWidget(), "careerTargets")
+        tv = QVBoxLayout(self.targets)
+        tv.setContentsMargins(0, 4, 0, 0)
+        tv.setSpacing(12)
+        self.spots = ChoiceField("Position", allow_blank=False)
+        self.spots.edited.connect(lambda _v: self.refresh())
+        screen.focus.register(self.spots)
+        tv.addWidget(self.spots)
+        cards = QHBoxLayout()
+        cards.setSpacing(12)
+        self.cards = []
+        for _ in range(3):
+            card = TargetCard()
+            card.activated.connect(lambda card=card: self.screen.open_player(card.data["pid"]))
+            screen.focus.register(card)
+            cards.addWidget(card, stretch=1)
+            self.cards.append(card)
+        tv.addLayout(cards)
+        self.nobody = Note("Nobody you can sign now.", color=FG_MUTED)
+        tv.addWidget(self.nobody)
+        self.coming = Note("", color=FG_SECONDARY)
+        tv.addWidget(self.coming)
+        tv.addStretch(1)
+        v.addWidget(self.targets, stretch=1)
+        self.table = DataTable(["Name", "Pos", "Age", "Ovr", "Club", "Fee", "Wage"], stretch_col=0)
         self.table.activated_row.connect(lambda _r: self._open())
         screen.focus.register(self.table)
         v.addWidget(self.table, stretch=1)
@@ -61,136 +84,161 @@ class TransfersTab(QWidget):
         self.reject_btn.clicked.connect(lambda: self._offer(False))
         self.accept_btn = compact_button("ACCEPT", "primary")
         self.accept_btn.clicked.connect(lambda: self._offer(True))
-        self.open_btn = compact_button("PLAYER", "primary")
+        self.open_btn = compact_button("OPEN PLAYER", "primary")
         self.open_btn.clicked.connect(self._open)
-        for b in (self.reject_btn, self.accept_btn, self.open_btn):
+        self.more_btn = compact_button("ASK MORE", "neutral")
+        self.more_btn.clicked.connect(self._ask_more)
+        for b in (self.reject_btn, self.more_btn, self.accept_btn, self.open_btn):
+            b.setMinimumWidth(120)
             buttons.addWidget(b)
             screen.focus.register(b)
         v.addLayout(buttons)
 
-    def keyPressEvent(self, event):
-        from app.input import KEYMAP, Action
-        a = KEYMAP.get(event.key())
-        if a in (Action.NAV_LEFT, Action.NAV_RIGHT) and self.table.hasFocus():
-            self.toggle.set_index(self.toggle.index() + (1 if a == Action.NAV_RIGHT else -1))
-            event.accept()
-            return
-        super().keyPressEvent(event)
+    @property
+    def view(self):
+        return self.view_row.index()
+
+    def set_session(self):
+        self.view_row.set_index(TARGETS)
+        self.spots.set_value("")
+        self.position.set_value("")
+        self.scope.set_value("reach")
+
+    def set_view(self, i):
+        self.view_row.set_index(i)
+        self.table.verticalScrollBar().setValue(0)
+        self.refresh()
+
+    def next_view(self):
+        self.set_view(self.view_row.after())
+
+    def open_for(self, kind):
+        """The view a to-do line is about."""
+        self.view_row.set_index({"offers": OFFERS, "contracts": MINE, "unhappy": MINE}.get(kind, TARGETS))
 
     def refresh(self):
         s = self.screen
         c = s.career
-        wl = c.mode == "world_league"
-        i = self.toggle.index()
-        data = s.session.view("transfers", position=self.position.value() or "", show=self.show.value() or "reach")
+        self._divisions = c.mode == "world_league"
+        data = s.session.view("transfers", position=self.position.value() or "", show=self.scope.value() or "reach")
         self.position.display = lambda g: data["group_names"].get(g, g)
         self.position.set_options(data["groups"])
         win = data.get("window")
         window_tile = {"label": "Transfer window", "value": (win or "closed").capitalize(),
                        "tone": "good" if win else ""}
-        if wl:
-            self.tiles.set_tiles([{"label": "Points", "value": str(data["points"])}, window_tile,
-                                  {"label": "Squad", "value": f"{len(data['mine'])}",
-                                   "note": f"{data['squad_min']}-{data['squad_max']} players"}])
-            self.wages.parentWidget().hide()
-        else:
-            room = data["wage_limit"] - data["wage_bill"]
-            self.tiles.set_tiles([{"label": "Funds", "value": money(data["funds"]),
-                                   "tone": "bad" if data["funds"] < 0 else ""}, window_tile,
-                                  {"label": "Wage room", "value": money(room), "tone": "bad" if room < 0 else ""}])
-            self.wages.parentWidget().show()
-            frac = data["wage_bill"] / max(1, data["wage_limit"])
-            self.wages.set_value(frac, f"{money(data['wage_bill'])} of {money(data['wage_limit'])}",
-                                 "bad" if frac > 1 else "warn" if frac > 0.95 else "good")
-        segs = [("Find", len(data["find"])), ("Your squad", len(data["mine"]))]
-        if not wl:
-            segs.append(("Offers", len(data["offers"])))
-        self.toggle.set_segments(segs)
-        i = min(i, len(segs) - 1)
-        for w in (self.position, self.show):
+        self.tiles.set_tiles([{"label": "Funds", "value": money(data["funds"]),
+                               "tone": "bad" if data["funds"] < 0 else ""}, window_tile, wage_tile(data)])
+        self.view_row.set_count(OFFERS, len(data["offers"]))
+        i = self.view
+        for w in (self.position, self.scope):
             w.setVisible(i == FIND)
-        self.reject_btn.setVisible(i == OFFERS)
-        self.accept_btn.setVisible(i == OFFERS)
-        self.open_btn.setVisible(i != OFFERS)
         self._data = data
-        if i == FIND:
-            self._find(data, wl)
-        elif i == MINE:
-            self._mine(data, wl)
-        else:
-            self._offers(data)
+        self.targets.setVisible(i == TARGETS)
+        self.table.setVisible(i != TARGETS)
+        if i == TARGETS:
+            for b in (self.reject_btn, self.more_btn, self.accept_btn, self.open_btn):
+                b.hide()
+            self._targets()
+            return
+        (self._find if i == FIND else self._mine if i == MINE else self._offers)(data)
+        some = any(k is not None for k in self.table.keys)
+        self.reject_btn.setVisible(i == OFFERS and some)
+        self.accept_btn.setVisible(i == OFFERS and some)
+        self.more_btn.setVisible(i == OFFERS and some)
+        self.open_btn.setVisible(i != OFFERS and some)
+        if some and self.table.current_key() is None:
+            self.table.selectRow(next(r for r, k in enumerate(self.table.keys) if k is not None))
 
-    def _set_columns(self, cols, widths):
+    def _targets(self):
+        d = self.screen.session.view("targets", group=self.spots.value() or "")
+        level = {s["group"]: f"  ·  {s['yours']} against {s['league']}" for s in d["spots"]}
+        self.spots.display = lambda g: d["group_names"].get(g, g) + level.get(g, "")
+        self.spots.set_options(d["groups"])
+        self.spots.set_value(d["group"])
+        for i, card in enumerate(self.cards):
+            here = i < len(d["targets"])
+            card.setVisible(here)
+            if here:
+                card.set_data(d["targets"][i])
+        self.nobody.setText("Nobody you can sign now." if d["room"] else "No wage room: sell a player first.")
+        self.nobody.setVisible(not d["targets"])
+        self.coming.setText("Next season: " + ", ".join(x["name"] for x in d["coming"]) if d["coming"] else "")
+        self.coming.setVisible(bool(d["coming"]))
+
+    def _set_columns(self, cols, widths, center=()):
+        if cols == self._columns:
+            return
+        self._columns = cols
         t = self.table
+        t.setRowCount(0)
         t.setColumnCount(len(cols))
         t.setHorizontalHeaderLabels([x.upper() for x in cols])
-        from PyQt5.QtWidgets import QHeaderView
         hh = t.horizontalHeader()
-        for col in range(len(cols)):
-            if col == 0:
-                hh.setSectionResizeMode(col, QHeaderView.Stretch)
-            else:
-                hh.setSectionResizeMode(col, QHeaderView.Fixed)
-                t.setColumnWidth(col, widths.get(col, 90))
+        for col, name in enumerate(cols):
+            t.horizontalHeaderItem(col).setTextAlignment(
+                (Qt.AlignHCenter if name in ("Age", "Ovr", "Form") else Qt.AlignLeft) | Qt.AlignVCenter)
+            hh.setSectionResizeMode(col, QHeaderView.Stretch if col == 0 else QHeaderView.Fixed)
+            if col:
+                t.setColumnWidth(col, widths[col])
 
-    def _find(self, data, wl):
+    @staticmethod
+    def _player(r, dim=None):
+        return [(r["name"], dim), (r["position"].replace("_", " "), FG_TERTIARY), centred(r["age"]),
+                centred(r["ovr"], bold=True)]
+
+    def _find(self, data):
         rows, keys = [], []
-        if wl:
-            self._set_columns(["Name", "Pos", "Age", "Ovr", "Club", "Cost", "Needs"],
-                              {1: 120, 2: 56, 3: 56, 4: 170, 5: 80, 6: 120})
-            for r in data["find"]:
-                lock = {"elite": "Elite", "d1": "Division 1", "d2": "Division 2"}.get(r["lock"], "")
-                dim = None if r["ok"] else FG_MUTED
-                rows.append([(r["name"], dim) if dim else r["name"], r["position"].replace("_", " "), r["age"],
-                             {"text": r["ovr"], "bold": True}, r["club"], f"{r['cost']} pts", (lock, WARN) if lock else ""])
-                keys.append(r["pid"])
-        else:
-            self._set_columns(["Name", "Pos", "Age", "Ovr", "Club", "Fee", "Wage"],
-                              {1: 120, 2: 56, 3: 56, 4: 170, 5: 90, 6: 90})
-            for r in data["find"]:
-                rows.append([r["name"], r["position"].replace("_", " "), r["age"], {"text": r["ovr"], "bold": True},
-                             r["club"], money(r["fee"]) if r["fee"] else "free", money(r["wage"])])
-                keys.append(r["pid"])
+        # the World League: the division a star asks for
+        needs = ["Needs"] if self._divisions else []
+        self._set_columns(["Name", "Pos", "Age", "Ovr", "Club", "Fee", "Wage"] + needs,
+                          {1: POS_W, 2: 56, 3: 56, 4: 180, 5: 90, 6: 110, 7: 110})
+        for r in data["find"]:
+            div = {"elite": "Elite", "d1": "Division 1", "d2": "Division 2"}.get(r["division"], "")
+            rows.append(self._player(r, FG_MUTED if div else None)
+                        + [r["club"], money(r["fee"]) if r["fee"] else "free", money(r["wage"])]
+                        + ([(div, WARN)] if needs else []))
+            keys.append(r["pid"])
         if not rows:
-            closed = not data.get("window") and self.show.value() == "reach"
+            closed = not data.get("window") and self.scope.value() == "reach"
             rows, keys = [Section("Transfer window closed" if closed else "Nobody")], [None]
         self.table.set_rows(rows, keys)
 
-    def _mine(self, data, wl):
+    def _mine(self, data):
         rows, keys = [], []
         season = int(self.screen.career.season)
-        if wl:
-            self._set_columns(["Name", "Pos", "Age", "Ovr", "Form", "Status", "Sells for"],
-                              {1: 120, 2: 56, 3: 56, 4: 64, 5: 150, 6: 100})
-        else:
-            self._set_columns(["Name", "Pos", "Age", "Ovr", "Form", "Status", "Contract"],
-                              {1: 120, 2: 56, 3: 56, 4: 64, 5: 150, 6: 130})
+        self._set_columns(["Name", "Pos", "Age", "Ovr", "Form", "Status", "Contract"],
+                          {1: POS_W, 2: 56, 3: 56, 4: 64, 5: 300, 6: 130})
         for r in data["mine"]:
             status = r["unavailable"] or ("for sale" if r["listed"] else "") or ("wants to leave" if r["asked_out"] else "")
-            if wl:
-                last = f"{r['value']} pts"
-            else:
-                ending = r.get("until") and int(r["until"]) <= season
-                last = (f"{money(r['wage'])} · {r['until']}", WARN if ending else None)
-            rows.append([r["name"], r["position"].replace("_", " "), r["age"], {"text": r["ovr"], "bold": True},
-                         r["form"], (status, WARN) if status else "", last])
+            ending = r.get("until") and int(r["until"]) <= season
+            last = (f"{money(r['wage'])} · {r['until']}", WARN if ending else None)
+            rows.append(self._player(r) + [centred(r["form"]), (status, WARN), last])
             keys.append(r["pid"])
         self.table.set_rows(rows, keys)
 
     def _offers(self, data):
-        self._set_columns(["Player", "Club", "Fee", "Until"], {1: 200, 2: 100, 3: 120})
+        from datetime import date
+
+        from app.tournament.calendar import short_date
+        self._set_columns(["Player", "Club", "Fee", "Until"], {1: 220, 2: 110, 3: 130})
         offers = data["offers"]
         c = self.screen.career
         if not offers:
             self.table.set_rows([Section("No offers")], [None])
             return
+
+        def until(o):
+            try:
+                return short_date(date.fromisoformat(str(o.get("expires"))[:10]))
+            except ValueError:
+                return ""
         self.table.set_rows([[c.players[o["pid"]].name if o.get("pid") in c.players else o.get("player", ""),
                               o.get("club_name") or c.clubs.get(o.get("club"), {}).get("name", ""),
-                              {"text": money(o.get("fee")), "color": GREEN}, o.get("expires", "")]
+                              {"text": money(o.get("fee")), "color": GREEN}, until(o)]
                              for o in offers], [o.get("id") for o in offers])
 
     def _open(self):
-        if self.toggle.index() == OFFERS:
+        if self.view == OFFERS:
             return
         pid = self.table.current_key()
         if pid:
@@ -200,3 +248,20 @@ class TransfersTab(QWidget):
         oid = self.table.current_key()
         if oid:
             self.screen.act("offer", offer=oid, accept=accept)
+            if not self.accept_btn.isVisible():
+                self.table.setFocus()
+
+
+    def _ask_more(self):
+        oid = self.table.current_key()
+        if oid:
+            self.screen.act("haggle", offer=oid)
+            if not self.accept_btn.isVisible():
+                self.table.setFocus()
+
+
+def wage_tile(v):
+    """What is left to pay players with, over how much of it is used."""
+    room, frac = v["wage_limit"] - v["wage_bill"], v["wage_bill"] / max(1, v["wage_limit"])
+    return {"label": f"Wage room  ·  {money(v['wage_bill'])} of {money(v['wage_limit'])} used", "value": money(room),
+            "meter": frac, "tone": "bad" if room < 0 else "warn" if frac > 0.95 else "good"}

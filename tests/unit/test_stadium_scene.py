@@ -79,6 +79,10 @@ def test_team_textures(tmp_path):
     got = ss.team_textures(str(tmp_path / "banner_%.png"), "")
     assert set(got) == {"hflA", "hflB", "hbnA", "hbnB", "Baus"}
     assert got["Baus"].getpixel((0, 0))[:3] == (0, 0, 255)
+    Image.new("RGB", (16, 32), "yellow").save(tmp_path / "banner_5.png")      # an upright pitch flag of its own
+    got = ss.team_textures(str(tmp_path / "banner_%.png"), "")
+    assert got["Baus"].getpixel((0, 0))[:3] == (255, 255, 0)
+    assert got["hflB"].getpixel((0, 0))[:3] == (0, 0, 255)
 
 
 

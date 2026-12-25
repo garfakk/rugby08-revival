@@ -28,6 +28,7 @@ _weights = {}
 
 
 def register_selection_weight(name, fn):
+    """`fn` answers 1.0 at most (auto_select skips who can't be the best)."""
     _weights[name] = fn
 
 
@@ -59,7 +60,13 @@ def auto_select(t, team_id, fixture=None) -> dict:
     positions = list(SLOT_POSITIONS)
     problems = []
     used = set()
-    ratings = {}
+    ratings, fits = {}, {}
+
+    def fit_at(p, pos):
+        key = (p.pid, pos)
+        if key not in fits:
+            fits[key] = position_fit(p.positions, pos)
+        return fits[key]
 
     def pick(slot, candidates_positions):
         best = None
@@ -68,6 +75,8 @@ def auto_select(t, team_id, fixture=None) -> dict:
                 if p.pid in used:
                     continue
                 for pos in candidates_positions:
+                    if best is not None and 99.0 * fit_at(p, pos) <= best[0]:
+                        continue            # even rated 99 he wouldn't be
                     s = _score(t, p, team_id, slot, pos, fixture, cache=ratings)
                     if best is None or s > best[0]:
                         best = (s, p, pos)

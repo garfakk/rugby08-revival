@@ -1,0 +1,21 @@
+{
+ "10": {
+  "name": "Franklin's Gardens",
+  "country": "England",
+  "game_id": 10,
+  "environments": [
+   "day",
+   "night",
+   "overcast"
+  ],
+  "scenes": {
+   "day": "franklins_gardens.day.big",
+   "overcast": "franklins_gardens.overcast.big"
+  },
+  "files": {
+   "frontend/textures/stadiums/northampton.d.fsh": "franklins_gardens.d.fsh",
+   "frontend/textures/stadiums/northampton.o.fsh": "franklins_gardens.o.fsh",
+   "xml/config/stadiuminfo.xml": "stadiuminfo.xml"
+  }
+ }
+}

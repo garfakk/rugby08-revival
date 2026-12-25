@@ -8,11 +8,13 @@ from PyQt5.QtGui import QColor, QFont, QPainter
 from PyQt5.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from ui.broadcast import draw_frame, tracked_font
-from ui.editor_kit import SegmentField, compact_button
-from ui.theme import (ACCENT, BG_CARD, BG_RAISED, BORDER, DANGER_LITE, FG_MUTED, FG_PRIMARY, FG_SECONDARY,
+from ui.editor_kit import NumberField, SegmentField, compact_button
+from ui.theme import (BG_RAISED, BORDER, DANGER_LITE, FG_MUTED, FG_PRIMARY, FG_SECONDARY,
                       FG_TERTIARY, FONT_BODY, FONT_DISPLAY, GREEN, INFO, WARN)
 
-from screens.tournament.common import ActivatableCard
+from ui.widgets import style_button
+
+from screens.tournament.common import ActivatableCard, SectionTitle, transparent
 
 TONES = {"good": GREEN, "warn": WARN, "bad": DANGER_LITE, "info": INFO, "": FG_PRIMARY, None: FG_PRIMARY}
 
@@ -26,35 +28,73 @@ def money(v) -> str:
 
 
 class Block(QWidget):
-    """A plain card with a small title: the body is `self.body` (a VBox)."""
+    """A titled part of a tab, as the tournament's sections: its widgets go
+    in `self.body`."""
 
     def __init__(self, title="", right="", parent=None):
         super().__init__(parent)
-        self.setAttribute(Qt.WA_StyledBackground, False)
-        v = QVBoxLayout(self)
-        v.setContentsMargins(16, 10, 16, 12)
-        v.setSpacing(8)
-        self._title, self._right = title.upper(), right
-        if title:
-            v.addSpacing(16)
-        self.body = v
+        transparent(self, "careerBlock")
+        self.body = QVBoxLayout(self)
+        self.body.setContentsMargins(0, 0, 0, 0)
+        self.body.setSpacing(8)
+        self.title = SectionTitle(title, right=right)
+        self.body.addWidget(self.title)
 
     def set_right(self, text):
-        self._right = text or ""
-        self.update()
+        self.title.set_right(text)
 
-    def paintEvent(self, event):
-        p = QPainter(self)
-        p.fillRect(self.rect(), QColor(BG_CARD))
-        draw_frame(p, self.rect(), BORDER)
-        if self._title:
-            p.setFont(tracked_font(FONT_DISPLAY, 10, QFont.Bold, 1.6))
-            p.setPen(QColor(ACCENT))
-            p.drawText(QRectF(16, 8, self.width() - 32, 18), Qt.AlignLeft | Qt.AlignVCenter, self._title)
-            if self._right:
-                p.setPen(QColor(FG_TERTIARY))
-                p.drawText(QRectF(16, 8, self.width() - 32, 18), Qt.AlignRight | Qt.AlignVCenter,
-                           self._right.upper())
+
+class ViewRow(QWidget):
+    """The views of a tab as buttons, the one shown in the accent."""
+
+    picked = pyqtSignal(int)
+
+    def __init__(self, titles, focus, parent=None):
+        super().__init__(parent)
+        transparent(self, "viewRow")
+        self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+        h = QHBoxLayout(self)
+        h.setContentsMargins(0, 0, 0, 0)
+        h.setSpacing(8)
+        self.titles = list(titles)
+        self.counts = {}
+        self._index = 0
+        self.buttons = []
+        for i, title in enumerate(self.titles):
+            b = compact_button(title.upper(), "neutral")
+            b.clicked.connect(lambda _=False, i=i: self.picked.emit(i))
+            h.addWidget(b)
+            focus.register(b)
+            self.buttons.append(b)
+        self._style()
+
+    def _style(self):
+        for i, b in enumerate(self.buttons):
+            style_button(b, "primary" if i == self._index else "neutral")
+            b.setStyleSheet(b.styleSheet() + "QPushButton { padding: 4px 10px; letter-spacing: 1px; }")
+
+    def index(self):
+        return self._index
+
+    def set_index(self, i):
+        if i != self._index:
+            had = any(b.hasFocus() for b in self.buttons)
+            self._index = i
+            self._style()
+            if had:                             # the focus goes with the view
+                self.buttons[i].setFocus()
+
+    def set_shown(self, shown):
+        for i, b in enumerate(self.buttons):
+            b.setVisible(i in shown)
+
+    def set_count(self, i, n):
+        self.buttons[i].setText(self.titles[i].upper() + (f"  ·  {n}" if n else ""))
+
+    def after(self):
+        """The next shown view, round and round."""
+        shown = [i for i, b in enumerate(self.buttons) if not b.isHidden()]
+        return shown[(shown.index(self._index) + 1) % len(shown)] if self._index in shown else shown[0]
 
 
 class Tile(QWidget):
@@ -82,12 +122,17 @@ class Tile(QWidget):
         p.fillRect(QRectF(0, 0, 3, h), QColor(tone if d.get("tone") else BORDER))
         p.setFont(tracked_font(FONT_DISPLAY, 9, QFont.Bold, 1.6))
         p.setPen(QColor(FG_TERTIARY))
-        p.drawText(QRectF(14, 5, r.width() - 24, 15), Qt.AlignLeft | Qt.AlignVCenter, str(d.get("label", "")).upper())
+        p.drawText(QRectF(14, 5, r.width() - 24, 15), Qt.AlignLeft | Qt.AlignVCenter,
+                   p.fontMetrics().elidedText(str(d.get("label", "")).upper(), Qt.ElideRight, int(r.width() - 24)))
         extra = d.get("meter") is not None or d.get("note")
-        big = QRectF(14, 19, r.width() - 24, (h - 40) if extra else (h - 24))
-        p.setFont(tracked_font(FONT_DISPLAY, 22, QFont.Bold, 0.4))
+        big = QRectF(14, 20, r.width() - 24, (h - 38) if extra else (h - 24))
+        value = str(d.get("value", "–"))
+        for size in range(19 if extra else 22, 10, -1):         # smaller until it fits
+            p.setFont(tracked_font(FONT_DISPLAY, size, QFont.Bold, 0.4))
+            if p.fontMetrics().horizontalAdvance(value) <= big.width():
+                break
         p.setPen(QColor(tone))
-        p.drawText(big, Qt.AlignLeft | Qt.AlignVCenter, str(d.get("value", "–")))
+        p.drawText(big, Qt.AlignLeft | Qt.AlignVCenter, value)
         if d.get("meter") is not None:
             y = h - 13
             p.fillRect(QRectF(14, y, r.width() - 28, 5), QColor(FG_MUTED).darker(140))
@@ -108,6 +153,11 @@ class TileRow(QWidget):
         self.tiles = [Tile(height=height) for _ in range(n)]
         for t in self.tiles:
             h.addWidget(t, stretch=1)
+
+    def stand_up(self, width):
+        """The tiles one under the other, `width` wide."""
+        self.layout().setDirection(QHBoxLayout.TopToBottom)
+        self.setFixedWidth(width)
 
     def set_tiles(self, rows):
         for i, t in enumerate(self.tiles):
@@ -237,10 +287,11 @@ class TrackTile(QWidget):
 
 
 class PlayerHead(QWidget):
-    """The player sheet's top: big overall, name, position · age · club."""
+    """The player sheet's top: big overall, position · age · club."""
 
     def __init__(self, p, parent=None):
         super().__init__(parent)
+        transparent(self, "playerHead")
         self.p = p
         self.setFixedHeight(64)
 
@@ -251,10 +302,10 @@ class PlayerHead(QWidget):
         p.fillRect(box, QColor(BG_RAISED))
         p.setFont(tracked_font(FONT_DISPLAY, 28, QFont.Bold, 0.2))
         p.setPen(QColor(FG_PRIMARY))
-        p.drawText(box, Qt.AlignCenter, str(d.get("ovr", "")))
+        p.drawText(box.adjusted(0, 0, 0, -14), Qt.AlignCenter, str(d.get("ovr", "")))
         p.setFont(tracked_font(FONT_DISPLAY, 9, QFont.Bold, 1.4))
         p.setPen(QColor(FG_TERTIARY))
-        p.drawText(QRectF(0, 46, 64, 16), Qt.AlignCenter, "OVR")
+        p.drawText(QRectF(0, 44, 64, 16), Qt.AlignCenter, "OVR")
         x = 80
         bits = [str(d.get("position", "")).replace("_", " "), f"age {d.get('age')}", d.get("club", "")]
         if d.get("lock"):
@@ -265,11 +316,21 @@ class PlayerHead(QWidget):
                    "  ·  ".join(b for b in bits if b))
 
 
-def player_sheet(p, years=True, terms=""):
-    """The player sheet's body: (widget, years field or None)."""
+def fee_field(price):
+    """The fee to offer, in steps of about a fortieth of his price."""
+    step = max(5, int(round(price / 40.0 / 5)) * 5)
+    field = NumberField("Offer", 0, max(100, int(price * 2)), allow_blank=False, formatter=money)
+    single = field.step
+    field.step = lambda d: single(d * step)
+    field.set_value(int(price))
+    return field
+
+
+def player_sheet(p, years=True, terms="", fee=None, patience=None):
+    """The player sheet's body: (widget, years field or None). `fee`: the
+    field of an offer; `patience`: (left, of) in the talks with his club."""
     from screens.tournament.squad import StatTiles
-    w = QWidget()
-    w.setAttribute(Qt.WA_StyledBackground, False)
+    w = transparent(QWidget(), "playerSheet")
     v = QVBoxLayout(w)
     v.setContentsMargins(0, 0, 0, 0)
     v.setSpacing(10)
@@ -287,6 +348,16 @@ def player_sheet(p, years=True, terms=""):
     if terms:
         from ui.editor_kit import Note
         v.addWidget(Note(terms, color=FG_SECONDARY))
+    if fee is not None:
+        row = QHBoxLayout()
+        row.setSpacing(18)
+        row.addWidget(fee, stretch=3)
+        if patience:
+            left, of = patience
+            meter = Meter("patience")
+            meter.set_value(left / max(1, of), str(left), "bad" if left <= 1 else "warn" if left < of else "good")
+            row.addWidget(meter, stretch=2)
+        v.addLayout(row)
     field = None
     if years:
         field = SegmentField("Years", [1, 2, 3], display=lambda y: f"{y} year{'s' if y > 1 else ''}")

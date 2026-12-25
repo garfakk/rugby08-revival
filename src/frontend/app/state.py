@@ -544,6 +544,18 @@ class MatchConfig:
     crowd_size: str = "full"
     crowd_colours: bool = False
     crowd_mood: str = "normal"
+    # A special match ("Final 2027"): its stadium flags and a banner of its own
+    # (app/event_banner); "" = an ordinary one
+    occasion: str = ""
+    # The grass's stripes (backend/pitch_stripes values), None = the stadium's
+    mowing: Optional[dict] = None
+    # A career match's own crowd: how full the ground is (0..1) and the shares
+    # of fans in the home and the away team's colours (None: the choices above)
+    crowd_fill: Optional[float] = None
+    crowd_fans: Optional[tuple] = None
+    # The ad boards' motion (backend/ad_scroll): "static", "scrolling", or
+    # "" = the stadium's own
+    ad_motion: str = ""
     # The referee (app/referees.py): an id, referees.RANDOM, or "" = the
     # game's own. Expert mode only; a tournament draws one per fixture.
     referee: str = ""

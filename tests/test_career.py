@@ -213,10 +213,10 @@ class InGame(unittest.TestCase):
                 from shared.config import config
                 self.assertTrue(os.path.isfile(os.path.join(config.mod_data_directory, layer)), layer)
 
-    def test_national_baselayer_is_made_in_the_nation_colour(self):
+    def test_a_baselayer_is_made_in_the_kit_colour(self):
         from PIL import Image
         from app.career import looks
-        path = looks.baselayer_image(self.c, "top", "#1e3cA0", national=True)
+        path = looks.baselayer_image(self.c, "top", "#1e3cA0")
         self.assertTrue(os.path.isabs(path) and os.path.isfile(path))
         with Image.open(path) as im:
             px = [im.getpixel((x, y)) for x in range(0, 380, 20) for y in range(0, 150, 10)]
@@ -226,32 +226,50 @@ class InGame(unittest.TestCase):
         self.assertGreater(b, r)
 
     def test_sponsors_dress_the_home_match(self):
-        from app.career import dressing
+        """Free spots are blank, sold ones show the brand; the competition
+        keeps the centre of the pitch. Another club's ground is its own."""
+        from PIL import Image
+        from app.career import dressing, sponsors
         from app.state import MatchConfig
         from backend import adboards
         c = self.c
         club = c.clubs[c.user_club]
-        club["sponsors"] = [{"name": "Volta Energy", "slot": "boards", "fixed": 300},
-                            {"name": "Ember Coffee", "slot": "pitch_logo", "fixed": 200},
-                            {"name": "Tidal Beer", "slot": "shirt", "fixed": 900}]
+        club["popularity"], club["sponsors"] = 80, []
         f = self._winter_home()
-        cfg = MatchConfig()
-        over = dressing.prepare(c, f, cfg)
-        ads = adboards.load_set(cfg.adboards)
-        self.assertTrue(ads.sheets)
-        self.assertEqual(sorted(os.listdir(cfg.adboards))[0], "ad_00.png")
-        from PIL import Image
-        for n, size in dressing.PITCH_SIZES.items():
-            with Image.open(over["pitch_logos"].replace("%", str(n))) as im:
-                self.assertEqual(im.size, size)
-        self.assertIn("ad boards", dressing.on_show(c, f))
+
+        def ads():
+            cfg = MatchConfig()
+            made = dressing.prepare(c, f, cfg)
+            self.assertTrue(adboards.load_set(cfg.adboards).sheets)
+            md = {"pitch_logos": "competitions/top_14/assets/pitch_logos/pitch_logo_%.png"}
+            dressing.paint_pitch(made, md)
+            plain = []
+            for n in sorted(os.listdir(cfg.adboards)):
+                with Image.open(os.path.join(cfg.adboards, n)) as im:
+                    plain.append(len(im.convert("RGB").getcolors(1 << 20)) == 1)
+            return md, plain
+        md, plain = ads()
+        self.assertEqual(plain, [True] * 4)
+        self.assertEqual([x["kind"] for x in md["pitch_logo_layout"]], ["centre"])
+        self.assertEqual(dressing.on_show(c, f), {})
+        for spot in ("board_2", "pitch_1", "pitch_3"):
+            self.assertTrue(sponsors.sign(c, spot, "steady")["ok"])
+        self.assertTrue(sponsors.place(c, "pitch_1", 12, 30, 90)["ok"])
+        md, plain = ads()
+        self.assertEqual(plain, [True, True, False, True])
+        self.assertEqual(len(md["pitch_logo_layout"]), 3)
+        logo = md["pitch_logo_layout"][1]
+        self.assertEqual((logo["x"], logo["z"], logo["angle"]), (12, 30, 90))
+        with Image.open(md["pitch_logo_sheet"]) as sheet:
+            for x in md["pitch_logo_layout"][1:]:
+                box = [round(v * sheet.width) for v in x["cell"]]
+                self.assertEqual(sheet.crop(box).getchannel("A").getextrema()[1], 255)       # its logo, no box
+            self.assertEqual(sheet.getpixel((sheet.width - 5, 5))[3], 0)           # an unsold one
+        self.assertEqual(set(dressing.on_show(c, f)), {"ad boards", "pitch"})
         away = next(g for g in c.league.fixtures if g.away == c.user_club)
-        other = c.clubs[away.home]
-        saved, other["sponsors"] = other.get("sponsors"), []
-        cfg2 = MatchConfig()
-        self.assertEqual(dressing.prepare(c, away, cfg2), {})
-        self.assertIsNone(cfg2.adboards)                                   # the stadium's own
-        other["sponsors"] = saved
+        away_ground, away.stadium_id = away.stadium_id, "nowhere"
+        self.assertIsNone(dressing.prepare(c, away, MatchConfig()))                # a neutral ground
+        away.stadium_id = away_ground
 
 
 @unittest.skipUnless(os.path.isdir(os.path.join(DATA, "teams")), "no data folder")
@@ -338,7 +356,7 @@ class AnySeason(unittest.TestCase):
         try:
             self.assertEqual(c.season, "2027")
             clubs = [x for x in c.clubs.values() if x["kind"] == "club"]
-            self.assertEqual(len(clubs), 14)
+            self.assertGreaterEqual(len(clubs), 11)       # three quarters filled in is enough
             self.assertTrue(all(int(x["data_season"]) <= 2027 for x in clubs))
             self.assertTrue(all(len(x["squad"]) >= 22 for x in clubs))
             dates = sorted(f.date[:10] for t in c.tournaments for f in t.fixtures if f.date)
@@ -351,7 +369,9 @@ class AnySeason(unittest.TestCase):
     def test_gap_season_uses_the_last_clubs_before_it(self):
         from app.career import world
         teams = world.teams_for(store(), "5002", "2013")
-        self.assertEqual(len(teams), 14)
+        # the data's early seasons are filled in little by little: a season
+        # with three quarters of its clubs counts
+        self.assertGreaterEqual(len(teams), 11)
         c = make(league_family="5002", start_season="2013", league=None)
         try:
             self.assertTrue(all(x["data_season"] <= "2013" for x in c.clubs.values() if x["kind"] == "club"))
@@ -429,19 +449,71 @@ class Simple(unittest.TestCase):
                 C.auto_price(self.c, club)
             self.assertTrue(0.8 * ref - 0.1 <= club["ticket_price"] <= 1.3 * ref + 0.1)
 
-    def test_main_sponsor_choice(self):
-        from app.career import club as C
-        from app.career import views
+    def test_sponsors_are_signed_and_leave(self):
+        import random as _random
+
+        from app.career import sponsors, views
         c = make(seed=10)
         try:
-            self.assertEqual(len(c.data["sponsor_choice"]), 3)
-            self.assertIn("sponsor", [x["id"] for x in views.todo(c)])
             club = c.clubs["10101"]
-            self.assertEqual(len(club["sponsors"]), len(c.T["sponsor_slots"]) - 1)
-            pick = c.data["sponsor_choice"][1]
-            self.assertTrue(C.choose_main_sponsor(c, pick["id"])["ok"])
-            self.assertEqual(C.main_sponsor(club)["name"], pick["name"])
+            club["popularity"] = 50
+            self.assertEqual(club["sponsors"], [])
+            self.assertIn("sponsor", [x["id"] for x in views.todo(c)])
+            other = next(x for k, x in c.clubs.items() if k != "10101" and x["kind"] == "club")
+            self.assertEqual({s["slot"] for s in other["sponsors"]},
+                             {s for s in sponsors.SPOTS if not sponsors.locked(other, s)})
+            offers = sponsors.offers(c, "shirt")
+            self.assertEqual([o["kind"] for o in offers], list(sponsors.KINDS))
+            self.assertEqual(offers, sponsors.offers(c, "shirt"))
+            self.assertEqual(len({o["name"] for o in offers}), 3)
+            cash = club["finance"]["cash"]
+            self.assertTrue(sponsors.sign(c, "shirt", "long")["ok"])
+            self.assertAlmostEqual(club["finance"]["cash"], cash + offers[2]["now"], delta=1)
+            self.assertFalse(sponsors.sign(c, "shirt", "steady")["ok"])
+            # a popular club has room for more on the pitch, four at most
+            self.assertEqual(sponsors.offers(c, "pitch_3"), [])
+            self.assertEqual(sum(1 for s in sponsors.PITCH if s in sponsors.free(c)), 2)
+            club["popularity"] = 100
+            self.assertEqual(sum(1 for s in sponsors.PITCH if s in sponsors.free(c)), 4)
+            sponsors.sign_all(c)
+            self.assertEqual(sponsors.free(c), [])
             self.assertNotIn("sponsor", [x["id"] for x in views.todo(c)])
+            # the end of the deals: the spots are free again
+            c.data["season"] = str(int(c.season) + 5)
+            self.assertEqual(len(sponsors.season_start(c, "10101", _random.Random(1))), len(sponsors.SPOTS))
+            self.assertEqual(club["sponsors"], [])
+        finally:
+            drop(c)
+
+    def test_old_deals_go_on(self):
+        from app.career import sponsors
+        c = make(seed=10)
+        try:
+            club = c.clubs["10101"]
+            club["sponsors"] = [{"name": n, "slot": s, "fixed": 9, "until": 2099} for n, s in (
+                ("A", "shirt"), ("B", "boards"), ("C", "kit_supplier"), ("D", "naming"), ("E", "pitch_logo"),
+                ("F", "screen"), ("G", "pads"))]
+            sponsors.ensure(c)
+            self.assertEqual({s["slot"] for s in club["sponsors"]},
+                             {"shirt", "board_1", "board_2", "board_3", "pitch_1", "pitch_2", "pads"})
+        finally:
+            drop(c)
+
+    def test_pitch_logos_never_overlap(self):
+        from app.career import sponsors
+        c = make(seed=10)
+        try:
+            club = c.clubs["10101"]
+            club["popularity"] = 100
+            for spot in sponsors.PITCH:
+                sponsors.sign(c, spot, "steady")
+            for spot in sponsors.PITCH:
+                self.assertFalse(sponsors.clash(club, spot, **sponsors.place_of(club, spot)))
+            self.assertFalse(sponsors.place(c, "pitch_1", 0, 3)["ok"])              # the competition's
+            self.assertFalse(sponsors.place(c, "pitch_1", 0, -28)["ok"])            # the second one's
+            self.assertTrue(sponsors.place(c, "pitch_1", 99, 99, 90)["ok"])         # kept on the field
+            p = sponsors.place_of(club, "pitch_1")
+            self.assertEqual((p["x"], p["z"]), (29, 46.5))
         finally:
             drop(c)
 
@@ -466,6 +538,61 @@ class Simple(unittest.TestCase):
         if terms["ok"]:
             self.assertIn(row["pid"], c.clubs["10101"]["squad"])
             self.assertEqual(c.cc(row["pid"])["contract"]["wage"], terms["wage"])
+
+
+class Job(unittest.TestCase):
+    """Sacked, offers, resale and fees: the rules every competition shares."""
+
+    def setUp(self):
+        self.c = make(seed=9, internationals=[])
+
+    def tearDown(self):
+        drop(self.c)
+
+    def _lose(self):
+        from app.career import board
+        self.c.clubs["10101"]["board"].update(confidence=16, streak=-4)
+        board.match_result(self.c, "10101", False, False, True)
+
+    def test_sacked_in_a_league_career_takes_another_club(self):
+        from app.career import calendar, jobs, views
+        c = self.c
+        self._lose()
+        self.assertEqual(views.home(c)["state"], "sacked")
+        self.assertIn("sacked", [x["id"] for x in views.todo(c)])
+        o = jobs.offers(c)[0]
+        self.assertTrue(jobs.answer(c, o["id"])["ok"])
+        self.assertEqual(c.user_club, o["club"])
+        self.assertTrue(c.clubs["10001"]["human"])               # still France's coach
+        self.assertEqual(calendar.advance(c)["stop"], "human")
+
+    def test_can_be_sacked_is_a_choice(self):
+        self.assertTrue(self.c.sackable)
+        self.c.data["setup"]["preset"] = "relaxed"
+        self.assertFalse(self.c.sackable)
+        self.c.data["setup"]["sackable"] = True
+        self.assertTrue(self.c.sackable)
+        self.c.data["setup"]["sackable"] = False
+        self._lose()
+        self.assertFalse(self.c.data["sacked"])
+
+    def test_a_signing_is_not_for_sale_this_season(self):
+        from app.career import market, views
+        c = self.c
+        pid = next(r["pid"] for r in market.listing(c, kind="reach", limit=30))
+        self.assertTrue(market.bid(c, pid)["ok"])
+        self.assertFalse(market.set_listed(c, pid, True)["ok"])
+        self.assertNotIn("list", views.player(c, pid)["actions"])
+        c.data["season"] = "2025"
+        self.assertTrue(market.set_listed(c, pid, True)["ok"])
+
+    def test_an_old_low_contract_is_no_bargain(self):
+        from app.career import market
+        from app.career import players as P
+        c = self.c
+        p = max((c.players[q] for q in c.clubs["10102"]["squad"] if P.age(c.cc(q), c.today) < 30), key=P.best_overall)
+        c.cc(p.pid)["contract"].update(wage=25, until=int(c.season))
+        self.assertGreater(market.asking_fee(c, p), 0.5 * P.wage(c, p, "10102"))
 
 
 class SaveVersions(unittest.TestCase):

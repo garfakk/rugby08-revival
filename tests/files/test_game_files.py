@@ -69,7 +69,8 @@ def test_weather_defaults(game_dir, match_data):
 def test_advanced_fields_omitted_by_default(game_dir, match_data):
     # no anthem / intro: two teams without a stock anthem
     _, root = write_mission(game_dir, dict(match_data, anthem=None, intro=None))
-    for attr in ("anthem", "intro", "haka0", "haka1", "trophy_lift", "trophy_lifter", "stadium_flags", "kickassist",
+    assert root.get("stadium_flags") == "off"              # the World Cup dressing: only when asked
+    for attr in ("anthem", "intro", "haka0", "haka1", "trophy_lift", "trophy_lifter", "kickassist",
                  "cpu_lineout_keep", "cpu_jackal"):
         assert attr not in root.attrib
     assert root.find("EVENTS") is None

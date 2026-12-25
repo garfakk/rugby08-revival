@@ -33,7 +33,7 @@ sys.path.append(str(Path(__file__).parent.parent))
 import backend.process_handler
 from backend.game_specific_variables import *
 from backend.mod_utils import *
-from backend import adboards, crowd, game_strings, referee, pitch_lines, pitch_stripes, pitches, stadium_dressing, stadium_screen
+from backend import ad_scroll, adboards, crowd, game_strings, referee, pitch_lines, pitch_stripes, pitches, stadium_dressing, stadium_screen
 from shared.app_paths import assets_directory
 from shared.config import *
 
@@ -446,14 +446,22 @@ def deploy_adboards(match_data):
     log.info(f"Adboards: {chosen or 'default'}")
 
 
-def _add_roof_flag(banners_filepath):
+def _add_roof_flag(banners_filepath, flag_filepath=""):
     """Give a team banners file the roof-flag texture the World Cup stadium
     dressing looks up ("_wcb", complete_banners in backend.mod_utils); without
-    it the game paints its missing-texture image on the roof flags."""
+    it the game paints its missing-texture image on the roof flags. The flag is
+    the picture `flag_filepath`, or the file's own second flag."""
+    flag = None
+    if flag_filepath:
+        try:
+            with Image.open(flag_filepath) as img:
+                flag = img.convert("RGBA")
+        except OSError as e:
+            log.warning(f"Pitch flag {flag_filepath} not read, second flag used: {e}")
     try:
         with open(banners_filepath, "rb") as f:
             data = f.read()
-        full = complete_banners(data)
+        full = complete_banners(data, flag)
         if full is not data:
             with open(banners_filepath, "wb") as f:
                 f.write(full)
@@ -528,6 +536,13 @@ def edit_graphics_files(match_data):
       #   add_image_to_fsh_file(pitch_logo_filepath, os.path.join(config.mod_data_directory, pitch_logo_2), fsh_image_sizes["pitch_logo_2"], fsh_files_offsets["pitch_logo_2"])
       replace_asset_in_fsh_file(pitch_logo_filepath, os.path.join(config.mod_data_directory, pitch_logo_2), index = 1)
 
+  # A larger picture for the side logos (each layout entry shows its cell)
+  if match_data.get('pitch_logo_sheet'):
+    try:
+      _write_pitch_logo_sheet(pitch_logo_filepath, match_data['pitch_logo_sheet'])
+    except (OSError, ValueError, IndexError, struct.error) as e:
+      log.warning(f"Pitch logo sheet not written: {e}")
+
   # The logos' places (and number): the game's own model unless the
   # stadium lays them out (backend/pitch_logos)
   layout = match_data.get('pitch_logo_layout')
@@ -551,7 +566,7 @@ def edit_graphics_files(match_data):
                 banner_image_filepath = os.path.join(config.mod_data_directory, match_data[team]['banners'].replace("%", str(index+1)))
                 #   add_image_to_fsh_file(banners_filepath, banner_image_filepath, fsh_image_sizes['banners'], fsh_files_offsets["banner_1"] + (fsh_files_offsets["banner_n"] * index))
                 replace_asset_in_fsh_file(banners_filepath, banner_image_filepath, index = index)
-    _add_roof_flag(banners_filepath)
+    _add_roof_flag(banners_filepath, pitch_flag_path(os.path.join(config.mod_data_directory, match_data[team]['banners'])))
 
 
     # Create crowd file
@@ -619,7 +634,8 @@ def edit_graphics_files(match_data):
       # Create .fsh file from image and import it into a .big file
       copy_file(kit_front_fsh_template_filepath, kit_front_fsh_filepath)
       copy_file(kit_front_big_template_filepath, kit_front_big_filepath)
-      add_image_to_fsh_file(kit_front_fsh_filepath, kit_front_source_filepath, fsh_image_sizes['front_kit'], fsh_files_offsets["front_kit"])
+      patched = _patched_kit(kit_front_source_filepath, match_data.get("sleeve_patch"), kit_front_fsh_filepath)
+      add_image_to_fsh_file(kit_front_fsh_filepath, patched or kit_front_source_filepath, fsh_image_sizes['front_kit'], fsh_files_offsets["front_kit"])
       add_file_to_big_archive(kit_front_big_filepath, kit_front_fsh_filepath)
       # Remove the temporary FSH file now that it has been inserted into the BIG archive
       try:
@@ -845,9 +861,12 @@ def deploy_stadium_files(match_data):
             log.info(f"Pitch stripes: {stripes['values']}")
         except (OSError, ValueError, struct.error) as e:
           log.warning(f"Pitch stripes not applied: {e}")
+  deployed += _deploy_stripes(match_data, game_dir, deployed)
   deployed += _deploy_own_pitch(match_data.get("own_pitch"), game_dir)
   deployed += _deploy_lines(match_data.get("pitch_lines"), game_dir, deployed)
   deployed += _deploy_crowd(match_data.get("crowd"), match_data, game_dir, deployed)
+  deployed += _deploy_ad_motion(match_data.get("ad_motion"), game_dir, deployed)
+  deployed += _deploy_event_banner(match_data.get("event_banner"), game_dir, deployed)
   try:
     if deployed:
       with open(manifest, "w", encoding="utf-8") as fh:
@@ -929,6 +948,91 @@ def _deploy_lines(spec, game_dir, deployed):
     return []
 
 
+def _deploy_stripes(match_data, game_dir, deployed):
+  """The grass stripes picked for a stadium of the game (a custom one gets
+  its own with its files): the new file names it put in the game dir."""
+  spec = match_data.get("stadium_stripes") or {}
+  if not spec or spec.get("scene") in (match_data.get("stadium_files") or {}):
+    return []
+  try:
+    scene = _loose_copy(spec["scene"], game_dir)
+    if scene is None:
+      return []
+    pitch_stripes.apply(scene[1], spec.get("values"))
+    return [scene[0]] if scene[2] and scene[0] not in deployed else []
+  except (OSError, ValueError, KeyError, struct.error) as e:
+    log.warning(f"Pitch stripes not applied: {e}")
+    return []
+
+
+def _patched_kit(front, patch, near):
+  """The kit picture `front` with the match's sleeve patch ({"image",
+  "badge"}: shared/sleeve_patch), as a temporary file beside `near`; None
+  without a patch."""
+  if not patch:
+    return None
+  from shared import sleeve_patch
+  try:
+    with Image.open(patch["image"]) as im, Image.open(front) as kit:
+      made = sleeve_patch.apply(kit, sleeve_patch.badge(im) if patch.get("badge") else im)
+    out = near + ".patch.png"
+    made.save(out)
+    return out
+  except (OSError, ValueError, KeyError) as e:
+    log.warning(f"Sleeve patch not applied: {e}")
+    return None
+
+
+def _deploy_event_banner(spec, game_dir, deployed):
+  """The match's own banner in place of the World Cup 2007 one in its scene
+  pack: {"scene": game path, "image"}. Returns the file names it put in the
+  game dir that aren't in `deployed` yet."""
+  if not spec:
+    return []
+  try:
+    from backend import stadium_scene
+    scene = _loose_copy(spec["scene"], game_dir)
+    if scene is None:
+      return []
+    with Image.open(spec["image"]) as im:
+      stadium_scene.set_event_banner(scene[1], im.convert("RGBA"))
+    return [scene[0]] if scene[2] and scene[0] not in deployed else []
+  except (OSError, ValueError, KeyError, struct.error) as e:
+    log.warning(f"Event banner not applied: {e}")
+    return []
+
+
+def _write_pitch_logo_sheet(path, image):
+  """The side logos' picture of the pitch logos file, at the size of `image`."""
+  with open(path, "rb") as fh:
+    data = fh.read()
+  entries = fsh_entries(data)
+  tag, block = entries[1]
+  with Image.open(image) as im:
+    entries[1] = (tag, stadium_dressing._block(block, im.convert("RGBA")))
+  with open(path, "wb") as fh:
+    fh.write(build_fsh(data[12:16], entries))
+
+
+def _deploy_ad_motion(spec, game_dir, deployed):
+  """The match's ad boards still or scrolling (backend ad_scroll) in its
+  scene pack: {"scene": game path, "mode"}. Returns the file names it put in
+  the game dir that aren't in `deployed` yet."""
+  if not spec:
+    return []
+  try:
+    scene = _loose_copy(spec["scene"], game_dir)
+    if scene is None:
+      log.warning(f"Ad boards: the scene {spec['scene']} can't be read")
+      return []
+    if ad_scroll.apply(scene[1], spec["mode"]):
+      log.info(f"Ad boards: {spec['mode']} on {spec['scene']}")
+    return [scene[0]] if scene[2] and scene[0] not in deployed else []
+  except (OSError, ValueError, KeyError, StopIteration, struct.error) as e:
+    log.warning(f"Ad boards {spec.get('mode')} not applied: {e}")
+    return []
+
+
 def _deploy_crowd(spec, match_data, game_dir, deployed):
   """This match's crowd (backend crowd): the scene pack's stands thinned and
   fans in the teams' colours, the crowd sound files quietened. Returns the
@@ -942,7 +1046,7 @@ def _deploy_crowd(spec, match_data, game_dir, deployed):
       put.append(loose[0])
 
   try:
-    if spec.get("size", "full") != "full" or spec.get("colours"):
+    if spec.get("size", "full") != "full" or spec.get("colours") or spec.get("fill") is not None:
       colours = {}
       if spec.get("colours"):
         for side, team in (("home", "team_A"), ("away", "team_B")):
@@ -953,8 +1057,9 @@ def _deploy_crowd(spec, match_data, game_dir, deployed):
         log.warning(f"Crowd: the scene {spec['scene']} can't be read")
       else:
         created(scene)
-        if crowd.apply(scene[1], spec.get("size", "full"), colours.get("home"), colours.get("away")):
-          log.info(f"Crowd: {spec.get('size')} stands, colours {colours or 'own'} on {spec['scene']}")
+        if crowd.apply(scene[1], spec.get("size", "full"), colours.get("home"), colours.get("away"),
+                       spec.get("fill"), spec.get("shares")):
+          log.info(f"Crowd: {spec.get('fill') or spec.get('size')} stands, colours {colours or 'own'} on {spec['scene']}")
     if spec.get("mood") == "quiet":
       for game_path, quieten in ((crowd.SOUND_EVENTS, crowd.quiet_events),
                                  (crowd.SOUND_CONSTANTS, crowd.quiet_constants)):

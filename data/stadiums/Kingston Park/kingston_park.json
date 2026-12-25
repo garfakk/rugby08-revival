@@ -1,0 +1,18 @@
+{
+ "11": {
+  "name": "Kingston Park",
+  "country": "England",
+  "game_id": 11,
+  "environments": [
+   "day",
+   "night",
+   "cold"
+  ],
+  "scenes": {
+   "day": "kingston_park.day.big"
+  },
+  "files": {
+   "xml/config/stadiuminfo.xml": "stadiuminfo.xml"
+  }
+ }
+}

@@ -4,7 +4,7 @@ screens/tournament/look_preview.py — what a competition look puts in a match
 The tournament editor's LOOK tab shows a look instead of naming it:
 
 - LookGallery: every competition look as a card (its logo and name), plus
-  "the home team's" (no look); click one to pick it.
+  "None" (the home team's); click one to pick it.
 - GraphicsStrip: the pictures the picked look brings: tournament logo, the
   two pitch logos, the ball, the pads, the posts and the ad boards.
 - LookStadium: a stadium in 3D (ui/stadium_view) with the look's pitch logos
@@ -30,7 +30,7 @@ from .common import ActivatableCard, placeholder_crest
 
 log = get_logger(__name__)
 
-NONE_LABEL = "The home team's"
+NONE_LABEL = "None"
 DEFAULT_LOOK = "default"          # data/competitions/default: what a match without a look shows
 
 
@@ -160,7 +160,8 @@ class LookCard(ActivatableCard):
                          QRectF(self.pix.rect()))
         p.setFont(tracked_font(FONT_DISPLAY, T_SMALL, QFont.DemiBold, 0.4))
         p.setPen(QColor(FG_PRIMARY if self.selected else FG_SECONDARY))
-        text = p.fontMetrics().elidedText(self.label, Qt.ElideRight, self.W - 16)
+        mode = Qt.ElideMiddle if self.label[-2:].isdigit() else Qt.ElideRight      # its year stays
+        text = p.fontMetrics().elidedText(self.label, mode, self.W - 16)
         p.drawText(QRectF(8, 76, self.W - 16, 30), Qt.AlignCenter, text)
 
 

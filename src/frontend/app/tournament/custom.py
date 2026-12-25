@@ -21,7 +21,7 @@ A design (DEFAULTS has every key):
   season         the squads' season ("2024": the 2023-24 squads)
   groups         [{"name": "Pool A", "teams": [team ids]}] — one for a league or a
                  cup (the cup's order is its draw), several for "groups"
-  legs           1 (play each other once) | 2 (home and away)
+  legs           1 (play each other once) | 2 (home and away) | 3 (a copied Tri Nations)
   playoff_teams  league: 0 (none), 2 (a final), 4 (semis), 6 (top two get a bye), 8
   qualify        groups: teams per pool going through
   best_extra     groups: best of the next place across the pools also going through
@@ -38,7 +38,8 @@ A design (DEFAULTS has every key):
                   try_bonus: "none"|"4tries"|"3more", losing_bonus: margin (0 = none),
                   grand_slam: bonus points}
   tiebreakers    ordered keys of TIEBREAKERS
-  discipline     key of DISCIPLINE_PRESETS
+  discipline     key of DISCIPLINE_PRESETS | "original" (a copy: discipline_rules)
+  discipline_rules  the bans of the competition this is a copy of (template form)
   knockout_draw  "tries_then_kicks" | "kicks" — a drawn knockout game
   match_type     the game's presentation (commentary, menus): gsv.match_type key
   branding       competition textures: a competition_branding choice key ("" = none)
@@ -66,20 +67,21 @@ CUP_SIZES = [2, 4, 8, 16, 32]
 LEAGUE_PLAYOFFS = [0, 2, 4, 6, 8]
 PLAYOFF_LABELS = {0: "none", 2: "top 2: a final", 4: "top 4: semi-finals",
                   6: "top 6: top two get a bye", 8: "top 8: quarter-finals"}
-SEEDINGS = {"cross": "winner v runner-up", "ranked": "best v worst", "listed": "as listed"}
+LEGS_TEXT = {1: "once", 2: "home and away", 3: "three times"}
+SEEDINGS = {"cross": "winner v runner-up", "ranked": "best v worst", "listed": "in the order listed"}
 
 POINTS_PRESETS = {
-    "bonus": {"label": "Bonus points (4-2-0, try and losing bonus)",
+    "bonus": {"label": "Bonus points",
               "win": 4, "draw": 2, "loss": 0, "try_bonus": "4tries", "losing_bonus": 7, "grand_slam": 0},
-    "bonus_french": {"label": "French bonus (3 more tries, lose by 5 or less)",
+    "bonus_french": {"label": "French bonus points",
                      "win": 4, "draw": 2, "loss": 0, "try_bonus": "3more", "losing_bonus": 5,
                      "grand_slam": 0},
-    "six_nations": {"label": "Six Nations (bonus points + Grand Slam 3)",
+    "six_nations": {"label": "Six Nations",
                     "win": 4, "draw": 2, "loss": 0, "try_bonus": "4tries", "losing_bonus": 7,
                     "grand_slam": 3},
-    "classic": {"label": "Classic (2 for a win, 1 for a draw)",
+    "classic": {"label": "Classic",
                 "win": 2, "draw": 1, "loss": 0, "try_bonus": "none", "losing_bonus": 0, "grand_slam": 0},
-    "no_bonus": {"label": "4-2-0, no bonus points",
+    "no_bonus": {"label": "No bonus points",
                  "win": 4, "draw": 2, "loss": 0, "try_bonus": "none", "losing_bonus": 0, "grand_slam": 0},
 }
 TRY_BONUS = {"none": "none", "4tries": "4 tries", "3more": "3 tries more"}
@@ -137,7 +139,7 @@ def normalize(design) -> dict:
     the default, so a hand-edited file never breaks the editor."""
     d = copy.deepcopy(DEFAULTS)
     for k, v in (design or {}).items():
-        if k in d or k in ("id", "base", "team_swaps"):
+        if k in d or k in ("id", "base", "team_swaps", "discipline_rules"):
             d[k] = copy.deepcopy(v)
     if d["format"] not in FORMATS:
         d["format"] = "league"
@@ -150,7 +152,9 @@ def normalize(design) -> dict:
         # one table / one draw: everything in the first group
         d["groups"] = [{"name": d["groups"][0]["name"],
                         "teams": [t for g in d["groups"] for t in g["teams"]]}]
-    d["legs"] = 2 if str(d["legs"]) == "2" else 1
+    d["legs"] = max(1, min(3, _int(d["legs"], 1)))
+    if not isinstance(d.get("discipline_rules"), dict):
+        d.pop("discipline_rules", None)
     d["playoff_teams"] = _int(d["playoff_teams"], 0) if _int(d["playoff_teams"], 0) in LEAGUE_PLAYOFFS else 0
     d["qualify"] = max(1, min(8, _int(d["qualify"], 2)))
     d["best_extra"] = max(0, min(16, _int(d["best_extra"], 0)))
@@ -161,7 +165,7 @@ def normalize(design) -> dict:
         d["start"] = DEFAULTS["start"]
     d["venues"] = [str(v) for v in d["venues"] or []]
     d["final_stadium"] = str(d["final_stadium"] or "")
-    discipline = list(DISCIPLINE_PRESETS) + ([ORIGINAL] if d.get("base") else [])
+    discipline = list(DISCIPLINE_PRESETS) + ([ORIGINAL] if d.get("base") or d.get("discipline_rules") else [])
     for key, allowed in (("venue", ("home", "neutral")), ("knockout_venue", ("home", "neutral")),
                          ("discipline", discipline), ("knockout_draw", KNOCKOUT_DRAWS),
                          ("match_type", MATCH_TYPES)):
@@ -338,7 +342,9 @@ def compile_template(design, tid=None, _describe=True) -> dict:
         "description": d["description"] or (describe_short(d) if _describe else ""),
         "order": 1, "match_type": d["match_type"], "venue": d["venue"],
         "venues": list(d["venues"]), "points": points, "tiebreakers": list(d["tiebreakers"]),
-        "discipline": copy.deepcopy(DISCIPLINE_PRESETS.get(d["discipline"], DISCIPLINE_PRESETS["standard"])["rules"]),
+        "discipline": copy.deepcopy(
+            d["discipline_rules"] if d["discipline"] == ORIGINAL and d.get("discipline_rules") else
+            DISCIPLINE_PRESETS.get(d["discipline"], DISCIPLINE_PRESETS["standard"])["rules"]),
         "knockout_draw": d["knockout_draw"], "trophy_lift": d["trophy_lift"],
         "default_options": dict(d["options"], difficulty="pro", cards=True, sim_variance=1.0,
                                 injury_rate=1.0, injury_duration=1.0),
@@ -413,7 +419,7 @@ def structure(design) -> list:
     d = normalize(design)
     out = []
     fmt = d["format"]
-    legs_txt = "home and away" if d["legs"] == 2 else "once"
+    legs_txt = LEGS_TEXT[d["legs"]]
     if fmt == "league":
         n = len(all_teams(d))
         out.append({"kind": "table", "title": "League", "detail": f"{n} teams · {legs_txt}",
@@ -441,7 +447,7 @@ def structure(design) -> list:
             elif rnd.get("venue") == "neutral":
                 detail += " · neutral"
             else:
-                detail += " · better seed hosts"
+                detail += " · better team at home"
             out.append({"kind": "final" if rnd.get("final") else "round", "title": rnd["name"],
                         "detail": detail, "matches": len(ties)})
     return out
@@ -518,7 +524,7 @@ def problems(ds, design) -> list:
                 out.append(("groups", f"{where} needs at least 2 teams", "error"))
         if fmt == "groups":
             if len(d["groups"]) < 2:
-                out.append(("groups", "Groups + knockouts needs at least 2 pools "
+                out.append(("groups", "Pools + knockouts needs at least 2 pools "
                                       "(or choose the League format)", "error"))
             sizes = [len(g["teams"]) for g in d["groups"]]
             if sizes and max(sizes) - min(sizes) > 1:
@@ -564,7 +570,7 @@ def _bracket_problems(d) -> list:
             out.append(("qualify", f"{q} teams go through: the knockouts need 2, 4, 8, 16 or 32 "
                                    f"({_qualify_hint(len(sizes))})", "error"))
     if d["seeding"] == "listed" and fmt != "cup":
-        out.append(("seeding", "\"As listed\" only applies to a cup's draw", "info"))
+        out.append(("seeding", "\"In the order listed\" only applies to a cup's draw", "info"))
     if d["third_place"] and qualifiers(d) < 4:
         out.append(("third_place", "A bronze final needs semi-finals", "info"))
     return out
@@ -761,12 +767,12 @@ def _by_names(ds, names, season):
 
 
 STARTERS = [
-    ("blank", "Blank", "league", ""),
     ("six_nations", "Six Nations", "league", "6 nations, bonus points"),
     ("world_cup", "World Cup", "groups", "20 teams, 4 pools, quarter-finals"),
     ("club_league", "Club league", "league", "12 clubs, home and away, play-offs"),
     ("champions_cup", "European cup", "groups", "5 pools of 4, 3 best runners-up"),
     ("knockout", "Knockout cup", "cup", "8 teams, seeded"),
+    ("blank", "Blank", "league", "Choose everything yourself"),
 ]
 
 
@@ -1078,6 +1084,105 @@ def design_of_template(tid, tpl) -> dict:
     return d
 
 
+def can_copy(tpl) -> bool:
+    """Whether a design can describe the competition: not when its pools
+    play each other (the Nations Championship)."""
+    return not any(s.get("cross") for s in tpl.get("stages") or [])
+
+
+def _tie_refs(rnd) -> list:
+    return [ref for tie in rnd.get("ties") or []
+            for ref in (tie.get("teams") if isinstance(tie, dict) else tie) or []]
+
+
+def _places_through(rounds) -> dict:
+    """{finishing place: how many teams of it enter the knockouts}, from the
+    refs to the table stage ("pools:A1", "pools:P2#1")."""
+    refs = {ref.split(":", 1)[1] for rnd in rounds for ref in _tie_refs(rnd)
+            if ":" in ref and not ref.startswith(("W:", "L:"))}
+    out = {}
+    for ref in refs:
+        m = re.fullmatch(r"P(\d+)#\d+|[A-Z]+(\d+)", ref)
+        if m:
+            place = int(m.group(1) or m.group(2))
+            out[place] = out.get(place, 0) + 1
+    return out
+
+
+def _calendar_of(stage, rounds) -> tuple:
+    """(first day "MM-DD", days between rounds) of a stage that has `rounds`
+    matchdays; None for what it doesn't say."""
+    from datetime import date
+    dates = sorted(f["date"] for f in stage.get("fixtures") or [] if f.get("date"))
+    cal = stage.get("calendar") or {}
+    span, start = None, cal.get("start")
+    if dates:
+        start = dates[0][5:]
+        span = (date.fromisoformat(dates[-1]) - date.fromisoformat(dates[0])).days
+        span = min(span, 21 * max(1, rounds - 1))           # a season cut in two (2020)
+    elif cal.get("offsets"):
+        span, rounds = cal["offsets"][-1], len(cal["offsets"])
+    elif start and cal.get("end"):
+        a, b = (date(2023, *(int(x) for x in md.split("-"))) for md in (start, cal["end"]))
+        span = (b - a).days % 365
+    every = max(1, min(60, round(span / (rounds - 1)))) if span and rounds > 1 else cal.get("every")
+    return start, every
+
+
+def copy_of_template(ds, tid, tpl) -> dict:
+    """A design of the user's own that starts as the competition `tpl` (with
+    their edits): its teams, pools, rules, knockouts, grounds and dates. A
+    club league gives its latest season. What a design can't say (each
+    match's own date and ground) is drawn up afresh."""
+    from . import formats
+    editions = [e for eds in formats.editions(ds, {tid: tpl}).values() for e in eds]
+    if editions:                                    # less the teams the data lacks
+        e = editions[0]
+        tpl = dict(e.template, season=e.season, participants={"default": e.participants})
+    src = design_of_template(tid, tpl)
+    d = {k: v for k, v in src.items() if k not in ("id", "base", "team_swaps")}
+    d.update(teams_from="pick", category="", description="")
+    if d["discipline"] == ORIGINAL and isinstance(tpl.get("discipline"), dict):
+        d["discipline_rules"] = copy.deepcopy(tpl["discipline"])
+    stages = tpl.get("stages") or []
+    table = next((s for s in stages if s.get("kind") == "round_robin"), None)
+    ko = next((s for s in stages if s.get("kind") == "knockout"), None)
+    rounds = (ko or {}).get("rounds") or []
+    n_groups = len(d["groups"])
+    if rounds and table:
+        through = _places_through(rounds)
+        if d["format"] == "league":
+            total = sum(through.values())
+            d["playoff_teams"] = max(n for n in LEAGUE_PLAYOFFS if n <= total)
+        else:
+            full = 0
+            while through.get(full + 1, 0) >= n_groups:
+                full += 1
+            d["qualify"] = max(1, full)
+            d["best_extra"] = through.get(full + 1, 0) if full else 0
+            by_pool = any(re.search(r":(?!P\d+#)[A-Z]+\d+$", ref) for ref in _tie_refs(rounds[0]))
+            d["seeding"] = "cross" if by_pool else "ranked"
+    if rounds:
+        d["third_place"] = any(ref.startswith("L:") for rnd in rounds for ref in _tie_refs(rnd))
+        d["knockout_venue"] = rounds[0].get("venue") or ko.get("venue") or tpl.get("venue") or "home"
+        last = rounds[-1].get("ties") or [None]
+        if isinstance(last[-1], dict):
+            d["final_stadium"] = str(last[-1].get("stadium") or "")
+    if d["venue"] == "neutral" or d.get("knockout_venue") == "neutral":
+        used = [str(f.get("stadium") or "") for s in stages for f in s.get("fixtures") or []]
+        used += [str(t.get("stadium") or "") for rnd in rounds for t in rnd.get("ties") or []
+                 if isinstance(t, dict)]
+        used = used or [str(v) for v in tpl.get("venues") or []]
+        d["venues"] = [v for v in dict.fromkeys(used) if v in ds.stadiums]
+    if d.get("final_stadium") not in ds.stadiums:
+        d["final_stadium"] = ""
+    if stages:
+        biggest = max(len(g["teams"]) for g in d["groups"])
+        start, every = _calendar_of(stages[0], (biggest - 1 + biggest % 2) * d["legs"])
+        d.update({k: v for k, v in (("start", start), ("every", every)) if v})
+    return normalize(d)
+
+
 def edit_from_design(tid, tpl, design) -> dict:
     """What `design` (a data competition as the editor holds it) changes in
     the original template `tpl`."""
@@ -1130,9 +1235,9 @@ def template_structure(tpl) -> list:
             if len(sizes) > 1 and spec.get("cross"):
                 detail = f"{len(sizes)} pools · each plays the other pool once"
             elif len(sizes) > 1:
-                detail = f"{len(sizes)} pools · " + ("home and away" if legs == 2 else "once")
+                detail = f"{len(sizes)} pools · " + LEGS_TEXT.get(legs, f"{legs} times")
             elif sizes:
-                detail = f"{sizes[0]} teams · " + ("home and away" if legs == 2 else "once")
+                detail = f"{sizes[0]} teams · " + LEGS_TEXT.get(legs, f"{legs} times")
             else:
                 detail = f"every {tpl.get('category') or 'club'} club"
             out.append({"kind": "table", "title": spec.get("name") or "Table", "detail": detail,

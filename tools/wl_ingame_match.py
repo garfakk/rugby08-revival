@@ -31,7 +31,7 @@ from app.career.session import CareerSession
 from app.match_data_builder import build_match_data
 from backend.start_match import start_match
 ds = DataStore()
-s = CareerSession.new(ds, {"mode": "world_league", "club": "10101", "start_season": "2024"}, seed=3)
+s = CareerSession.new(ds, {"mode": "world_league", "club": "10101", "start_season": "2024", "preset": "standard"}, seed=3)
 c = s.career
 while True:
     t, f = s.due()
