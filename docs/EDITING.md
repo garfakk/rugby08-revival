@@ -287,6 +287,19 @@ Expert mode only. Quick match (`referee`, in the ADVANCED panel) and tournaments
 - **face**: a stock head id (the game's referees are 45000 to 45005) or a head `.big` in mod data, as for players.
 - **kit**: `stock:a` (orange) or `stock:d` (green), or an image in `referees/kits/` (512×512, laid out like a player's front kit; `Load from disk…` in the kit list copies yours there). **kit_back**: an optional 256×256 back panel image; without one the stock back is kept.
 - **Any kit on any referee**: quick match's `referee kit` row keeps the referee's own kit, picks `best contrast` (the kit, of all of them, that stands out most from both teams' kit colours) or puts a given kit on him, the game's own referee included. A tournament's referee settings list every kit with a toggle: the kits its referees wear. Each match then gets the ticked kit that stands out most from both teams (a draw between kits as good, always the same for the same match). None ticked: each referee's own kit. A custom kit's back is `<name>_back.png` next to it, when there is one.
-- **rules**: the referee's strictness, written as is on the match's `.mis` (`ref_offside`, `ref_knock_on`, `ref_forward_pass`, `ref_high_tackle`, `ref_ruck_hands`, `ref_ruck_bury`, `ref_advantage`, `ref_whistle`… read by rugby08patches.dll `referee_rules`). Only `ref_*` keys are kept. The editor does not show them yet.
+- **rules**: the referee's strictness, `ref_*` attributes written as is on the match's `.mis` and read by rugby08patches.dll `referee_rules`; only `ref_*` keys are kept, `{}` = the stock game's whistling. The game's own referee always has none: he is the neutral one. `Settings > Gameplay > Referee Strictness` (expert mode) off = every referee whistles like him. The editor does not show the rules yet; an edited pack referee keeps the pack's.
+
+  | key | meaning | stock |
+  |---|---|---|
+  | `ref_knock_on`, `ref_forward_pass`, `ref_offside_foul`, `ref_ruck_hands`, `ref_ruck_bury`, `ref_ruck_other`, `ref_maul_collapse`, `ref_scrum_wheel` | chance (%) that he whistles it; a missed one is play on (a missed maul collapse a scrum) | 100 |
+  | `ref_high_tackle` | the same for a dangerous tackle | 90 |
+  | `ref_strictness` | the same for every foul without its own key | 100 |
+  | `ref_offside`, `ref_offside_<ruck, maul, scrum, lineout, quicktap>` | metres the offside line moves, + lenient, - strict; `ref_offside_rand` = random metres at each phase | 0 |
+  | `ref_ruck_time`, `ref_maul_time` | seconds to use the ball | 6, 4 |
+  | `ref_advantage`, `ref_advantage_gain` | longest advantage (s), and the metres that end it | 25, 15 |
+  | `ref_curve="100,96"` | chances at the start and end of the match (%) | 100,100 |
+  | `ref_escalate="8,3"` | from a team's 9th foul, +3% each | off |
+
+  Stock already whistles every foul it sees, so the percentages only make a referee more lenient; a stricter one comes from the offside line, high tackles, times and advantage. Do not set `ref_whistle` lightly: it also delays the touch calls.
 
 A match puts the head over the game's referee head (`players/heads/45000`) and the kit over both referee kits (`kit/kits/referee.a` and `.d`, the game picks one), as loose files removed before the next match. The game has no referee name, so the name only shows in the app. Not tested in the game yet.

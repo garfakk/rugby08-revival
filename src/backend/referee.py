@@ -25,6 +25,7 @@ import os
 
 from shared.config import config
 from shared.log import get_logger
+from shared.user_prefs import user_prefs
 from backend import mod_utils
 from backend.game_specific_variables import game_filenames
 
@@ -205,8 +206,11 @@ def deploy(match_data, game_dir=None):
 
 def mission_rules(match_data):
   """The referee's ref_* rules as <MISSION> attribute strings (reR08
-  refrules.cpp reads them); any other key is dropped."""
+  refrules.cpp reads them); any other key is dropped. None with Settings >
+  Referee Strictness off: every referee then whistles like the stock one."""
   out = {}
+  if not user_prefs.referee_strictness:
+    return out
   for key, value in ((match_data.get("referee") or {}).get("rules") or {}).items():
     if not (isinstance(key, str) and key.startswith("ref_")) or value is None:
       continue

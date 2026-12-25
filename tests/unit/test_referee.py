@@ -69,6 +69,16 @@ def test_save_and_delete_are_the_users(store):
     assert "zed" not in json.loads(open(R.edits_file()).read())
 
 
+def test_an_edited_pack_referee_keeps_the_packs_rules(store):
+    R.save("amy", dict(R.load()["amy"], name="Amy Renamed"))
+    assert "rules" not in json.loads(open(R.edits_file()).read())["amy"]
+    assert R.load()["amy"]["rules"] == {"ref_whistle": 1.5}
+    # an edit saved before the pack had rules
+    with open(R.edits_file(), "w") as fh:
+        json.dump({"amy": {"name": "Old Edit", "rules": {}}, "own": {"name": "Own"}}, fh)
+    assert R.load()["amy"]["rules"] == {"ref_whistle": 1.5} and R.load()["own"]["rules"] == {}
+
+
 def test_new_id_is_unique():
     assert R.new_id("Wayne Barnes", set()) == "wayne_barnes"
     assert R.new_id("Wayne Barnes", {"wayne_barnes"}) == "wayne_barnes_2"
@@ -266,6 +276,56 @@ def test_too_heavy_head_is_left_out(game, monkeypatch):
     from backend import mod_utils
     monkeypatch.setattr(mod_utils, "head_too_heavy", lambda p: True)
     assert B.deploy({"referee": {"face": "players/heads/amy.big"}}) == []
+
+
+def _shipped():
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "data", "referees", "referees.json")
+    if not os.path.isfile(path):
+        pytest.skip("no data/")
+    return {rid: R.normalise(r) for rid, r in json.load(open(path, encoding="utf-8")).items()}
+
+
+def test_strictness_off_is_stock_for_every_referee(monkeypatch):
+    from shared.user_prefs import user_prefs
+    assert user_prefs.referee_strictness is True
+    refs = _shipped()
+    assert all(B.mission_rules({"referee": R.match_data(refs, rid)}) for rid in refs)
+    monkeypatch.setattr(user_prefs, "referee_strictness", False)
+    assert not any(B.mission_rules({"referee": R.match_data(refs, rid)}) for rid in refs)
+    assert R.match_data(refs, "nigel_owens")["name"] == "Nigel Owens"     # still him
+
+
+def test_games_own_referee_is_neutral():
+    refs = _shipped()
+    assert B.mission_rules({"referee": R.match_data(refs, None)}) == {}
+    assert B.mission_rules({"referee": R.match_data(refs, None, kit="stock:d")}) == {}
+
+
+CHANCES = {"ref_" + k for k in (
+    "strictness knock_on forward_pass offside_foul high_tackle ruck_hands ruck_bury ruck_other "
+    "maul_collapse scrum_wheel").split()}
+RANGES = {"ref_ruck_time": (4, 8), "ref_maul_time": (3, 6), "ref_advantage": (12, 32),
+          "ref_advantage_gain": (8, 20)}
+STOCK_GAPS = {"ruck": 0.7, "maul": 1.4, "scrum": 2, "lineout": 10, "quicktap": 10}
+
+
+def test_shipped_rules_are_known_and_realistic():
+    """Every key is one refrules.cpp reads, none leans to a side, and the
+    offside line never passes the ball nor drifts a metre from stock."""
+    others = {"ref_offside", "ref_offside_rand", "ref_curve", "ref_escalate"} | {f"ref_offside_{p}" for p in STOCK_GAPS}
+    seen, shipped = set(), _shipped()
+    for rid, ref in shipped.items():
+        rules = ref["rules"]
+        assert set(rules) <= CHANCES | set(RANGES) | others, rid
+        assert CHANCES <= set(rules), rid
+        assert all(75 <= rules[k] <= 100 for k in CHANCES), rid
+        assert all(lo <= rules[k] <= hi for k, (lo, hi) in RANGES.items() if k in rules), rid
+        rand = float(rules.get("ref_offside_rand", 0))
+        for phase, gap in STOCK_GAPS.items():
+            shift = rules.get("ref_offside", 0) + rules.get(f"ref_offside_{phase}", 0)
+            assert abs(shift) + rand <= 1 and gap - shift - rand > 0, (rid, phase)
+        seen.add(json.dumps(rules, sort_keys=True))
+    assert len(seen) == len(shipped)                       # no two alike
 
 
 def test_mission_rules_keep_ref_keys_only():

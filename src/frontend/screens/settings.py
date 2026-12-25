@@ -424,6 +424,10 @@ class SettingsScreen(QWidget):
             user_prefs.tactics_mod = bool(on)
             user_prefs.save()
 
+        def _set_referee_strictness(on):
+            user_prefs.referee_strictness = bool(on)
+            user_prefs.save()
+
         # Wind: Standard = the game's own random wind; Advanced = the reR08
         # wind patch, strength set in match setup (direction random).
         # Coin toss before each quick/tournament match: decides kick-off and
@@ -437,6 +441,8 @@ class SettingsScreen(QWidget):
             CycleRow("Wind", ["Standard", "Advanced"], user_prefs.wind_mode.capitalize(), _set_wind_mode),
             ToggleRow("Tactics Mod (ama1)", user_prefs.tactics_mod, _set_tactics_mod),
         ]
+        if user_prefs.expert_mode:      # referees are chosen in expert mode only
+            rows.append(ToggleRow("Referee Strictness", user_prefs.referee_strictness, _set_referee_strictness))
         if COIN_TOSS_OFFERED:      # not offered for now (shared/user_prefs.py)
             rows.insert(2, ToggleRow("Coin Toss", user_prefs.coin_toss, _set_coin_toss))
         return rows
@@ -670,6 +676,7 @@ class SettingsScreen(QWidget):
                 user_prefs.difficulty = "elite"
                 user_prefs.lineout_jump = False
                 user_prefs.tactics_mod = False
+                user_prefs.referee_strictness = True
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])
             if tab == "Audio" and user_prefs.music_off:

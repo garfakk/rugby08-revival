@@ -453,6 +453,28 @@ def test_settings_tactics_mod(window, qapp):
     window.show_main()
 
 
+def test_settings_referee_strictness(window, qapp, monkeypatch):
+    """Gameplay > Referee Strictness: expert mode only, on by default."""
+    from screens.settings import TABS
+    from shared.user_prefs import user_prefs
+    s, tab = window.screen_settings, TABS.index("Gameplay")
+    window.show_settings()
+    qapp.processEvents()
+    with monkeypatch.context() as m:
+        m.setattr(user_prefs, "expert_mode", False)
+        s._fill_page(tab)
+        assert "Referee Strictness" not in _settings_rows(s, "Gameplay")
+        m.setattr(user_prefs, "expert_mode", True)
+        s._fill_page(tab)
+        assert user_prefs.referee_strictness is True
+        _settings_rows(s, "Gameplay")["Referee Strictness"]._toggle()
+        assert user_prefs.referee_strictness is False
+        s.reset_tab(tab)
+        assert user_prefs.referee_strictness is True
+    s._fill_page(tab)
+    window.show_main()
+
+
 def test_settings_music(window, qapp, tmp_path, monkeypatch):
     """Audio: every track on or off, the user's own added and removed."""
     from PyQt5.QtCore import Qt

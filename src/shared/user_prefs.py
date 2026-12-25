@@ -138,6 +138,10 @@ class UserPrefs:
         # ama1's Tactics Mod added to Rugby08.exe before a match
         # (backend/tactics_mod.py). Settings > Tactics Mod.
         self.tactics_mod = False
+        # The chosen referee's own strictness (referees.json rules, read by
+        # rugby08patches.dll referee_rules). Off = every referee whistles like
+        # the stock game's. Settings > Referee Strictness.
+        self.referee_strictness = True
         # The maul key of that lineout: a keyboard key ("space", "shift",
         # "a", "f1", or a Windows virtual-key number) and a pad button
         # ("rb", "lb", "a", "b", "x", "y", "back", "start", "ls", "rs", or a
@@ -242,6 +246,8 @@ class UserPrefs:
                 self.wind_mode = mode
             self.lineout_jump = cp.getboolean(_SECTION, "lineout_jump", fallback=self.lineout_jump)
             self.tactics_mod = cp.getboolean(_SECTION, "tactics_mod", fallback=self.tactics_mod)
+            self.referee_strictness = cp.getboolean(_SECTION, "referee_strictness",
+                                                    fallback=self.referee_strictness)
             self.use_dgvoodoo = cp.get(_SECTION, "use_dgvoodoo", fallback="").strip().lower()
             if self.use_dgvoodoo not in ("on", "off"):
                 self.use_dgvoodoo = ""
@@ -321,6 +327,7 @@ class UserPrefs:
                         "wind_mode": self.wind_mode,
                         "lineout_jump": str(self.lineout_jump),
                         "tactics_mod": str(self.tactics_mod),
+                        "referee_strictness": str(self.referee_strictness),
                         "use_dgvoodoo": self.use_dgvoodoo,
                         "sleeve_patch": self.sleeve_patch,
                         "sleeve_patch_file": self.sleeve_patch_file.replace("%", "%%"),

@@ -10,7 +10,9 @@ The data pack lists them in referees/referees.json:
 - kit: "stock:a" (orange) / "stock:d" (green), or a kit .png in mod data laid
   out like a player's front kit (referees/kits/<file>.png)
 - kit_back: "" (the stock back) or a 256x256 back .png
-- rules: reR08 ref_* .mis keys (backend/referee.py); no editor for them yet
+- rules: his strictness, reR08 ref_* .mis keys (backend/referee.py); {} = the
+  stock game's whistling, as the game's own referee has. No editor for them
+  yet; Settings > Referee Strictness turns them all off
 
 The referee editor's changes are the user's, in user_data/edits/referees.json
 ({id: record, or null for a pack referee removed}), laid over the pack's at
@@ -89,7 +91,10 @@ def load():
         if record is None:
             out.pop(rid, None)
         elif isinstance(record, dict):
+            rules = out[rid]["rules"] if rid in out else {}
             out[rid] = normalise(record)
+            # an edited pack referee keeps the pack's strictness
+            out[rid]["rules"] = out[rid]["rules"] or rules
     return dict(sorted(out.items(), key=lambda kv: (kv[1]["name"].lower(), kv[0])))
 
 
@@ -107,9 +112,12 @@ def save(rid, record):
     equals the pack's)."""
     record = normalise(record)
     edits = _read(edits_file())
-    if pack().get(rid) == record:
+    original = pack().get(rid)
+    if original == record:
         edits.pop(rid, None)
     else:
+        if original and original["rules"] == record["rules"]:
+            del record["rules"]        # follows the pack's (load)
         edits[rid] = record
     _write_edits(edits)
 
