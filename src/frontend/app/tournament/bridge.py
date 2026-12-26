@@ -12,12 +12,12 @@ to_match_config()  fixture + both selections -> app.state.MatchConfig, fed
 from_game_result() R08_handler.read_match_result() dict -> MatchResult.
 
 The game reports per-player lines by roster id (gsv.players_roster_id:
-the fixed ids the 22 slots of each team are written under), team_A = home.
+the fixed ids the slots of each team are written under), team_A = home.
 """
 from backend import game_specific_variables as gsv
 from shared.log import get_logger
 
-from app import competition_branding
+from app import competition_branding, matchday
 from app.state import MatchConfig
 
 from . import calendar, rules, trophy, weather
@@ -45,7 +45,7 @@ def side_lineup(t, fixture, tid):
     sel = t.teams[tid].selection
     positions = sel.get("positions") or SLOT_POSITIONS
     ids, players = [], {}
-    for i, pid in enumerate(sel.get("players", [])[:22]):
+    for i, pid in enumerate(sel.get("players", [])[:matchday.tournament_size(t)]):
         if pid not in t.players:
             continue
         pos = positions[i] if i < len(positions) else SLOT_POSITIONS[i]
@@ -169,6 +169,7 @@ def to_match_config(ds, t, fixture) -> MatchConfig:
     # the laws of the edition's time, unless set in the wizard (rules.laws)
     cfg.law_5022, cfg.law_22m, cfg.law_penalty_touch = (rules.laws(t)[k] for k in
                                                         ("law_5022", "law_22m", "law_penalty_touch"))
+    cfg.squad_23 = matchday.tournament_size(t) == matchday.FULL
     # the crowd (the game's own unless set in the wizard or the dashboard)
     cfg.crowd_size = opts.get("crowd_size", "full")
     cfg.crowd_colours = bool(opts.get("crowd_colours", False))

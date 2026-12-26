@@ -10,11 +10,12 @@ from app.game_data import SHIRT_POSITIONS, normalise_position
 
 from .effects import MatchContext, effective_stats
 
-# Slot positions 1..22. 1..15 are the game's shirt order; the bench is the
+# Slot positions 1..23. 1..15 are the game's shirt order; the bench is the
 # usual 5 forwards / 2 backs split (16 hooker, 17-18 props, 19 lock,
-# 20 back row, 21 scrum half, 22 utility back).
+# 20 back row, 21 scrum half, 22 and 23 utility backs). A squad of 22 has no
+# 23rd (app/matchday.py).
 BENCH_POSITIONS = ["hooker", "loosehead_prop", "tighthead_prop", "second_row",
-                   "openside_flanker", "scrum_half", "fly_half"]
+                   "openside_flanker", "scrum_half", "fly_half", "fullback"]
 SLOT_POSITIONS = [SHIRT_POSITIONS[i] for i in range(1, 16)] + BENCH_POSITIONS
 
 GROUP = {
@@ -171,7 +172,7 @@ def selection_units(t, team_id, selection=None, fixture=None) -> dict:
     pids = sel.get("players", [])
     positions = sel.get("positions") or SLOT_POSITIONS
     on_field, bench = [], []
-    for slot, pid in enumerate(pids[:22]):
+    for slot, pid in enumerate(pids):
         player = t.players.get(pid)
         if not player:
             continue

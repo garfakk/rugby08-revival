@@ -3,8 +3,8 @@ screens/squad_editor.py — Squad editor (broadcast redesign)
 ================================================================
 Team-sheet disposition: the starting XV laid out the way a matchday
 graphic shows it (front row, locks, back row, half-backs, three-quarters,
-full-back), with the 7 replacements underneath — 22 players, which is what
-the backend actually accepts.
+full-back), with the 8 replacements underneath: 22 players, and a 23rd where
+the match allows one.
 
 Replaces lineup_edit.py, whose domain constants (position per shirt, roles,
 set plays) are carried over below.
@@ -13,6 +13,7 @@ from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QLab
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QFontMetrics
 from PyQt5.QtCore import Qt, QRect, QRectF, QTimer, pyqtSignal
 
+from app import matchday
 from app.screen_base import Screen
 from app.input import Action, KEYMAP
 from ui import StyledButton
@@ -77,13 +78,16 @@ def _elide_for(label, text: str) -> str:
 
 class SquadEditorScreen(Screen):
     def __init__(self, side, team_name, players: dict, lineup: dict,
-                 on_confirm, on_discard, variants=(), variant="", load_variant=None):
+                 on_confirm, on_discard, variants=(), variant="", load_variant=None,
+                 size=SQUAD_SIZE):
         """`variants`: [(id, label)] of the season's competition squads —
         when given, a "variant" row switches the sheet to one of them
         (`load_variant(id)` -> (players, lineup)), and `on_confirm` gets
-        (lineup, variant id, players)."""
+        (lineup, variant id, players). `size`: the players of the match squad,
+        23 or 22 (app/matchday.py)."""
         super().__init__(on_back=on_discard)
         self.side = side
+        self.numbers = (STARTERS + SUBSTITUTES)[:size]
         self.tint = HOME_TINT
         self.team_name = team_name
         self.on_confirm = on_confirm
@@ -121,16 +125,18 @@ class SquadEditorScreen(Screen):
                 pool.append(pid)
         pool += [pid for pid in self.players if pid not in pool]
         self.available = len(pool)
-        self.assignment = {n: (pool[i] if i < len(pool) else None)
-                           for i, n in enumerate(STARTERS + SUBSTITUTES)}
+        # a lineup of 22 stays one: the 23rd is offered, not picked for the user
+        listed = len([pid for pid in raw if pid in self.players])
+        self.assignment = {n: (pool[i] if i < len(pool) and (n <= matchday.CLASSIC or i < listed) else None)
+                           for i, n in enumerate(self.numbers)}
 
         self.roles = {k: self._to_int(v) for k, v in (lineup.get("roles") or {}).items()}
         self.set_plays = dict(lineup.get("set_plays") or {})
 
     def _count_text(self):
-        if self.available < SQUAD_SIZE:
-            return f"{self.available} / {SQUAD_SIZE} players — squad incomplete"
-        return f"{SQUAD_SIZE} players"
+        if self.available < matchday.CLASSIC:
+            return f"{self.available} / {matchday.CLASSIC} players — squad incomplete"
+        return f"{sum(1 for pid in self.assignment.values() if pid)} players"
 
     @staticmethod
     def _to_int(value):
@@ -247,7 +253,7 @@ class SquadEditorScreen(Screen):
         subs = QHBoxLayout()
         subs.setSpacing(8)
         self.sub_chips = {}
-        for number in SUBSTITUTES:
+        for number in self.numbers[len(STARTERS):]:
             chip = SubChip(number, self.tint)
             chip.activated.connect(self._on_slot_activated)
             chip.hovered.connect(self._on_slot_hovered)
@@ -388,7 +394,7 @@ class SquadEditorScreen(Screen):
             for avatar in self.avatars.values():
                 avatar.set_compact(small)
             for chip in self.sub_chips.values():
-                chip.setMinimumWidth(100 if small else 150)
+                chip.setMinimumWidth((700 if small else 1050) // len(self.sub_chips))
             side = 16 if small else 60
             self._body_layout.setContentsMargins(side, 10 if small else 20, side, 10 if small else 16)
             self._body_layout.setSpacing(16 if small else 24)
@@ -420,12 +426,24 @@ class SquadEditorScreen(Screen):
         return bool(accepted & {player.get("position1", ""), player.get("position2", ""),
                                  player.get("position3", "")})
 
+    def _ids(self):
+        """The player of every shirt, in shirt order (None: empty)."""
+        return [self.assignment.get(n) for n in self.numbers]
+
     def _update_save_state(self):
-        """An incomplete squad is never saved: the game needs all 22 shirts."""
-        empty = sum(1 for n in STARTERS + SUBSTITUTES if not self.assignment.get(n))
+        """An incomplete squad is never saved: the game needs shirts 1-22 (the
+        23rd can stay empty)."""
+        empty = sum(1 for n in self.numbers[:matchday.CLASSIC] if not self.assignment.get(n))
+        if self._count_lbl is not None:
+            self._count_lbl.setText(self._count_text())
         self.save_btn.setEnabled(empty == 0)
         if empty:
-            self.save_note.setText(f"{empty} of {SQUAD_SIZE} shirts empty — fill them all to save.")
+            self.save_note.setText(f"{empty} of {matchday.CLASSIC} shirts empty — fill them all to save.")
+            self.save_note.show()
+        elif matchday.lacks_front_row([pid for pid in self._ids() if pid],
+                                      lambda pid: matchday.player_positions(self.players.get(pid))):
+            self.save_note.setText(f"Number 23 needs {matchday.FRONT_ROW_NEEDED} front-row players in the squad: "
+                                   "he won't play.")
             self.save_note.show()
         else:
             self.save_note.hide()
@@ -581,7 +599,7 @@ class SquadEditorScreen(Screen):
         self._update_hints()
 
     def _clear_all(self):
-        self.assignment = {n: None for n in STARTERS + SUBSTITUTES}
+        self.assignment = {n: None for n in self.numbers}
         self.roles = {}
         self._refresh_all()
 
@@ -628,7 +646,7 @@ class SquadEditorScreen(Screen):
             by_slot[number] = best
             used.add(best)
         leftovers = [pid for pid in self.players if pid not in used]
-        for number in STARTERS + SUBSTITUTES:
+        for number in self.numbers:
             if number in by_slot:
                 self.assignment[number] = by_slot[number]
             else:
@@ -648,8 +666,8 @@ class SquadEditorScreen(Screen):
         self._refresh_all()
 
     def _save(self):
-        players_id = [self.assignment.get(n) for n in STARTERS + SUBSTITUTES]
-        if any(pid is None for pid in players_id):
+        players_id = self._ids()
+        if any(pid is None for pid in players_id[:matchday.CLASSIC]):
             self._update_save_state()
             return
         lineup = {

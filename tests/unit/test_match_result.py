@@ -47,8 +47,10 @@ def block():
 
 
 def test_players(block):
+    assert len(mm.read_players(block, "team_A")) == 22          # nobody in the 23rd slot
+    put(block, "team_A", 22, 0, 123, 2)
     rows = mm.read_players(block, "team_A")
-    assert len(rows) == mm.SQUAD_SIZE
+    assert len(rows) == mm.SQUAD_SIZE and rows[22]["id"] == 123
     assert rows[9]["name"] == "A.Flyhalf" and rows[9]["id"] == 110
     assert (rows[9]["conversions_attempted"], rows[9]["penalties_attempted"]) == (2, 4)
     assert rows[0]["tackles"] == 300                    # u16

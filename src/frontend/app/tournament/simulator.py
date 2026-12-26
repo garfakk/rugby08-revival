@@ -159,7 +159,7 @@ class _Side:
         positions = sel.get("positions") or SLOT_POSITIONS
         self.roles = sel.get("roles", {})
         self.field, self.bench, self.all = [], [], []
-        for slot, pid in enumerate(pids[:22]):
+        for slot, pid in enumerate(pids):
             ps = t.players.get(pid)
             if ps is None:
                 continue

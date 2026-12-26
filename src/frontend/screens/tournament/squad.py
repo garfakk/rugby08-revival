@@ -1,6 +1,6 @@
 """
 screens/tournament/squad.py — A human team's default lineup for the
-tournament: the 22 every match starts from (a match's own changes are made
+tournament: the squad every match starts from (a match's own changes are made
 in match setup's squad editor and last for that match only).
 
 Built from the same pieces as match setup's squad editor and the team
@@ -19,7 +19,7 @@ for roles / set plays and for lineups.
 Shirts: arrows / mouse move between them, A opens the picker, drag one onto
 another to swap them. In the squad list A takes a player to the team sheet
 (his shirt, or the picker on the shirt that suits him). X auto picks the
-best 22 now (your lineup only), Y opens Lineups, START roles & plays.
+best squad now (your lineup only), Y opens Lineups, START roles & plays.
 Every change is saved at once.
 """
 import re
@@ -30,6 +30,7 @@ from PyQt5.QtWidgets import (QApplication, QGridLayout, QHBoxLayout, QStackedWid
                              QWidget)
 
 from app.game_data import SET_PLAYS
+from app import matchday
 from app.input import KEYMAP, Action
 from app.screen_base import Screen
 from app.tournament import lineups, report, selection
@@ -79,7 +80,7 @@ PANEL_W = 460               # the slide-over panels
 TALL_WINDOW = 960           # below this the sheet uses the compact shirts
 SHORT_WINDOW = 800          # below this too: 15 joins the back row, slimmer bench (1366x768, 720p)
 STARTERS = 15
-SQUAD = 22
+SQUAD = matchday.FULL       # the shirts of the sheet; 22 in a tournament of 22
 SHEET, SQUAD_VIEW = 0, 1
 
 
@@ -167,7 +168,7 @@ class TournamentSquadScreen(Screen):
         self._panel = None          # "roles" / "lineups" while one is open
         self._compact = None
         self._stat_rows = STAT_ROWS
-        self._preview = None        # auto mode: the 22 auto pick would choose now
+        self._preview = None        # auto mode: the squad auto pick would choose now
         self._build()
 
     @property
@@ -364,7 +365,7 @@ class TournamentSquadScreen(Screen):
         self.focus.register(self.roles_btn)
         buttons.addWidget(self.roles_btn, stretch=1)
         v.addLayout(buttons)
-        self.auto_btn = StyledButton("AUTO PICK THE BEST 22", "ghost")
+        self.auto_btn = StyledButton("AUTO PICK THE BEST SQUAD", "ghost")
         self.auto_btn.setMinimumHeight(BTN_HEIGHT)
         self.auto_btn.clicked.connect(self._auto)
         self.focus.register(self.auto_btn)
@@ -565,7 +566,7 @@ class TournamentSquadScreen(Screen):
             if self._preview is None:
                 self._preview = selection.auto_select(self.t, self.team_id, self._next_fixture())
             return self._preview
-        return lineups.default(self._entry())
+        return selection.resized(self.t, self.team_id, lineups.default(self._entry()))
 
     def _players(self):
         return list(self._sel().get("players", []))
@@ -599,7 +600,7 @@ class TournamentSquadScreen(Screen):
         entry = self._entry()
         if self._auto_mode():
             return "auto pick"
-        i = lineups.matching(entry, self._sel())
+        i = lineups.matching(entry, lineups.default(entry))
         return lineups.saved(entry)[i]["name"] if i is not None else ""
 
     # ── refresh ──────────────────────────────────────────────────────────
@@ -614,7 +615,7 @@ class TournamentSquadScreen(Screen):
         nxt = self._next_fixture()
         self.next_label.setText(f"Next: {report.fixture_caption(t, nxt)}" if nxt else "No match left to play")
         if self._auto_mode():
-            title = "auto pick · the best 22 for the next match"
+            title = "auto pick for the next match"
         else:
             name = self._lineup_name()
             title = "your lineup" + (f" · {name}" if name else "")
@@ -622,6 +623,7 @@ class TournamentSquadScreen(Screen):
         # auto mode already re-picks before every match: nothing to do now
         self.auto_btn.setVisible(not self._auto_mode())
 
+        self.shirts[SQUAD].setVisible(matchday.tournament_size(t) == SQUAD)
         badges = {}
         for key, badge in (("captain", "C"), ("longGK", "K")):
             if roles.get(key):
@@ -660,7 +662,7 @@ class TournamentSquadScreen(Screen):
         t, sel = self.t, self._sel()
         lines, color = [], FG_SECONDARY
         if self._auto_mode():
-            lines.append("Auto pick: the best 22 is chosen before every match. "
+            lines.append("Auto pick: the best squad is chosen before every match. "
                          "Change a shirt to take over.")
         else:
             _pids, changes = selection.cover(t, self.team_id, sel, nxt)
@@ -714,7 +716,7 @@ class TournamentSquadScreen(Screen):
             w.hide()
             w.deleteLater()
         self._lineup_widgets = []
-        current = None if self._auto_mode() else lineups.matching(entry, self._sel())
+        current = None if self._auto_mode() else lineups.matching(entry, lineups.default(entry))
 
         def add(widget):
             self.lineup_rows.addWidget(widget)
@@ -792,7 +794,7 @@ class TournamentSquadScreen(Screen):
         rows, keys = [], []
 
         def row(pid, shirt):
-            # the 22 rated in their shirt (the number the sheet shows), the
+            # the matchday squad rated in their shirt (the number the sheet shows), the
             # rest at their own position: each section header says which
             p = t.players[pid]
             eff, _b = self._rating(p, shirt - 1) if shirt else self._rating_at(p, p.position)
@@ -812,7 +814,7 @@ class TournamentSquadScreen(Screen):
                   "color": FG_PRIMARY if s.get(k) else FG_TERTIARY}
                  for k in ("apps", "minutes", "tries", "points", "tackles", "motm")]
 
-        rows.append(Section("matchday 22", right="rating: in his shirt"))
+        rows.append(Section(f"matchday {len(players)}", right="rating: in his shirt"))
         keys.append(None)
         for i, pid in enumerate(players):
             if pid in t.players:
@@ -895,7 +897,7 @@ class TournamentSquadScreen(Screen):
 
     def _on_table_activated(self, row):
         """A (Enter, double-click) on a player: back to the team sheet — on
-        his shirt when he is in the 22, else with the picker open on the
+        his shirt when he is in it, else with the picker open on the
         shirt that suits him best, him highlighted, so one more A puts him
         in."""
         pid = self.table.keys[row] if 0 <= row < len(self.table.keys) else None
@@ -915,7 +917,7 @@ class TournamentSquadScreen(Screen):
         self._open_picker(slot + 1, highlight=pid)
 
     def _slot_for(self, p):
-        """The shirt a player from outside the 22 would most sensibly take:
+        """The shirt a player from outside the squad would most sensibly take:
         among the shirts he fits, the one whose wearer rates lowest there
         (a starter's shirt before a replacement's on a tie); with none he
         fits, the one he fits best."""
@@ -1069,15 +1071,15 @@ class TournamentSquadScreen(Screen):
         self._commit(self._players(), set_plays=plays)
 
     def _auto(self):
-        """The best 22 now, as your lineup. A lineup of your own that is not
+        """The best squad now, as your lineup. A lineup of your own that is not
         saved anywhere would be lost: asked first."""
         if self._auto_mode():
             return
         entry = self._entry()
-        if lineups.matching(entry, self._sel()) is not None:
+        if lineups.matching(entry, lineups.default(entry)) is not None:
             self._do_auto()
             return
-        ConfirmDialog(self.window(), "Auto pick the best 22?",
+        ConfirmDialog(self.window(), "Auto pick the best squad?",
                       "Your lineup on the team sheet is replaced. It isn't saved: "
                       "LINEUPS > SAVE THIS LINEUP… keeps it.",
                       [("CANCEL", "neutral", "cancel"), ("AUTO PICK", "primary", "ok")],

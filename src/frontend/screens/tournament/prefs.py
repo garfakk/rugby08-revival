@@ -31,6 +31,7 @@ PREFS = {
     "law_5022": ("50/22", "toggle"),
     "law_22m": ("22m", "toggle"),
     "law_penalty_touch": ("80' Penalty Touch", "toggle"),
+    "law_squad_23": ("23rd Player", "toggle"),
     "crowd_size": ("Crowd", "cycle"),
     "crowd_colours": ("Team Colours", "toggle"),
     "crowd_mood": ("Atmosphere", "cycle"),
@@ -38,7 +39,7 @@ PREFS = {
 }
 GROUPS = [("match", ["difficulty", "halftime_length"]),
           ("squad", ["injuries", "fatigue", "suspensions", "cpu_squads"]),
-          ("rules", ["law_5022", "law_22m", "law_penalty_touch"])]
+          ("rules", ["law_5022", "law_22m", "law_penalty_touch", "law_squad_23"])]
 if crowd.OPTIONS_ENABLED:
     GROUPS.append(("crowd", ["crowd_size", "crowd_colours", "crowd_mood"]))
 GROUPS.append(("referee", ["referee"]))
@@ -47,14 +48,14 @@ EXPERT_GROUPS = {"crowd", "referee"}
 VALUES = {
     "difficulty": [(level, level.capitalize()) for level in difficulty.LEVELS],
     "halftime_length": [(v, f"{v[:-1]} min" if v.endswith("m") else v) for v in HALF_LENGTHS],
-    # the teams the user doesn't manage: their own 22, or the best available
+    # the teams the user doesn't manage: their own squad, or the best available
     "cpu_squads": [("default", "Default"), ("best", "Best")],
     "crowd_size": [("full", "Full"), ("busy", "Busy"), ("half", "Half"), ("sparse", "Sparse")],
     "crowd_mood": [("normal", "Normal"), ("quiet", "Quiet")],
 }
 DEFAULTS = {"difficulty": "elite", "halftime_length": "5m",
             "injuries": True, "fatigue": True, "suspensions": True, "cpu_squads": "default",
-            "law_5022": True, "law_22m": True, "law_penalty_touch": True,
+            "law_5022": True, "law_22m": True, "law_penalty_touch": True, "law_squad_23": True,
             "crowd_size": "full", "crowd_colours": False, "crowd_mood": "normal",
             "referee": "", "referee_kits": []}
 KIT_ROW = "referee_kit:"   # + kit: one toggle row per referee kit ("referee_kits")
@@ -103,6 +104,8 @@ class PrefsPanel(QWidget):
                 keys = keys + referee_kit_keys()
             if groups is not None and title not in groups:
                 continue
+            if not user_prefs.squad_23:         # off in the settings: always 22
+                keys = [k for k in keys if k != "law_squad_23"]
             if title in EXPERT_GROUPS and not user_prefs.expert_mode:
                 continue
             column = transparent(QWidget(), f"tourPrefs_{title}")

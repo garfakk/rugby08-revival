@@ -2,7 +2,7 @@
 screens/tournament/pitch.py — a matchday XV on a pitch, the bench below.
 
 Slots follow shirt numbers: 1-15 laid out in the standard formation
-(forwards up front, back three deep), 16-22 in a row of replacements. Each
+(forwards up front, back three deep), 16-23 (or 22) in a row of replacements. Each
 token shows the number, the player's surname, a value chip (rating, stat)
 and a ring in the slot's state colour (fit, out of position, unavailable).
 
@@ -79,8 +79,8 @@ class LineupPitch(QWidget):
             x, y = FORMATION[n]
             out.append(QPointF(inner.x() + inner.width() * x, inner.y() + inner.height() * y))
         if self.bench:
-            n = 7
-            span = min(self.width() - 60, 7 * 92)
+            n = max(7, len(self.slots) - 15)
+            span = min(self.width() - 60, n * 92)
             x0 = (self.width() - span) / 2 + span / n / 2
             y = self.height() - 56
             out += [QPointF(x0 + i * span / n, y) for i in range(n)]

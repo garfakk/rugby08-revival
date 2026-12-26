@@ -47,7 +47,7 @@ class R08_handler:
         self.match_finished = False
         self.match_result = None
         # Scores seen while the match is played, timestamped with the match
-        # clock: [{"team": "team_A", "slot": 0-21, "id": roster id,
+        # clock: [{"team": "team_A", "slot": 0-22, "id": roster id,
         #          "type": "try", "clock": seconds}, ...]
         self.score_timeline = []
         self._score_snapshot = None

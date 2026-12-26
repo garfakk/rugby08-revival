@@ -30,7 +30,7 @@ from app.input import Action, KEYMAP
 from app.state import DataStore, MatchConfig, TeamSlot, controllers_for
 from app import difficulty
 from app import variants as V
-from app.match_data_builder import build_match_data
+from app.match_data_builder import build_match_data, squad_size
 from app.game_data import (
     SNOW_ENVIRONMENTS, WEATHER, WINTER_PITCHES, WIND_POWER_NAMES, frontend_logo, random_wind,
     weather_choices,
@@ -908,6 +908,7 @@ class MatchSetupScreen(KickoffTransition, Screen):
         # Settings > Wind: Advanced = a strength row, set to a random strength
         # each time the screen opens (the direction is always random);
         # Standard = no row, the game's own wind.
+        self.squad_row.setVisible(user_prefs.squad_23)
         self.wind_power_row.setVisible(user_prefs.wind_mode == "advanced")
         self.wind_power_row.set_index(self.wind_power_row.index_of(random_wind(random)[0]))
         self._roof_calm = False
@@ -1350,6 +1351,12 @@ class MatchSetupScreen(KickoffTransition, Screen):
             self.focus.register(row)
             v.addWidget(row)
             self.law_rows[attr] = row
+        self.squad_row = SelectorRow("23rd player")
+        self.squad_row.set_values([None, True, False], index=0)
+        self.squad_row._display = {None: "by season", True: "on", False: "off"}.get
+        self.squad_row.changed.connect(lambda: setattr(self.cfg, "squad_23", self.squad_row.current()))
+        self.focus.register(self.squad_row)
+        v.addWidget(self.squad_row)
 
         # Expert mode: kick off from a given minute and score (the stock
         # mid-match restart, as the tournament's "Play from a given minute").
@@ -2101,6 +2108,7 @@ class MatchSetupContainer(QWidget):
             on_confirm=self._on_confirm,
             on_discard=self._show_setup,
             variants=variants, variant=slot.variant, load_variant=load_variant,
+            size=squad_size(self.ds, cfg),
         )
         self.stack.addWidget(widget)
         present(self.stack, widget)

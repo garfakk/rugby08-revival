@@ -2,6 +2,7 @@
 career/api.py — what the career screens do (actions); what they read is
 views.py. Every action returns a plain dict and saves the career.
 """
+from app import matchday
 from app.tournament import engine, lineups, selection
 from app.tournament.strength import SLOT_POSITIONS
 
@@ -86,10 +87,10 @@ def _entry(career, team):
 
 def a_select(career, team, players):
     t, entry = _entry(career, team)
-    players = [p for p in players if p in t.players][:22]
-    if len(players) < 22:
+    players = [p for p in players if p in t.players][:matchday.tournament_size(t)]
+    if len(players) < matchday.CLASSIC:
         return {"ok": False, "text": "22 players needed."}
-    sel = {"players": players, "positions": list(SLOT_POSITIONS), "set_plays": dict(entry.set_plays),
+    sel = {"players": players, "positions": SLOT_POSITIONS[:len(players)], "set_plays": dict(entry.set_plays),
            "roles": selection.pick_roles(t, team, players, (entry.selection or {}).get("roles")), "manual": True}
     entry.selection = sel
     lineups.set_default(entry, sel)

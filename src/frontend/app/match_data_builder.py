@@ -14,7 +14,7 @@ from backend import game_specific_variables as gsv
 from backend import pitch_lines, pitch_stripes
 from shared.config import config
 from shared import commentary, shirt_names
-from app import appearance, competition_branding, difficulty, dressing
+from app import appearance, competition_branding, difficulty, dressing, matchday
 from app.game_data import WIND_POWER_MAX, frontend_logo, normalise_position, wind_world_xz
 from app.state import DataStore, MatchConfig, TeamSlot
 
@@ -220,10 +220,23 @@ def _player_to_match_data(player: dict, season=None) -> dict:
     }
 
 
-def _build_team_match_data(ds: DataStore, slot: TeamSlot, is_home: bool) -> dict:
+def squad_size(ds, cfg) -> int:
+    """How many players each side of the match has (app/matchday.py)."""
+    return matchday.match_size(cfg.squad_23, [(slot.age_season or slot.season, slot.info(ds).get("type"))
+                                              for slot in (cfg.home, cfg.away)])
+
+
+def _match_ids(slot: TeamSlot, size: int) -> list:
+    """The ids of `slot`'s match squad, shirt 1 first."""
+    def positions(pid):
+        return matchday.player_positions(slot.players.get(int(pid)) if pid else None)
+    return matchday.squad((slot.lineup or {}).get("players_id", []), size, positions)
+
+
+def _build_team_match_data(ds: DataStore, slot: TeamSlot, is_home: bool, size: int = matchday.CLASSIC) -> dict:
     team_info = slot.info(ds)
     lineup = slot.lineup or {}
-    selected_player_ids = list(lineup.get("players_id", []))[:22]
+    selected_player_ids = _match_ids(slot, size)
     selected_players = []
     shirt_texts = []      # the name on each back, same order as selected_players
 
@@ -472,14 +485,14 @@ def _sleeve_patch(cfg, ds):
 
 
 def _event_banner(cfg, ds):
-    """{"event_banner": {"scene", "image"}}: the competition's own banner
-    instead of the game's World Cup 2007 one, when the flags are out; {}
-    otherwise."""
+    """{"event_banner": {"scene", "image", "ribbon", "cloth"}}: the competition's
+    own dressing instead of the ground's World Cup one, when the flags are
+    out; {} otherwise."""
     scene = _scene(cfg) if _stadium_flags(cfg) else None
     if not scene:
         return {}
     from app import event_banner
-    return {"event_banner": {"scene": scene, "image": event_banner.for_match(ds, cfg)}}
+    return {"event_banner": {"scene": scene, **event_banner.for_match(ds, cfg)}}
 
 
 def _anthem_code(info: dict):
@@ -632,6 +645,7 @@ def build_match_data(ds: DataStore, cfg: MatchConfig):
             "mode_period": cfg.mission_mode_period,
         }
 
+    size = squad_size(ds, cfg)
     match_data = {
         "difficulty": difficulty.mission_difficulty(cfg.difficulty),
         "halftime_length": halftime_length_map.get(cfg.halftime_length, 1),
@@ -645,7 +659,7 @@ def build_match_data(ds: DataStore, cfg: MatchConfig):
         },
         "lock_controllers": cfg.lock_controllers,
         "laws": {"rule_5022": cfg.law_5022, "rule_22m": cfg.law_22m,
-                 "penalty_touch_end": cfg.law_penalty_touch},
+                 "penalty_touch_end": cfg.law_penalty_touch, "squad_23": size == matchday.FULL},
         "stadium": stadium_id,
         # a custom stadium: game path -> file (mod data) put over its slot's,
         # and the name it shows in the game ({} / None: the stock stadium)
@@ -704,8 +718,8 @@ def build_match_data(ds: DataStore, cfg: MatchConfig):
         "score_events": list(cfg.score_events),
         "objectives": list(cfg.objectives),
         "cards": list(cfg.cards),
-        "team_A": _build_team_match_data(ds, cfg.home, True),
-        "team_B": _build_team_match_data(ds, cfg.away, False),
+        "team_A": _build_team_match_data(ds, cfg.home, True, size),
+        "team_B": _build_team_match_data(ds, cfg.away, False, size),
     }
     # legend/immortal: stock elite AI plus a strengthened CPU roster.
     return difficulty.apply(match_data, cfg.difficulty, home_count, away_count)

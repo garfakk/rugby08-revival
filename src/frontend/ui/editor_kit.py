@@ -132,7 +132,7 @@ def asset_status(root, rel, spec, check_size=False):
     else:
         present = None
     if present is not None:
-        if present == frames:
+        if present >= spec.get("min_frames", frames):      # a kit of 22 backs: its 23 is made
             return "ok", f"{present}/{frames} files", present
         if present == 0:
             return "missing", f"0/{frames} files", 0
@@ -2019,9 +2019,11 @@ class FrameStrip(QWidget):
                 self.pattern.lower().endswith(".fsh") and self.count == kit_files.BACK_COUNT):
             self.root, self.pattern = "", kit_files.back_pattern(os.path.join(self.root, self.pattern))
         if self.pattern:
+            backs = (kit_files.back_paths(os.path.join(self.root, self.pattern))
+                     if self.count == kit_files.BACK_COUNT else [])
             for i in range(1, self.count + 1):
                 rel = expand_pattern(self.pattern, i) if "%" in self.pattern else self.pattern
-                full = os.path.join(self.root, rel)
+                full = backs[i - 1] if backs else os.path.join(self.root, rel)
                 if i <= self.max_show:
                     self._pix.append((i, load_pixmap(full, max(self.tw, self.th) * 2),
                                       os.path.isfile(full)))

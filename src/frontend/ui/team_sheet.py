@@ -50,7 +50,7 @@ SHEET_ROWS = [
 # Match setup's squad editor swaps 7 and 8 (6, 8, 7): the team editor follows it.
 MATCH_SHEET_ROWS = [([6, 8, 7] if row == [6, 7, 8] else row) for row in SHEET_ROWS]
 STARTERS = [n for row in SHEET_ROWS for n in row]
-SUBSTITUTES = list(range(16, 23))     # 7 replacements — 22 players total
+SUBSTITUTES = list(range(16, 24))     # 8 replacements — 23 players total (22: app/matchday.py)
 SQUAD_SIZE = len(STARTERS) + len(SUBSTITUTES)
 
 POSITION_NAMES = {

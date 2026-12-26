@@ -279,7 +279,7 @@ def test_referenced_assets_expand_patterns():
                                           "variants": {"wc": {"previewFile": "k/wc.png"}}}}}}
     paths = T.referenced_assets(seasons)
     assert "ball/ball_1.png" in paths and "ball/ball_2.png" in paths
-    assert "k/b_22.png" in paths and "k/b_23.png" not in paths
+    assert "k/b_23.png" in paths and "k/b_24.png" not in paths
     assert {"logos/logo.png", "k/f.png", "k/wc.png"} <= set(paths)
 
 

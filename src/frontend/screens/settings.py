@@ -424,6 +424,10 @@ class SettingsScreen(QWidget):
             user_prefs.tactics_mod = bool(on)
             user_prefs.save()
 
+        def _set_squad_23(on):
+            user_prefs.squad_23 = bool(on)
+            user_prefs.save()
+
         def _set_referee_strictness(on):
             user_prefs.referee_strictness = bool(on)
             user_prefs.save()
@@ -435,10 +439,12 @@ class SettingsScreen(QWidget):
         # The difficulty quick match, a new tournament and a challenge start on
         # (app.difficulty.preferred); each can still be changed there.
         # Tactics Mod: ama1's gameplay (backend/tactics_mod.py), from the next match.
+        # 23rd Player: squads of 23 in the seasons that had them (app/matchday.py).
         levels = [level.capitalize() for level in difficulty.LEVELS]
         rows = [
             CycleRow("Preferred Difficulty", levels, difficulty.preferred().capitalize(), _set_difficulty),
             CycleRow("Wind", ["Standard", "Advanced"], user_prefs.wind_mode.capitalize(), _set_wind_mode),
+            ToggleRow("23rd Player", user_prefs.squad_23, _set_squad_23),
             ToggleRow("Tactics Mod (ama1)", user_prefs.tactics_mod, _set_tactics_mod),
         ]
         if user_prefs.expert_mode:      # referees are chosen in expert mode only
@@ -676,6 +682,7 @@ class SettingsScreen(QWidget):
                 user_prefs.difficulty = "elite"
                 user_prefs.lineout_jump = False
                 user_prefs.tactics_mod = False
+                user_prefs.squad_23 = True
                 user_prefs.referee_strictness = True
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])

@@ -28,7 +28,7 @@ SCORE_BLOCKS = {'team_A': 0x18C0, 'team_B': 0x18C7}
 
 PLAYER_RECORD_SIZE = 100
 ROSTER_SLOTS = 30           # in a team record
-SQUAD_SIZE = 22             # the mod's squads: the rows of a result
+SQUAD_SIZE = 23             # the mod's squads: the rows of a result (22 without a 23rd player)
 
 # Player record, per-match bytes (zeroed at match start by 0x5B7630 / 0x633170)
 _PLAYER_BYTES = {
@@ -55,7 +55,8 @@ SCORING_COUNTERS = {'try': ('tries', 5), 'conversion': ('conversions_scored', 2)
 # Team record tail
 _TEAM_DB_ID = 0xBB8                 # u32
 _CAPTAIN_ID = 0xBBC                 # u16
-_SUB_LOG, _SUB_LOG_ENTRIES = 0xBFC, 7       # {u16 off id, u16 pad, float displayed clock}
+_SUB_LOG, _SUB_LOG_ENTRIES = 0xBFC, 7       # {u16 off id, u16 pad, float displayed clock};
+                                            # an 8th change (squad_23) is kept in the DLL only
 _TEAM_STATS = 0xC54                 # u16 each, in this order
 TEAM_STATS = ('scrums_won', 'scrums_lost', 'lineouts_won', 'lineouts_lost',
               'ruck_turnovers_won', 'ruck_turnovers_lost')
@@ -91,7 +92,10 @@ def read_player(block, team, slot):
 
 
 def read_players(block, team, count=SQUAD_SIZE):
-    return [read_player(block, team, slot) for slot in range(count)]
+    players = [read_player(block, team, slot) for slot in range(count)]
+    if count == SQUAD_SIZE and not players[-1]['id']:
+        players.pop()           # a team of 22
+    return players
 
 
 def read_team_stats(block, team):
@@ -144,6 +148,8 @@ def scoring_snapshot(block):
     for team in TEAM_RECORDS:
         for slot in range(SQUAD_SIZE):
             player = read_player(block, team, slot)
+            if slot == SQUAD_SIZE - 1 and not player['id']:
+                continue            # a team of 22
             snapshot[(team, slot)] = (player['id'],
                                       {kind: player[key] for kind, (key, _p) in SCORING_COUNTERS.items()})
     return snapshot

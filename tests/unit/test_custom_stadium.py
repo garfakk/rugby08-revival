@@ -57,12 +57,12 @@ def test_deploy_replaces_then_cleans_up(tmp_path, monkeypatch):
     assert hand_made.exists()
 
 
-def test_stadium_name_written_after_the_team_names(tmp_path, monkeypatch):
+def test_stadium_name_written_over_its_slots(tmp_path, monkeypatch):
     point_config(monkeypatch, game_dir=str(tmp_path))
     GFP.edit_teams_name({"team_A": {"name": "Blues"}, "team_B": {"name": "Chiefs"},
                          "stadium_name": {"string_id": 2184, "name": "Eden Park"}})
-    data = (tmp_path / GFP.game_filenames["game_strings_english"]).read_bytes()
-    assert data.endswith(struct.pack("<H", 2184) + b"Eden Park\x00")
+    from backend import game_strings
+    assert game_strings.read(tmp_path / GFP.game_filenames["game_strings_english"])[2184] == "Eden Park"
 
 
 def test_stripes_of_the_matchs_environment_are_written_in_the_deployed_scene(tmp_path, monkeypatch):

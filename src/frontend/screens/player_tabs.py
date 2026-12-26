@@ -25,6 +25,7 @@ from app import player_ops as P
 from app import star_classes
 from shared.user_prefs import user_prefs
 from app.game_data import (
+    SQUAD_SIZE,
     POSITIONS, POSITION_ALIASES, SKIN_TONES, TAPES, FEET, SOCKS, BOOT_STYLES,
     SHIRT_POSITIONS, DEFAULT_HEIGHT, DEFAULT_WEIGHT, SaveError, EditsOffError,
 )
@@ -1183,7 +1184,7 @@ class TeamsTab(PlayerTab):
                                      color=FG_SECONDARY, upper=False)
                 head.setContentsMargins(0, 8 if self.rows.count() else 0, 0, 0)
                 self.rows.addWidget(head)
-            role = "starter" if shirt <= 15 else ("bench" if shirt <= 22 else "not loaded")
+            role = "starter" if shirt <= 15 else ("bench" if shirt <= SQUAD_SIZE else "not loaded")
             tag = f" ({_variant_label(self.screen.ds, tid, s, variant)})" if variant else ""
             b = compact_button(f"{name}{tag}   ·   #{shirt} {role}   →", height=32)
             b.setStyleSheet(b.styleSheet() + "QPushButton { text-align: left; }")
@@ -1245,7 +1246,7 @@ class TeamsTab(PlayerTab):
             return
         name = screen.ds.team_seasons(tid)[screen.season].get("name", tid)
         screen.shell.footer.set_status(
-            f"Added to {name} as #{shirt}" + (" (replacement)" if 15 < shirt <= 22 else
-                                               " (extra player)" if shirt > 22 else ""), GREEN)
+            f"Added to {name} as #{shirt}" + (" (replacement)" if 15 < shirt <= SQUAD_SIZE else
+                                               " (extra player)" if shirt > SQUAD_SIZE else ""), GREEN)
         screen.reload_list()
         self.refresh()

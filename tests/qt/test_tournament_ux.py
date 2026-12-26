@@ -517,7 +517,7 @@ def test_squad_tab_keyboard_and_picker(qapp, dash, session):
     assert sq.picker.isVisible()
     sq._on_pick(before[1])                       # number 2 onto number 1
     after = sq._sel()["players"]
-    assert after[0] == before[1] and after[1] == before[0] and len(after) == 22
+    assert after[0] == before[1] and after[1] == before[0] and len(after) == len(before)
     sq.picker.hide()
     qapp.processEvents()
     QTest.keyClick(QApplication.focusWidget(), Qt.Key_Escape)   # back to the tabs
@@ -733,7 +733,7 @@ def test_squad_saves_and_loads_lineups(qapp, dash, session):
 
 def test_squad_loads_a_previous_match_lineup(qapp, dash, session):
     """Previous matches are listed under the saved lineups (no XV rating
-    anywhere): LOAD puts that match's 22 back on the team sheet."""
+    anywhere): LOAD puts that match's squad back on the team sheet."""
     from app.tournament import engine, lineups
     from screens.tournament.dashboard import TEAM
     dash.tabs.set_index(TEAM)
@@ -756,7 +756,7 @@ def test_squad_loads_a_previous_match_lineup(qapp, dash, session):
     assert load.text() == "LOAD"
     load.click()
     qapp.processEvents()
-    assert sq._players() == [p for p in played_sel["players"]]
+    assert sq._players() == played_sel["players"]
     sq.toggle_panel("lineups")
 
 

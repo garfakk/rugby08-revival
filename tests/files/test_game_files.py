@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from app.roster_import.reader import read_roster
+from backend import game_strings
 from backend import game_files_processor as GFP
 from backend import game_specific_variables as gsv
 from shared.config import config
@@ -203,17 +204,16 @@ def test_roster_skipped_without_22_players(game_dir, match_data):
 
 
 # ── team names ───────────────────────────────────────────────────────────
-def test_team_names_appended(game_dir, match_data):
+def test_team_names_written_in_their_slots(game_dir, match_data):
     GFP.edit_teams_name(match_data)
     for key in ("game_strings_english", "game_strings_french"):
-        written = open(os.path.join(game_dir, gsv.game_filenames[key]), "rb").read()
-        template = open(os.path.join(config.templates_directory, gsv.template_filenames[key]), "rb").read()
-        tail = written[len(template):]
-        assert written.startswith(template)
+        written = game_strings.read(os.path.join(game_dir, gsv.game_filenames[key]))
+        template = game_strings.read(os.path.join(config.templates_directory, gsv.template_filenames[key]))
         names = GFP.slot_team_names(match_data)      # a stock team's name gets a trailing space
         assert names["team_A"].strip() == match_data["team_A"]["name"]
-        assert tail == (gsv.teams_string_id["team_A"] + names["team_A"].encode() + b"\0"
-                        + gsv.teams_string_id["team_B"] + names["team_B"].encode() + b"\0")
+        ids = {team: int.from_bytes(gsv.teams_string_id[team], "little") for team in names}
+        assert {sid: written.pop(sid) for sid in ids.values()} == {ids[t]: names[t] for t in ids}
+        assert written == {k: v for k, v in template.items() if k not in ids.values()}
 
 
 # ── clean-up ─────────────────────────────────────────────────────────────

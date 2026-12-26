@@ -159,6 +159,7 @@ except AttributeError:      # Qt < 5.14
 
 from ui import APP_STYLESHEET, motion
 from ui.theme import register_fonts
+from app import matchday
 from app.shell import ScreenManager
 from app.state import DataStore, clear_data_caches
 from screens.main_menu import MainMenuScreen
@@ -957,7 +958,7 @@ class MainWindow(QMainWindow):
             on_confirm(result)
             close()
         widget = SquadEditorScreen(side, team_name, players, lineup,
-                                   on_confirm=confirm, on_discard=close)
+                                   on_confirm=confirm, on_discard=close, size=matchday.largest())
         self.screens.show_screen(widget)
 
     def show_challenge_mode(self):
@@ -1106,7 +1107,8 @@ class MainWindow(QMainWindow):
                 slot.lineup, slot.players = bridge.side_lineup(session.t, fixture, tid)
                 close()
             widget = SquadEditorScreen(name, session.t.team_name(tid), players, lineup,
-                                       on_confirm=confirm, on_discard=close)
+                                       on_confirm=confirm, on_discard=close,
+                                       size=matchday.tournament_size(session.t))
             self.screens.show_screen(widget)
 
         t = session.t
@@ -1283,7 +1285,8 @@ class MainWindow(QMainWindow):
                 slot.lineup, slot.players = bridge.side_lineup(t, fixture, tid)
                 close()
             widget = SquadEditorScreen(name, t.team_name(tid), players, lineup,
-                                       on_confirm=confirm, on_discard=close)
+                                       on_confirm=confirm, on_discard=close,
+                                       size=matchday.tournament_size(t))
             self.screens.show_screen(widget)
 
         managed = {name for name, tid in (("home", fixture.home), ("away", fixture.away)) if t.teams[tid].human}

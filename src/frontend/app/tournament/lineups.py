@@ -3,7 +3,7 @@ tournament/lineups.py — A human team's default lineup, its saved lineups
 and the lineups it actually played.
 
     entry.components["lineups"] = {
-        "auto":    bool,          # the best 22 is picked before every match
+        "auto":    bool,          # the best squad is picked before every match
         "default": lineup,        # what every match starts from otherwise
         "saved":   [lineup + {"name"}],
         "source":  name,          # the saved lineup the default came from
@@ -13,16 +13,18 @@ and the lineups it actually played.
 `source` outlives edits: a default that no longer matches its saved
 lineup is that lineup "edited", which can be written back (update) or
 thrown away (use it again).
-    lineup = {"players": [22 pids], "positions": [...], "roles": {...},
+    lineup = {"players": [22 or 23 pids], "positions": [...], "roles": {...},
               "set_plays": {...}}
 
-`entry.selection` stays what the engine and the game bridge read: the 22
+`entry.selection` stays what the engine and the game bridge read: the squad
 of the match about to be played. selection.prepare() re-makes it from the
 default before each match (covering anyone unavailable), so a change made
 for one match only (match setup's squad editor) never reaches the default,
 and an injury never rewrites it either.
 """
 import copy
+
+from app import matchday
 
 from .events import on
 
@@ -129,7 +131,7 @@ def matching(entry, sel):
 def played(t, team_id) -> list:
     """[(fixture, lineup)] of the team's played matches, latest first. A
     match recorded before this module existed falls back to its result's
-    players when they are a full 22 in shirt order."""
+    players when they are a full squad in shirt order."""
     entry = t.teams[team_id]
     known = _store(entry).get("played", {})
     out = []
@@ -139,7 +141,7 @@ def played(t, team_id) -> list:
         if sel is None:
             side = f.result.home if f.result.home.team_id == team_id else f.result.away
             pids = [line.pid for line in side.players if line.pid in t.players]
-            if len(pids) == 22 and len(set(pids)) == 22 and all(line.started for line in side.players[:15]):
+            if len(pids) in (matchday.CLASSIC, matchday.FULL) and len(set(pids)) == len(pids) and all(line.started for line in side.players[:15]):
                 sel = {"players": pids}
         if sel and sel.get("players"):
             out.append((f, sel))

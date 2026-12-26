@@ -6,10 +6,15 @@ The laws are the edition's (template default_options), unless the wizard or
 the settings tab set them; a tournament saved before they existed gets its
 template's.
 """
+from app import matchday
+
 from . import discipline, standings
 from .custom import KNOCKOUT_DRAWS, TIEBREAKERS
 
-LAWS = (("law_5022", "50/22"), ("law_22m", "22m"), ("law_penalty_touch", "80' penalty touch"))
+LAWS = (("law_5022", "50/22"), ("law_22m", "22m"), ("law_penalty_touch", "80' penalty touch"),
+        ("law_squad_23", "23rd player"))
+# the game's competitions between nations (template "match_type")
+TEST_MATCHES = {"world_cup", "six_nations", "tri_nations", "ten_nations"}
 
 
 # One plain sentence per law, and a lead-in for the tie-breaker list (the
@@ -18,14 +23,26 @@ NOTES = {
     "50/22": "Kick from your own half that bounces into touch in their 22: you throw in.",
     "22m": "Ball brought back into your 22, then kicked out: no gain in ground.",
     "80' penalty touch": "A penalty kicked to touch after full time still gets its line-out.",
+    "23rd player": "Eight replacements, with six front-row players in the squad. Seven otherwise.",
 }
 INTROS = {"Tie-breakers": "Teams on the same points are split by the first of these that differs."}
 
 
 def laws(t) -> dict:
-    """{"law_5022": bool, "law_22m": bool, "law_penalty_touch": bool} of tournament `t`."""
-    base = (t.template or {}).get("default_options") or {}
+    """{key of LAWS: bool} of tournament `t`."""
+    base = defaults(t.template, t.season)
     return {key: bool(t.options.get(key, base.get(key, True))) for key, _label in LAWS}
+
+
+def defaults(template, season) -> dict:
+    """The template's options, with the 23rd player by the edition's time when
+    the template doesn't say."""
+    template = template or {}
+    options = dict(template.get("default_options") or {})
+    if "law_squad_23" not in options:
+        kind = "international" if template.get("match_type") in TEST_MATCHES else "club"
+        options["law_squad_23"] = matchday.in_era(season, kind)
+    return options
 
 
 def _on(flag) -> str:
@@ -60,7 +77,8 @@ def sections(t) -> list:
     knockout is decided (when there are knockouts)."""
     tpl = t.template or {}
     kinds = {s.kind for s in t.stages}
-    out = [("Laws", [(label, _on(laws(t)[key])) for key, label in LAWS])]
+    out = [("Laws", [(label, _on(laws(t)[key])) for key, label in LAWS
+                     if key != "law_squad_23" or matchday.enabled()])]
     table = []
     if "round_robin" in kinds:
         points = tpl.get("points") or standings.DEFAULT_POINTS

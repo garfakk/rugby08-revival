@@ -490,7 +490,7 @@ class TournamentDashboardScreen(Screen):
     def _update_hints(self):
         if not hasattr(self, "hints"):
             return
-        if self.tabs.index() == TEAM and self.squad.has_focus_inside():
+        if self.tabs.index() == TEAM and self.squad.session and self.squad.has_focus_inside():
             self.hints.set_hints(self.squad.hint_items())
             return
         hints = [("A", "select"), ("LB", "prev tab"), ("RB", "next tab")]

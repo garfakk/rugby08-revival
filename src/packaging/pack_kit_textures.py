@@ -5,7 +5,7 @@ packaging/pack_kit_textures.py — pack the kit textures of the data folder.
     python3 pack_kit_textures.py [--data <data folder>] [--team <folder>]... [--dry-run]
 
 Every back-number series a team or challenge json names (a folder of 22
-PNG files, kits_2024/home_back/home_back_%.png) becomes one lossless WebP
+or 23 PNG files, kits_2024/home_back/home_back_%.png) becomes one lossless WebP
 strip in the kit's folder (kits_2024/home_back.webp, see
 shared/kit_files.py), and every .png kit front a lossless .webp. Each
 packed file is decoded again and compared with its source, pixel for pixel
@@ -14,7 +14,8 @@ their layout) and the sources deleted. A source some other path still names
 is kept. Series with missing shirts are left alone and reported. A strip
 still in the older one-column layout is laid out again as a grid, in place.
 
-Run it after adding PNG kits to the pack; packed kits are skipped.
+Run it after adding PNG kits to the pack; packed kits are skipped. Then
+tools/make_shirt23.py adds the 23 a series of 22 lacks.
 """
 import argparse
 import glob
@@ -41,10 +42,16 @@ def _rgba(path_or_image):
     return np.asarray(im.convert("RGBA"))
 
 
+def _series(pattern):
+    """The files of a back series: 22, and the 23rd when it has one."""
+    files = [pattern.replace("%", str(n), 1) for n in range(1, kit_files.BACK_COUNT + 1)]
+    return files if os.path.isfile(files[-1]) else files[:kit_files.MIN_BACKS]
+
+
 def pack_back(job):
     """(pattern, strip, error) — writes and verifies one strip."""
     pattern, strip = job
-    sources = [pattern.replace("%", str(n), 1) for n in range(1, kit_files.BACK_COUNT + 1)]
+    sources = _series(pattern)
     try:
         images = [Image.open(p) for p in sources]
         tmp = strip + ".tmp.webp"
@@ -153,8 +160,7 @@ def main(argv=None):
             for root in roots:
                 src, dst = os.path.join(root, rel), os.path.join(root, new)
                 if key == "backKitFile" and "%" in rel:
-                    present = [os.path.isfile(src.replace("%", str(n), 1))
-                               for n in range(1, kit_files.BACK_COUNT + 1)]
+                    present = [os.path.isfile(p) for p in _series(src)]
                     if all(present):
                         backs[src] = dst
                         break
@@ -212,8 +218,7 @@ def main(argv=None):
     for src in done:
         if os.path.normpath(src) in still:
             continue
-        for p in ([src.replace("%", str(n), 1) for n in range(1, kit_files.BACK_COUNT + 1)]
-                  if "%" in src else [src]):
+        for p in (_series(src) if "%" in src else [src]):
             os.remove(p)
             removed += 1
         folder = os.path.dirname(src)

@@ -201,7 +201,7 @@ def test_tournament_fixture_to_game_and_back(ds, run_match):
     assert cfg.controllers[1]["zone"] == ("home" if fixture.home == "10002" else "away")
     md = build_match_data(ds, cfg)
     assert md["lock_controllers"] is True                 # the human can't take over the opponent
-    assert len(md["team_A"]["players"]) == 22 and len(md["team_B"]["players"]) == 22
+    assert [len(md[t]["players"]) for t in ("team_A", "team_B")] == [22, 23]    # England's sample squad is short of front-rowers
     files = run_match(md)
     assert gsv.game_filenames["missionFile"] in files
 

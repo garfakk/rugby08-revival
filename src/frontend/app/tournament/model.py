@@ -80,8 +80,8 @@ class PlayerState:
 
 @dataclass
 class TeamEntry:
-    """A participant. `selection` is the 22 for the next match:
-    {"players": [22 pids], "positions": [22 slot positions],
+    """A participant. `selection` is the squad for the next match:
+    {"players": [22 or 23 pids], "positions": [their slot positions],
      "roles": {captain, viceCaptain, longGK, shortGK, longPunt, shortPunt,
      kickoff: pid}, "set_plays": {...}, "manual": bool}. `positions` is
     stored even though v1 only plays people where the slot says, so a later

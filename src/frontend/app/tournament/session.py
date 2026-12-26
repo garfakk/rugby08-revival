@@ -10,6 +10,8 @@ Typical flow:
   ... game ...
   s.finish_game(f, result_dict)    (or s.simulate(f), s.forfeit(f, team))
 """
+from app import matchday
+
 from . import bridge, engine, lineups, persistence, selection, trophy
 from .model import Tournament
 
@@ -235,7 +237,7 @@ class TournamentSession:
 
     # ── squad management ──
     # A human team's default lineup is what every match starts from (see
-    # lineups.py); entry.selection is only the 22 of the next match.
+    # lineups.py); entry.selection is only the squad of the next match.
     def _lineup(self, team_id, players, positions=None, roles=None, set_plays=None):
         entry = self.t.teams[team_id]
         base = lineups.default(entry) or entry.selection
@@ -247,7 +249,7 @@ class TournamentSession:
         return sel
 
     def set_selection(self, team_id, players, positions=None, roles=None, set_plays=None):
-        """The team's default lineup (also the next match's 22 until that
+        """The team's default lineup (also the next match's squad until that
         match is prepared). Returns validate()'s (errors, warnings)."""
         entry = self.t.teams[team_id]
         sel = self._lineup(team_id, players, positions, roles, set_plays)
@@ -266,7 +268,7 @@ class TournamentSession:
         self.save()
 
     def auto_select(self, team_id):
-        """The best 22 now, made the default lineup (set plays kept)."""
+        """The best squad now, made the default lineup (set plays kept)."""
         entry = self.t.teams[team_id]
         plays = (lineups.default(entry) or entry.selection).get("set_plays")
         sel = selection.auto_select(self.t, team_id)
@@ -281,7 +283,7 @@ class TournamentSession:
         return entry.selection
 
     def set_auto_lineup(self, team_id, on):
-        """Pick the best 22 before every match instead of the default."""
+        """Pick the best squad before every match instead of the default."""
         entry = self.t.teams[team_id]
         lineups.set_auto(entry, on)
         if not on and not lineups.default(entry).get("players"):
@@ -296,7 +298,7 @@ class TournamentSession:
         lineups.set_source(entry, source)
         squad = set(entry.squad)
         current = (lineups.default(entry) or entry.selection).get("players", [])
-        pids = [p if p in squad else None for p in lineup.get("players", [])[:22]]
+        pids = [p if p in squad else None for p in lineup.get("players", [])[:matchday.tournament_size(self.t)]]
         spare = [p for p in dict.fromkeys(list(current) + list(entry.squad)) if p not in pids]
         pids = [p or spare.pop(0) for p in pids if p or spare]
         roles = lineup.get("roles") or {}

@@ -1,15 +1,15 @@
 """
 shared/kit_files.py — packed kit textures
 ==========================================
-A kit's 22 back-number textures are the same shirt but for the number, so the
+A kit's 23 back-number textures are the same shirt but for the number, so the
 data pack ships them as one lossless WebP sheet in the kit's folder
 (kits_2024/home_back.webp): a grid GRID_COLS squares wide, shirt 1 top left,
-left to right then top to bottom (22 backs of 512 x 512: 2048 x 3072, the
-last two cells blank; a wider sheet compresses much worse). The square size
+left to right then top to bottom (23 backs of 512 x 512: 2048 x 3072, the
+last cell blank; a wider sheet compresses much worse). The square size
 follows the sheet's width. An older sheet with the backs stacked in one
 column (more than twice as tall as wide) still reads.
-One sheet is about 1/8 of the 22 PNGs it replaces, pixel for pixel the same. The
-older form, a folder of 22 PNG files named by a %-pattern
+One sheet is about 1/8 of the PNGs it replaces, pixel for pixel the same. The
+older form, a folder of PNG files named by a %-pattern
 (kits_2024/home_back/home_back_%.png), still works everywhere: user imports
 and edits use it.
 
@@ -19,6 +19,10 @@ back_pattern() / back_file(): a strip is unpacked once into the temp folder,
 keyed by its path, size and mtime, and the %-pattern of those files comes
 back. A %-pattern is returned unchanged.
 
+A kit made for squads of 22 has no 23: the last image is then built from the
+others (shared/shirt23.py), unpacked like the rest. The pack's own sheets
+hold theirs (tools/make_shirt23.py).
+
 Kit fronts ship as lossless WebP too. An older edit can still name the .png
 a pack file used to be: migrate_kit_files() points such paths at the packed
 file the data now has (only when the old file is gone and the new one is
@@ -26,7 +30,7 @@ there).
 
 A kit can also ship the game's own files instead of images (an option; images
 stay the standard): the shirt front as a .big archive holding its kit.fsh,
-the back numbers as one .fsh of 22 entries. The game gets them as they are.
+the back numbers as one .fsh of 22 or 23 entries. The game gets them as they are.
 Everything that needs images asks the same calls as above: front_file()
 decodes the .big's texture, back_pattern() / back_file() the .fsh's entries,
 cached in the temp folder like a strip.
@@ -37,9 +41,13 @@ import os
 from PIL import Image
 
 from shared.config import config
+from shared.log import get_logger
+
+log = get_logger(__name__)
 
 STRIP_EXT = ".webp"
-BACK_COUNT = 22
+BACK_COUNT = 23
+MIN_BACKS = 22              # a kit from before the squads of 23
 GRID_COLS = 4
 KIT_FILE_KEYS = ("frontKitFile", "backKitFile")
 _CACHE = "kit_backs"
@@ -130,8 +138,11 @@ def strip_frames(path) -> list:
     with Image.open(path) as im:
         im.load()
         cell, cols, count = _layout(im.size)
-        return [im.crop(((i % cols) * cell, (i // cols) * cell,
-                         (i % cols + 1) * cell, (i // cols + 1) * cell)) for i in range(count)]
+        frames = [im.crop(((i % cols) * cell, (i // cols) * cell,
+                           (i % cols + 1) * cell, (i // cols + 1) * cell)) for i in range(count)]
+    if count == BACK_COUNT and frames[-1].getbbox() is None:
+        frames.pop()                    # a sheet of 22: its last cells are blank
+    return frames
 
 
 def strip_frame_count(size) -> int:
@@ -161,6 +172,23 @@ def _cache_dir(path):
     return os.path.join(config.temp_directory, _CACHE, hashlib.sha1(key.encode()).hexdigest()[:16])
 
 
+def _built_23(frames):
+    """The 23rd back made from the 22 `frames`; the 22's when the numbers
+    can't be read (the player then wears a second 22)."""
+    from shared import shirt23
+    try:
+        return shirt23.compose(frames)
+    except ValueError as e:
+        log.warning(f"no 23 made for a kit of 22 backs: {e}")
+        return frames[MIN_BACKS - 1]
+
+
+def _save_png(image, out):
+    tmp = f"{out}.{os.getpid()}.tmp"
+    image.save(tmp, "PNG", compress_level=1)
+    os.replace(tmp, out)
+
+
 def _unpack(path, numbers):
     """Cache folder of `path` with the backs `numbers` (1-based) written."""
     folder = _cache_dir(path)
@@ -171,12 +199,13 @@ def _unpack(path, numbers):
             frames = dict(zip(wanted, archive_frames(path, wanted)))
         else:
             frames = dict(enumerate(strip_frames(path), 1))
+        if BACK_COUNT in wanted and frames.get(BACK_COUNT) is None:
+            rest = strip_frames(path)
+            if len(rest) == MIN_BACKS:
+                frames[BACK_COUNT] = _built_23(rest)
         for n in wanted:
             if frames.get(n) is not None:
-                out = os.path.join(folder, f"back_{n}.png")
-                tmp = f"{out}.{os.getpid()}.tmp"
-                frames[n].save(tmp, "PNG", compress_level=1)
-                os.replace(tmp, out)
+                _save_png(frames[n], os.path.join(folder, f"back_{n}.png"))
     return folder
 
 
@@ -197,11 +226,43 @@ def back_file(path, number=1):
     if not path:
         return ""
     if not _needs_unpack(path):
-        return path.replace("%", str(number), 1)
+        own = path.replace("%", str(number), 1)
+        if number == BACK_COUNT and "%" in path and not os.path.isfile(own):
+            return _series_23(path) or own
+        return own
     try:
         return os.path.join(_unpack(path, [number]), f"back_{number}.png")
     except OSError:
         return ""
+
+
+def _series_23(pattern):
+    """The 23rd back built for a %-pattern of 22 files, cached; "" when one
+    of the 22 is missing or unreadable."""
+    files = [pattern.replace("%", str(n), 1) for n in range(1, MIN_BACKS + 1)]
+    try:
+        folder = _cache_dir(files[-1])
+        out = os.path.join(folder, f"back_{BACK_COUNT}.png")
+        if not os.path.isfile(out):
+            frames = []
+            for name in files:
+                with Image.open(name) as im:
+                    im.load()
+                    frames.append(im)
+            os.makedirs(folder, exist_ok=True)
+            _save_png(_built_23(frames), out)
+        return out
+    except OSError:
+        return ""
+
+
+def back_paths(path):
+    """The image file of every shirt of `path` (a strip, a .fsh or a
+    %-pattern), shirt 1 first; [] when it can't be read."""
+    pattern = back_pattern(path)
+    if not pattern or "%" not in pattern:
+        return []
+    return [back_file(pattern, n) for n in range(1, BACK_COUNT + 1)]
 
 
 def front_file(path):

@@ -66,7 +66,7 @@ class MatchObjectiveRow(QWidget):
         self.event_row = SelectorRow("event", compact=True)
         self.event_row.set_values(events, index=events.index(data.get("event"))
                                   if data.get("event") in events else 0)
-        self.shirt = NumberField("player #", lo=0, hi=22)
+        self.shirt = NumberField("player #", lo=0, hi=23)
         self.shirt.set_value(data.get("player"))
         self.minute = NumberField("minute", lo=0, hi=120)
         self.minute.set_value(data.get(self.MINUTE_KEY.get(kind, "")))
@@ -336,7 +336,7 @@ class ChallengeEditorScreen(Screen):
         self._spot = {}
         for key, label, lo, hi in (("metres_out", "metres out", 0, 100),
                                    ("across", "across (m)", -33, 33),
-                                   ("offender", "offender #", 0, 22)):
+                                   ("offender", "offender #", 0, 23)):
             f = NumberField(label, lo=lo, hi=hi)
             f.edited.connect(self._on_spot)
             grid.add(f)

@@ -26,7 +26,8 @@ def test_shipped_custom_stadiums_load(customs):
     assert len(customs) > 30
     for key, info in customs.items():
         assert info["game_id"] in STADIUM_SLOTS, key
-        assert info["environments"] and set(info["scenes"]) == set(info["environments"]), key
+        have = set(info["scenes"]) | set(STADIUM_SLOTS[info["game_id"]]["scenes"])      # its own, else the game's
+        assert info["environments"] and set(info["scenes"]) <= set(info["environments"]) <= have, key
         for rel in list(info["scenes"].values()) + list(info["files"].values()):
             assert os.path.isfile(os.path.join(REAL_DATA, rel)), (key, rel)
 

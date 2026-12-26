@@ -36,10 +36,10 @@ def test_archives_decode_to_images(archives):
     assert front.endswith(".png") and Image.open(front).size[0] > 0
     pattern = KF.back_pattern(str(archives / "back.fsh"))
     assert "%" in pattern
-    assert all(os.path.isfile(pattern.replace("%", str(n))) for n in range(1, 23))
+    assert all(os.path.isfile(pattern.replace("%", str(n))) for n in range(1, 24))
     assert Image.open(KF.back_file(str(archives / "back.fsh"), 5)).convert("RGB").getpixel((9, 9)) \
         == (255, 0, 0)
-    assert KF.archive_frame_count(str(archives / "back.fsh")) == 22
+    assert KF.archive_frame_count(str(archives / "back.fsh")) == 23
     # images are untouched by all this
     assert KF.front_file("kits/home_front.webp") == "kits/home_front.webp"
 
@@ -73,7 +73,7 @@ def test_shirt_names_on_an_fsh_back(ds, archives, run_kits, game_dir):
     assert sum(1 for n in names[:22] if n) > 10
     source = M.fsh_entries((archives / "back.fsh").read_bytes())
     written = M.fsh_entries(open(_game_kit(game_dir, "kit_back"), "rb").read())
-    assert len(written) == len(source) == 22
+    assert len(written) == len(source) == 23
     for i, (old, new) in enumerate(zip(source, written)):
         assert len(old[1]) == len(new[1])                   # layout kept
         assert (old != new) == bool(i < len(names) and names[i]), i

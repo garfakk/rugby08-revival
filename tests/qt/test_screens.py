@@ -93,7 +93,7 @@ def test_match_setup_builds_match_data(window, qapp):
         setup.cfg.controllers = {1: {"kind": "kbd", "label": "KEYBOARD", "zone": "home"}}
     md = build_match_data(window.data, setup.cfg)
     assert md is not None
-    assert len(md["team_A"]["players"]) == 22 and len(md["team_B"]["players"]) == 22
+    assert {len(md[t]["players"]) for t in ("team_A", "team_B")} <= {22, 23}
 
 
 def test_match_setup_dressing_choice(window, qapp, monkeypatch):

@@ -7,6 +7,7 @@ import json
 import os
 
 from app.game_data import (
+    SQUAD_SIZE,
     ATTRIBUTES, new_player_season, add_player, delete_player, save_team, _load_json,
     user_record_id,
     SaveError,
@@ -235,7 +236,7 @@ def add_to_squad(ds, pid, tid, season):
     ids = [str(p) for p in roster]
     if pid in ids:
         return ids.index(pid) + 1
-    empty = next((i for i, p in enumerate(ids[:22]) if not p), None)
+    empty = next((i for i, p in enumerate(ids[:SQUAD_SIZE]) if not p), None)
     if empty is None:
         empty = len(roster)
     team_ops.place(info, empty, pid)

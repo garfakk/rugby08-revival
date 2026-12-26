@@ -5,7 +5,7 @@ Pure functions over the team JSON shape so they can be tested directly and
 applied through an EditSession (`session.apply(label, lambda w: op(w, ...))`).
 
 The squad model: `players` is a list. Index i wears shirt i+1; 0-14 start,
-15-21 are the bench, 22+ are extras the game does not load. A slot nobody
+15-22 are the bench (22: the 23rd player), 23+ are extras the game does not load. A slot nobody
 holds yet is "" (the editor lets a squad be filled in any order), never
 trailing: such a squad is incomplete and the game does not use it.
 """
@@ -328,6 +328,7 @@ BENCH_ORDER = [
     {"scrum_half"},
     {"fly_half", "centre"},
     {"winger", "fullback", "centre"},
+    {"winger", "fullback", "centre", "fly_half"},
 ]
 
 
@@ -335,7 +336,7 @@ def auto_sort(info, players, season):
     """Order the squad by position: starters who already fit their shirt
     stay; the other shirts are filled scarcest first, preferring a player's
     primary position and then the higher position-weighted overall; the bench
-    follows the usual 1-2-3-4-9-10-15 cover. Extras keep their order."""
+    follows the usual 1-2-3-4-9-10-15 cover and a second back. Extras keep their order."""
     roster = _roster(info)
     roster[:] = [p for p in roster if p]
     if not roster:
@@ -672,7 +673,7 @@ def create_team(teams_dir, folder_name, team_id, seasons, copy_from_folder=None,
                     dst = os.path.join(folder, rel)
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     (copy_file or shutil.copy2)(src, dst)
-                elif rel not in optional:
+                elif rel not in optional and not rel.endswith(f"_{SQUAD_SIZE}.png"):  # a 23 may be made
                     missing.append(rel)
         json_path = os.path.join(folder, folder_name.lower().replace(" ", "_") + ".json")
         if os.path.exists(json_path):

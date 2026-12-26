@@ -29,7 +29,7 @@ from PyQt5.QtWidgets import (QGridLayout, QHBoxLayout, QScrollArea, QStackedWidg
 from app import difficulty
 from app.input import KEYMAP, Action, reveal
 from app.screen_base import Screen
-from app.tournament import engine, formats, reality
+from app.tournament import engine, formats, reality, rules
 from app import variants as V
 from app.tournament.session import TournamentSession
 from shared.log import get_logger
@@ -490,7 +490,7 @@ class TournamentWizardScreen(Screen):
         self.edition.set_value(eid)
         self.edition.setEnabled(len(eds) > 1)
         self.name.set_value(tpl.get("name", ""))
-        opts = tpl.get("default_options") or {}
+        opts = rules.defaults(tpl, e.season)
         # difficulty: Settings > Preferred Difficulty
         self.prefs.set_values(dict(opts, difficulty=difficulty.preferred()))
         self.season = e.season

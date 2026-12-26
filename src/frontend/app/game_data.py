@@ -420,7 +420,8 @@ def looks_reversed(roster: list, players: dict, season: str = None) -> bool:
     return front - back > 3
 
 
-SQUAD_SIZE = 22
+MIN_SQUAD = 22           # what the game needs
+SQUAD_SIZE = 23          # with the 23rd player (app/matchday.py)
 STARTING_XV = 15
 
 
@@ -477,7 +478,7 @@ def check_team_detailed(season_info: dict, players: dict, season: str = None) ->
                              f"player {index + 1}: {pid} is not in the player files", ERROR))
 
     filled = sum(1 for pid in roster if pid)
-    if filled < SQUAD_SIZE:
+    if filled < MIN_SQUAD:
         problems.append(("players", f"{filled} players — the game needs 22 or the"
                                     f" squad is not written", ERROR))
 
@@ -566,12 +567,12 @@ ASSET_SPECS = {
     "logos.left":   {"frames": 0, "size": (128, 64), "ext": (".png",), "note": ""},
     "logos.right":  {"frames": 0, "size": (128, 64), "ext": (".png",), "note": ""},
     # Kits: images are the standard; the game's own files also work (a .big
-    # front holding its kit.fsh, a .fsh of the 22 backs), checked by entries.
+    # front holding its kit.fsh, a .fsh of the backs), checked by entries.
     # game_size: the texture the game draws (kit.fsh "kit0", 512x512); a front
     # at that size or a whole multiple of it is resized without loss of shape
     "frontKitFile": {"frames": 0, "size": (1024, 1024), "game_size": (512, 512),
                      "ext": (".png", ".webp", ".big"), "archive_entries": 1, "note": ""},
-    "backKitFile":  {"frames": 22, "size": (1024, 1024), "ext": (".png", ".webp", ".fsh"),
+    "backKitFile":  {"frames": 23, "min_frames": 22, "size": (1024, 1024), "ext": (".png", ".webp", ".fsh"),
                      "archive_entries": 22, "note": ""},
     "previewFile":  {"frames": 0, "size": None, "ext": (".png",),
                      "note": ""},

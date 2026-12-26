@@ -649,10 +649,11 @@ def edit_graphics_files(match_data):
       # decoded entries and written back over the named shirts only, the
       # others keep the file's own pixels
       copy_file(kit_back_source_filepath, kit_back_fsh_filepath)
+      _add_back_23(kit_back_fsh_filepath, kit_back_source_filepath)
       if match_data[team].get('shirt_names'):
         kit_back_pattern = kit_files.back_pattern(kit_back_source_filepath)
         printer, names = shirt_name_printer(match_data[team], kit_back_pattern) if kit_back_pattern else (None, [])
-        for index_file, name in enumerate(names[:22]):
+        for index_file, name in enumerate(names[:SQUAD_SLOTS]):
           if printer is None or not name:
             continue
           try:
@@ -669,8 +670,7 @@ def edit_graphics_files(match_data):
 
         kit_back_pattern = kit_files.back_pattern(kit_back_source_filepath)
         printer, names = shirt_name_printer(match_data[team], kit_back_pattern)
-        for index_file in range(0, 22):
-            kit_back_image = kit_back_pattern.replace("%", str(index_file+1))
+        for index_file, kit_back_image in enumerate(kit_files.back_paths(kit_back_source_filepath)):
             image = kit_back_image
             if printer is not None and index_file < len(names) and names[index_file]:
                 try:
@@ -685,7 +685,7 @@ def edit_graphics_files(match_data):
   if copy_file(template_boots_filepath, boots_fsh_filepath):
 
       for team in ['team_A', 'team_B']:
-              team_offset = 0 if team == 'team_A' else len(match_data['team_A']['players'])
+              team_offset = 0 if team == 'team_A' else SQUAD_SLOTS
               for player_index, player in enumerate(match_data[team]['players']):
                   if has_custom_boots(player):
                       custom_boot_filepath = os.path.join(config.mod_data_directory, str(player["boot_style"]))
@@ -698,7 +698,7 @@ def edit_graphics_files(match_data):
   if copy_file(template_skins_filepath, skins_fsh_filepath):
 
       for team in ['team_A', 'team_B']:
-              team_offset = 0 if team == 'team_A' else len(match_data['team_A']['players'])
+              team_offset = 0 if team == 'team_A' else SQUAD_SLOTS
               for player_index, player in enumerate(match_data[team]['players']):
                   dest_index = 8 + player_index + team_offset # hardcoded offset value (8), to be replaced by variable in game_specific_variables.py
                   # Textures to superpose, from bottom to top: the skin_overlay list (first item
@@ -965,6 +965,23 @@ def _deploy_stripes(match_data, game_dir, deployed):
     return []
 
 
+def _add_back_23(fsh_path, source):
+  """The 23rd back of a kit shipped as a .fsh of 22, added to its copy in the
+  game folder."""
+  try:
+    with open(fsh_path, "rb") as fh:
+      data = fh.read()
+    entries = fsh_entries(data)
+    if len(entries) != MIN_SQUAD:
+      return
+    image = kit_files.back_file(source, SQUAD_SLOTS)
+    with open(fsh_path, "wb") as fh:
+      fh.write(build_fsh(data[12:16], entries + entries[-1:]))
+    replace_asset_in_fsh_file(fsh_path, image, index = MIN_SQUAD)
+  except (OSError, ValueError, struct.error) as e:
+    log.warning(f"No 23rd shirt added to {fsh_path}: {e}")
+
+
 def _patched_kit(front, patch, near):
   """The kit picture `front` with the match's sleeve patch ({"image",
   "badge"}: shared/sleeve_patch), as a temporary file beside `near`; None
@@ -985,7 +1002,7 @@ def _patched_kit(front, patch, near):
 
 def _deploy_event_banner(spec, game_dir, deployed):
   """The match's own banner in place of the World Cup 2007 one in its scene
-  pack: {"scene": game path, "image"}. Returns the file names it put in the
+  pack: {"scene": game path, "image", "ribbon", "cloth": pictures or None}. Returns the file names it put in the
   game dir that aren't in `deployed` yet."""
   if not spec:
     return []
@@ -994,8 +1011,14 @@ def _deploy_event_banner(spec, game_dir, deployed):
     scene = _loose_copy(spec["scene"], game_dir)
     if scene is None:
       return []
-    with Image.open(spec["image"]) as im:
-      stadium_scene.set_event_banner(scene[1], im.convert("RGBA"))
+    pics = []
+    for key in ("image", "ribbon", "cloth"):
+      if spec.get(key):
+        with Image.open(spec[key]) as im:
+          pics.append(im.convert("RGBA"))
+      else:
+        pics.append(None)
+    stadium_scene.set_event_banner(scene[1], *pics)
     return [scene[0]] if scene[2] and scene[0] not in deployed else []
   except (OSError, ValueError, KeyError, struct.error) as e:
     log.warning(f"Event banner not applied: {e}")
@@ -1197,14 +1220,9 @@ def edit_roster_file(match_data):
 
   for team in ['team_A', 'team_B']:
     nb_players = len(match_data[team]['players'])
-    if nb_players != 22:
-        log.warning(f"Invalid number of players for {team}: {nb_players} (expected 22). Skipping roster modification.")
+    if not MIN_SQUAD <= nb_players <= SQUAD_SLOTS:
+        log.warning(f"Invalid number of players for {team}: {nb_players} (expected {MIN_SQUAD} or {SQUAD_SLOTS}). Skipping roster modification.")
         return
-
-  star_players = {
-    'team_A': [False for i in range(22)],
-    'team_B': [False for i in range(22)]
-  }
 
   # Determine the ID to use for each player (depending on their position and if they are a star player or not)
   players_id = players_roster_id
@@ -1257,7 +1275,9 @@ def write_team_data_to_roster(roster_filepath, match_data):
 
             
             # Write team players id
-            players_data = pack_players_id(players_id)
+            # a squad of 22: nobody in the 23rd slot, or the game's own 23rd
+            # man would sit on the bench
+            players_data = pack_players_id(players_id + [0] * (SQUAD_SLOTS - len(players_id)))
             file.seek(roster_data_addresses[team])
             file.write(players_data)
 
@@ -1308,13 +1328,13 @@ def write_players_data_to_roster(roster_filepath, match_data):
 
 
     def get_player_index_from_roster_id(roster_id):
-        """Get player position (0-43) in concatenated team_A + team_B given roster ID"""
+        """Get player position (0-45) in concatenated team_A + team_B given roster ID"""
         try:
-            # Check team_A (positions 0-21)
+            # Check team_A (positions 0-22)
             return players_roster_id['team_A'].index(roster_id)
         except ValueError:
-            # Check team_B (positions 22-43)
-            return 22 + players_roster_id['team_B'].index(roster_id)
+            # Check team_B (positions 23-45)
+            return SQUAD_SLOTS + players_roster_id['team_B'].index(roster_id)
 
     # This function writes a player data at a given address in a roster file
     def write_player_data(file, position, player):
@@ -1442,7 +1462,7 @@ def write_players_data_to_roster(roster_filepath, match_data):
         # If player skin is a stock texture (original skin tone + glove), use the original texture (first 8 textures of the skins FSH file)
         elif player["skin"] in skin_texture_id.keys():
             skin_texture_value = skin_texture_id.get(player["skin"]) + (1 if wears_stock_gloves(player) else 0)
-        # If player skin is a custom texture, use the corresponding texture in the skins FSH file (textures 9-44 of the skins FSH file)
+        # If player skin is a custom texture, use the corresponding texture in the skins FSH file (textures 9-54 of the skins FSH file)
         elif custom_skin_filepath:
             skin_texture_value = 8 + player_index + 1  # hardcoded offset value (8), to be replaced by variable in game_specific_variables.py
         # Otherwise fallback to stock skin tone byte (0 here bypasses the skin patch and uses the stock one)

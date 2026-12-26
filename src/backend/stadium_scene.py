@@ -290,19 +290,49 @@ def event_tag(meshes):
     return None
 
 
-def set_event_banner(path, image):
-    """The scene pack at `path` with `image` as its event banner. False when
-    the ground has none."""
+RIBBON_SIZE = (1024, 256)
+CLOTH_TAG = "banr"
+
+
+def event_ribbons(meshes, blocks):
+    """The other World Cup textures of a ground of the 2023 one, all shown
+    with the stadium flags only: ([ribbons around the stands], the sheet whose
+    right half is a World Cup cloth, or None)."""
+    kinds = {}
+    for m in meshes:
+        kinds.setdefault(m.shapename, set()).add(m.group[-5:])
+    ribbons = [t for t, k in kinds.items() if k == {"_0064"} and t in blocks
+               and struct.unpack_from("<HH", blocks[t], 4) == RIBBON_SIZE]
+    cloth = CLOTH_TAG if ribbons and CLOTH_TAG in blocks and "_0064" in kinds.get(CLOTH_TAG, ()) else None
+    return ribbons, cloth
+
+
+def set_event_banner(path, image, ribbon=None, cloth=None):
+    """The scene pack at `path` with `image` as its event banner and, on a
+    ground of the World Cup 2023, `ribbon` around the stands and `cloth` on
+    its hung cloths (None: as they are). False when the ground has no banner."""
     from backend import stadium_dressing
     from shared.omodel.bigfile import BigArchive, pack_big
     from shared.omodel.olib import parse_o
     big = BigArchive.open(path)
     model, sheet = big.find("Stadium.o"), big.find("Textures.fsh")
-    tag = event_tag(parse_o(big.read(model))) if model and sheet else None
+    meshes = parse_o(big.read(model)) if model and sheet else []
+    tag = event_tag(meshes)
     if not tag:
         return False
     data = big.read(sheet)
-    entries = [(t, stadium_dressing._block(b, image) if t == tag else b) for t, b in mu.fsh_entries(data)]
+    entries = mu.fsh_entries(data)
+    new = {tag: image}
+    blocks = dict(entries)
+    ribbons, cloths = event_ribbons(meshes, blocks)
+    if ribbon is not None:
+        new.update(dict.fromkeys(ribbons, ribbon))
+    if cloth is not None and cloths:
+        both = mu.fsh_entry_image(blocks[cloths]).convert("RGBA")
+        w, h = both.size
+        both.paste(cloth.convert("RGB").resize((w - w // 2, h), Image.LANCZOS), (w // 2, 0))
+        new[cloths] = both
+    entries = [(t, stadium_dressing._block(b, new[t]) if t in new else b) for t, b in entries]
     new = mu.build_fsh(data[12:16], entries)
     with open(path, "wb") as fh:
         fh.write(pack_big([(n, new if n == sheet else big.read(n)) for n in big.entries]))

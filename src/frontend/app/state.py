@@ -539,6 +539,9 @@ class MatchConfig:
     # rugby08patches.dll penalty_touch_end (+ cpu_penalty_touch): after 80
     # minutes a penalty kicked to touch gets its line-out (the CPU knows it)
     law_penalty_touch: bool = True
+    # 23 players a side (rugby08patches.dll squad_23), or 22; None = as in the
+    # two teams' seasons (app/matchday.py)
+    squad_23: Optional[bool] = None
     # The crowd (backend crowd): how full the stands are (crowd.SIZES), fans
     # in the teams' colours, and a quieter crowd. Defaults = the game's own.
     crowd_size: str = "full"

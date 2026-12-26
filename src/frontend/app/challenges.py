@@ -46,7 +46,7 @@ DEFAULTS = {
     # "variant": a squad variant of the season ("" = default squad), "kit_variant":
     # a variant of the kit itself ("" = plain kit), see app/variants.py
     # "squad": None = the team's (variant) squad; otherwise a hand-picked one,
-    # {"players": [22 ids, shirts 1-22], "roles": {...}, "set_plays": {...}}
+    # {"players": [22 or 23 ids, shirt 1 first], "roles": {...}, "set_plays": {...}}
     # "custom_kit": None = the picked kit; otherwise a kit block as in the
     # teams json, files relative to the team's folder (see CUSTOM_KIT_FILES):
     # {"frontKitFile": "kits/x_front.png", "backKitFile": "kits/x_back/x_back_%.png",

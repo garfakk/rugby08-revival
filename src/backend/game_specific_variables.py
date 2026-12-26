@@ -314,13 +314,17 @@ teams_string_id = {
   'team_B': b'\x7E\x08',  # Clermont
 }
 
-# These are the roster ID to use for each player from number 1 to 22
+# A match squad: 22 players (7 replacements), or 23 with rugby08patches.dll
+# squad_23 (8). Every team has room for 23 in the files written for a match.
+MIN_SQUAD, SQUAD_SLOTS = 22, 23
+
+# These are the roster ID to use for each player from number 1 to 23 (the 23rd: SQUAD_SLOTS)
 players_roster_id = {
-    'team_A': [24114, 248, 11478, 23199, 27938, 13064, 467, 745, 27008, 24648, 17807, 14310, 1620, 5249, 9961, 13712, 29996, 21136, 18058, 26667, 3487, 10883],
-    'team_B': [16439, 12508, 24722, 750, 18238, 32498, 2995, 58, 27595, 28633, 22648, 24750, 20326, 24021, 7462, 31762, 31758, 31754, 31690, 31673, 31647, 31601],
+    'team_A': [24114, 248, 11478, 23199, 27938, 13064, 467, 745, 27008, 24648, 17807, 14310, 1620, 5249, 9961, 13712, 29996, 21136, 18058, 26667, 3487, 10883, 24596],
+    'team_B': [16439, 12508, 24722, 750, 18238, 32498, 2995, 58, 27595, 28633, 22648, 24750, 20326, 24021, 7462, 31762, 31758, 31754, 31690, 31673, 31647, 31601, 18397],
 }
 
-# These are the filenames and ID of the faces for each player from 1 to 22 when using a custom face
+# These are the filenames and ID of the faces for each player from 1 to 23 when using a custom face
 face_id_for_custom_faces = {
   'team_A': [
     {'face_id': 10202, 'filename': "decedf4a5f531cfb420072621f0b2190.big"},
@@ -345,6 +349,7 @@ face_id_for_custom_faces = {
     {'face_id': 18538, 'filename': "e3748fc3496ffa60453df3b1ee4bceb3.big"},
     {'face_id': 19264, 'filename': "de3716110fed8e6c8cd0d0444ef65fd4.big"},
     {'face_id': 19357, 'filename': "8cec961eb710c5e766fbf80bd984a829.big"},
+    {'face_id': 41012, 'filename': "efcdd74b1c405f40720e09d9010a942d.big"},
   ],
   'team_B': [
     {'face_id': 19711, 'filename': "d081507ef57cc3a6e53012b45139524c.big"},
@@ -369,6 +374,7 @@ face_id_for_custom_faces = {
     {'face_id': 27352, 'filename': "caad8fcaa5306e24604cd35077fc3a92.big"},
     {'face_id': 27529, 'filename': "af404738de26f8be44a038397c0d5149.big"},
     {'face_id': 27594, 'filename': "607c4f526a9eb7cdb5c983df01b246cc.big"},
+    {'face_id': 41121, 'filename': "cdd8abfea9b33998aa2ae360c6161623.big"},
   ]}
 
 # The following code assigns the roster ID from players_roster_id with the faces ID in face_id_for_custom_faces

@@ -9,7 +9,7 @@ from backend import game_specific_variables as gsv
 
 def test_slot_filenames_match_face_ids():
     for team, faces in gsv.face_id_for_custom_faces.items():
-        assert len(faces) == 22, team
+        assert len(faces) == gsv.SQUAD_SLOTS, team
         for shirt, face in enumerate(faces, 1):
             want = hashlib.md5(f"players/heads/{face['face_id']}".encode()).hexdigest() + ".big"
             assert face["filename"] == want, (team, shirt, face)

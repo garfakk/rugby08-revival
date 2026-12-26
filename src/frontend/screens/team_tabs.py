@@ -16,6 +16,7 @@ from PyQt5.QtCore import Qt, QRectF, QTimer, pyqtSignal, QMimeData, QPoint
 from app import team_ops as T
 from app import player_ops as P
 from app.game_data import (
+    MIN_SQUAD,
     SaveError, EditsOffError, ASSET_SPECS, COUNTRIES, country_label, ROLE_KEYS, SET_PLAYS, TEAM_TYPES, STARTING_XV, SQUAD_SIZE,
     frontend_logo, looks_reversed,
 )
@@ -1330,7 +1331,7 @@ class SquadTab(TeamTab):
         sheet_col.setSpacing(14)
         sheet_col.addWidget(sheet)
 
-        # Extra players (past the 22): a squad pool beyond the 22 in a card
+        # Extra players (past the 23): a squad pool beyond them in a card
         # of its own, one chip each (no number, a × to remove it). Chips are
         # made as the roster grows and hidden when it shrinks.
         self.extra_add_btn = _button("+ ADD", h=28)
@@ -1462,7 +1463,7 @@ class SquadTab(TeamTab):
         return rule
 
     def _show_extras(self, count, shown):
-        """`count` extra chips; the card itself only once the 22 are filled."""
+        """`count` extra chips; the card itself only once the 23 are filled."""
         while len(self.extra_chips) < count:
             i = len(self.extra_chips)
             chip = SubChip(SQUAD_SIZE + 1 + i, HOME_TINT, size="compact", show_number=False)
@@ -1538,8 +1539,8 @@ class SquadTab(TeamTab):
 
     def open_picker(self, number):
         roster = self.roster()
-        # Any shirt up to 22 can be filled in any order; extra players
-        # (past the 22) are added at the end of the list.
+        # Any shirt up to 23 can be filled in any order; extra players
+        # (past the 23) are added at the end of the list.
         if number > SQUAD_SIZE:
             number = max(SQUAD_SIZE + 1, min(number, len(roster) + 1))
         index = number - 1
@@ -1746,9 +1747,9 @@ class SquadTab(TeamTab):
             slot.empty_label = "+"
             seen.add(pid)
         filled = sum(1 for p in roster if p)
-        self.extras.setText(f"{filled} / 22 players" if filled < SQUAD_SIZE or len(roster) > filled
+        self.extras.setText(f"{filled} / {MIN_SQUAD} players" if filled < MIN_SQUAD or len(roster) > filled
                             else "")
-        self.extras.setVisible(filled < SQUAD_SIZE or len(roster) > filled)
+        self.extras.setVisible(filled < MIN_SQUAD or len(roster) > filled)
 
         starters = [p for p in roster[:STARTING_XV] if p]
         for key, f in self.role_fields.items():

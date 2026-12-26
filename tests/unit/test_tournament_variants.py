@@ -80,7 +80,8 @@ def test_a_tournament_lists_its_rules(ds):
                discipline={"red_ban": [1, 3], "yellow_accumulation": 3, "yellow_ban": 1})
     session = TournamentSession.new(ds, old, "2024", humans=["10001"], seed=3)
     got = dict(rules.sections(session.t))
-    assert got["Laws"] == [("50/22", "Off"), ("22m", "On"), ("80' penalty touch", "On")]
+    assert got["Laws"] == [("50/22", "Off"), ("22m", "On"), ("80' penalty touch", "On"),
+                           ("23rd player", "On")]
     session.t.options["law_5022"] = True
     assert dict(rules.sections(session.t))["Laws"][0] == ("50/22", "On")
     assert ("Win", "4") in got["Points"] and any(k == "Try bonus" for k, _v in got["Points"])

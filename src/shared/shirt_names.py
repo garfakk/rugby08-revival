@@ -1,7 +1,7 @@
 """
 shared/shirt_names.py — player names printed on the back of the shirt
 =======================================================================
-The game has no shirt names: a kit's back is a series of 22 textures
+The game has no shirt names: a kit's back is a series of 23 textures
 (backKitFile, "kit_back_%.png"), texture N being the back of shirt N. So a
 name is baked into each player's own back texture when the match files are
 written (backend/game_files_processor.py), and the team editor previews the
@@ -46,6 +46,7 @@ import unicodedata
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from shared import kit_files
 from shared.log import get_logger
 
 log = get_logger(__name__)
@@ -644,7 +645,7 @@ class BackPrinter:
         printer = BackPrinter(style, font_path, back_paths, variation)
         image = printer.render(index, "SMITH")     # PIL RGBA, or None
 
-    `back_paths` is the kit's 22 back images in shirt order (index 0 = shirt 1);
+    `back_paths` is the kit's back images in shirt order (index 0 = shirt 1);
     the numbers' position and colour are worked out from them once."""
 
     def __init__(self, style, font_path, back_paths, variation=None):
@@ -652,7 +653,7 @@ class BackPrinter:
         self.font_path = font_path
         self.variation = variation
         self.back_paths = list(back_paths)
-        self.analysis = analyse_numbers(self.back_paths)
+        self.analysis = analyse_numbers(self.back_paths[:22])
         self.area = name_area(style, self.analysis)
         self.color = text_color(style, self.analysis)
 
@@ -687,11 +688,9 @@ class BackPrinter:
         return h.hexdigest()[:20] + ".png"
 
 
-def expand_back_paths(pattern_path, count=22):
-    """Absolute %-pattern -> the `count` image paths, shirt order."""
-    if not pattern_path or "%" not in pattern_path:
-        return []
-    return [pattern_path.replace("%", str(i), 1) for i in range(1, count + 1)]
+def expand_back_paths(pattern_path):
+    """Absolute %-pattern -> the image path of every shirt, shirt order."""
+    return kit_files.back_paths(pattern_path) if pattern_path else []
 
 
 def season_style_for(info, kit):
