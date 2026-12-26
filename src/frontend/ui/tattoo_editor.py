@@ -28,6 +28,7 @@ from PyQt5.QtWidgets import (
 
 from app import gamepad
 from app.tattoos import motifs as M, render as Rn, generate as G, store as S
+from ui import key_focus
 from ui.broadcast import Card, HintBar, display_label, draw_frame, eyebrow_label
 from ui.editor_kit import compact_button, Note, SegmentField, ColorField, ConfirmDialog, FormDialog, ScopeCheck
 from ui.file_dialog import FileDialog
@@ -482,7 +483,7 @@ class BodyMap(QWidget):
                 p.drawRect(QRectF(res.x() - 5, res.y() - 5, 10, 10))
                 if turn is not None:
                     p.drawEllipse(turn, 5.5, 5.5)
-        if self.hasFocus():
+        if self.hasFocus() and (self.steering or key_focus.shown()):
             draw_frame(p, self.rect(), ACCENT if self.steering else FG_PRIMARY, 2)
         p.end()
 

@@ -35,6 +35,8 @@ from PyQt5.QtCore import QObject, QTimer, QEvent, Qt, pyqtSignal
 from PyQt5.QtGui import QKeyEvent
 from PyQt5.QtWidgets import QApplication
 
+from ui import key_focus
+
 from shared.log import get_logger
 
 log = get_logger(__name__)
@@ -426,6 +428,7 @@ class GamepadNavigator(QObject):
     def _send(self, name, repeat):
         global _pad_last
         _pad_last = True
+        key_focus.set_shown(True)
         if self.keyboard is not None and self.keyboard.take(name, repeat):
             return
         before = QApplication.focusWidget()

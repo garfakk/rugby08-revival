@@ -4,7 +4,7 @@ ui/overlay_nav.py — the arrows and a gamepad inside a panel over a screen
 OverlayNav(overlay) lets every control of `overlay` (a full-window widget such
 as the head picker or the tattoo editor) be reached and used with the keys a
 pad sends: arrows and LB / RB go by place, LT / RT (Tab) in reading order, A
-(Enter) presses. It puts a frame on the control that has the focus, and gives
+(Enter) presses. It puts a frame on the control that has the focus (ui/key_focus.py), and gives
 the focus back to where it was after a list was rebuilt or a dialog closed.
 
 Buttons, text fields, sliders, drop-downs and the editors' fields are found by
@@ -19,6 +19,7 @@ from PyQt5.QtWidgets import (QAbstractButton, QAbstractScrollArea, QAbstractSlid
                              QApplication, QComboBox, QLineEdit, QScrollBar, QWidget)
 
 from app.input import Action, FocusManager, window_rect
+from ui import key_focus
 from ui.broadcast import draw_frame
 from ui.theme import FG_PRIMARY
 
@@ -38,9 +39,11 @@ class _Ring(QWidget):
         self.setAttribute(Qt.WA_TransparentForMouseEvents)
         self.setFocusPolicy(Qt.NoFocus)
         self.hide()
+        key_focus.state.changed.connect(self.update)
 
     def paintEvent(self, _event):
-        draw_frame(QPainter(self), self.rect(), QColor(FG_PRIMARY), 2)
+        if key_focus.shown():
+            draw_frame(QPainter(self), self.rect(), QColor(FG_PRIMARY), 2)
 
 
 class _Controls(FocusManager):

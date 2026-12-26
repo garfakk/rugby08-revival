@@ -27,6 +27,7 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtGui import QFont, QColor, QPainter
 from PyQt5.QtCore import Qt, pyqtSignal, QEvent
 
+from ui import key_focus
 from ui.theme import (
     ON_ACCENT, STOCK, PRIMARY, PRIMARY_DARK, PRIMARY_LITE,
     BG_BASE, BG_PANEL, BG_CARD, BG_RAISED, BG_HIGHLIGHT,
@@ -136,7 +137,7 @@ class ArrowsPassOn:
     def paintEvent(self, event):
         # the style sheets show the mouse (hover), nothing shows the focus
         super().paintEvent(event)
-        if self.hasFocus():
+        if self.hasFocus() and key_focus.shown():
             p = QPainter(self)
             r = self.rect()
             if STOCK:

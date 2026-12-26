@@ -190,6 +190,8 @@ def _fresh_globals():
     """Module-level caches that would leak between tests."""
     if "app.gamepad" in sys.modules:        # a pad press in one test: file pickers open the pad's list
         sys.modules["app.gamepad"].set_in_use(False)
+    if "ui.key_focus" in sys.modules:
+        sys.modules["ui.key_focus"].set_shown(False)
     yield
     try:
         from app import plugin_lookup

@@ -157,7 +157,7 @@ try:
 except AttributeError:      # Qt < 5.14
     pass
 
-from ui import APP_STYLESHEET, motion
+from ui import APP_STYLESHEET, key_focus, motion
 from ui.theme import register_fonts
 from app import matchday
 from app.shell import ScreenManager
@@ -393,6 +393,7 @@ class MainWindow(QMainWindow):
         mistaken for a skip when the modifier is let go; nothing is ever
         swallowed (always returns to the base filter), so Alt keeps working
         as a modifier everywhere else."""
+        key_focus.note(event)
         etype = event.type()
         if etype == QEvent.KeyPress:
             if event.key() == Qt.Key_Alt:

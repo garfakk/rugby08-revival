@@ -14,7 +14,7 @@ from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QFontMetrics, QPolygonF
 from PyQt5.QtCore import Qt, QPoint, QPointF, QRect, QRectF, QEvent, QTimer, pyqtSignal
 
 from app.season import is_season_label
-from ui import skin
+from ui import key_focus, skin
 from ui.broadcast import tracked_font, eyebrow_label, draw_frame
 from ui.theme import (
     STOCK, DROPDOWN_BG, DROPDOWN_BORDER, DROPDOWN_FOCUS, DROPDOWN_ROW,
@@ -706,6 +706,7 @@ class PopupList(QWidget):
             self.close_popup()
         elif (event.type() == QEvent.KeyPress and self._own_keys and self.isVisible()
               and PopupList._open_stack and PopupList._open_stack[-1] is self):
+            key_focus.note(event)           # kept from the window
             return self._handle_key(event)
         return False
 
