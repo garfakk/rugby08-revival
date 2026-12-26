@@ -8,6 +8,7 @@ money, no board, no table of yours. Their players can be signed like anyone.
 """
 from datetime import date, timedelta
 
+from app.season import season_label
 from app.tournament import custom
 
 from . import players as P
@@ -138,7 +139,7 @@ def build(career):
             free[0].append(tid)
     season = career.season
     heineken = int(season) <= 2014
-    name = ("Heineken Cup" if heineken else "Champions Cup") + f" {int(season) - 1}-{str(season)[-2:]}"
+    name = ("Heineken Cup" if heineken else "Champions Cup") + f" {season_label(season)}"
     ids = {str(s) for s in career.ds.stadiums}
     design = custom.new_design("groups", name=name, legs=1, qualify=2, start="12-08", every=7, match_type="european_cup",
                                groups=[{"name": f"Pool {'ABCD'[i]}", "teams": p} for i, p in enumerate(pools)],

@@ -14,7 +14,7 @@ import urllib.error
 
 import pytest
 
-from app.updater import data, net, program, releases, schedule, sources
+from app.updater import data, net, pending, program, releases, schedule, sources
 
 _REAL_OPENER = net.opener      # the autouse offline guard replaces net.opener per test
 from app.updates import Updates
@@ -328,10 +328,141 @@ def test_one_channel_failing_does_not_hide_the_other(server, install):
     assert res.program_error and res.data.available
 
 
+def serve_version(server, version, files, data_version, schema=1):
+    """Release v<version> with its installer, its checksums and its data."""
+    tag, exe = f"v{version}", f"R08Revival_{version}_program_only.exe"
+    base = f"https://github.com/{REPO}/releases/download/{tag}/"
+    m = manifest_for(files, data_version, commit=f"c{version}", schema=schema)
+    server.routes[base + "data_manifest.json"] = json.dumps(m).encode()
+    for p, b in files.items():
+        server.routes[data.file_url(m, p)] = b
+    return release(tag, [exe, "SHA256SUMS", "data_manifest.json"])
+
+
+def both(repo=REPO):
+    return {"program": sources.DEFAULTS["program"] | {"repo": repo}, "data": sources.DEFAULTS["data"] | {"repo": repo}}
+
+
+def test_a_version_brings_its_data(server, install):
+    """One release, one request for the list: the new program and the data
+    made for it, even in a schema only it reads."""
+    root, updates = install
+    serve_releases(server, [serve_version(server, "0.6", FILES_V2, "2026.03.01", schema=2)])
+
+    def check(self_update):
+        return schedule.check_all(updates.journal_dir, str(root), "0.4", 1, srcs=both(), self_update=self_update)
+    res = check(True)
+    assert res.program.installable and res.data.version == "2026.03.01" and res.version == "0.6"
+    assert sum("per_page" in url for url in server.hits) == 1
+    assert not check(False).data.available          # can't install that program: not its data either
+
+
+def test_data_of_the_installed_version_and_since(server, install):
+    root, updates = install
+    v = serve_version(server, "0.4", FILES_V2, "2026.02.01")
+    serve_releases(server, [v])
+    res = schedule.check_all(updates.journal_dir, str(root), "0.4", 1, srcs=both())
+    assert not res.new_program and res.data.version == "2026.02.01"     # program installed by hand, older data
+    m = manifest_for(FILES_V2, "2026.04.01")
+    server.routes[f"https://github.com/{REPO}/releases/download/data-2026.04.01/data_manifest.json"] = json.dumps(m).encode()
+    serve_releases(server, [v, release("data-2026.04.01", ["data_manifest.json"])])
+    res = schedule.check_all(updates.journal_dir, str(root), "0.4", 1, srcs=both())
+    assert res.data.version == res.version == "2026.04.01"              # the newest of both
+
+
+def staged(server, install, version="0.6"):
+    root, updates = install
+    m = manifest_for(FILES_V2, "2026.03.01")
+    for p, b in FILES_V2.items():
+        server.routes[data.file_url(m, p)] = b
+    the_plan = data.plan(m, str(root))
+    staging = data.staging_dir(updates.journal_dir, m)
+    data.download(the_plan, staging)
+    pending.write(updates.journal_dir, the_plan, staging, version)
+    return staging
+
+
+def test_pending_data_waits_for_its_program(server, install):
+    root, updates = install
+    assert pending.finish(updates, "0.4") is None                       # nothing waiting
+    staged(server, install)
+    assert pending.finish(updates, "0.4") is None                       # installer cancelled: the old program
+    assert data.local_version(str(root)) != "2026.03.01"
+    assert pending.finish(updates, "0.6")["version"] == "2026.03.01"
+    assert (root / "teams" / "a.json").read_bytes() == FILES_V2["teams/a.json"]
+    assert not (root / "old" / "gone.png").exists()
+    assert pending.finish(updates, "0.6") is None                       # once
+    updates.undo_last()
+    assert (root / "teams" / "a.json").read_bytes() == FILES_V1["teams/a.json"]
+
+
+def test_damaged_pending_data_is_left_out(server, install):
+    root, updates = install
+    staging = staged(server, install)
+    with open(os.path.join(staging, "mod_data", "teams", "a.json"), "wb") as fh:
+        fh.write(b"garbage!")
+    assert pending.finish(updates, "0.6") is None
+    assert (root / "teams" / "a.json").read_bytes() == FILES_V1["teams/a.json"]
+    assert pending.finish(updates, "0.6") is None                       # not tried at every start
+
+
+def test_config_can_name_a_test_server(tmp_path, monkeypatch):
+    """config.ini [Updates] github_url: the releases and the data files come
+    from it (packaging/update_lab.py serve-repo)."""
+    monkeypatch.delenv(releases.API_ENV, raising=False)
+    ini = tmp_path / "config.ini"
+    assert sources.github_url(str(ini)) == ""
+    ini.write_text("[Updates]\ngithub_url = http://127.0.0.1:18765/\n")
+    monkeypatch.setattr(sources, "_config_ini", lambda: str(ini))
+    assert releases.api_base() == "http://127.0.0.1:18765"
+    assert data.file_url(manifest_for({}, "1"), "teams/a b.json") == \
+        f"http://127.0.0.1:18765/raw/{REPO}/c2/data/teams/a%20b.json"
+
+
+def test_local_repository_serves_a_build(tmp_path, install, monkeypatch):
+    """update_lab.py serve-repo: a git repository and release.sh's output
+    are enough for a real update, over HTTP."""
+    import importlib.util
+    import subprocess
+    import threading
+    from http.server import ThreadingHTTPServer
+    here = os.path.dirname(os.path.abspath(__file__))
+    spec = importlib.util.spec_from_file_location(
+        "update_lab", os.path.join(here, "..", "..", "src", "packaging", "update_lab.py"))
+    lab = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lab)
+    repo, out = tmp_path / "repo", tmp_path / "out"
+    for p, b in FILES_V2.items():
+        (repo / "data" / p).parent.mkdir(parents=True, exist_ok=True)
+        (repo / "data" / p).write_bytes(b)
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t"]
+    for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "data"]):
+        subprocess.run(git + args, check=True)
+    commit = subprocess.run(git + ["rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+    out.mkdir()
+    (out / "data_manifest.json").write_text(json.dumps(manifest_for(FILES_V2, "2026.03.01", commit=commit)))
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), lab.repo_handler(str(repo), str(out)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    monkeypatch.setattr(net, "opener", _REAL_OPENER)
+    monkeypatch.setenv(releases.API_ENV, f"http://127.0.0.1:{srv.server_address[1]}")
+    try:
+        root, updates = install
+        res = schedule.check_all(updates.journal_dir, str(root), "0.4", 1, srcs=both())
+        assert res.data.version == "2026.03.01"
+        the_plan = data.plan(res.data.manifest, str(root))
+        staging = data.staging_dir(updates.journal_dir, res.data.manifest)
+        data.download(the_plan, staging)
+        data.apply(the_plan, staging, updates)
+        assert (root / "teams" / "b" / "new kit.png").read_bytes() == b"new"
+    finally:
+        srv.shutdown()
+
+
 def test_update_api_can_be_pointed_at_a_test_server(monkeypatch):
     """R08_UPDATE_API stands in for api.github.com (packaging/update_lab.py)."""
     from app.updater import releases as R
     monkeypatch.delenv(R.API_ENV, raising=False)
+    monkeypatch.setattr(sources, "github_url", lambda: "")
     assert R.api_base() == "https://api.github.com"
     monkeypatch.setenv(R.API_ENV, "http://127.0.0.1:18765/")
     assert R.api_base() == "http://127.0.0.1:18765"

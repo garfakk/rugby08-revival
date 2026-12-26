@@ -10,6 +10,7 @@ from PyQt5.QtCore import QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QPainter
 from PyQt5.QtWidgets import QGridLayout, QScrollArea, QVBoxLayout, QWidget
 
+from app.season import season_label
 from ui.broadcast import tracked_font
 from ui.editor_kit import ConfirmDialog, Note
 from ui.theme import (AWAY_TINT, BG_PANEL, BORDER, DANGER_LITE, FG_PRIMARY, FG_SECONDARY,
@@ -44,8 +45,8 @@ class TrophyCard(QWidget):
         best = min(eds, key=lambda e: (RESULT_RANK.get(e["result"], 9), e.get("place") or 99))
         self._best = (RESULT_LABEL.get(best["result"], best["result"])
                       + (f" ({ordinal(best['place'])})" if best["result"] == "pool" and best.get("place") else "")
-                      + f" · {best['season']}")
-        self.setToolTip("\n".join(f"{e['season']}: {RESULT_LABEL.get(e['result'], e['result'])}" for e in eds))
+                      + f" · {season_label(best['season'])}")
+        self.setToolTip("\n".join(f"{season_label(e['season'])}: {RESULT_LABEL.get(e['result'], e['result'])}" for e in eds))
 
     def paintEvent(self, event):
         p = QPainter(self)
@@ -160,6 +161,5 @@ def season_review(screen, summary, club_name, on_close):
     # wrapped lines: their height at the dialog's own width
     scroll.setFixedHeight(min(v.heightForWidth(width - 60) + 8, max(220, screen.height() - 300)))
     season = s.get("season", "")
-    label = f"{int(season) - 1}-{str(season)[-2:]}" if str(season).isdigit() else season
-    ConfirmDialog(screen, f"Season {label} · {club_name}", "", [("NEW SEASON", "primary", "ok")],
+    ConfirmDialog(screen, f"Season {season_label(season)} · {club_name}", "", [("NEW SEASON", "primary", "ok")],
                   lambda _r: on_close(), cancel_role="ok", content=scroll, width=width)

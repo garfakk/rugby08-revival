@@ -13,6 +13,7 @@ import uuid
 from datetime import date, datetime, timedelta
 
 from app import variants as V
+from app.season import season_label
 from app.tournament import engine, formats, scheduler, selection
 from app.tournament import reputation as REP
 from app.tournament.model import PlayerState, TeamEntry, Tournament, SCHEMA_VERSION
@@ -346,7 +347,7 @@ def build_season(career):
     league_ed = edition_upto(ds, setup["league_family"], season)
     tpl = copy.deepcopy(league_ed.template if league_ed is not None else career.data["league_template"])
     tpl["season"] = season
-    tpl["name"] = f"{tpl.get('name', 'League').rsplit(' ', 1)[0]} {int(season) - 1}-{season}"
+    tpl["name"] = f"{tpl.get('name', 'League').rsplit(' ', 1)[0]} {season_label(season)}"
     clubs = [cid for cid, c in career.clubs.items() if c["kind"] == "club"]
     rr = next(s for s in tpl["stages"] if s.get("kind", "round_robin") == "round_robin")
     gid = next(iter(rr.get("group_names") or {"A": ""}))

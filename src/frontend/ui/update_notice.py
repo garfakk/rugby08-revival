@@ -3,8 +3,7 @@ ui/update_notice.py — "UPDATE AVAILABLE" on the main menu.
 
 A small plate in the "now playing" medal's style (ui/music.py TrackMedal),
 parked against the bottom-right corner of the content column, above the
-hint bar. It shows what the startup check found (program and/or data
-version) and opens Tools > Updates on a click; pad users read where to go
+hint bar. It shows what the startup check found and opens Tools > Updates on a click; pad users read where to go
 (TOOLS › UPDATES). The owner shows it on the main menu only.
 """
 from PyQt5.QtCore import QEvent, QPoint, QRectF, Qt, pyqtSignal
@@ -36,12 +35,8 @@ class UpdateNotice(QWidget):
 
     def set_result(self, result):
         """What a schedule.Result found; nothing found hides the notice."""
-        parts = []
-        if result and result.program and result.program.available:
-            parts.append(f"PROGRAM {result.program.release.version}")
-        if result and result.data and result.data.available:
-            parts.append(f"DATA {result.data.release.version}")
-        self._line = "  ·  ".join(parts)
+        found = bool(result and result.anything)
+        self._line = (f"VERSION {result.version}" if result.new_program else "NEW DATA") if found else ""
         width = 30 + max(QFontMetrics(self._title_font).horizontalAdvance(self._line),
                          QFontMetrics(self._eyebrow_font).horizontalAdvance("UPDATE AVAILABLE  ·  TOOLS › UPDATES"))
         self.setFixedSize(max(240, min(width + 26, 560)), self.HEIGHT)

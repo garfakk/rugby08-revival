@@ -13,6 +13,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field, fields
 from typing import Optional
 
+from app.season import full_seasons
+
 SCHEMA_VERSION = 1
 
 
@@ -416,6 +418,7 @@ class Tournament:
     @classmethod
     def from_dict(cls, d):
         t = cls(**_known(cls, d))
+        t.name = full_seasons(t.name)
         t.teams = {k: TeamEntry.from_dict(v) for k, v in (d.get("teams") or {}).items()}
         t.players = {k: PlayerState.from_dict(v) for k, v in (d.get("players") or {}).items()}
         t.stages = [Stage.from_dict(s) for s in (d.get("stages") or [])]

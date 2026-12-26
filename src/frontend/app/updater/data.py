@@ -1,7 +1,8 @@
 """
-app/updater/data.py — data pack updates: download only what changed.
+app/updater/data.py — the data part of an update: download only what changed.
 
-A data release (tag data-<version>) carries data_manifest.json:
+A version of the mod (tag v<version>), or data published on its own between
+two of them (tag data-<version>), carries data_manifest.json:
 
   {"format": 1, "data_version": "2026.10.24", "schema": 1, "min_program": "0.4",
    "source": {"repo": "owner/repo", "commit": "<sha>", "prefix": "data"},
@@ -45,7 +46,7 @@ from . import net, releases
 FORMAT = 1
 LOCAL_MANIFEST = "MANIFEST.json"
 VERSION_FILE = "VERSION"
-RAW = "https://raw.githubusercontent.com"
+RAW = "https://raw.githubusercontent.com"        # a test server serves them under /raw
 WORKERS = 4
 MAX_MANIFESTS = 5          # older releases looked at when the newest needs a newer program
 # Never delivered by a data update, whatever the manifest says.
@@ -122,14 +123,17 @@ def file_url(manifest, path):
     if src.get("base_url"):
         return src["base_url"].rstrip("/") + "/" + quoted
     prefix = str(src.get("prefix") or "").strip("/")
-    return "/".join(x for x in (RAW, src["repo"], src["commit"], prefix, quoted) if x)
+    server = releases.test_server()
+    raw = f"{server}/raw" if server else RAW
+    return "/".join(x for x in (raw, src["repo"], src["commit"], prefix, quoted) if x)
 
 
 # ── checking ─────────────────────────────────────────────────────────────
 @dataclass
 class DataCheck:
     current: str = ""
-    release: object = None          # releases.Release offered, or None
+    release: object = None          # the releases.Release it comes from, or None
+    version: str = ""
     manifest: dict = None
     blocked: str = ""               # a newer release needs a newer program: which
 
@@ -138,31 +142,60 @@ class DataCheck:
         return self.release is not None
 
 
-def check(source, root, schema, program_version):
-    """The newest data release this program can use and that is newer than
-    the installed data."""
+def _manifest_of(rel, name):
+    """The data manifest `rel` carries, None when it has none."""
+    asset = rel.asset(name)
+    if not asset:
+        return None
+    try:
+        return validate(json.loads(net.get_text(asset[0])))
+    except ValueError as e:
+        raise DataUpdateError(f"{rel.tag}: unreadable data manifest ({e})") from e
+
+
+def check(source, root, schema, program_version, target=None, versions=None, fetch=releases.fetch):
+    """The newest data that is newer than this install's and that the program
+    can read. `target`: the program version installed along with it (default:
+    `program_version`, the running one). `versions`: the program's source,
+    whose releases carry data too."""
     current = local_version(root)
     out = DataCheck(current=current)
+    target = target or program_version
+    key, name = releases.version_key, source.get("manifest", "data_manifest.json")
+
+    def newer(version, than):
+        return not than or key(version) > key(than)
+
+    # the data of the version this install will be on
+    if versions:
+        for rel in releases.releases(versions["repo"], versions.get("tag_prefix", "v"), fetch):
+            if key(rel.version) > key(target):
+                continue
+            manifest = _manifest_of(rel, name)
+            if manifest:
+                if key(rel.version) == key(target):
+                    schema = int(manifest.get("schema") or schema)       # what that program reads
+                version = str(manifest.get("data_version") or "")
+                if newer(version, current) and int(manifest.get("schema") or 0) == int(schema):
+                    out.release, out.version, out.manifest = rel, version, manifest
+            if manifest or key(rel.version) <= key(program_version):
+                break
+    # newer data published since
     looked = 0
-    for rel in releases.releases(source["repo"], source.get("tag_prefix", "data-")):
-        if current and releases.version_key(rel.version) <= releases.version_key(current):
+    for rel in releases.releases(source["repo"], source.get("tag_prefix", "data-"), fetch):
+        if not newer(rel.version, out.version or current):
             break
-        asset = rel.asset(source.get("manifest", "data_manifest.json"))
-        if not asset:
+        if not rel.asset(name):
             continue
         looked += 1
         if looked > MAX_MANIFESTS:
             break
-        try:
-            manifest = validate(json.loads(net.get_text(asset[0])))
-        except ValueError as e:
-            raise DataUpdateError(f"{rel.tag}: unreadable data manifest ({e})") from e
+        manifest = _manifest_of(rel, name)
         needs = str(manifest.get("min_program") or "")
-        if int(manifest.get("schema") or 0) != int(schema) or (
-                needs and releases.version_key(program_version) < releases.version_key(needs)):
+        if int(manifest.get("schema") or 0) != int(schema) or (needs and key(target) < key(needs)):
             out.blocked = out.blocked or (needs or "a newer version")
             continue
-        out.release, out.manifest = rel, manifest
+        out.release, out.version, out.manifest = rel, rel.version, manifest
         break
     return out
 

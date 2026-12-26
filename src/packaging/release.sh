@@ -122,4 +122,4 @@ cat > "$OUT/manifest.json" <<JSON
  "built": "$(date -u +%FT%TZ)", "git": "$(git -C "$SRC" rev-parse --short HEAD 2>/dev/null || echo none)"}
 JSON
 echo; ls -la "$OUT"/R08Revival_*.exe "$OUT"/R08Revival_*.zip "$OUT"/data_manifest.json 2>/dev/null
-echo; echo "Publish (GitHub Releases, online updates): $HERE/publish.sh program|data"
+echo; echo "Publish (GitHub Releases, online updates): $HERE/publish.sh version|data"

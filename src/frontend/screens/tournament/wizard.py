@@ -128,7 +128,7 @@ class CompetitionCard(ActivatableCard):
 
     def _title(self):
         """The competition's name, without an edition's year or season
-        ("Six Nations", "Champions Cup" for "Champions Cup 2023-24")."""
+        ("Six Nations", "Champions Cup" for "Champions Cup 2023-2024")."""
         name = str(self.editions[-1].template.get("name", self.tid))
         label = self.editions[-1].label
         if label and name.endswith(label):

@@ -12,9 +12,9 @@
     "2008": {
       "template": {
         "id": "heineken_cup_2008",
-        "name": "Heineken Cup 2007-08",
+        "name": "Heineken Cup 2007-2008",
         "order": 50.0,
-        "description": "The real 2007-08 draw: 24 clubs in six pools of four, home and away; the six pool winners and the two best runners-up into quarter-finals seeded 1-8 (1 v 8, 2 v 7, 3 v 6, 4 v 5, at the higher seed's ground), semi-finals as drawn that year (home ground of the drawn side) and the final at the Millennium Stadium, Cardiff. Clubs missing from the data are left out.",
+        "description": "The real 2007-2008 draw: 24 clubs in six pools of four, home and away; the six pool winners and the two best runners-up into quarter-finals seeded 1-8 (1 v 8, 2 v 7, 3 v 6, 4 v 5, at the higher seed's ground), semi-finals as drawn that year (home ground of the drawn side) and the final at the Millennium Stadium, Cardiff. Clubs missing from the data are left out.",
         "match_type": "european_cup",
         "variant": "european_cup",
         "venue": "home",
@@ -206,9 +206,9 @@
     "2009": {
       "template": {
         "id": "heineken_cup_2009",
-        "name": "Heineken Cup 2008-09",
+        "name": "Heineken Cup 2008-2009",
         "order": 50.01,
-        "description": "The real 2008-09 draw: 24 clubs in six pools of four, home and away; the six pool winners and the two best runners-up into quarter-finals seeded 1-8 (1 v 8, 2 v 7, 3 v 6, 4 v 5, at the higher seed's ground), semi-finals as drawn that year (home ground of the drawn side) and the final at the Murrayfield, Edinburgh. Clubs missing from the data are left out.",
+        "description": "The real 2008-2009 draw: 24 clubs in six pools of four, home and away; the six pool winners and the two best runners-up into quarter-finals seeded 1-8 (1 v 8, 2 v 7, 3 v 6, 4 v 5, at the higher seed's ground), semi-finals as drawn that year (home ground of the drawn side) and the final at the Murrayfield, Edinburgh. Clubs missing from the data are left out.",
         "match_type": "european_cup",
         "variant": "european_cup",
         "venue": "home",
@@ -400,9 +400,9 @@
     "2010": {
       "template": {
         "id": "heineken_cup_2010",
-        "name": "Heineken Cup 2009-10",
+        "name": "Heineken Cup 2009-2010",
         "order": 50.02,
-        "description": "The real 2009-10 draw: 24 clubs in six pools of four, home and away; the six pool winners and the two best runners-up into quarter-finals seeded 1-8 (1 v 8, 2 v 7, 3 v 6, 4 v 5, at the higher seed's ground), semi-finals as drawn that year (home ground of the drawn side) and the final at the Stade de France, Saint-Denis. Clubs missing from the data are left out.",
+        "description": "The real 2009-2010 draw: 24 clubs in six pools of four, home and away; the six pool winners and the two best runners-up into quarter-finals seeded 1-8 (1 v 8, 2 v 7, 3 v 6, 4 v 5, at the higher seed's ground), semi-finals as drawn that year (home ground of the drawn side) and the final at the Stade de France, Saint-Denis. Clubs missing from the data are left out.",
         "match_type": "european_cup",
         "variant": "european_cup",
         "venue": "home",

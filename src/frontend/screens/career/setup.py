@@ -16,6 +16,7 @@ from app.career import world, worldleague
 from app.career.data import wrap
 from app.career.session import CareerSession
 from app.screen_base import Screen
+from app.season import season_label
 from shared.log import get_logger
 from ui.broadcast import Card, HintBar, page_header
 from ui.editor_kit import ChoiceField, ConfirmDialog, FieldGrid, SegmentField, compact_button
@@ -27,10 +28,6 @@ ROLES = {"club": "Club", "both": "Club + nation", "national": "Nation"}
 DIFFICULTY = {"relaxed": "Easy", "standard": "Normal", "hardcore": "Hard"}
 YES_NO = {"yes": "Yes", "no": "No"}
 WORLD_LEAGUE = "world_league"
-
-
-def season_label(s):
-    return f"{int(s) - 1}-{str(s)[-2:]}"
 
 
 class CareerSetupScreen(Screen):

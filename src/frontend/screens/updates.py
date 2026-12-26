@@ -1,20 +1,17 @@
 """
 screens/updates.py — Updates
 =============================
-Online (app/updater), two cards with their own versions:
-
-  PROGRAM   the newest program release on GitHub: DOWNLOAD & INSTALL fetches
-            the program-only installer, checks it against the release's
-            SHA256SUMS, then (after a last confirmation) starts it on this
-            folder and closes the mod; the installer opens it again.
-            RELEASE PAGE opens the release in the browser instead.
-  DATA      the newest data release this program can read: only the files
-            that differ from this install are downloaded (verified, then
-            applied with backups, so it can be undone below).
+Online (app/updater): one card, one UPDATE button for the program and the
+data together. It downloads the data files that differ from this install and,
+for a new version, its program installer, all verified. New data alone is
+applied at once (with backups, so it can be undone below); a new version asks
+before closing the mod, its installer opens the mod again, and the data is
+applied at that first start (app/updater/pending.py). RELEASE PAGE opens the
+release in the browser.
 
 CHECK NOW asks GitHub again (the startup check does it once a day, see
-main.py). Running from source, both are updated with git and only the check
-is offered.
+main.py). Running from source, the mod is updated with git and only the
+check is offered.
 
 From a file (app/updates.py): install an update zip or folder of new and
 replaced files, fixed team / player records; what it would change is shown
@@ -31,7 +28,7 @@ from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QScrollArea, QVBoxLayout
 
 from app.screen_base import Screen
 from app.updater import data as data_update
-from app.updater import program, schedule
+from app.updater import pending, program, releases, schedule
 from app.updates import UpdateError, default_updates
 from ui.background import Job
 from ui.broadcast import HintBar, display_label, page_header, scroll_wrap
@@ -76,8 +73,8 @@ class _Bar(QWidget):
         p.fillRect(0, 0, int(self.width() * self._v), self.height(), QColor(ACCENT))
 
 
-class _ChannelCard(SectionCard):
-    """One online channel: title, version line, detail line, progress, buttons."""
+class _UpdateCard(SectionCard):
+    """The online update: title, version line, detail line, progress, buttons."""
 
     def __init__(self, title, screen):
         super().__init__(title)
@@ -173,10 +170,8 @@ class UpdatesScreen(Screen):
         self.checked_note = Note("", color=FG_TERTIARY, size=T_LABEL)
         top.addWidget(self.checked_note, stretch=1)
         left.addLayout(top)
-        self.program_card = _ChannelCard("program", self)
-        self.data_card = _ChannelCard("data", self)
-        left.addWidget(self.program_card)
-        left.addWidget(self.data_card)
+        self.online = _UpdateCard("online", self)
+        left.addWidget(self.online)
 
         left.addSpacing(6)
         left.addWidget(Note("FROM A FILE", color=FG_TERTIARY, size=T_LABEL))
@@ -304,13 +299,12 @@ class UpdatesScreen(Screen):
     def check_now(self):
         if self._busy():
             return
-        self.program_card.show_state("Checking…")
-        self.data_card.show_state("Checking…")
+        self.online.show_state("Checking…")
         updates_dir, mod_data = self.updates.journal_dir, self.updates.roots["mod_data"]
 
         def work(_report, _cancelled):
             return schedule.check_all(updates_dir, mod_data, self.program_version, self.schema,
-                                      srcs=self.sources)
+                                      srcs=self.sources, self_update=self.program_supported)
 
         def done(result):
             self._idle()
@@ -318,72 +312,60 @@ class UpdatesScreen(Screen):
 
         def failed(err):
             self._idle()
-            self.program_card.show_state("Couldn't check", err, DANGER_LITE)
-            self.data_card.show_state("Couldn't check", err, DANGER_LITE)
+            self.online.show_state("Couldn't check", err, DANGER_LITE)
         self._run(work, done, failed, name="update-check")
+
+    def _installed(self):
+        """What is installed, in one line."""
+        data = data_update.local_version(self.updates.roots["mod_data"])
+        return f"Version {self.program_version}" + (f"  ·  data {data}" if data else "")
 
     def _show_result(self):
         r = self.result
-        self.checked_note.setText(
-            f"Last checked {_ago(r.checked_at) if r else _ago(schedule.last_checked(self.updates.journal_dir))}")
+        checked = f"Last checked {_ago(r.checked_at if r else schedule.last_checked(self.updates.journal_dir))}"
+        server = releases.test_server()
+        self.checked_note.setText(f"{checked}  ·  {server}" if server else checked)
+        card = self.online
         if r is None:
-            self.program_card.show_state(f"Version {self.program_version}", "Not checked yet.")
-            current = data_update.local_version(self.updates.roots["mod_data"]) or "unknown"
-            self.data_card.show_state(f"Version {current}", "Not checked yet.")
-            return
-        self._show_program(r)
-        self._show_data(r)
-
-    def _show_program(self, r):
-        card, c = self.program_card, r.program
-        if r.program_error:
-            card.show_state(f"Version {self.program_version}", f"Couldn't check: {r.program_error}", DANGER_LITE)
-            return
-        if not c or not c.available:
-            card.show_state(f"Version {self.program_version}", "Up to date.", GREEN)
-            return
-        head = f"{c.current}  →  {c.release.version} available"
-        page = ("RELEASE PAGE", "neutral", lambda: QDesktopServices.openUrl(QUrl(c.release.url)))
-        notes = _first_lines(c.release.notes)
-        if not self.program_supported:
-            card.show_state(head, (notes + "\n" if notes else "") + "Running from source: update with git.",
-                            WARN, [page])
-        elif c.problem:
-            card.show_state(head, c.problem, WARN, [page])
+            card.show_state(self._installed(), "Not checked yet.")
+        elif r.anything:
+            self._show_update(r)
+        elif r.error:
+            card.show_state(self._installed(), f"Couldn't check: {r.error}", DANGER_LITE)
+        elif r.data and r.data.blocked:
+            card.show_state(self._installed(), f"The new data needs version {r.data.blocked} or later.", WARN)
         else:
-            size = data_update.human_size(c.installer[2]) if c.installer[2] else ""
-            card.show_state(head, notes + (f"\nInstaller: {size}" if size else ""), FG_SECONDARY,
-                            [("DOWNLOAD & INSTALL", "primary", self._program_update), page])
+            card.show_state(self._installed(), "Up to date.", GREEN)
 
-    def _show_data(self, r):
-        card, c = self.data_card, r.data
-        if r.data_error:
-            card.show_state("Data", f"Couldn't check: {r.data_error}", DANGER_LITE)
+    def _show_update(self, r):
+        card = self.online
+        release = r.program.release if r.new_program else r.data.release
+        head = (f"Version {r.program.current}  →  {r.version}" if r.new_program
+                else f"Data {r.data.current or 'unknown'}  →  {r.version}")
+        lines = [_first_lines(release.notes)]
+        page = ([("RELEASE PAGE", "neutral", lambda: QDesktopServices.openUrl(QUrl(release.url)))]
+                if release.url else [])
+        with_program = self.program_supported and r.new_program and r.program.installable
+        with_data = self.data_supported and r.new_data
+        if not with_program and not with_data:
+            lines.append(r.program.problem if self.program_supported and r.new_program
+                         else "Running from source: update with git.")
+            card.show_state(head, "\n".join(x for x in lines if x), WARN, page)
             return
-        current = (c.current if c else "") or "unknown"
-        if not c or not c.available:
-            blocked = (f"A newer data release needs program {c.blocked} or later. Update the program first."
-                       if c and c.blocked else "Up to date.")
-            card.show_state(f"Version {current}", blocked, WARN if c and c.blocked else GREEN)
+        if with_data and (self._data_plan is None or self._data_plan.manifest is not r.data.manifest):
+            card.show_state(head, "Comparing with your data…")
+            self._plan_data(r.data)
             return
-        head = f"{current}  →  {c.release.version} available"
-        notes = _first_lines(c.release.notes)
-        if not self.data_supported:
-            card.show_state(head, (notes + "\n" if notes else "") + "Running from source: update with git.", WARN)
-            return
-        if self._data_plan is not None and self._data_plan.manifest is c.manifest:
-            p = self._data_plan
-            if p.empty:
-                card.show_state(head, "Your data already has every file of this release.", GREEN,
-                                [("MARK AS UPDATED", "neutral", self._data_update)])
-            else:
-                card.show_state(head, (notes + "\n" if notes else "") + p.summary() + ".", FG_SECONDARY,
-                                [("UPDATE DATA", "primary", self._data_update)])
-            return
-        card.show_state(head, "Comparing with your data…")
-        self._plan_data(c)
+        colour = FG_SECONDARY
+        if r.data_error or (r.new_program and not with_program):      # half of it only: say why
+            lines.append(r.data_error or r.program.problem or "The program is updated with git.")
+            colour = WARN
+        size = (self._data_plan.bytes if with_data else 0) + (r.program.installer[2] if with_program else 0)
+        lines.append(f"Download: {data_update.human_size(size)}" if size else "Nothing to download.")
+        card.show_state(head, "\n".join(x for x in lines if x), colour,
+                        [("UPDATE", "primary", lambda: self._update(with_program, with_data))] + page)
 
-    # ── online: data ────────────────────────────────────────────────────
+    # ── online: updating ────────────────────────────────────────────────
     def _plan_data(self, c):
         if self._busy():
             return
@@ -394,107 +376,92 @@ class UpdatesScreen(Screen):
 
         def progress(args):
             i, n = args
-            self.data_card.bar.set_value(i / max(1, n))
-            self.data_card.detail.setText(f"Checking your data files… {i} / {n}")
-            self.data_card.detail.show()
+            self.online.bar.set_value(i / max(1, n))
+            self.online.detail.setText(f"Checking your data files… {i} / {n}")
+            self.online.detail.show()
 
         def done(the_plan):
             self._idle()
             self._data_plan = the_plan
-            self._show_data(self.result)
+            self._show_result()
 
         def failed(err):
             self._idle()
-            self.data_card.show_state("Data", f"Couldn't compare: {err}", DANGER_LITE)
+            self.online.show_state(self._installed(), f"Couldn't compare: {err}", DANGER_LITE)
         self._run(work, done, failed, progress, name="data-plan")
 
-    def _data_update(self):
-        if self._busy() or self._data_plan is None:
+    def _update(self, with_program, with_data):
+        """Download everything, then install: the data now, or the program
+        first and the data at its first start."""
+        if self._busy() or not self.result:
             return
-        the_plan, card = self._data_plan, self.data_card
-        staging = data_update.staging_dir(self.updates.journal_dir, the_plan.manifest)
-        updates = self.updates
+        c, card, updates = self.result.program, self.online, self.updates
+        the_plan = self._data_plan if with_data else None
+        staging = data_update.staging_dir(updates.journal_dir, the_plan.manifest) if the_plan else ""
+        data_bytes = the_plan.bytes if the_plan else 0
+        total = data_bytes + (c.installer[2] if with_program else 0)
 
         def work(report, cancelled):
-            data_update.download(the_plan, staging, progress=lambda *a: report(*a), cancel=cancelled)
-            report("apply")
+            if the_plan:
+                data_update.download(the_plan, staging, cancel=cancelled,
+                                     progress=lambda _f, _n, got, _t: report(got))
+            if with_program:
+                return program.download(c, os.path.join(updates.journal_dir, "downloads"), cancel=cancelled,
+                                        progress=lambda got, _t: report(data_bytes + got))
+            report(None)
             return data_update.apply(the_plan, staging, updates)
 
         def progress(args):
-            if args == ("apply",):
+            if args == (None,):
                 card.detail.setText("Installing…")
                 return
-            files, nfiles, done_b, total_b = args
-            card.bar.set_value(done_b / max(1, total_b))
-            card.detail.setText(f"{files} / {nfiles} files · {data_update.human_size(done_b)} of "
-                                f"{data_update.human_size(total_b)}")
+            card.bar.set_value(args[0] / max(1, total))
+            card.detail.setText(f"Downloading… {data_update.human_size(args[0])} of "
+                                f"{data_update.human_size(total)}")
 
-        def done(entry):
+        def done(result):
             self._idle()
+            if with_program:
+                self._show_result()
+                self._confirm_install(c, result, the_plan, staging)
+                return
             self._data_plan = None
-            v = the_plan.manifest.get("data_version", "")
+            self.result.data = None
             self.reload()
-            self._apply(f"Data {v} installed ({entry['summary']}).", GREEN,
-                        lambda note: card.show_state(f"Version {v}", f"Installed. {note}".strip(), GREEN))
+            self._apply(f"Data {the_plan.manifest.get('data_version', '')} installed ({result['summary']}).", GREEN,
+                        lambda note: card.show_state(self._installed(), f"Installed. {note}".strip(), GREEN))
 
         def failed(err):
             self._idle()
-            if not err:
-                self._show_data(self.result)
-                self._say("Data update cancelled. It can resume where it stopped.", WARN)
-            else:
-                self._show_data(self.result)
-                self._say(f"Data update failed: {err}", DANGER_LITE)
-        card.show_state(card.headline.text(), "Starting…", FG_SECONDARY,
-                        [("CANCEL", "neutral", lambda: self._job and self._job.cancel())])
-        card.bar.set_value(0)
-        self._run(work, done, failed, progress, name="data-update")
-
-    # ── online: program ─────────────────────────────────────────────────
-    def _program_update(self):
-        c = self.result.program if self.result else None
-        if self._busy() or not c or not c.installer:
-            return
-        card = self.program_card
-        dest = os.path.join(self.updates.journal_dir, "downloads")
-
-        def work(report, cancelled):
-            return program.download(c, dest, progress=lambda n, total: report(n, total), cancel=cancelled)
-
-        def progress(args):
-            n, total = args
-            card.bar.set_value(n / max(1, total))
-            card.detail.setText(f"Downloading… {data_update.human_size(n)} of {data_update.human_size(total)}")
-
-        def done(path):
-            self._idle()
-            self._show_program(self.result)
-            self._confirm_install(c, path)
-
-        def failed(err):
-            self._idle()
-            self._show_program(self.result)
+            self._show_result()
             if err:
-                self._say(f"Program update download failed: {err}", DANGER_LITE)
+                self._say(f"Update failed: {err}", DANGER_LITE)
+            else:
+                self._say("Update cancelled. It can resume where it stopped.", WARN)
         card.show_state(card.headline.text(), "Starting…", FG_SECONDARY,
                         [("CANCEL", "neutral", lambda: self._job and self._job.cancel())])
         card.bar.set_value(0)
-        self._run(work, done, failed, progress, name="program-download")
+        self._run(work, done, failed, progress, name="update")
 
-    def _confirm_install(self, c, path):
+    def _confirm_install(self, c, path, the_plan, staging):
         def go(role):
             self._dialog = None
             if role != "ok":
                 return
+            updates_dir = self.updates.journal_dir
             try:
+                pending.clear(updates_dir)
+                if the_plan:
+                    pending.write(updates_dir, the_plan, staging, c.release.version)
                 program.launch(path, self.app_dir)
-            except program.ProgramUpdateError as e:
+            except (OSError, program.ProgramUpdateError) as e:
+                pending.clear(updates_dir)
                 self._say(str(e), DANGER_LITE)
                 return
             self.on_quit()
         self._dialog = ConfirmDialog(
             self, f"Install version {c.release.version}?",
-            "The mod will close, update and reopen. Your data, settings and tournaments are kept.",
+            "The mod will close, update and reopen. Your settings and tournaments are kept.",
             [("LATER", "neutral", "cancel"), ("INSTALL NOW", "primary", "ok")], go)
 
     # ── from a file ─────────────────────────────────────────────────────
@@ -552,7 +519,7 @@ class UpdatesScreen(Screen):
             except UpdateError as e:
                 self._say(str(e), DANGER_LITE)
                 return
-            self._data_plan = None
+            self._data_plan = self.result = None        # what it offered is no longer true
             self.reload()
             self._show_result()
             self._apply(f"Uninstalled {entry['name']}.", WARN)

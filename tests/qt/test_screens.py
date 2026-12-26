@@ -324,6 +324,26 @@ def _settings_rows(screen, tab):
     return {row.label.text(): row for row in screen._rows[TABS.index(tab)]}
 
 
+def test_settings_video_referee(window, qapp, monkeypatch):
+    """Settings > Gameplay > Video Referee (TMO), back on with the tab's reset."""
+    from shared.user_prefs import user_prefs
+    from screens.settings import TABS
+    monkeypatch.setattr(user_prefs, "save", lambda: None)
+    for attr in ("tmo", "squad_23", "wind_mode", "difficulty", "lineout_jump", "tactics_mod", "coin_toss",
+                 "referee_strictness"):
+        monkeypatch.setattr(user_prefs, attr, getattr(user_prefs, attr))
+    window.show_settings()
+    qapp.processEvents()
+    row = _settings_rows(window.screen_settings, "Gameplay")["Video Referee (TMO)"]
+    before = user_prefs.tmo
+    row._toggle()
+    assert user_prefs.tmo is not before
+    user_prefs.tmo = False
+    window.screen_settings.reset_tab(TABS.index("Gameplay"))
+    assert user_prefs.tmo is True
+    window.show_main()
+
+
 def test_settings_tabs_and_reset(window, qapp):
     """Tabs by topic; resetting a tab puts its settings back to their defaults."""
     from shared.game_profile import game_profile

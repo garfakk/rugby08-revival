@@ -9,9 +9,9 @@
   "pitch_logo": "assets/pitch_logos/pitch_logo_%.png",
   "template": {
     "id": "european_cup_2024",
-    "name": "Champions Cup 2023-24",
+    "name": "Champions Cup 2023-2024",
     "order": 51,
-    "description": "The real 2023-24 draw: 24 clubs in four pools of six (each plays the five others once), the top four of each pool into a round of 16 seeded as in the real competition, quarter-finals, semi-finals and the final at a neutral ground. Clubs missing from the data are left out.",
+    "description": "The real 2023-2024 draw: 24 clubs in four pools of six (each plays the five others once), the top four of each pool into a round of 16 seeded as in the real competition, quarter-finals, semi-finals and the final at a neutral ground. Clubs missing from the data are left out.",
     "match_type": "european_cup",
     "branding": "5003",
     "variant": "european_cup",

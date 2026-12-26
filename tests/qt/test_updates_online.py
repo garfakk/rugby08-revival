@@ -1,6 +1,6 @@
-"""screens/updates.py, Online: the program and data cards against a fake
-GitHub (net.opener), from check to applied data update and to the program
-installer being started (stubbed) with the mod closing."""
+"""screens/updates.py, Online: one card, one UPDATE for the program and the data,
+against a fake GitHub (net.opener): new data applied at once, a new version's
+installer started (stubbed) with the mod closing and its data waiting for it."""
 import hashlib
 import io
 import json
@@ -10,7 +10,7 @@ import urllib.error
 import pytest
 
 from app.updater import data as data_update
-from app.updater import net, program, releases
+from app.updater import net, pending, program, releases
 
 pytestmark = pytest.mark.qt
 REPO = "owner/game"
@@ -104,57 +104,88 @@ def _buttons(card):
     return [b.text() for b in card.buttons if b.isVisible()]
 
 
-def test_check_then_update_data(qapp, screen):
-    assert "Not checked yet" in screen.data_card.detail.text()
+def _data_only(github):
+    url = f"{releases.API}/repos/{REPO}/releases?per_page=50"
+    github[url] = json.dumps([r for r in json.loads(github[url]) if r["tag_name"].startswith("data-")]).encode()
+
+
+def test_new_data_alone_is_applied_at_once(qapp, screen, github):
+    _data_only(github)
+    card = screen.online
+    assert "Not checked yet" in card.detail.text()
+    assert "0.4" in card.headline.text() and "2026.01.01" in card.headline.text()
     screen.check_now()
-    _until(qapp, lambda: "UPDATE DATA" in _buttons(screen.data_card))
-    assert "2026.01.01" in screen.data_card.headline.text() and "2026.02.01" in screen.data_card.headline.text()
-    assert "2 files to download" in screen.data_card.detail.text()
-    assert "0.4" in screen.program_card.headline.text() and "0.5" in screen.program_card.headline.text()
-    assert "Better things" in screen.program_card.detail.text()            # release notes, marks dropped
-    screen.data_card.buttons[0].click()
-    _until(qapp, lambda: "Installed" in screen.data_card.detail.text())
+    _until(qapp, lambda: _buttons(card) == ["UPDATE"])
+    assert "2026.01.01" in card.headline.text() and "2026.02.01" in card.headline.text()
+    assert "New season" in card.detail.text() and "Download: 6 B" in card.detail.text()
+    card.buttons[0].click()
+    _until(qapp, lambda: "Installed" in card.detail.text())
     assert (screen.mod / "teams" / "a.json").read_bytes() == b"v2!"
     assert (screen.mod / "teams" / "b.png").read_bytes() == b"png"
     assert data_update.local_version(str(screen.mod)) == "2026.02.01"
-    assert screen.undo_btn.isEnabled()                                      # undo, as for any update
+    assert screen.undo_btn.isEnabled() and screen.quits == []               # undo, as for any update
 
 
-def test_program_update_downloads_verifies_and_hands_over(qapp, screen, monkeypatch):
-    launched = []
-    monkeypatch.setattr(program, "launch", lambda path, app_dir: launched.append((path, app_dir)))
+def test_one_update_for_program_and_data(qapp, screen, monkeypatch):
+    launched, card = [], screen.online
+    monkeypatch.setattr(program, "launch", lambda path, app_dir: launched.append(path))
     screen.check_now()
-    _until(qapp, lambda: "DOWNLOAD && INSTALL" in _buttons(screen.program_card))
-    screen.program_card.buttons[0].click()
+    _until(qapp, lambda: _buttons(card) == ["UPDATE", "RELEASE PAGE"])
+    assert "0.4" in card.headline.text() and "0.5" in card.headline.text()
+    assert "Better things" in card.detail.text()                            # release notes, marks dropped
+    assert "Download: 16 B" in card.detail.text()                           # installer and data files
+    card.buttons[0].click()
+    _until(qapp, lambda: screen._dialog is not None)
+    screen._dialog.choose("cancel")                                         # LATER: nothing changes
+    assert not launched and not screen.quits and pending.finish(screen.updates, "0.5") is None
+    card.buttons[0].click()
     _until(qapp, lambda: screen._dialog is not None)
     screen._dialog.choose("ok")
-    assert launched and launched[0][0].endswith("R08Revival_0.5_program_only.exe")
+    assert launched and launched[0].endswith("R08Revival_0.5_program_only.exe")
     assert screen.quits == [True]
+    # the data waits for the new program, which applies it at its first start
+    assert (screen.mod / "teams" / "a.json").read_bytes() == b"v1"
+    assert pending.finish(screen.updates, "0.5")
+    assert (screen.mod / "teams" / "a.json").read_bytes() == b"v2!"
+
+
+def test_failed_download_changes_nothing(qapp, screen, github):
+    _data_only(github)
+    screen.check_now()
+    _until(qapp, lambda: _buttons(screen.online) == ["UPDATE"])
+    for url in [u for u in github if u.endswith("b.png")]:
+        github[url] = b"bad"[::-1]
+    screen.online.buttons[0].click()
+    _until(qapp, lambda: "Update failed" in screen.status.text())
+    assert (screen.mod / "teams" / "a.json").read_bytes() == b"v1"
+    assert _buttons(screen.online) == ["UPDATE"]
 
 
 def test_from_source_only_points_to_git(qapp, screen):
     screen.program_supported = screen.data_supported = False
     screen.check_now()
-    _until(qapp, lambda: "git" in screen.data_card.detail.text())
-    assert "git" in screen.program_card.detail.text()
-    assert _buttons(screen.program_card) == ["RELEASE PAGE"]
-    assert _buttons(screen.data_card) == []
+    _until(qapp, lambda: "git" in screen.online.detail.text())
+    assert _buttons(screen.online) == ["RELEASE PAGE"]
 
 
 def test_offline_says_so(qapp, screen, github):
     github.clear()
     screen.check_now()
-    _until(qapp, lambda: "Couldn't check" in screen.data_card.detail.text())
-    assert "Couldn't check" in screen.program_card.detail.text()
+    _until(qapp, lambda: "Couldn't check" in screen.online.detail.text())
     assert screen.check_btn.isEnabled()
 
 
-def test_startup_notice(qapp, screen):
+def test_startup_notice(qapp, screen, github):
     from app.updater import schedule
     from ui.update_notice import UpdateNotice
-    res = schedule.check_all(screen.updates.journal_dir, str(screen.mod), "0.4", 1, srcs=screen.sources)
+
+    def check():
+        return schedule.check_all(screen.updates.journal_dir, str(screen.mod), "0.4", 1, srcs=screen.sources)
     notice = UpdateNotice(screen)
-    notice.set_result(res)
-    assert notice.has_news and "PROGRAM 0.5" in notice._line and "DATA 2026.02.01" in notice._line
+    notice.set_result(check())
+    assert notice.has_news and notice._line == "VERSION 0.5"
+    _data_only(github)
+    notice.set_result(check())
+    assert notice._line == "NEW DATA"
     notice.set_result(schedule.Result())
     assert not notice.has_news

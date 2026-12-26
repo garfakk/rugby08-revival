@@ -50,10 +50,15 @@ class ProgramCheck:
     def available(self):
         return self.release is not None
 
+    @property
+    def installable(self):
+        """A newer version whose installer can be downloaded and run here."""
+        return self.available and bool(self.installer)
 
-def check(source, current):
+
+def check(source, current, fetch=releases.fetch):
     out = ProgramCheck(current=current)
-    rel = releases.latest(source["repo"], source.get("tag_prefix", "v"), current)
+    rel = releases.latest(source["repo"], source.get("tag_prefix", "v"), current, fetch=fetch)
     if rel is None:
         return out
     out.release = rel

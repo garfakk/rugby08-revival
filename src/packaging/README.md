@@ -54,23 +54,30 @@ Wine quirk: always run with `</dev/null` and pipe output (`| cat`), never `> fil
 
 ## Publishing updates (online updates in the mod)
 The mod checks GitHub Releases (Tools › Updates, and once a day at startup: Settings ›
-Check For Updates). Program and data have separate life cycles and tags:
+Check For Updates) and offers **one update**, program and data together:
 
-| channel | tag | assets | what the mod does |
-|---|---|---|---|
-| program | `v<APP_VERSION>` | `R08Revival_<v>_program_only.exe`, `SHA256SUMS`, `manifest.json` (+ full setup, portable zip) | downloads the program-only installer, checks it against `SHA256SUMS`, closes itself and runs it visibly (`/SILENT /DIR=<install> /RELAUNCH=1`); the installer reopens the mod |
-| data | `data-<DATA_VERSION>` | `data_manifest.json` (+ data setup) | downloads **only the files that differ** from the install, each verified against its sha256, from `raw.githubusercontent.com/<repo>/<commit>/<prefix>/<path>`, then applies them with backups (undoable) |
+| release | tag | assets |
+|---|---|---|
+| a version | `v<APP_VERSION>` | `R08Revival_<v>_program_only.exe`, `SHA256SUMS`, `data_manifest.json`, `manifest.json` (+ full setup, portable zip, data setup) |
+| only new data | `data-<DATA_VERSION>` | `data_manifest.json` (+ data setup) |
+
+What UPDATE does: downloads **only the data files that differ** from the install, each verified
+against its sha256, from `raw.githubusercontent.com/<repo>/<commit>/<prefix>/<path>`, and, for a
+new version, the program-only installer, checked against `SHA256SUMS`. New data alone is applied at
+once, with backups (undoable). For a version the mod closes, runs the installer visibly
+(`/SILENT /DIR=<install> /RELAUNCH=1`), which reopens it, and the data is applied at that first
+start (`user_data/updates/pending.json`). Mods up to 0.5 take the program first, then the data.
 
     ./release.sh                 # builds; the data step writes data_manifest.json + mod_data/MANIFEST.json
-    ./publish.sh program         # gh release create v<ver> ...
-    ./publish.sh data            # gh release create data-<ver> ... --target <data commit>
+    ./publish.sh version         # gh release create v<ver> ...
+    ./publish.sh data            # new data between two versions: data-<ver> --target <data commit>
 
 - `gen_data_manifest.py` refuses data that is not exactly the committed data (git blob ids
   compared with `git ls-tree`): commit **and push** the data before building, since users fetch
   files from that commit. `publish.sh` checks the commits are pushed.
-- A data release is offered only to programs with the same `DATA_SCHEMA`; set
+- Data published on its own is offered only to programs with the same `DATA_SCHEMA`; set
   `DATA_MIN_PROGRAM=<ver>` for `release.sh` when a data release needs a newer program.
-  Bumping `DATA_SCHEMA` means: publish the program first, then the data for it.
+  Bumping `DATA_SCHEMA` means publishing a version, which brings its data along.
 - An install's `mod_data/MANIFEST.json` records what it has; installs from before it are hashed
   once by the mod (only files of the expected size).
 - Data updates never write executables or scripts (`.exe .dll .bat .ps1 ...` are refused) nor
@@ -87,10 +94,21 @@ Check For Updates). Program and data have separate life cycles and tags:
 `python src/packaging/update_lab.py` builds a sandbox install (`../rugby08-update-lab`, the data
 pack as symlinks: your repo data is never written) and a fake GitHub on localhost
 (`R08_UPDATE_API`). `setup` once, then e.g. `edit teams/England/england.json`,
-`publish-data 2026.11.10`, `publish-program 0.4`, `run` (starts the mod on the sandbox and checks at
+`publish 0.6 --data 2026.11.10` (or `publish-data` / `publish-program` alone), `run` (starts the mod on the sandbox and checks at
 start). `--corrupt PATH`, `--min-program`, `--schema`, `--bad-sums`, `--no-installer` and
 `unpublish` simulate broken releases; `status` and `reset` show and rewind the lab. See the
 script's `--help`.
+
+### Trying updates from the local repository
+`python src/packaging/update_lab.py serve-repo` answers in GitHub's place with what `release.sh`
+last built (`~/r08-build/out`) and the data files of this git repository, pushed or not. In
+`user_data/config.ini` of the install to test:
+
+    [Updates]
+    github_url = http://127.0.0.1:18765
+
+The Updates screen then shows that address. Debugging only: it is not in `config.ini.example`. From
+another machine or VM: `serve-repo --host 0.0.0.0` and this machine's address.
 
 ### Antivirus
 What the updater does to stay clear of heuristics: the running exe never rewrites itself or

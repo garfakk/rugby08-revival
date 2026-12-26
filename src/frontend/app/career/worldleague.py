@@ -23,6 +23,7 @@ divisions, then the cup (career.league is your division).
 import random
 from datetime import date
 
+from app.season import season_label
 from app.tournament import custom, standings
 from app.tournament.strength import group_of
 
@@ -344,10 +345,6 @@ def _biggest_stadium(career):
     return str(best[0]) if best[0] else ""
 
 
-def _season_label(season):
-    return f"{int(season) - 1}-{str(season)[-2:]}"
-
-
 def _cup_order(career):
     """Seeds: by division, then last season's place (or rating)."""
     wl = career.data["wl"]
@@ -363,7 +360,7 @@ def build_season(career):
     """The four divisions and the cup of the current season."""
     wl = career.data["wl"]
     season = career.season
-    label = _season_label(season)
+    label = season_label(season)
     tours = []
     mine = my_division(career)
     for d in sorted(DIVISIONS, key=lambda d: d != mine):

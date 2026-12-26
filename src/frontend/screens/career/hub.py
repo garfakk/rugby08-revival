@@ -13,6 +13,7 @@ from PyQt5.QtWidgets import QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
 from app.career.session import CareerSession
 from app.input import KEYMAP, Action
 from app.screen_base import Screen
+from app.season import season_label
 from app.tournament.calendar import short_date
 from shared.log import get_logger
 from ui import motion, stock_screens
@@ -78,7 +79,7 @@ class CareerCard(ActivatableCard):
             when = ""
         if season.isdigit():
             p.drawText(QRectF(w - 270, 26, 250, 18), Qt.AlignRight | Qt.AlignVCenter,
-                       "  ·  ".join(b for b in (f"{int(season) - 1}-{season[-2:]}", when) if b).upper())
+                       "  ·  ".join(b for b in (season_label(season), when) if b).upper())
         p.setFont(tracked_font(FONT_DISPLAY, 10, QFont.DemiBold, 1.0))
         p.setPen(QColor(FG_MUTED))
         p.drawText(QRectF(w - 270, 60, 250, 24), Qt.AlignRight | Qt.AlignVCenter,

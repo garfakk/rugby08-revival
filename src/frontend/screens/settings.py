@@ -428,6 +428,10 @@ class SettingsScreen(QWidget):
             user_prefs.squad_23 = bool(on)
             user_prefs.save()
 
+        def _set_tmo(on):
+            user_prefs.tmo = bool(on)
+            user_prefs.save()
+
         def _set_referee_strictness(on):
             user_prefs.referee_strictness = bool(on)
             user_prefs.save()
@@ -440,11 +444,13 @@ class SettingsScreen(QWidget):
         # (app.difficulty.preferred); each can still be changed there.
         # Tactics Mod: ama1's gameplay (backend/tactics_mod.py), from the next match.
         # 23rd Player: squads of 23 in the seasons that had them (app/matchday.py).
+        # Video Referee: doubtful tries reviewed (rugby08patches.dll tmo).
         levels = [level.capitalize() for level in difficulty.LEVELS]
         rows = [
             CycleRow("Preferred Difficulty", levels, difficulty.preferred().capitalize(), _set_difficulty),
             CycleRow("Wind", ["Standard", "Advanced"], user_prefs.wind_mode.capitalize(), _set_wind_mode),
             ToggleRow("23rd Player", user_prefs.squad_23, _set_squad_23),
+            ToggleRow("Video Referee (TMO)", user_prefs.tmo, _set_tmo),
             ToggleRow("Tactics Mod (ama1)", user_prefs.tactics_mod, _set_tactics_mod),
         ]
         if user_prefs.expert_mode:      # referees are chosen in expert mode only
@@ -531,7 +537,7 @@ class SettingsScreen(QWidget):
             user_prefs.preview_3d = bool(on)
             user_prefs.save()
 
-        # Once a day at startup, ask GitHub for a new program or data release
+        # Once a day at startup, ask GitHub for a new version of the mod
         # (app/updater); Tools > Updates can always check by hand.
         def _set_picker(label):
             user_prefs.match_picker = next(i for i, l in STYLES if l == label)
@@ -683,6 +689,7 @@ class SettingsScreen(QWidget):
                 user_prefs.lineout_jump = False
                 user_prefs.tactics_mod = False
                 user_prefs.squad_23 = True
+                user_prefs.tmo = True
                 user_prefs.referee_strictness = True
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])

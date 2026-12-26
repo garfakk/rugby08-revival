@@ -101,7 +101,7 @@ _SNAPSHOTS = (".undo", ".prematch", ".last_match")
 # doesn't parse every (multi-MB) save each time it opens. An entry is good
 # while its save's mtime and size match; save() refreshes its own entry.
 _INDEX_NAME = "summaries.cache"
-_INDEX_VERSION = 1
+_INDEX_VERSION = 2
 _index = None            # {"dir": path, "entries": {tid: {"stamp": [mtime_ns, size], "summary": {...}}}}
 
 

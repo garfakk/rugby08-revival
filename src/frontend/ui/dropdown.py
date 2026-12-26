@@ -10,9 +10,10 @@ under it; this scrolls instead.
 from PyQt5.QtWidgets import (
     QWidget, QVBoxLayout, QScrollArea, QApplication, QSizePolicy,
 )
-from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QPolygonF
+from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QFontMetrics, QPolygonF
 from PyQt5.QtCore import Qt, QPoint, QPointF, QRect, QRectF, QEvent, QTimer, pyqtSignal
 
+from app.season import is_season_label
 from ui import skin
 from ui.broadcast import tracked_font, eyebrow_label, draw_frame
 from ui.theme import (
@@ -233,18 +234,24 @@ class OptionRow(QWidget):
             p.drawPixmap(10, (self.ROW_H - scaled.height()) // 2, scaled)
             x0 = 10 + ih * 2 + 8 if scaled.width() > ih else 10 + ih + 8
         avail = self.width() - x0 - 12 - (self.ASSIGN_W + 8 if self.actions else 0)
+        text_font = tracked_font(FONT_DISPLAY, 13, QFont.DemiBold, track=0.4)
+        season = is_season_label(self.text)       # always whole: its tag gives way
         if self.tag:
+            tag = self.tag
             p.setFont(tracked_font(FONT_DISPLAY, 10, QFont.DemiBold, track=1.0))
-            tag_w = p.fontMetrics().horizontalAdvance(self.tag) + 4
+            if season:
+                room = avail - 12 - QFontMetrics(text_font).horizontalAdvance(self.text)
+                tag = p.fontMetrics().elidedText(tag, Qt.ElideRight, max(0, int(room)))
+            tag_w = p.fontMetrics().horizontalAdvance(tag) + 4
             p.setPen(QColor(self.tag_color or (LIST_TAG if self.list_style else DROPDOWN_TAG)))
             right = 14 + (self.ASSIGN_W + 8 if self.actions else 0)
-            p.drawText(self.rect().adjusted(0, 0, -right, 0), Qt.AlignRight | Qt.AlignVCenter, self.tag)
+            p.drawText(self.rect().adjusted(0, 0, -right, 0), Qt.AlignRight | Qt.AlignVCenter, tag)
             avail -= tag_w + 8
-        p.setFont(tracked_font(FONT_DISPLAY, 13, QFont.DemiBold, track=0.4))
+        p.setFont(text_font)
         p.setPen(QColor(text_col))
         # "Rugby World Cup 2023" in a narrow list keeps its year
         mode = Qt.ElideMiddle if self.list_style and self.text[-2:].isdigit() else Qt.ElideRight
-        elided = p.fontMetrics().elidedText(self.text, mode, int(avail))
+        elided = self.text if season else p.fontMetrics().elidedText(self.text, mode, int(avail))
         p.drawText(self.rect().adjusted(x0, 0, 0, 0), Qt.AlignLeft | Qt.AlignVCenter, elided)
         if self.subtitle:
             used = p.fontMetrics().horizontalAdvance(elided) + 10

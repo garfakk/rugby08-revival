@@ -8,6 +8,7 @@ from datetime import date
 
 from PyQt5.QtWidgets import QHBoxLayout, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget
 
+from app.season import season_label
 from app.tournament import report
 from ui import motion
 from ui.broadcast import Card
@@ -187,7 +188,7 @@ class SeasonTab(QWidget):
         w, v = section("every season")
         table = DataTable(["Season", "Competition", "Team", "Result"], stretch_col=1, widths={0: 100, 2: 200, 3: 200})
         table.set_static()
-        table.set_rows([[f"{int(e['season']) - 1}-{str(e['season'])[-2:]}" if str(e["season"]).isdigit() else e["season"],
+        table.set_rows([[season_label(e["season"]),
                          e["competition"], e["team_name"],
                          {"text": result_text(e), "color": GREEN if e["result"] == "winner" else FG_SECONDARY}]
                         for e in eds])
@@ -215,7 +216,7 @@ class SeasonTab(QWidget):
                               widths={0: 90, 1: 170, 2: 190, 3: 70, 4: 90})
             table.set_static()
             from app.career.views import ordinal
-            table.set_rows([[f"{int(r['season']) - 1}-{str(r['season'])[-2:]}", r["club"], r["competition"],
+            table.set_rows([[season_label(r["season"]), r["club"], r["competition"],
                              ordinal(r["place"]) if r.get("place") else "–", "-".join(str(x) for x in r["wdl"]),
                              {"text": ", ".join(r["won"]), "color": GREEN}] for r in h["seasons"]])
             table.fit_height()

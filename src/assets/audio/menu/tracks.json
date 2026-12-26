@@ -60,6 +60,76 @@
       "source": "https://freemusicarchive.org/music/Noise_Problems/NP50th_Pony_Pack/Pony_Pack_07/",
       "download_url": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Noise_Problems/Noise_Problems_Selections/NP50th_Pony_Pack/Noise_Problems_Selections_-_04_-_King_of_Clubs.mp3",
       "download_size": 7325866
+    },
+    {
+      "file": "no_warning_no_alarm.mp3",
+      "title": "No Warning, No Alarm",
+      "artist": "Geezers Go!",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://archive.org/details/GeezersGo-BuyMeABeer",
+      "download_url": "https://archive.org/download/GeezersGo-BuyMeABeer/02-NoWarningNoAlarm.mp3",
+      "download_size": 4714624
+    },
+    {
+      "file": "counting_trophies.mp3",
+      "title": "Counting Trophies",
+      "artist": "Geezers Go!",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://archive.org/details/GeezersGo-TheSecondRound",
+      "download_url": "https://archive.org/download/GeezersGo-TheSecondRound/02-CountingTrophies.mp3",
+      "download_size": 5067850
+    },
+    {
+      "file": "go_instrumental.mp3",
+      "title": "Go (Instrumental)",
+      "artist": "Valley Lodge",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://archive.org/details/ValleyLodgeGoInstrumental",
+      "download_url": "https://archive.org/download/ValleyLodgeGoInstrumental/Valley_Lodge_-_Go_(Instrumental).mp3",
+      "download_size": 7795745
+    },
+    {
+      "file": "lion_instrumental.mp3",
+      "title": "Lion (Instrumental)",
+      "artist": "Vitne",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://archive.org/details/Vitne-Lion",
+      "download_url": "https://archive.org/download/Vitne-Lion/Vitne%20-%20Lion%20(Instrumental).mp3",
+      "download_size": 6140416
+    },
+    {
+      "file": "make_believe_instrumental.mp3",
+      "title": "Make Believe (Instrumental)",
+      "artist": "Vitne",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://archive.org/details/vitne-makebelieve",
+      "download_url": "https://archive.org/download/vitne-makebelieve/Vitne%20-%20Make%20Believe%20(Instrumental).mp3",
+      "download_size": 4751872
+    },
+    {
+      "file": "bingo.mp3",
+      "title": "Bingo",
+      "artist": "Deadspin",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "source": "https://archive.org/details/Deadspin_EP_2006",
+      "download_url": "https://archive.org/download/Deadspin_EP_2006/Deadspin_EP_2006_04_Bingo.mp3",
+      "download_size": 7723008
+    },
+    {
+      "file": "stalked_pt_2.mp3",
+      "title": "Stalked Pt. 2",
+      "artist": "Icaria",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://archive.org/details/Icaria_-_Icaria_-_EP",
+      "download_url": "https://archive.org/download/Icaria_-_Icaria_-_EP/05.StalkedPt.2.mp3",
+      "download_size": 8733198
     }
   ],
   "loading_track": {

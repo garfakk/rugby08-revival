@@ -270,15 +270,17 @@ def test_configure_match_laws(tmp_path, monkeypatch):
     ini = tmp_path / "rugby08patches.ini"
     ini.write_text("[patches]\nwind = 1\n")
     monkeypatch.setattr(M.user_prefs, "lineout_jump", False)
+    monkeypatch.setattr(M.user_prefs, "tmo", True)
     monkeypatch.setattr(M.user_prefs, "lineout_maul_key", "space")
     monkeypatch.setattr(M.user_prefs, "lineout_maul_button", "rb")
     M.configure_match_laws(str(tmp_path), {"rule_5022": False, "rule_22m": True})
-    assert ini.read_text() == "[patches]\nwind = 1\nrule_5022 = 0\nrule_22m = 1\npenalty_touch_end = 0\ncpu_penalty_touch = 0\nsquad_23 = 0\nlineout_jump = 0\n[lineout_jump]\nmaul_vk = 32\nmaul_button = 6\n"
+    assert ini.read_text() == "[patches]\nwind = 1\nrule_5022 = 0\nrule_22m = 1\npenalty_touch_end = 0\ncpu_penalty_touch = 0\nsquad_23 = 0\nlineout_jump = 0\ntmo = 1\n[lineout_jump]\nmaul_vk = 32\nmaul_button = 6\n"
     monkeypatch.setattr(M.user_prefs, "lineout_jump", True)
+    monkeypatch.setattr(M.user_prefs, "tmo", False)
     M.configure_match_laws(str(tmp_path), {"penalty_touch_end": True, "squad_23": True})
     assert "penalty_touch_end = 1\ncpu_penalty_touch = 1\nsquad_23 = 1\n" in ini.read_text()   # the CPU knows the law
     M.configure_match_laws(str(tmp_path), {})              # no laws given: the stock game
-    assert ini.read_text() == "[patches]\nwind = 1\nrule_5022 = 0\nrule_22m = 0\npenalty_touch_end = 0\ncpu_penalty_touch = 0\nsquad_23 = 0\nlineout_jump = 1\n[lineout_jump]\nmaul_vk = 32\nmaul_button = 6\n"
+    assert ini.read_text() == "[patches]\nwind = 1\nrule_5022 = 0\nrule_22m = 0\npenalty_touch_end = 0\ncpu_penalty_touch = 0\nsquad_23 = 0\nlineout_jump = 1\ntmo = 0\n[lineout_jump]\nmaul_vk = 32\nmaul_button = 6\n"
 
     monkeypatch.setattr(M.user_prefs, "lineout_maul_key", "f")
     monkeypatch.setattr(M.user_prefs, "lineout_maul_button", "lb")

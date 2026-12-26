@@ -28,6 +28,7 @@ from PyQt5.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 from app.career import jobs
 from app.input import KEYMAP, Action
 from app.screen_base import Screen
+from app.season import season_label
 from app.tournament import report
 from shared.user_prefs import user_prefs
 from ui import motion, stock_screens
@@ -74,8 +75,7 @@ class CareerDashboardScreen(Screen):
         return self.session.career if self.session else None
 
     def season_label(self):
-        s = self.career.season
-        return f"{int(s) - 1}-{s[-2:]}"
+        return season_label(self.career.season)
 
     def title(self):
         from app.career.views import name

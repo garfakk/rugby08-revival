@@ -485,7 +485,7 @@ class MainWindow(QMainWindow):
     # ── online updates (app/updater) ───────────────────────────────────────
     def _startup_update_check(self):
         """Once a day (Settings > Check For Updates), in the background: a
-        new program or data release shows the notice on the main menu, and
+        new version or new data shows the notice on the main menu, and
         Tools > Updates opens on what was found."""
         from app.updater import schedule
         from shared.version import APP_VERSION, DATA_SCHEMA
@@ -498,9 +498,7 @@ class MainWindow(QMainWindow):
         def done(result):
             self.screen_updates.set_result(result)
             if result.anything:
-                log.info("Update available: program %s, data %s",
-                         getattr(getattr(result.program, "release", None), "version", "-"),
-                         getattr(getattr(result.data, "release", None), "version", "-"))
+                log.info("Update available: %s", result.version)
                 self.update_notice.set_result(result)
                 self._show_update_notice()
         self._update_job = Job(lambda _r, _c: schedule.check_all(updates.journal_dir, mod_data,
@@ -1458,6 +1456,12 @@ def main():
     app.setStyleSheet(APP_STYLESHEET)
     from ui import perf
     perf.start_if_requested()         # R08_PERF=1: log what stalls the GUI thread
+
+    # The data that came with a new program version, before anything reads it
+    from app.updater import pending
+    from app.updates import default_updates
+    updates = default_updates()
+    pending.finish(updates, updates.program_version)
 
     window = MainWindow()  # __init__ already applies the current windowed-mode setting
 

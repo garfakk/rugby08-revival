@@ -133,6 +133,9 @@ class UserPrefs:
         # rugby08patches.dll squad_23: squads of 23 in the seasons that had
         # them (app/matchday.py). Settings > Gameplay > 23rd Player.
         self.squad_23 = True
+        # rugby08patches.dll tmo: doubtful tries are reviewed on video (replay,
+        # then TRY / NO TRY). Settings > Gameplay > Video Referee (TMO).
+        self.tmo = True
         # rugby08patches.dll lineout_jump: the front and middle jumpers can
         # each set up a maul or pass to the scrum-half (human: jumper key +
         # maul key = maul, key alone = pass). Off = the stock lineout.
@@ -249,6 +252,7 @@ class UserPrefs:
                 self.wind_mode = mode
             self.lineout_jump = cp.getboolean(_SECTION, "lineout_jump", fallback=self.lineout_jump)
             self.squad_23 = cp.getboolean(_SECTION, "squad_23", fallback=self.squad_23)
+            self.tmo = cp.getboolean(_SECTION, "tmo", fallback=self.tmo)
             self.tactics_mod = cp.getboolean(_SECTION, "tactics_mod", fallback=self.tactics_mod)
             self.referee_strictness = cp.getboolean(_SECTION, "referee_strictness",
                                                     fallback=self.referee_strictness)
@@ -332,6 +336,7 @@ class UserPrefs:
                         "lineout_jump": str(self.lineout_jump),
                         "tactics_mod": str(self.tactics_mod),
                         "squad_23": str(self.squad_23),
+                        "tmo": str(self.tmo),
                         "referee_strictness": str(self.referee_strictness),
                         "use_dgvoodoo": self.use_dgvoodoo,
                         "sleeve_patch": self.sleeve_patch,

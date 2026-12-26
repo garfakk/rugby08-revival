@@ -12,11 +12,14 @@ file, never writes through it.
     python src/packaging/update_lab.py setup            # once (and to start over: --force)
     python src/packaging/update_lab.py edit teams/England/england.json   # change the "upstream" data
     python src/packaging/update_lab.py publish-data 2026.11.10 --notes "England squad"
-    python src/packaging/update_lab.py publish-program 0.4
+    python src/packaging/update_lab.py publish 0.6 --data 2026.11.20    # a version: program + data
     python src/packaging/update_lab.py run              # fake GitHub + the mod, on the sandbox
 
 In the mod: the main menu shows UPDATE AVAILABLE, Tools > Updates > Online
-downloads and applies the data update (then Undo puts it back).
+downloads and applies the update (then Undo puts the data back).
+
+With your real repository and build instead of the sandbox: `serve-repo`, and
+in the installed mod's user_data/config.ini, [Updates] github_url = its address.
 
 The lab lives in ../rugby08-update-lab (--lab DIR or R08_UPDATE_LAB):
 
@@ -38,19 +41,24 @@ Commands
         [--corrupt PATH]         serve PATH damaged: the checksum check must refuse it
     publish-program VERSION      a program release with its installer and SHA256SUMS
         [--notes T] [--no-installer] [--bad-sums]
+    publish VERSION --data DATA_VERSION     a version of the mod: both in one release
+        (the options of publish-data and publish-program)
     unpublish TAG                withdraw a release (tags: data-<version>, v<version>)
     status                       installed versions, published releases, pending upstream changes
     serve [--port N]             the fake GitHub only
+    serve-repo [--repo DIR] [--out DIR] [--host H] [--port N]   a fake GitHub with this git
+                                 repository's data files and what release.sh built (no lab needed)
     run [--port N] [-- ARGS]     the fake GitHub and the mod on the sandbox (forces a check)
     reset                        back to the baseline: sandbox data, journal and releases
 
-The program part of the mod updates itself only as the released Windows
-build: here its card shows the release, and the installer is not run.
+The program updates itself only as the released Windows build: here only the
+data of a release is installed.
 """
 import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -138,7 +146,7 @@ class Lab:
 
     def last_data_manifest(self):
         """The newest published data manifest, else the sandbox's baseline."""
-        data = [r for r in self.releases() if r["kind"] == "data"]
+        data = [r for r in self.releases() if "data_manifest.json" in r["assets"]]
         if data:
             with open(os.path.join(self.server, "assets", data[-1]["tag"], "data_manifest.json"),
                       encoding="utf-8") as f:
@@ -284,10 +292,8 @@ def _check_new(lab, tag):
         sys.exit(f"{tag} is already published (`unpublish {tag}` first)")
 
 
-def cmd_publish_data(args):
-    lab = need_lab(args)
-    tag = f"data-{args.version}"
-    _check_new(lab, tag)
+def _data_assets(lab, tag, version, args):
+    """Snapshot upstream as the data `version` of release `tag`."""
     files = lab.files_of(lab.upstream)
     before = lab.last_data_manifest().get("files") or {}
     changed = [p for p, v in files.items() if before.get(p, [None])[0] != v[0]]
@@ -303,27 +309,35 @@ def cmd_publish_data(args):
             sys.exit(f"--corrupt: {args.corrupt} is not in upstream")
         with open(os.path.join(blobs, files[args.corrupt][0]), "wb") as f:
             f.write(b"this is not the file the manifest promised")
-    manifest = {"format": 1, "data_version": args.version, "schema": args.schema,
+    manifest = {"format": 1, "data_version": version, "schema": args.schema,
                 "min_program": args.min_program or "",
-                "source": {"base_url": f"http://127.0.0.1:{args.port}/data/{args.version}"},
+                "source": {"base_url": f"http://127.0.0.1:{args.port}/data/{version}"},
                 "files": files}
     adir = os.path.join(lab.server, "assets", tag)
     os.makedirs(adir, exist_ok=True)
     with open(os.path.join(adir, "data_manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f)
-    items = lab.releases() + [_release_item("data", tag, args.version, f"Data {args.version}",
-                                            args.notes or "", ["data_manifest.json"])]
-    lab.save_releases(items)
     size = sum(files[p][1] for p in changed)
     print(f"published {tag}: {len(changed)} new/changed file(s) ({size} bytes), {len(removed)} removed")
     if args.corrupt:
         print(f"  {args.corrupt} is served damaged on purpose")
+    return ["data_manifest.json"]
+
+
+def cmd_publish_data(args):
+    lab = need_lab(args)
+    tag = f"data-{args.version}"
+    _check_new(lab, tag)
+    names = _data_assets(lab, tag, args.version, args)
+    lab.save_releases(lab.releases() + [_release_item("data", tag, args.version, f"Data {args.version}",
+                                                      args.notes or "", names)])
 
 
 def cmd_publish_program(args):
     lab = need_lab(args)
     tag = f"v{args.version}"
     _check_new(lab, tag)
+    data = _data_assets(lab, tag, args.data, args) if getattr(args, "data", None) else []
     adir = os.path.join(lab.server, "assets", tag)
     os.makedirs(adir, exist_ok=True)
     names = []
@@ -339,7 +353,7 @@ def cmd_publish_program(args):
             f.write(f"{digest}  {name}\n")
         names = [name, "SHA256SUMS"]
     lab.save_releases(lab.releases() + [_release_item(
-        "program", tag, args.version, f"Rugby 08 Revival {args.version}", args.notes or "", names)])
+        "program", tag, args.version, f"Rugby 08 Revival {args.version}", args.notes or "", names + data)])
     print(f"published {tag}" + (" (without installer)" if args.no_installer else ""))
 
 
@@ -381,28 +395,36 @@ def cmd_status(args):
 
 
 # ── the fake GitHub ─────────────────────────────────────────────────────
+class _Server(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.0"
+
+    def log_message(self, fmt, *a):
+        print(f"[github] {self.command} {self.path} -> {a[1] if len(a) > 1 else ''}", flush=True)
+
+    @property
+    def base(self):
+        """This server as the client called it (localhost or, from a VM, an address)."""
+        return "http://" + (self.headers.get("Host") or f"127.0.0.1:{self.server.server_address[1]}")
+
+    def _send(self, code, body=b"", ctype="application/octet-stream"):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _file(self, path):
+        if not os.path.isfile(path):
+            return self._send(404, b"not found")
+        with open(path, "rb") as fh:
+            self._send(200, fh.read())
+
+
 def make_handler(lab):
-    class Handler(BaseHTTPRequestHandler):
-        protocol_version = "HTTP/1.0"
-
-        def log_message(self, fmt, *a):
-            print(f"[github] {self.command} {self.path} -> {a[1] if len(a) > 1 else ''}", flush=True)
-
-        def _send(self, code, body=b"", ctype="application/octet-stream"):
-            self.send_response(code)
-            self.send_header("Content-Type", ctype)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-
-        def _file(self, path):
-            if not os.path.isfile(path):
-                return self._send(404, b"not found")
-            self._send(200, open(path, "rb").read())
-
+    class Handler(_Server):
         def do_GET(self):
             path = self.path.split("?")[0]
-            base = f"http://127.0.0.1:{self.server.server_address[1]}"
+            base = self.base
             parts = [p for p in path.split("/") if p]
             if len(parts) == 4 and parts[0] == "repos" and parts[3] == "releases":
                 items = [{"tag_name": r["tag"], "name": r["name"], "body": r["body"],
@@ -422,11 +444,14 @@ def make_handler(lab):
         def _data(self, version, rel):
             from urllib.parse import unquote
             rel = unquote(rel)
-            mpath = os.path.join(lab.server, "assets", f"data-{version}", "data_manifest.json")
-            if not os.path.isfile(mpath):
-                return self._send(404, b"no such data release")
-            with open(mpath, encoding="utf-8") as f:
-                entry = json.load(f)["files"].get(rel)
+            entry = None
+            for r in lab.releases():
+                mpath = os.path.join(lab.server, "assets", r["tag"], "data_manifest.json")
+                if os.path.isfile(mpath):
+                    with open(mpath, encoding="utf-8") as f:
+                        m = json.load(f)
+                    if m["data_version"] == version:
+                        entry = m["files"].get(rel)
             if not entry:
                 return self._send(404, b"not in the manifest")
             blob = os.path.join(lab.server, "blobs", entry[0])
@@ -444,6 +469,53 @@ def _size(lab, tag, name):
         return os.path.getsize(os.path.join(lab.server, "assets", tag, name))
     except OSError:
         return 0
+
+
+# ── the local repository as GitHub ──────────────────────────────────────
+def repo_handler(repo, out):
+    """The release `out` (release.sh's output) makes, and /raw/<owner>/<name>/
+    <commit>/<path> from the git repository `repo`."""
+    from shared.version import APP_VERSION
+
+    def built():
+        names = [n for n in (f"R08Revival_{APP_VERSION}_program_only.exe", "SHA256SUMS", "data_manifest.json")
+                 if os.path.isfile(os.path.join(out, n))]
+        if names == ["data_manifest.json"]:             # release.sh data: new data only
+            with open(os.path.join(out, names[0]), encoding="utf-8") as fh:
+                return "data-" + json.load(fh)["data_version"], names
+        return f"v{APP_VERSION}", names
+
+    class Handler(_Server):
+        def do_GET(self):
+            from urllib.parse import unquote
+            parts = [unquote(p) for p in self.path.split("?")[0].split("/") if p]
+            if len(parts) == 4 and parts[0] == "repos" and parts[3] == "releases":
+                tag, names = built()
+                item = {"tag_name": tag, "name": tag, "body": "Local build", "html_url": self.base,
+                        "assets": [{"name": n, "size": os.path.getsize(os.path.join(out, n)),
+                                    "browser_download_url": f"{self.base}/assets/{n}"} for n in names]}
+                return self._send(200, json.dumps([item] if names else []).encode(), "application/json")
+            if len(parts) == 2 and parts[0] == "assets" and parts[1] in built()[1]:
+                return self._file(os.path.join(out, parts[1]))
+            if len(parts) > 4 and parts[0] == "raw" and re.fullmatch(r"[0-9a-f]{7,40}", parts[3]):
+                blob = subprocess.run(["git", "-C", repo, "cat-file", "blob", f"{parts[3]}:{'/'.join(parts[4:])}"],
+                                      capture_output=True)
+                return self._send(200, blob.stdout) if blob.returncode == 0 else self._send(404, b"not in git")
+            self._send(404, b"not found")
+    return Handler
+
+
+def cmd_serve_repo(args):
+    repo, out = os.path.abspath(args.repo), os.path.abspath(os.path.expanduser(args.out))
+    if not os.path.isfile(os.path.join(out, "data_manifest.json")):
+        print(f"no data_manifest.json in {out}: run release.sh first")
+    srv = ThreadingHTTPServer((args.host, args.port), repo_handler(repo, out))
+    print(f"{repo} and {out}\nserved on http://{args.host}:{args.port} (Ctrl+C to stop). In user_data/config.ini:\n\n"
+          f"[Updates]\ngithub_url = http://127.0.0.1:{args.port}\n")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
 
 
 def start_server(lab, port):
@@ -498,22 +570,34 @@ def main():
     p = cmd("add", cmd_add)
     p.add_argument("path")
     p.add_argument("--text")
-    p = cmd("publish-data", cmd_publish_data)
-    p.add_argument("version")
-    p.add_argument("--notes")
-    p.add_argument("--min-program")
-    p.add_argument("--schema", type=int, default=1)
-    p.add_argument("--corrupt")
-    p.add_argument("--port", type=int, default=DEFAULT_PORT)
-    p = cmd("publish-program", cmd_publish_program)
-    p.add_argument("version")
-    p.add_argument("--notes")
-    p.add_argument("--no-installer", action="store_true")
-    p.add_argument("--bad-sums", action="store_true")
+    def data_options(p):
+        p.add_argument("--min-program")
+        p.add_argument("--schema", type=int, default=1)
+        p.add_argument("--corrupt")
+        p.add_argument("--port", type=int, default=DEFAULT_PORT)
+
+    def program_options(p):
+        p.add_argument("--no-installer", action="store_true")
+        p.add_argument("--bad-sums", action="store_true")
+    for name, fn, options in (("publish-data", cmd_publish_data, [data_options]),
+                              ("publish-program", cmd_publish_program, [program_options]),
+                              ("publish", cmd_publish_program, [data_options, program_options])):
+        p = cmd(name, fn)
+        p.add_argument("version")
+        p.add_argument("--notes")
+        for add in options:
+            add(p)
+        if name == "publish":
+            p.add_argument("--data", required=True, metavar="DATA_VERSION")
     p = cmd("unpublish", cmd_unpublish)
     p.add_argument("tag")
     cmd("status", cmd_status)
     p = cmd("serve", cmd_serve)
+    p.add_argument("--port", type=int, default=DEFAULT_PORT)
+    p = cmd("serve-repo", cmd_serve_repo)
+    p.add_argument("--repo", default=REPO_ROOT)
+    p.add_argument("--out", default="~/r08-build/out")
+    p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
     p = cmd("run", cmd_run)
     p.add_argument("--port", type=int, default=DEFAULT_PORT)

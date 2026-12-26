@@ -74,16 +74,19 @@ def test_undo_last_match_survives_later_rounds(session, ds):
     session.advance_to_human()
     fixture = session.human_fixture()
     session.begin_game(fixture)
-    before = copy.deepcopy(session.t.to_dict())
+
+    def state(t):
+        return {k: v for k, v in copy.deepcopy(t.to_dict()).items() if k != "updated"}   # the save's time
+    before = state(session.t)
     session.finish_game(fixture, _game_result(3, 0))
     session.advance_to_human()                     # replaces the ordinary undo point
     assert session.can_undo_match()
     assert [f.id for f in session.last_match_undone()][-1] == fixture.id
     assert session.undo_match()
-    assert session.t.to_dict() == before
+    assert state(session.t) == before
     again = session.human_fixture()
     assert again.id == fixture.id and not again.played
-    assert TournamentSession.load(session.t.id, ds).t.to_dict() == before
+    assert state(TournamentSession.load(session.t.id, ds).t) == before
     assert not session.can_undo_match() and session.undo_match() is False
 
 

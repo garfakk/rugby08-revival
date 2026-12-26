@@ -20,6 +20,7 @@ import uuid
 from dataclasses import fields
 from datetime import date, datetime, timedelta
 
+from app.season import full_seasons
 from app.tournament.model import PlayerState, Tournament
 
 from . import saves_directory, tuning
@@ -184,6 +185,7 @@ class Career:
         if version < SAVE_VERSION:
             shutil.copyfile(path, os.path.join(cls.directory(cid), f"career_v{version}.json"))
         migrate(raw)
+        _full_seasons(raw["data"])
         players = {k: PlayerState.from_dict(v) for k, v in raw["players"].items()}
         tours = []
         for d in raw["tournaments"]:
@@ -211,7 +213,7 @@ class Career:
                 d = raw["data"]
                 club = d["clubs"].get(d["setup"].get("club") or "", {})
                 nation = d["clubs"].get(d["setup"].get("nation") or "", {})
-                out.append({"id": d["id"], "name": d.get("name", d["id"]), "season": d["season"],
+                out.append({"id": d["id"], "name": full_seasons(d.get("name", d["id"])), "season": d["season"],
                             "date": d["date"], "club": club.get("name"), "nation": nation.get("name"),
                             "club_id": d["setup"].get("club"), "crests": [
                                 (tid, str(d["clubs"][tid].get("kit_season") or d["season"]))
@@ -230,6 +232,15 @@ class Career:
         d = os.path.join(saves, cid)
         if os.path.isdir(d) and os.path.dirname(os.path.abspath(d)) == os.path.abspath(saves):
             shutil.rmtree(d)
+
+
+def _full_seasons(node):
+    """Names and news of older saves, their seasons written in full."""
+    for k, v in (node.items() if isinstance(node, dict) else enumerate(node)):
+        if isinstance(v, (dict, list)):
+            _full_seasons(v)
+        elif isinstance(v, str) and (k in ("name", "competition", "text", "title") or isinstance(node, list)):
+            node[k] = full_seasons(v)
 
 
 def _division_name(d):
