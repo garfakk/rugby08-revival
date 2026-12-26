@@ -439,7 +439,7 @@ def to_match_config(ds, data: dict) -> MatchConfig:
         slot.kit_variant = spec.get("kit_variant", "")
         slot.kit_override = custom_kit(data, side)
         slot.lineup = side_lineup(ds, data, side)
-        slot.players = ds.get_players(slot.lineup.get("players_id", []), slot.season)
+        slot.players = squad_pool(ds, data, side)
 
     sid = data["stadium_id"] or next(iter(ds.stadiums), "")
     if sid in ds.stadiums:

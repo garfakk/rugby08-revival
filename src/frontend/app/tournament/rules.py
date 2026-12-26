@@ -23,7 +23,7 @@ NOTES = {
     "50/22": "Kick from your own half that bounces into touch in their 22: you throw in.",
     "22m": "Ball brought back into your 22, then kicked out: no gain in ground.",
     "80' penalty touch": "A penalty kicked to touch after full time still gets its line-out.",
-    "23rd player": "Eight replacements, with six front-row players in the squad. Seven otherwise.",
+    "23rd player": "Eight replacements instead of seven, with six front-row players in the squad.",
 }
 INTROS = {"Tie-breakers": "Teams on the same points are split by the first of these that differs."}
 

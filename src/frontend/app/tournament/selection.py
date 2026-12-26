@@ -54,9 +54,8 @@ def _score(t, player, team_id, slot, pos, fixture, weighted=True, cache=None):
 
 def auto_select(t, team_id, fixture=None) -> dict:
     """Best available squad for `team_id`, with roles. Never raises: a squad
-    too thin to fill 22 from fit players dips into the unavailable ones (the
-    game needs them), and says so in "problems"; the 23rd is a fit one or
-    nobody."""
+    too thin to fill it from fit players dips into the unavailable ones (the
+    game needs them), and says so in "problems"."""
     entry = t.teams[team_id]
     squad = [t.players[pid] for pid in entry.squad if pid in t.players]
     fit = [p for p in squad if is_available(t, p)]
@@ -76,7 +75,7 @@ def auto_select(t, team_id, fixture=None) -> dict:
 
     def pick(slot, candidates_positions):
         best = None
-        for pool, label in ((fit, None), (unfit if slot < matchday.CLASSIC else (), "unavailable")):
+        for pool, label in ((fit, None), (unfit, "unavailable")):
             for p in pool:
                 if p.pid in used:
                     continue
@@ -97,8 +96,6 @@ def auto_select(t, team_id, fixture=None) -> dict:
             continue
         best = pick(slot, _UTILITY_POSITIONS.get(slot, (SLOT_POSITIONS[slot],)))
         if best is None:
-            if slot >= matchday.CLASSIC:
-                continue
             problems.append(f"no player left for slot {slot + 1}")
             continue
         _s, p, pos = best
@@ -106,11 +103,10 @@ def auto_select(t, team_id, fixture=None) -> dict:
         positions[slot] = pos
         used.add(p.pid)
 
-    players = _legal(t, [pid for pid in players if pid])
-    positions = positions[:len(players)]
-    sel = {"players": players, "positions": positions, "set_plays": dict(entry.set_plays),
-           "manual": False}
-    sel["roles"] = pick_roles(t, team_id, players)
+    players = [pid for pid in players if pid]
+    sel = with_front_row(t, team_id, {"players": players, "positions": positions[:len(players)],
+                                      "set_plays": dict(entry.set_plays), "manual": False}, fixture)
+    sel["roles"] = pick_roles(t, team_id, sel["players"])
     if problems:
         sel["problems"] = problems
     return sel
@@ -120,15 +116,35 @@ def _positions_of(t):
     return lambda pid: t.players[pid].positions if pid in t.players else ()
 
 
-def _legal(t, pids) -> list:
-    """`pids` without the 23rd when the front row is short for him."""
-    return matchday.squad(pids, matchday.FULL, _positions_of(t))
+def with_front_row(t, team_id, sel, fixture=None) -> dict:
+    """`sel` completed the way a match of 23 needs it: six front-row players,
+    from the team's available ones. Itself when there is nothing to change."""
+    pids, size = list(sel.get("players", [])), matchday.tournament_size(t)
+    front = _positions_of(t)
+    if size < matchday.FULL or (len(pids) >= size and not matchday.lacks_front_row(pids, front)):
+        return sel
+
+    def best(p):
+        pos = next((q for q in p.positions if q in matchday.FRONT_ROW), p.position)
+        return _score(t, p, team_id, matchday.CLASSIC, pos, fixture, weighted=False)
+    spare = [t.players[pid] for pid in t.teams[team_id].squad if pid in t.players and pid not in pids]
+    pool = sorted((p for p in spare if is_available(t, p)), key=best, reverse=True)
+    if len(pids) + len(pool) < size:            # too thin: anybody, the game needs them
+        pool += [p for p in spare if p not in pool]
+    new = matchday.squad(pids, size, front, [p.pid for p in pool])
+    positions = list(sel.get("positions") or SLOT_POSITIONS)[:len(new)]
+    positions += SLOT_POSITIONS[len(positions):len(new)]
+    for i, pid in enumerate(new):
+        if i >= len(pids) or pids[i] != pid:
+            positions[i] = next((q for q in t.players[pid].positions if q in matchday.FRONT_ROW),
+                                positions[i])
+    return dict(sel, players=new, positions=positions)
 
 
 def resized(t, team_id, sel, fixture=None) -> dict:
     """`sel` with as many players as the tournament's matches have: a lineup
-    of 22 gets the best 23rd left the law allows (nobody without one), one of 23 loses
-    him in a tournament of 22. Itself when there is nothing to change."""
+    of 22 gets the best 23rd left (a front-row player when it is short of them), one
+    of 23 loses him in a tournament of 22. Itself when there is nothing to change."""
     pids = list(sel.get("players", []))
     size = matchday.tournament_size(t)
     if len(pids) > size:
@@ -138,9 +154,10 @@ def resized(t, team_id, sel, fixture=None) -> dict:
         spare = [t.players[q] for q in t.teams[team_id].squad
                  if q in t.players and q not in pids and is_available(t, t.players[q])
                  and not matchday.lacks_front_row(pids + [q], _positions_of(t))]
-        if spare:
-            pids.append(max((_score(t, p, team_id, slot, pos, fixture, weighted=False), p.pid)
-                            for p in spare for pos in _UTILITY_POSITIONS[slot])[1])
+        if not spare:
+            return with_front_row(t, team_id, sel, fixture)
+        pids.append(max((_score(t, p, team_id, slot, pos, fixture, weighted=False), p.pid)
+                        for p in spare for pos in _UTILITY_POSITIONS[slot])[1])
     if len(pids) == len(sel.get("players", [])):
         return sel
     positions = list(sel.get("positions") or SLOT_POSITIONS)[:len(pids)]
@@ -209,7 +226,10 @@ def validate(t, team_id, sel, availability=True) -> tuple:
     if not bench_groups:
         warnings.append("no front-row cover on the bench")
     if matchday.lacks_front_row(pids, _positions_of(t)):
-        warnings.append(f"a squad of 23 needs {matchday.FRONT_ROW_NEEDED} front-row players: number 23 won't play")
+        now = with_front_row(t, team_id, sel)["players"]
+        if now != pids:
+            errors.append(f"a squad of 23 needs {matchday.FRONT_ROW_NEEDED} front-row players: "
+                          + ", ".join(t.player_name(pid) for pid in now if pid not in pids) + " will come in")
     return errors, warnings
 
 
@@ -259,7 +279,8 @@ def team_default(t, team_id, fixture=None) -> dict:
         return auto_select(t, team_id, fixture)
     sel = {"players": pids, "positions": SLOT_POSITIONS[:len(pids)], "set_plays": dict(entry.set_plays),
            "manual": False}
-    sel["players"] = _legal(t, cover(t, team_id, sel, fixture)[0])
+    sel["players"] = cover(t, team_id, sel, fixture)[0]
+    sel = with_front_row(t, team_id, sel, fixture)
     sel["roles"] = pick_roles(t, team_id, sel["players"])
     return sel
 
@@ -284,7 +305,8 @@ def prepare(t, team_id, fixture=None) -> list:
         entry.selection.setdefault("set_plays", dict(entry.set_plays))
         entry.selection = resized(t, team_id, entry.selection, fixture)
         changes = repair(t, team_id, fixture)
-        entry.selection["players"] = _legal(t, entry.selection.get("players", []))
-        return changes
+        before = entry.selection.get("players", [])
+        entry.selection = with_front_row(t, team_id, entry.selection, fixture)
+        return changes + [(a, b) for a, b in zip(before, entry.selection["players"]) if a != b]
     entry.selection = auto_select(t, team_id, fixture) if entry.human else ai_select(t, team_id, fixture)
     return []

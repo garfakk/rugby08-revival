@@ -31,13 +31,22 @@ def test_match_size(monkeypatch):
     assert matchday.match_size(True, [new, new]) == matchday.largest() == 22
 
 
-def test_23_needs_six_front_row_players():
+def test_a_23_is_given_its_six_front_row_players():
     where = {i: ["prop"] if i < 5 else ["centre"] for i in range(23)}
+    where.update({30: ["winger"], 31: ["prop"], 32: ["hooker"]})
     ids = list(range(23))
-    assert matchday.squad(ids, 23, where.get) == ids[:22]
-    where[22] = ["centre", "hooker"]                            # any of his positions counts
-    assert matchday.squad(ids, 23, where.get) == ids
-    assert matchday.squad(ids, 22, where.get) == ids[:22]
+    # the 23rd makes way, for a hooker first (the squad has none on the bench)
+    assert matchday.squad(ids, 23, where.get, [30, 31, 32]) == ids[:22] + [32]
+    assert matchday.squad(ids[:22], 23, where.get, [30, 31, 32]) == ids[:22] + [32]
+    where[4] = ["centre"]                                       # two short: 22 and 23
+    assert matchday.squad(ids, 23, where.get, [30, 31, 32]) == ids[:21] + [31, 32]
+    where[4] = ["prop"]
+    where[21] = ["centre", "hooker"]                            # any of his positions counts
+    assert matchday.squad(ids, 23, where.get, [30, 31, 32]) == ids      # the 23rd is a centre: allowed
+    assert matchday.squad(ids[:22], 23, where.get, [30, 31]) == ids[:22] + [30]
+    assert matchday.squad(ids, 22, where.get, [31]) == ids[:22]
+    where[21] = ["centre"]
+    assert matchday.squad(ids, 23, where.get, [30]) == ids      # nobody in the team: still 23
 
 
 def _tournament(ds, season="2024", **options):
@@ -69,21 +78,43 @@ def test_a_saved_lineup_of_22_gets_its_23rd(ds):
     assert len(lineups.default(entry)["players"]) == 22         # the saved one is left alone
 
 
-def test_no_23rd_without_front_row_cover(ds):
-    t = _tournament(ds)
+def _front_row_left(t, tid, keep):
+    """Only `keep` of the team's players are front-row ones."""
     for p in t.players.values():
-        if p.team_id == "10001" and p.pid not in t.teams["10001"].selection["players"][:5]:
+        if p.team_id == tid and p.pid not in keep:
             for key in ("position1", "position2", "position3"):
                 if matchday.FRONT_ROW & {p.base.get(key)}:
                     p.base[key] = "second_row"
-    assert len(selection.auto_select(t, "10001")["players"]) == 22
 
 
-def test_a_lineup_of_22_gets_a_23rd_only_when_the_law_allows_him(ds):
+def test_always_23_even_without_front_row_cover(ds):
+    t = _tournament(ds)
+    _front_row_left(t, "10001", t.teams["10001"].selection["players"][:5])
+    assert len(selection.auto_select(t, "10001")["players"]) == 23
+
+
+def test_a_short_front_row_is_completed_before_the_match(ds):
+    t = _tournament(ds)
+    entry, front = t.teams["10001"], selection._positions_of(t)
+    props = [p for p in entry.squad if matchday.FRONT_ROW & set(front(p))]
+    others = [p for p in entry.squad if p not in props]
+    pids = props[:3] + others[:20]
+    sel = dict(entry.selection, players=pids)
+    errors, _warnings = selection.validate(t, "10001", sel)
+    assert any("front-row" in e for e in errors)
+    lineups.set_default(entry, sel)
+    changes = selection.prepare(t, "10001")
+    now = entry.selection
+    assert len(now["players"]) == len(now["positions"]) == len(set(now["players"])) == 23
+    assert not matchday.lacks_front_row(now["players"], front) and now["players"][:15] == pids[:15]
+    assert {b for _a, b in changes} <= set(props)
+
+
+def test_a_lineup_of_22_always_gets_a_23rd(ds):
     t = engine.create_tournament(ds, copy.deepcopy(TEMPLATE), "2024", seed=5)
     front = selection._positions_of(t)
-    for tid in t.teams:
+    for tid, entry in t.teams.items():
         sel = selection.auto_select(t, tid)
         out = selection.resized(t, tid, dict(sel, players=sel["players"][:22], positions=sel["positions"][:22]))
-        assert not matchday.lacks_front_row(out["players"], front)
-        assert len(out["players"]) >= len(sel["players"])
+        assert len(set(out["players"])) == len(out["positions"]) == 23
+        assert not matchday.lacks_front_row(out["players"], front) or matchday.front_row_count(entry.squad, front) < 6

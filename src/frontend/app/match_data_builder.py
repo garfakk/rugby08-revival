@@ -230,7 +230,8 @@ def _match_ids(slot: TeamSlot, size: int) -> list:
     """The ids of `slot`'s match squad, shirt 1 first."""
     def positions(pid):
         return matchday.player_positions(slot.players.get(int(pid)) if pid else None)
-    return matchday.squad((slot.lineup or {}).get("players_id", []), size, positions)
+    ids = [str(pid) for pid in (slot.lineup or {}).get("players_id", [])]
+    return matchday.squad(ids, size, positions, [str(pid) for pid in slot.players])
 
 
 def _build_team_match_data(ds: DataStore, slot: TeamSlot, is_home: bool, size: int = matchday.CLASSIC) -> dict:

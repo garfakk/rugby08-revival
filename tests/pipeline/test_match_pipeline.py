@@ -107,7 +107,7 @@ def test_empty_player_slots_skipped(ds):
     cfg = make_match_config(ds)
     cfg.home.lineup = dict(cfg.home.lineup, players_id=[""] + list(cfg.home.lineup["players_id"]))
     md = build_match_data(ds, cfg)
-    assert len(md["team_A"]["players"]) == 21
+    assert len(md["team_A"]["players"]) == 22
 
 
 @pytest.mark.parametrize("side", ["left", "right"])
@@ -201,7 +201,7 @@ def test_tournament_fixture_to_game_and_back(ds, run_match):
     assert cfg.controllers[1]["zone"] == ("home" if fixture.home == "10002" else "away")
     md = build_match_data(ds, cfg)
     assert md["lock_controllers"] is True                 # the human can't take over the opponent
-    assert [len(md[t]["players"]) for t in ("team_A", "team_B")] == [22, 23]    # England's sample squad is short of front-rowers
+    assert [len(md[t]["players"]) for t in ("team_A", "team_B")] == [23, 23]
     files = run_match(md)
     assert gsv.game_filenames["missionFile"] in files
 
@@ -273,7 +273,7 @@ def test_shirt_names_lettered_on_the_back_textures(tmp_path, monkeypatch, run_ma
     data = tmp_path / "data"
     shutil.copytree(FIXTURE_DATA, data)
     back = data / "teams" / "England" / "kits_2024" / "home_back"
-    for n in range(1, 23):
+    for n in range(1, 24):
         im = Image.new("RGB", (512, 512), (235, 235, 235))
         ImageDraw.Draw(im).rectangle([200, 220, 200 + 5 * n, 380], fill=(10, 10, 10))  # the "number"
         im.save(back / f"home_back_{n}.png")
@@ -294,7 +294,7 @@ def test_shirt_names_lettered_on_the_back_textures(tmp_path, monkeypatch, run_ma
     _, plain = backs(None)
     md, named = backs({"enabled": True, "font": "Anton"})
     names = md["team_A"]["shirt_names"]["names"]
-    assert len(names) == 22 and all(names)
+    assert len(names) == 23 and all(names)
     for i in range(22):
         assert plain["team_A"][i].tobytes() != named["team_A"][i].tobytes(), f"shirt {i + 1}"
         assert plain["team_B"][i].tobytes() == named["team_B"][i].tobytes()

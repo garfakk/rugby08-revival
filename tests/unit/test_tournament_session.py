@@ -169,7 +169,7 @@ def test_set_selection_and_auto_select(session):
     assert errors == [] and session.t.teams[HUMAN].selection["manual"]
     assert warnings                                              # reversed: out of position
     sel = session.auto_select(HUMAN)
-    assert sel["manual"] and len(sel["players"]) == 22
+    assert sel["manual"] and len(sel["players"]) == 23
     assert persistence.load(session.t.id).teams[HUMAN].selection == sel
 
 

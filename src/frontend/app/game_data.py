@@ -482,6 +482,16 @@ def check_team_detailed(season_info: dict, players: dict, season: str = None) ->
         problems.append(("players", f"{filled} players — the game needs 22 or the"
                                     f" squad is not written", ERROR))
 
+    else:
+        from app import matchday, team_ops
+        front = matchday.front_row_count([p for p in roster[:SQUAD_SIZE] if p],
+                                         lambda pid: team_ops.player_positions(players.get(pid), season))
+        if filled < SQUAD_SIZE:
+            problems.append(("players", "no 23rd player", WARN_))
+        elif front < matchday.FRONT_ROW_NEEDED:
+            problems.append(("players", f"{front} front-row players in the first 23 —"
+                                        f" {matchday.FRONT_ROW_NEEDED} needed", WARN_))
+
     if looks_reversed(roster, players, season):
         problems.append(("players",
                          "squad looks back-to-front — player 1 is a back and the "

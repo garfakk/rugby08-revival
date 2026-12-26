@@ -28,7 +28,7 @@ from shared.user_prefs import user_prefs
 from app.screen_base import Screen
 from app.input import Action, KEYMAP
 from app.state import DataStore, MatchConfig, TeamSlot, controllers_for
-from app import difficulty
+from app import difficulty, matchday
 from app import variants as V
 from app.match_data_builder import build_match_data, squad_size
 from app.game_data import (
@@ -1353,7 +1353,8 @@ class MatchSetupScreen(KickoffTransition, Screen):
             self.law_rows[attr] = row
         self.squad_row = SelectorRow("23rd player")
         self.squad_row.set_values([None, True, False], index=0)
-        self.squad_row._display = {None: "by season", True: "on", False: "off"}.get
+        self.squad_row._display = lambda v: {True: "on", False: "off"}.get(v) or \
+            f"by season ({'on' if squad_size(self.ds, self.cfg) == matchday.FULL else 'off'})"
         self.squad_row.changed.connect(lambda: setattr(self.cfg, "squad_23", self.squad_row.current()))
         self.focus.register(self.squad_row)
         v.addWidget(self.squad_row)

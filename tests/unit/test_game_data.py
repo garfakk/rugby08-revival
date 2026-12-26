@@ -134,14 +134,14 @@ def test_check_player_shortcut():
 # ── team checks ──────────────────────────────────────────────────────────
 def _squad_players():
     players = {}
-    for i in range(1, 23):
-        pos = G.SHIRT_POSITIONS.get(i, "centre")
+    for i in range(1, 24):
+        pos = G.SHIRT_POSITIONS.get(i, "prop")
         players[str(i)] = {"stats": {"2024": {"position1": pos}}}
     return players
 
 
 def _team(**kw):
-    team = {"name": "T", "players": [str(i) for i in range(1, 23)],
+    team = {"name": "T", "players": [str(i) for i in range(1, 24)],
             "roles": {k: "10" for k in G.ROLE_KEYS},
             "setPlays": {"up": "classic"}, "kits": {"home": G.blank_kit()}}
     team.update(kw)

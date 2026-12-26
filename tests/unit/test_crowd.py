@@ -9,7 +9,7 @@ from PIL import Image
 
 from app.match_data_builder import _crowd
 from app.state import MatchConfig
-from backend import crowd
+from backend import crowd, crowd_fans, crowd_seats
 from backend import game_files_processor as GFP
 from shared.config import config
 from shared.omodel.bigfile import BigArchive, pack_big
@@ -28,18 +28,20 @@ def _frame():
 
 def _fsh(frames):
     """SHPI bytes holding `frames` as DXT5 entries."""
+    if not isinstance(frames[0], tuple):
+        frames = [(f"fr{i:02d}", a) for i, a in enumerate(frames)]
     n = len(frames)
     head = 16 + 8 * n
     blobs, offs = [], []
     off = head
-    for a in frames:
+    for _name, a in frames:
         px = crowd.dxt5_encode(a)
         block = struct.pack("<I", 0x62 | ((16 + len(px)) << 8)) + struct.pack("<HH", 512, 128) + bytes(8) + px
         offs.append(off)
         blobs.append(block)
         off += len(block)
     out = b"SHPI" + struct.pack("<II", off, n) + b"G264"
-    out += b"".join(struct.pack("<4sI", f"fr{i:02d}".encode(), o) for i, o in enumerate(offs))
+    out += b"".join(struct.pack("<4sI", name.encode(), o) for (name, _a), o in zip(frames, offs))
     return out + b"".join(blobs)
 
 
@@ -51,15 +53,64 @@ def test_dxt5_encoding_keeps_the_frame():
     assert np.abs(back[inside].astype(int) - a[inside].astype(int)).max() <= 4
 
 
-def test_fans_wear_the_teams_colours_but_keep_their_faces_and_jeans():
-    blob = crowd.paint_crowd_fsh(_fsh([_frame(), _frame()]), [(200, 0, 0)], [(0, 0, 200)])
-    frames = [np.array(e.decode()) for e in Fsh(blob).entries]
-    assert len(blob) == len(_fsh([_frame(), _frame()]))
-    shirt, face, jeans = frames[0][60, 115], frames[0][30, 115], frames[0][110, 115]
-    assert shirt[3] > 200 and (shirt[0] > shirt[1] + 60 or shirt[2] > shirt[1] + 60 or abs(int(shirt[0]) - 150) < 12)
-    assert abs(int(face[0]) - 205) < 12 and abs(int(jeans[2]) - 140) < 12
-    assert (frames[0] == frames[1]).all()             # same fan, same colour in every frame
-    assert (frames[0][:, :90, 3] == 0).all()          # nobody added
+def _own_set(faces=True):
+    """The game's 16 pictures, with a grey shirt and a face on every seat."""
+    out = []
+    for name in [f"lo{i:02d}" for i in range(4)] + ["me01", "me02"] + [f"hi{i:02d}" for i in range(10)]:
+        a = np.zeros((128, 512, 4), np.uint8)
+        back, front = {"lo": (40, 71), "hi": (28, 58), "me": (28, 58)}[name[:2]]
+        for seats, y in ((crowd_fans.BACK, back), (crowd_fans.FRONT, front)):
+            for x in seats:
+                a[y + 6:, max(0, x - 12):x + 12] = (150, 150, 150, 255)
+                a[y - 6:y + 6, x - 4:x + 5] = (205, 160, 130, 255)
+        out.append((name, a))
+    return out
+
+
+def test_fans_keep_their_colour_in_every_picture():
+    blob = crowd.paint_crowd(_fsh(_own_set()), [(200, 0, 0)], [(0, 0, 200)], {"home": 0.8, "away": 0.8})
+    sheets = {e.name: np.array(e.decode()).astype(int) for e in Fsh(blob).entries}
+    assert len(sheets) == 16 and {a.shape for a in sheets.values()} == {(512, 512, 4)}
+
+    def shirts(name, version):
+        y = (71 if name[:2] == "lo" else 58) + 14 + 128 * version
+        return [tuple(sheets[name][y, x, :3] > sheets[name][y, x, :3].min() + 60) for x in crowd_fans.FRONT]
+    for version, main in ((0, (True, False, False)), (1, (False, False, True))):
+        seen = shirts("lo00", version)
+        assert seen.count(main) >= 8 and set(seen) <= {main, (False, False, False)}     # one side only
+        assert all(shirts(n, version) == seen for n in sheets)
+    x, y = crowd_fans.FRONT[3], 71
+    assert np.abs(sheets["lo00"][y, x, :3] - (205, 160, 130)).max() < 12                # faces stay
+
+
+def test_half_empty_blocks_have_the_same_gaps_in_every_picture():
+    blob = crowd.paint_crowd(_fsh(_own_set()), [], [], {"home": 0, "away": 0})
+    gaps = [[e_[y + 256, x, 3] == 0 for x in crowd_fans.FRONT] for e_, y in
+            ((np.array(e.decode()), 85 if e.name[:2] == "lo" else 72) for e in Fsh(blob).entries)]
+    assert all(g == gaps[0] for g in gaps) and 4 <= sum(gaps[0]) <= 12
+
+
+def test_another_set_of_pictures_is_left_alone():
+    assert crowd.paint_crowd(_fsh([_frame(), _frame()]), [(200, 0, 0)], [(0, 0, 200)], {"home": 1, "away": 1}) is None
+
+
+def _painted_crowd():
+    rng = np.random.default_rng(1)
+    small = rng.integers(20, 240, (128, 64, 3), np.uint8)
+    a = np.repeat(np.repeat(small, 2, 0), 2, 1)
+    a[:, 56:72] = (200, 170, 110)                          # an aisle
+    a[:3], a[-3:], a[:, :3], a[:, -3:] = [(30, 50, 140)] * 4     # blue seats round it
+    return Image.fromarray(a)
+
+
+def test_a_painted_crowd_becomes_empty_seats():
+    im = _painted_crowd()
+    assert crowd_seats.crowded(im)
+    assert not crowd_seats.crowded(Image.new("RGB", (128, 256), (90, 90, 90)))
+    out = np.array(crowd_seats.empty(im).convert("RGB")).astype(int)
+    assert not crowd_seats.crowded(Image.fromarray(out.astype(np.uint8)))
+    seats, aisle = out[20:-20, 8:48].reshape(-1, 3).mean(0), out[100:150, 62:66].reshape(-1, 3).mean(0)
+    assert seats[2] > seats[0] + 15 and np.abs(aisle - (200, 170, 110)).max() < 4
 
 
 def test_kit_colours_main_then_a_different_one(tmp_path):
@@ -138,12 +189,12 @@ def test_half_a_stadium_keeps_about_half_its_crowd(tmp_path, monkeypatch):
                     total += np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) / 2
         return total
     before, after = area(archive.read("Stadium.o")), area(thin.read("Stadium.o"))
-    assert 0.4 < after / before < 0.6
-    assert thin.read("Crowd.fsh") == archive.read("Crowd.fsh")
+    assert 0.6 < after / before < 0.85                     # half-empty blocks among the full ones
+    assert thin.read("Textures.fsh") != archive.read("Textures.fsh")
     assert not crowd.apply(str(path), "full")
 
 
-def test_a_fill_is_split_between_blocks_and_seats():
-    for fill in (0.1, 0.35, 0.6, 0.85, 1.0):
-        panels, fans = crowd.split_fill(fill)
-        assert abs(panels * fans - fill) < 1e-9 and fill <= fans <= 1 and panels <= 1
+def test_a_fill_is_shared_between_full_and_half_empty_blocks():
+    for fill in (0.05, 0.1, 0.35, 0.6, 0.85, 1.0):
+        full, half = crowd.share_out(fill)
+        assert abs(full + half * crowd_fans.HALF - fill) < 1e-9 and full >= 0 and half >= 0 and full + half <= 1 + 1e-9

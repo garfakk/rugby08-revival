@@ -296,6 +296,7 @@ def parse_o(blob):
         uv_off = _find_uv(data, vptr, stride, vcount,
                           (norm_off + 12) if has_norm else 0x0c)
         m.has_uv = uv_off is not None and 'Gouraud' not in mat
+        m.uv_offset = uv_off      # of the uvs in a vertex (None without)
         # Skinned layouts (stride 0x28 / 0x30) carry a bone index at +0x0c,
         # right before the normal.  Kept so callers can move body parts around
         # without a skeleton of their own.

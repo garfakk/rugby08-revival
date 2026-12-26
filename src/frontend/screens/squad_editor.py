@@ -125,13 +125,15 @@ class SquadEditorScreen(Screen):
                 pool.append(pid)
         pool += [pid for pid in self.players if pid not in pool]
         self.available = len(pool)
-        # a lineup of 22 stays one: the 23rd is offered, not picked for the user
-        listed = len([pid for pid in raw if pid in self.players])
-        self.assignment = {n: (pool[i] if i < len(pool) and (n <= matchday.CLASSIC or i < listed) else None)
-                           for i, n in enumerate(self.numbers)}
+        size = len(self.numbers)
+        pool = matchday.squad(pool, size, self._positions, pool[size:])
+        self.assignment = {n: (pool[i] if i < len(pool) else None) for i, n in enumerate(self.numbers)}
 
         self.roles = {k: self._to_int(v) for k, v in (lineup.get("roles") or {}).items()}
         self.set_plays = dict(lineup.get("set_plays") or {})
+
+    def _positions(self, pid):
+        return matchday.player_positions(self.players.get(pid))
 
     def _count_text(self):
         if self.available < matchday.CLASSIC:
@@ -431,19 +433,21 @@ class SquadEditorScreen(Screen):
         return [self.assignment.get(n) for n in self.numbers]
 
     def _update_save_state(self):
-        """An incomplete squad is never saved: the game needs shirts 1-22 (the
-        23rd can stay empty)."""
-        empty = sum(1 for n in self.numbers[:matchday.CLASSIC] if not self.assignment.get(n))
+        """An incomplete squad is never saved, nor a 23 without its six
+        front-row players (when the team has them)."""
+        needed = min(len(self.numbers), max(self.available, matchday.CLASSIC))
+        empty = sum(1 for n in self.numbers[:needed] if not self.assignment.get(n))
+        ids = [pid for pid in self._ids() if pid]
+        short = not empty and matchday.lacks_front_row(ids, self._positions) and \
+            matchday.front_row_count(self.players, self._positions) >= matchday.FRONT_ROW_NEEDED
         if self._count_lbl is not None:
             self._count_lbl.setText(self._count_text())
-        self.save_btn.setEnabled(empty == 0)
+        self.save_btn.setEnabled(not empty and not short)
         if empty:
-            self.save_note.setText(f"{empty} of {matchday.CLASSIC} shirts empty — fill them all to save.")
+            self.save_note.setText(f"{empty} of {needed} shirts empty — fill them all to save.")
             self.save_note.show()
-        elif matchday.lacks_front_row([pid for pid in self._ids() if pid],
-                                      lambda pid: matchday.player_positions(self.players.get(pid))):
-            self.save_note.setText(f"Number 23 needs {matchday.FRONT_ROW_NEEDED} front-row players in the squad: "
-                                   "he won't play.")
+        elif short:
+            self.save_note.setText(f"A squad of 23 needs {matchday.FRONT_ROW_NEEDED} front-row players.")
             self.save_note.show()
         else:
             self.save_note.hide()
@@ -651,6 +655,10 @@ class SquadEditorScreen(Screen):
                 self.assignment[number] = by_slot[number]
             else:
                 self.assignment[number] = leftovers.pop(0) if leftovers else None
+        ids = [pid for pid in self._ids() if pid]
+        if len(ids) == len(self.numbers):
+            ids = matchday.squad(ids, len(ids), self._positions, leftovers)
+            self.assignment = dict(zip(self.numbers, ids))
         self._refresh_all()
 
     def _on_variant_changed(self):
@@ -667,8 +675,8 @@ class SquadEditorScreen(Screen):
 
     def _save(self):
         players_id = self._ids()
-        if any(pid is None for pid in players_id[:matchday.CLASSIC]):
-            self._update_save_state()
+        self._update_save_state()
+        if not self.save_btn.isEnabled():
             return
         lineup = {
             "players_id": [pid for pid in players_id if pid is not None],
