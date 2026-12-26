@@ -14,6 +14,7 @@ from_game_result() R08_handler.read_match_result() dict -> MatchResult.
 The game reports per-player lines by roster id (gsv.players_roster_id:
 the fixed ids the slots of each team are written under), team_A = home.
 """
+from backend import crowd
 from backend import game_specific_variables as gsv
 from shared.log import get_logger
 
@@ -172,7 +173,8 @@ def to_match_config(ds, t, fixture) -> MatchConfig:
     cfg.squad_23 = matchday.tournament_size(t) == matchday.FULL
     # the crowd (the game's own unless set in the wizard or the dashboard)
     cfg.crowd_size = opts.get("crowd_size", "full")
-    cfg.crowd_colours = bool(opts.get("crowd_colours", False))
+    # "crowd_colours": the older choice, all neutral or the teams' colours
+    cfg.crowd_neutral = int(opts.get("crowd_neutral", crowd.NEUTRAL if opts.get("crowd_colours") else 100))
     cfg.crowd_mood = opts.get("crowd_mood", "normal")
     cfg.referee = fixture_referee(ds, t, fixture)
     cfg.referee_kit = fixture_referee_kit(ds, t, fixture,

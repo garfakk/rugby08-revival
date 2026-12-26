@@ -33,7 +33,7 @@ sys.path.append(str(Path(__file__).parent.parent))
 import backend.process_handler
 from backend.game_specific_variables import *
 from backend.mod_utils import *
-from backend import ad_scroll, adboards, crowd, game_strings, referee, pitch_lines, pitch_stripes, pitches, stadium_dressing, stadium_screen
+from backend import ad_scroll, adboards, crowd, game_strings, referee, pitch_lines, pitch_stripes, pitches, stadium_dressing, stadium_screen, team_colours
 from shared.app_paths import assets_directory
 from shared.config import *
 
@@ -865,6 +865,7 @@ def deploy_stadium_files(match_data):
   deployed += _deploy_own_pitch(match_data.get("own_pitch"), game_dir)
   deployed += _deploy_lines(match_data.get("pitch_lines"), game_dir, deployed)
   deployed += _deploy_crowd(match_data.get("crowd"), match_data, game_dir, deployed)
+  deployed += _deploy_team_colours(match_data, game_dir, deployed)
   deployed += _deploy_ad_motion(match_data.get("ad_motion"), game_dir, deployed)
   deployed += _deploy_event_banner(match_data.get("event_banner"), game_dir, deployed)
   try:
@@ -1056,6 +1057,40 @@ def _deploy_ad_motion(spec, game_dir, deployed):
     return []
 
 
+def _team_colours(match_data, team):
+  """[(r, g, b) main, second] of a side: the team's own (app/team_colours.py),
+  else its kit's; [] when neither is known."""
+  data = match_data.get(team) or {}
+  if data.get("colours"):
+    return [tuple(c) for c in data["colours"]]
+  kit = data.get("kit_front")
+  return crowd.kit_colours(os.path.join(config.mod_data_directory, kit)) if kit else []
+
+
+def _deploy_team_colours(match_data, game_dir, deployed):
+  """The two teams' colours on the minimap and the scoreboard: a loose
+  teaminfo.xml (backend team_colours). Returns the file names it put in the
+  game dir that aren't in `deployed` yet."""
+  home, away = _team_colours(match_data, "team_A"), _team_colours(match_data, "team_B")
+  if not home or not away:
+    return []
+  try:
+    info = _loose_copy(team_colours.TEAM_INFO, game_dir)
+    if info is None:
+      log.warning("Team colours: the game's teaminfo.xml can't be read")
+      return []
+    pair = team_colours.told_apart(home, away)
+    with open(info[1], "rb") as fh:
+      xml = team_colours.set_team_info(fh.read(), dict(zip((int(teams_id[t]) for t in ("team_A", "team_B")), pair)))
+    with open(info[1], "wb") as fh:
+      fh.write(xml)
+    log.info(f"Team colours: {pair[0]} / {pair[1]}")
+    return [info[0]] if info[2] and info[0] not in deployed else []
+  except (OSError, ValueError, KeyError) as e:
+    log.warning(f"Team colours not applied: {e}")
+    return []
+
+
 def _deploy_crowd(spec, match_data, game_dir, deployed):
   """This match's crowd (backend crowd): the scene pack's stands thinned and
   fans in the teams' colours, the crowd sound files quietened. Returns the
@@ -1069,19 +1104,18 @@ def _deploy_crowd(spec, match_data, game_dir, deployed):
       put.append(loose[0])
 
   try:
-    if spec.get("size", "full") != "full" or spec.get("colours") or spec.get("fill") is not None:
+    if spec.get("size", "full") != "full" or spec.get("colours") or spec.get("fill") is not None \
+            or spec.get("winter"):
       colours = {}
       if spec.get("colours"):
-        for side, team in (("home", "team_A"), ("away", "team_B")):
-          kit = (match_data.get(team) or {}).get("kit_front")
-          colours[side] = crowd.kit_colours(os.path.join(config.mod_data_directory, kit)) if kit else []
+        colours = {"home": _team_colours(match_data, "team_A"), "away": _team_colours(match_data, "team_B")}
       scene = _loose_copy(spec["scene"], game_dir)
       if scene is None:
         log.warning(f"Crowd: the scene {spec['scene']} can't be read")
       else:
         created(scene)
         if crowd.apply(scene[1], spec.get("size", "full"), colours.get("home"), colours.get("away"),
-                       spec.get("fill"), spec.get("shares")):
+                       spec.get("fill"), spec.get("shares"), bool(spec.get("winter"))):
           log.info(f"Crowd: {spec.get('fill') or spec.get('size')} stands, colours {colours or 'own'} on {spec['scene']}")
     if spec.get("mood") == "quiet":
       for game_path, quieten in ((crowd.SOUND_EVENTS, crowd.quiet_events),

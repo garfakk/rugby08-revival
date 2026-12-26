@@ -542,10 +542,10 @@ class MatchConfig:
     # 23 players a side (rugby08patches.dll squad_23), or 22; None = as in the
     # two teams' seasons (app/matchday.py)
     squad_23: Optional[bool] = None
-    # The crowd (backend crowd): how full the stands are (crowd.SIZES), fans
-    # in the teams' colours, and a quieter crowd. Defaults = the game's own.
+    # The crowd (backend crowd): how full the stands are (crowd.SIZES), how
+    # many % are neutral (the others in their team's colours), a quieter crowd. Defaults = the game's own.
     crowd_size: str = "full"
-    crowd_colours: bool = False
+    crowd_neutral: int = 100
     crowd_mood: str = "normal"
     # A special match ("Final 2027"): its stadium flags and a banner of its own
     # (app/event_banner); "" = an ordinary one

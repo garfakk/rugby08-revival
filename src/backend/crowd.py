@@ -33,13 +33,14 @@ log = get_logger(__name__)
 OPTIONS_ENABLED = True
 
 SIZES = {"full": 100, "busy": 75, "half": 50, "sparse": 25}   # % of the seats taken
+NEUTRALS = (100, 75, 50, 25, 10, 0)                           # % of neutral fans, the first = the game's own crowd
 MOODS = ("normal", "quiet")
 CROWD_TAGS = ("rwh", "rwa", "rwn")
 SOUND_EVENTS = "xml/sound/crowd.xml"
 SOUND_CONSTANTS = "xml/sound/crowdconst.xml"
 
-# share of fans in home colours / away colours (the rest keep their own)
-HOME_SHARE, AWAY_SHARE = 0.55, 0.30
+NEUTRAL = 25         # % of neutral fans, unless chosen
+VISITORS = 1 / 6     # of the supporters, the visitors' (a full neutral-free ground: one corner)
 MAX_PANEL = 1500.0   # longest edge of a crowd panel (game units, cm)
 
 
@@ -137,27 +138,57 @@ def dxt1_encode(rgb):
     return _dxt_colour_blocks(rgb.reshape(h // 4, 4, w // 4, 4, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 16, 3)).tobytes()
 
 
-def paint_crowd(blob, home, away, supporters):
+def _blocks(a):
+    """(h, w, ...) -> (blocks, 16, ...), row by row."""
+    h, w = a.shape[:2]
+    return a.reshape((h // 4, 4, w // 4, 4) + a.shape[2:]).swapaxes(1, 2).reshape((-1, 16) + a.shape[2:])
+
+
+def paint_crowd(blob, home, away, supporters, winter=False):
     """Crowd.fsh bytes with its pictures turned into sheets of VERSIONS
-    (backend/crowd_fans.py); None when they aren't the game's own."""
+    (backend/crowd_fans.py); None when they aren't the game's own. Only the
+    blocks with a shirt or a gap are encoded again. winter: coats and scarves."""
     from backend.mod_utils import build_fsh, fsh_entries
     from shared.omodel.fshlib import Fsh
-    pictures = {e.name: np.array(e.decode()) for e in Fsh(blob).entries if e.code == 0x62}
-    if not crowd_fans.known(pictures, {(a.shape[1], a.shape[0]) for a in pictures.values()}):
+    entries = {e.name: e for e in Fsh(blob).entries if e.code == 0x62}
+    if not crowd_fans.known(entries, {(e.w, e.h) for e in entries.values()}):
         return None
-    people, shirts = crowd_fans.read(pictures)
-    versions = crowd_fans.outfits(home, away, supporters)
-    drawn, out = {}, []
-    for tag, block in fsh_entries(blob):
-        source = crowd_fans.STAND_INS.get(tag, tag)
-        if source in people:
-            if source not in drawn:
-                sheet = crowd_fans.sheet(people[source], shirts, versions)
-                drawn[source] = (sheet.shape, dxt5_encode(sheet))
-            (h, w, _), pixels = drawn[source]
-            block = struct.pack("<IHH", 0x62, w, h) + bytes(8) + pixels
-        out.append((tag, block))
-    return build_fsh(blob[12:16], out)
+    names = crowd_fans.PAINTED
+    pictures = {n: np.array(entries[n].decode()) for n in names}
+    seats = _blocks(crowd_fans.seat_map(blob, pictures))
+    flags, shade, extra = seats[..., 0], seats[..., 1], seats[..., 2]
+    rgba = np.concatenate([_blocks(pictures[n]) for n in names])
+    stock = np.concatenate([np.frombuffer(blob, np.uint8, e.pixlen, e.pixofs).reshape(-1, 16)
+                            for e in (entries[n] for n in names)])
+    who, shirt = flags & 31, (flags & crowd_fans.SHIRT) > 0
+    full, half = [], []
+    for wear, gap in zip(crowd_fans.outfits(home, away, supporters, winter), crowd_fans.GAPS):
+        out = stock.copy()
+        if wear:
+            colour, worn = np.zeros((2, 32, 3), np.float32), np.zeros((2, 32), bool)
+            for seat, pieces in wear.items():
+                for k, c in enumerate(pieces):              # clothes, scarf
+                    if c is not None:
+                        colour[k, seat], worn[k, seat] = c, True
+            scarf = ((extra & crowd_fans.SCARF) > 0) & worn[1][who]
+            cloth = shirt | ((extra & crowd_fans.SLEEVE) > 0) if winter else shirt
+            paint = cloth & worn[0][who] | scarf
+            at = np.flatnonzero(paint.any(1))
+            px, on = rgba[at][..., :3], paint[at]
+            px[on] = np.clip(colour[scarf[at][on].astype(int), who[at][on]] * (shade[at][on][:, None] / 128.0), 0, 255)
+            out[at, 8:] = _dxt_colour_blocks(px)
+        full.append(out)
+        gaps = (flags & gap) > 0
+        at = np.flatnonzero((gaps & (rgba[..., 3] > 0)).any(1))
+        out = out.copy()
+        out[at, :8] = _dxt5_alpha_blocks(np.where(gaps[at], 0, rgba[at][..., 3]).astype(np.uint8))
+        half.append(out)
+    versions = [(half if empty else full)[0 if side == "home" else 1] for side, empty in crowd_fans.VERSIONS]
+    n = len(stock) // len(names)
+    header = struct.pack("<IHH", 0x62, crowd_fans.W, crowd_fans.H * len(versions)) + bytes(8)
+    drawn = {name: header + b"".join(v[i * n:(i + 1) * n].tobytes() for v in versions) for i, name in enumerate(names)}
+    return build_fsh(blob[12:16], [(tag, drawn.get(crowd_fans.STAND_INS.get(tag, tag), block))
+                                   for tag, block in fsh_entries(blob)])
 
 
 # ── stands ──────────────────────────────────────────────────────────────────
@@ -172,12 +203,11 @@ def _quads(mesh):
             parent[i] = parent[parent[i]]
             i = parent[i]
         return i
-    pos = np.array(mesh.positions, np.float32)
-    for a, b, c in mesh.triangles:
-        # the strip's joins between panels: one long thin triangle, no panel
-        if max(np.linalg.norm(pos[a] - pos[b]), np.linalg.norm(pos[b] - pos[c]),
-               np.linalg.norm(pos[a] - pos[c])) > MAX_PANEL:
-            continue
+    pos, tris = np.array(mesh.positions, np.float32), np.array(mesh.triangles).reshape(-1, 3)
+    corners = pos[tris]
+    # the strip's joins between panels: one long thin triangle, no panel
+    edges = np.linalg.norm(corners - np.roll(corners, 1, 1), axis=2)
+    for a, b, c in tris[edges.max(1) <= MAX_PANEL].tolist():
         ra, rb, rc = find(a), find(b), find(c)
         parent[rb] = ra
         parent[rc] = ra
@@ -195,13 +225,19 @@ def _pitch_axes(meshes):
     return (ez, ex, 2) if ez >= ex else (ex, ez, 0)
 
 
-def stands(meshes) -> set:
+def crowd_panels(meshes):
+    """[(mesh, vertex indices)] of the crowd's panels."""
+    return [(m, q) for m in meshes if (m.shapename or "")[:3] in CROWD_TAGS for q in _quads(m)]
+
+
+def stands(meshes, panels) -> set:
     """The textures the crowd's panels stand on (shape names)."""
-    crowd = [m for m in meshes if (m.shapename or "")[:3] in CROWD_TAGS]
-    feet = [np.array([m.positions[i] for i in q], np.float32).mean(0) for m in crowd for q in _quads(m)]
+    crowd = {id(m) for m, _q in panels}
+    pick = np.random.default_rng(0).choice(len(panels), min(150, len(panels)), False)
+    feet = [np.mean([panels[i][0].positions[k] for k in panels[i][1]], 0) for i in pick]
     spots, names = [], []
     for m in meshes:
-        if not m.triangles or m in crowd or not m.shapename:
+        if not m.triangles or id(m) in crowd or not m.shapename:
             continue
         tri = np.array(m.positions, np.float32)[np.array(m.triangles)]
         for w in ((1 / 3, 1 / 3, 1 / 3), (0.6, 0.2, 0.2), (0.2, 0.6, 0.2), (0.2, 0.2, 0.6)):
@@ -211,9 +247,8 @@ def stands(meshes) -> set:
         return set()
     spots = np.concatenate(spots)
     count = {}
-    pick = np.random.default_rng(0).choice(len(feet), min(150, len(feet)), False)
-    for i in pick:
-        name = names[int(((spots - feet[i]) ** 2).sum(1).argmin())]
+    for foot in np.array(feet, np.float32):
+        name = names[int(((spots - foot) ** 2).sum(1).argmin())]
         count[name] = count.get(name, 0) + 1
     return {n for n, k in count.items() if k >= 0.02 * len(pick)}
 
@@ -231,12 +266,12 @@ def _write_levels(data, entry, image):
         at, w, h = at + len(pixels), w // 2, h // 2
 
 
-def empty_seats(blob, meshes):
+def empty_seats(blob, meshes, panels):
     """Textures.fsh bytes with the crowds painted on the stands replaced by
     empty seats (backend/crowd_seats.py); None when there are none."""
     from shared.omodel.fshlib import Fsh
     fsh = Fsh(blob)
-    under, changed = stands(meshes), False
+    under, changed = stands(meshes, panels), False
     for e in fsh.entries:
         if e.name in under and e.code in (0x60, 0x62):
             image = e.decode()
@@ -254,16 +289,15 @@ def share_out(fill):
     return fill - half * crowd_fans.HALF, half
 
 
-def seat_crowd(blob, fill, away=0.0, sheets=True, seed=5):
-    """Stadium.o bytes with the stands `fill` (0..1) full: full blocks near
+def seat_crowd(blob, found, fill, away=0.0, sheets=True, seed=5):
+    """Stadium.o bytes with the stands (`found`: its crowd_panels) `fill` (0..1) full: full blocks near
     halfway and low, then half-empty ones, the ends and the upper tiers empty
     first. `away`: the share of the crowd in the visitors' blocks, together
     at one end. `sheets`: the pictures are sheets of VERSIONS, each panel is
     given its own."""
-    from shared.omodel.olib import parse_o
-    meshes = [m for m in parse_o(blob) if (m.shapename or "")[:3] in CROWD_TAGS]
-    if not meshes:
+    if not found:
         return blob
+    meshes = list({id(m): m for m, _q in found}.values())
     half_len, half_wid, axis = _pitch_axes(meshes)
     other = 0 if axis == 2 else 2
     ys = np.array([p[1] for m in meshes for p in m.positions], np.float32)
@@ -271,17 +305,16 @@ def seat_crowd(blob, fill, away=0.0, sheets=True, seed=5):
     rng = np.random.default_rng(seed)
     wave = rng.uniform(0, 2 * np.pi, 4)
     panels = []
-    for m in meshes:
-        uv = np.array(m.uvs, np.float32)
-        for q in _quads(m):
-            c = np.array([m.positions[i] for i in q], np.float32).mean(0)
-            angle = float(np.arctan2(c[other], c[axis]))
-            along, height = abs(c[axis]) / max(half_len, 1.0), (c[1] - ymin) / (ymax - ymin)
-            # neighbours together: groups, not a random sprinkling
-            group = np.sin(5 * angle + wave[0]) + np.sin(11 * angle + 6 * height + wave[1]) + \
-                np.sin(23 * angle - 9 * height + wave[2])
-            score = 0.55 * along + 0.35 * height + 0.09 * group + 0.12 * rng.random()
-            panels.append((score, float(np.ptp(uv[q, 0])) or 1.0, angle, m, q))
+    for m, q in found:
+        c = np.mean([m.positions[i] for i in q], 0)
+        us = [m.uvs[i][0] for i in q]
+        angle = float(np.arctan2(c[other], c[axis]))
+        along, height = abs(c[axis]) / max(half_len, 1.0), (c[1] - ymin) / (ymax - ymin)
+        # neighbours together: groups, not a random sprinkling
+        group = np.sin(5 * angle + wave[0]) + np.sin(11 * angle + 6 * height + wave[1]) + \
+            np.sin(23 * angle - 9 * height + wave[2])
+        score = 0.55 * along + 0.35 * height + 0.09 * group + 0.12 * rng.random()
+        panels.append((score, (max(us) - min(us)) or 1.0, angle, m, q))
     panels.sort(key=lambda p: p[0])
     total = sum(p[1] for p in panels)
     full, half = (share * total for share in share_out(fill))
@@ -319,19 +352,32 @@ def seat_crowd(blob, fill, away=0.0, sheets=True, seed=5):
 
 # ── scene pack ──────────────────────────────────────────────────────────────
 
-LOYAL = 0.85         # supporters in their colours, in their own blocks
+def attendance(spec) -> float:
+    """How full (0..1) a match's stands are; `spec`: match_data["crowd"],
+    None = the game's own full crowd."""
+    if not spec:
+        return 1.0
+    fill = spec.get("fill")
+    return SIZES.get(spec.get("size"), 100) / 100 if fill is None else fill
 
 
-def apply(path, size="full", home=None, away=None, fill=None, shares=None):
+def fan_shares(neutral):
+    """(home, away) shares of the crowd, `neutral` % of it for no team."""
+    fans = 1 - max(0, min(100, neutral)) / 100
+    return fans * (1 - VISITORS), fans * VISITORS
+
+
+def apply(path, size="full", home=None, away=None, fill=None, shares=None, winter=False):
     """Rewrite the scene pack at `path`: its stands `size` (SIZES) full, or
     exactly `fill` (0..1), with empty seats where nobody is, and, given the
     teams' colours, supporters wearing them (`shares`: how many wear the home
-    and the away ones). False when nothing changed."""
+    and the away ones, the others are neutral). winter: coats. False when
+    nothing changed."""
     from shared.omodel.olib import parse_o
     if fill is None:
         fill = SIZES.get(size, 100) / 100
     colours = bool(home or away)
-    if fill >= 1 and not colours:
+    if fill >= 1 and not colours and not winter:
         return False
     with open(path, "rb") as fh:
         archive = BigArchive(fh.read())
@@ -339,17 +385,20 @@ def apply(path, size="full", home=None, away=None, fill=None, shares=None):
     if not names["Stadium.o"] or not names["Crowd.fsh"]:
         return False
     stadium = archive.read(names["Stadium.o"])
-    home_share, away_share = shares or (HOME_SHARE, AWAY_SHARE)
+    home_share, away_share = shares or fan_shares(NEUTRAL)
     # the visitors' blocks, and how many wear the colours in each side's
-    corner = min(1.0, away_share / LOYAL) if colours else 0.0
-    supporters = {"home": min(1.0, home_share / max(0.05, 1 - corner)), "away": LOYAL}
+    loyal = 1 - max(0.0, 1 - home_share - away_share) / 2
+    corner = min(1.0, away_share / loyal) if colours else 0.0
+    supporters = {"home": min(1.0, home_share / max(0.05, 1 - corner)), "away": loyal}
     changed = {}
-    pictures = paint_crowd(archive.read(names["Crowd.fsh"]), home or [], away or [], supporters)
+    pictures = paint_crowd(archive.read(names["Crowd.fsh"]), home or [], away or [], supporters, winter)
     if pictures:
         changed[names["Crowd.fsh"]] = pictures
-    changed[names["Stadium.o"]] = seat_crowd(stadium, fill, corner, sheets=bool(pictures))
+    meshes = parse_o(stadium)
+    panels = crowd_panels(meshes)
+    changed[names["Stadium.o"]] = seat_crowd(stadium, panels, fill, corner, sheets=bool(pictures))
     if fill < 1 and names["Textures.fsh"]:
-        seats = empty_seats(archive.read(names["Textures.fsh"]), parse_o(stadium))
+        seats = empty_seats(archive.read(names["Textures.fsh"]), meshes, panels)
         if seats:
             changed[names["Textures.fsh"]] = seats
     entries = [(n, changed.get(n) or archive.read(n)) for n in archive.entries]

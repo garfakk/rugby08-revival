@@ -83,6 +83,22 @@ def test_fans_keep_their_colour_in_every_picture():
     assert np.abs(sheets["lo00"][y, x, :3] - (205, 160, 130)).max() < 12                # faces stay
 
 
+def test_a_winter_crowd_wears_coats_and_scarves():
+    sides = [(200, 0, 0), (0, 0, 200)], [(240, 240, 240), (0, 120, 0)]
+    summer, winter = (crowd_fans.outfits(*sides, {"home": 0.5, "away": 0.5}, w) for w in (False, True))
+    assert all(len(s) == 14 and all(scarf is None for _c, scarf in s.values()) for s in summer)
+    assert all(len(s) == 28 and any(scarf for _c, scarf in s.values()) for s in winter)
+    assert sum(c in crowd_fans.COATS for c, _s in winter[0].values()) >= 14
+    nobodys = crowd_fans.outfits([], [], {"home": 1, "away": 1}, True)
+    assert all(c in crowd_fans.COATS and s is None for side in nobodys for c, s in side.values())
+
+
+def test_the_neutral_share():
+    for neutral in crowd.NEUTRALS:
+        home, away = crowd.fan_shares(neutral)
+        assert home + away == pytest.approx(1 - neutral / 100) and home >= away
+
+
 def test_half_empty_blocks_have_the_same_gaps_in_every_picture():
     blob = crowd.paint_crowd(_fsh(_own_set()), [], [], {"home": 0, "away": 0})
     gaps = [[e_[y + 256, x, 3] == 0 for x in crowd_fans.FRONT] for e_, y in
@@ -144,8 +160,13 @@ def test_the_match_data_names_the_scene_only_when_the_crowd_changes(monkeypatch)
     cfg.stadium = {"stadium_id": 49, "data": {"game_id": 49}}
     cfg.environment = "night"
     assert _crowd(cfg) is None
-    cfg.crowd_size, cfg.crowd_colours = "half", True
-    assert _crowd(cfg) == {"scene": "stadiums/auckland.night", "size": "half", "colours": True, "mood": "normal"}
+    cfg.crowd_size, cfg.crowd_neutral = "half", 40
+    spec = _crowd(cfg)
+    assert sum(spec.pop("shares")) == pytest.approx(0.6)
+    assert spec == {"scene": "stadiums/auckland.night", "size": "half", "colours": True, "winter": False,
+                    "mood": "normal"}
+    cfg.crowd_size, cfg.crowd_neutral, cfg.breath = "full", 100, True          # a cold day: coats
+    assert _crowd(cfg)["winter"] and not _crowd(cfg)["colours"]
     monkeypatch.setattr(user_prefs, "expert_mode", False)          # expert mode only
     assert _crowd(cfg) is None
     monkeypatch.setattr(user_prefs, "expert_mode", True)
@@ -192,6 +213,20 @@ def test_half_a_stadium_keeps_about_half_its_crowd(tmp_path, monkeypatch):
     assert 0.6 < after / before < 0.85                     # half-empty blocks among the full ones
     assert thin.read("Textures.fsh") != archive.read("Textures.fsh")
     assert not crowd.apply(str(path), "full")
+
+
+@pytest.mark.skipif(not os.path.isfile(GOB), reason="the game's data.gob is not here")
+@pytest.mark.parametrize("scene", ["stadiums/twickenham.day", "stadiums/auckland.night"])
+def test_the_ready_made_maps_are_the_drawn_ones(scene, monkeypatch):
+    """assets/crowd (tools/make_crowd_maps.py) follows crowd_fans.draw_map."""
+    from backend import stadium_scene
+    monkeypatch.setattr(config, "R08_data_gob_filepath", GOB)
+    archive = BigArchive.open(stadium_scene.stock_pack_path(scene))
+    blob = archive.read("Crowd.fsh")
+    pictures = {e.name: np.array(e.decode()) for e in Fsh(blob).entries}
+    drawn = crowd_fans.draw_map(pictures)
+    monkeypatch.setattr(crowd_fans, "draw_map", lambda *_a: pytest.fail("no ready-made map"))
+    assert (crowd_fans.seat_map(blob, pictures) == drawn).all()
 
 
 def test_a_fill_is_shared_between_full_and_half_empty_blocks():

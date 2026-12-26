@@ -13,6 +13,7 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QFontMetrics, QDrag
 from PyQt5.QtCore import Qt, QRectF, QTimer, pyqtSignal, QMimeData, QPoint
 
+from app import team_colours
 from app import team_ops as T
 from app import player_ops as P
 from app.game_data import (
@@ -154,6 +155,11 @@ class OverviewTab(TeamTab):
         self.group = self.register("group", ChoiceField("Group", allow_blank=True, clearable=True))
         self.group.edited.connect(self._on_group)
         grid.add(self.group)
+        self.colours, colours = {}, FieldGrid(columns=1)
+        for key, label in (("primary", "Main colour"), ("secondary", "Second colour")):
+            field = self.colours[key] = self.register(f"colours.{key}", ColorField(label))
+            field.edited.connect(lambda v, k=key: self._set_colour(k, v))
+            colours.add(field)
         ident.add(grid)
         left.addWidget(ident)
 
@@ -176,6 +182,10 @@ class OverviewTab(TeamTab):
         crow.addLayout(ccol, stretch=1)
         crest.add_layout(crow)
         left.addWidget(crest)
+
+        shades = SectionCard("colours")
+        shades.add(colours)
+        left.addWidget(shades)
         left.addStretch(1)
 
         summary = SectionCard("season summary")
@@ -231,6 +241,15 @@ class OverviewTab(TeamTab):
             return
         self._set_group(value)
 
+    def _set_colour(self, key, value):
+        """This season's, and the seasons' that had the same one."""
+        season = self.screen.season
+        self.screen.edit("team colour",
+                         lambda w: team_colours.set_own(w, self.screen.record_id, season, key, value),
+                         view_hint={"season": season, "variant": getattr(self.screen, "variant", ""),
+                                    "tab": self.index, "field": f"colours.{key}", **self.view_extra()})
+        self.refresh()
+
     def _set_group(self, value):
         value = (value or "").strip()
 
@@ -260,6 +279,9 @@ class OverviewTab(TeamTab):
         self.group.actions = ("__other__",)         # asks for a name: never stepped onto
         self.group.display = lambda v: "Other…" if v == "__other__" else group_label(v)
         self.group.set_value(cur)
+        colours = team_colours.of(self.screen.record_id, self.screen.season, info)
+        for key, field in self.colours.items():
+            field.set_value(colours.get(key, ""))
         root = self.screen.team_folder()
         self.crest.set_root(root)
         self.crest.set_value((info.get("logos") or {}).get("main", ""))

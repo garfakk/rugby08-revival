@@ -1021,8 +1021,8 @@ class MatchSetupScreen(KickoffTransition, Screen):
     _wind_before_roof = 0       # ...and the strength it had before
 
     def _on_crowd_changed(self, attr, value):
-        if attr == "crowd_colours":
-            value = value == "colours"
+        if attr == "crowd_neutral":
+            value = int(value.rstrip("%"))
         setattr(self.cfg, attr, value)
 
     def _on_wind_changed(self):
@@ -1397,8 +1397,8 @@ class MatchSetupScreen(KickoffTransition, Screen):
         v.addWidget(self.referee_kit_row)
         self._sync_referees()
 
-        # ── Crowd (expert mode) ── how full the stands are, fans in the
-        # teams' colours, a quieter crowd (backend/crowd.py)
+        # ── Crowd (expert mode) ── how full the stands are, how many
+        # fans are neutral, a quieter crowd (backend/crowd.py)
         from backend import crowd
         self.crowd_rows = {}
         self._crowd_heading = None
@@ -1407,14 +1407,14 @@ class MatchSetupScreen(KickoffTransition, Screen):
             self._crowd_heading = eyebrow_label("CROWD", color=ACCENT, size=13)
             v.addWidget(self._crowd_heading)
         for attr, label, values in (("crowd_size", "crowd", ["full", "busy", "half", "sparse"]),
-                                    ("crowd_colours", "supporters", ["neutral", "colours"]),
+                                    ("crowd_neutral", "neutral fans", [f"{n}%" for n in crowd.NEUTRALS]),
                                     ("crowd_mood", "atmosphere", ["normal", "quiet"])) \
                 if crowd.OPTIONS_ENABLED else ():
             row = SelectorRow(label)
             row.set_status("EXPERT", EXPERT)
             current = getattr(self.cfg, attr)
-            if attr == "crowd_colours":
-                current = "colours" if current else "neutral"
+            if attr == "crowd_neutral":
+                current = f"{current}%"
             row.set_values(values, index=values.index(current) if current in values else 0)
             row.changed.connect(lambda a=attr, r=row: self._on_crowd_changed(a, r.current()))
             self.focus.register(row)

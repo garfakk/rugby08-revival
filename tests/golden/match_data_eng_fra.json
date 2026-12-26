@@ -53,6 +53,7 @@
  "stadium_stripes": null,
  "team_A": {
   "banners": "teams/England/banners/banner_%.png",
+  "colours": [],
   "kit_back": "teams/England/kits_2024/home_back/home_back_%.png",
   "kit_front": "teams/England/kits_2024/home_front.png",
   "logo": "teams/England/logos/logo.png",
@@ -1585,6 +1586,7 @@
  },
  "team_B": {
   "banners": "teams/France/banners_2/banner_%.png",
+  "colours": [],
   "kit_back": "teams/France/kits_2024/home_back/home_back_%.png",
   "kit_front": "teams/France/kits_2024/home_front.png",
   "logo": "teams/France/logos_2/logo.png",

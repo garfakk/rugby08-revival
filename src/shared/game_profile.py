@@ -254,6 +254,7 @@ class GameProfile:
         self._overrides = {}
         self._template = None       # payload of the template, read on demand
         self._deployed = None       # payload written by the last deploy()
+        self._crowd = 1.0           # how full the ground was then (0..1)
         self.revision = 0           # bumped when import_ingame() changes settings
         self._load()
 
@@ -359,11 +360,12 @@ class GameProfile:
         self.save()
 
     # ── deployment ──
-    def deploy(self, game_dir: str = None, difficulty: Optional[int] = None) -> bool:
+    def deploy(self, game_dir: str = None, difficulty: Optional[int] = None, crowd: float = 1.0) -> bool:
         """Copy the template to the game folder as user_profile.pro and write the
         user's settings into it. Called at every game launch. `difficulty`
         (0 club, 1 pro, 2 elite) is this match's AI level; the .mis diff=
-        attribute does not set it, the profile does."""
+        attribute does not set it, the profile does. `crowd` (0..1): how full
+        the ground is, the crowd is as loud: that share of the user's volume."""
         payload = self._template_payload()
         if payload is None:
             return False
@@ -376,6 +378,9 @@ class GameProfile:
                 struct.pack_into("<HH", payload, _OFF_RES_W, value[0], value[1])
             else:
                 _write(payload, SETTINGS[key], value)
+        volume = SETTINGS["vol_crowd"]
+        self._crowd = max(0.05, min(1.0, crowd))
+        _write(payload, volume, _clamp(volume, round(_read(payload, volume) * self._crowd)))
         _apply_camera(payload)
         if difficulty is not None:
             _write(payload, DIFFICULTY, _clamp(DIFFICULTY, int(difficulty)))
@@ -389,7 +394,7 @@ class GameProfile:
             return False
         self._deployed = bytes(payload)
         w, h = struct.unpack_from("<HH", payload, _OFF_RES_W)
-        log.info(f"Game profile written to {destination}: {w}x{h}, {len(self._overrides)} user settings, difficulty {difficulty}")
+        log.info(f"Game profile written to {destination}: {w}x{h}, {len(self._overrides)} user settings, difficulty {difficulty}, crowd noise {self._crowd:.0%}")
         return True
 
     # ── in-game changes ──
@@ -412,6 +417,8 @@ class GameProfile:
         for s in SETTINGS.values():
             value = _clamp(s, _read(payload, s))
             if value != _clamp(s, _read(self._deployed, s)):
+                if s.key == "vol_crowd":            # as heard in a full ground
+                    value = _clamp(s, round(value / self._crowd))
                 self._overrides[s.key] = value
                 changed.append(s.key)
         if not payload[_OFF_CAMERA_SYSTEM] & 1:

@@ -39,6 +39,7 @@ dropped; heads are triangle lists (see _triangles).
 Texture link: RenderMethod struct relocs -> __EAGL::TAR:::RUNTIME_ALLOC::...
 SHAPENAME=<id>,... = the SHPI shape id inside the companion .fsh.
 """
+import bisect
 import struct, re, io, math
 from elftools.elf.elffile import ELFFile
 
@@ -218,8 +219,11 @@ def parse_o(blob):
     # sort all symbol starts to bound each descriptor
     starts = sorted(s['st_value'] for s in syms if s['st_size'] or s.name)
     def region_end(v):
-        after = [x for x in starts if x > v]
-        return min(after) if after else len(data)
+        i = bisect.bisect_right(starts, v)
+        return starts[i] if i < len(starts) else len(data)
+    relocs, targets = sorted(set(rel) | set(relsym)), sorted(rel)
+    def within(offsets, start, end):
+        return offsets[bisect.bisect_left(offsets, start):bisect.bisect_left(offsets, end)]
 
     # RenderMethod structs -> (geoprim ptr, base method name, TAR shapename)
     rms = [(s['st_value'], s.name) for s in syms
@@ -229,9 +233,7 @@ def parse_o(blob):
     for rv, rn in rms:
         end = region_end(rv)
         mat, shape, gp = '', '', None
-        for X in sorted(set(rel) | set(relsym)):
-            if not (rv <= X < end):
-                continue
+        for X in within(relocs, rv, end):
             nm = relsym.get(X, '')
             if nm.startswith('ParentRM_'):
                 mat = nm[len('ParentRM_'):]
@@ -258,9 +260,7 @@ def parse_o(blob):
     for gval, gname in geoms:
         end = region_end(gval)
         vbs, ibs = set(), set()
-        for X in sorted(rel):
-            if not (gval <= X < end):
-                continue
+        for X in within(targets, gval, end):
             marker = u32(X - 16)
             ptr, cnt = rel[X], u32(X + 4)
             if marker == 0x00070006:

@@ -33,7 +33,7 @@ PREFS = {
     "law_penalty_touch": ("80' Penalty Touch", "toggle"),
     "law_squad_23": ("23rd Player", "toggle"),
     "crowd_size": ("Crowd", "cycle"),
-    "crowd_colours": ("Team Colours", "toggle"),
+    "crowd_neutral": ("Neutral Fans", "cycle"),
     "crowd_mood": ("Atmosphere", "cycle"),
     "referee": ("Referee", "cycle"),
 }
@@ -41,7 +41,7 @@ GROUPS = [("match", ["difficulty", "halftime_length"]),
           ("squad", ["injuries", "fatigue", "suspensions", "cpu_squads"]),
           ("rules", ["law_5022", "law_22m", "law_penalty_touch", "law_squad_23"])]
 if crowd.OPTIONS_ENABLED:
-    GROUPS.append(("crowd", ["crowd_size", "crowd_colours", "crowd_mood"]))
+    GROUPS.append(("crowd", ["crowd_size", "crowd_neutral", "crowd_mood"]))
 GROUPS.append(("referee", ["referee"]))
 # shown in expert mode only
 EXPERT_GROUPS = {"crowd", "referee"}
@@ -51,12 +51,13 @@ VALUES = {
     # the teams the user doesn't manage: their own squad, or the best available
     "cpu_squads": [("default", "Default"), ("best", "Best")],
     "crowd_size": [("full", "Full"), ("busy", "Busy"), ("half", "Half"), ("sparse", "Sparse")],
+    "crowd_neutral": [(n, f"{n}%") for n in crowd.NEUTRALS],
     "crowd_mood": [("normal", "Normal"), ("quiet", "Quiet")],
 }
 DEFAULTS = {"difficulty": "elite", "halftime_length": "5m",
             "injuries": True, "fatigue": True, "suspensions": True, "cpu_squads": "default",
             "law_5022": True, "law_22m": True, "law_penalty_touch": True, "law_squad_23": True,
-            "crowd_size": "full", "crowd_colours": False, "crowd_mood": "normal",
+            "crowd_size": "full", "crowd_neutral": 100, "crowd_mood": "normal",
             "referee": "", "referee_kits": []}
 KIT_ROW = "referee_kit:"   # + kit: one toggle row per referee kit ("referee_kits")
 

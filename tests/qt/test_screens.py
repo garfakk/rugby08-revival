@@ -1469,8 +1469,8 @@ def test_match_setup_crowd_rows(window, qapp, monkeypatch):
     rows = setup.crowd_rows
     rows["crowd_size"].set_values(["full", "busy", "half", "sparse"], index=2)
     rows["crowd_size"].changed.emit()
-    rows["crowd_colours"].set_values(["neutral", "colours"], index=1)
-    rows["crowd_colours"].changed.emit()
+    rows["crowd_neutral"].set_index(rows["crowd_neutral"].index_of("25%"))
+    rows["crowd_neutral"].changed.emit()
     shot = os.environ.get("R08_SHOT")
     if shot:
         window.resize(1280, 800)
@@ -1479,7 +1479,8 @@ def test_match_setup_crowd_rows(window, qapp, monkeypatch):
         window.screen_match_setup.grab().save(shot)
     crowd = build_match_data(window.data, setup.cfg)["crowd"]
     assert crowd["size"] == "half" and crowd["colours"] is True and crowd["mood"] == "normal"
-    setup.cfg.crowd_size, setup.cfg.crowd_colours = "full", False
+    assert sum(crowd["shares"]) == pytest.approx(0.75)
+    setup.cfg.crowd_size, setup.cfg.crowd_neutral = "full", 100
 
 
 def test_new_player_joins_a_team_with_ratings_for_his_position(window, qapp):

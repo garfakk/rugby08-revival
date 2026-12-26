@@ -87,6 +87,19 @@ def test_vol_crowd_set_deploy_read(profile, game_dir):
     assert GP._read(payload, GP.DIFFICULTY) == 1
 
 
+def test_the_crowd_is_as_loud_as_the_ground_is_full(profile, game_dir):
+    from backend import crowd
+    for spec, volume in ((None, 80), ({"size": "half"}, 40), ({"size": "full", "fill": 0.3}, 24)):
+        profile.set("vol_crowd", 80)
+        profile.deploy(game_dir, crowd=crowd.attendance(spec))
+        assert GP._read(profile._deployed, GP.SETTINGS["vol_crowd"]) == volume
+    payload = bytearray(profile._deployed)
+    payload[GP._OFF_NAME:GP._OFF_NAME + GP._NAME_LEN] = b"user_profile".ljust(GP._NAME_LEN, b"\0")
+    assert profile.import_ingame(bytes(payload)) == [] and profile.get("vol_crowd") == 80    # not the user's doing
+    GP._write(payload, GP.SETTINGS["vol_crowd"], 12)
+    assert profile.import_ingame(bytes(payload)) == ["vol_crowd"] and profile.get("vol_crowd") == 40
+
+
 def test_deploy_applies_defaults_and_resolution(profile, game_dir):
     profile.set_resolution(1280, 720)
     profile.deploy(game_dir)

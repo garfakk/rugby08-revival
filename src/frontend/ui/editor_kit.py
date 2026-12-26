@@ -1238,6 +1238,7 @@ class ColorField(FieldBase):
     PRESETS = ("#ffffff", "#111111", "#0b1f4b", "#c8102e", "#f2b700", "#00704a", "#6cace4",
                "#6d1a36")
     SWATCH = 16
+    CURRENT = 140       # width kept for the current colour
     _HEX = re.compile(r"^#?([0-9a-fA-F]{6})$")
 
     def __init__(self, label, blank_label="auto", presets=None, parent=None):
@@ -1273,17 +1274,19 @@ class ColorField(FieldBase):
 
     # ── geometry ─────────────────────────────────────────────────────────
     def _chips(self):
-        """[(value, rect)] for the blank chip and the preset swatches."""
+        """[(value, rect)] for the blank chip and the preset swatches, as
+        many as leave room for the current colour."""
         box = self.value_rect()
         s, gap = self.SWATCH, 5
         x = box.right() - 10
         out = []
-        for v in reversed(self.presets):
+        fm = QFontMetrics(tracked_font(FONT_DISPLAY, T_SMALL - 1, QFont.DemiBold, 0.8))
+        bw = fm.horizontalAdvance(self.blank_label.upper()) + 12
+        room = max(0, int((box.width() - 10 - bw - self.CURRENT) // (s + gap)))
+        for v in reversed(self.presets[:room]):
             x -= s
             out.append((v, QRectF(x, box.center().y() - s / 2, s, s)))
             x -= gap
-        fm = QFontMetrics(tracked_font(FONT_DISPLAY, T_SMALL - 1, QFont.DemiBold, 0.8))
-        bw = fm.horizontalAdvance(self.blank_label.upper()) + 12
         x -= bw
         out.append(("", QRectF(x, box.center().y() - s / 2, bw, s)))
         return list(reversed(out))

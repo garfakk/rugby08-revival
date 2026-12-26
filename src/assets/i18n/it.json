@@ -1908,7 +1908,6 @@
 "Tattoos and skin — {0}": "Tatuaggi e pelle — {0}",
 "Teaching the props to jog…": "Insegniamo ai piloni a correre…",
 "Team": "Squadra",
-"Team Colours": "Colori della squadra",
 "Team name": "Nome della squadra",
 "Team of the tournament": "Squadra del torneo",
 "Team sheet": "Distinta",
@@ -3027,5 +3026,10 @@
 "by season ({0})": "secondo la stagione ({0})",
 "matchday {0}": "lista di {0}",
 "{0} players selected, {1} needed": "{0} giocatori scelti, {1} necessari",
-"auto pick for the next match": "scelta automatica per la prossima partita"
+"auto pick for the next match": "scelta automatica per la prossima partita",
+"Neutral Fans": "Tifosi neutrali",
+"neutral fans": "tifosi neutrali",
+"Main colour": "Colore principale",
+"Second colour": "Colore secondario",
+"team colour": "colore della squadra"
 }

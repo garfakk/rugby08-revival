@@ -32,7 +32,7 @@ from shared.config import *
 from backend.R08_handler import *
 import backend.game_files_processor as game_files_processor
 import backend.mod_utils as mod_utils
-from backend import commentary_deploy, controller_fix, pad_layer, referee, tactics_mod
+from backend import commentary_deploy, controller_fix, crowd, pad_layer, referee, tactics_mod
 from shared.game_profile import game_profile
 from shared.user_prefs import user_prefs
 
@@ -155,8 +155,9 @@ def start_match(match_data, copy_static_files = True, create_mission_file = True
     # The game's settings: profile template copied to the game folder and edited
     # with the user's choices from Settings. Runs after the static files so it
     # always wins over a user_profile.pro shipped there. The match's AI
-    # difficulty goes in the profile too: the .mis diff= has no effect.
-    game_profile.deploy(difficulty=match_data.get('difficulty'))
+    # difficulty goes in the profile too: the .mis diff= has no effect. The
+    # crowd is as loud as the ground is full.
+    game_profile.deploy(difficulty=match_data.get('difficulty'), crowd=crowd.attendance(match_data.get('crowd')))
 
     # This creates the mission file that will be launched at game startup
     report('mission', "Creating mission file")

@@ -75,7 +75,7 @@ def _row_height(rgb):
 def _seats(w, h, rows, colour, seed=4):
     """(h, w, 3): `rows` rows of tip-up seats seen from the pitch."""
     rng = np.random.default_rng(seed)
-    k = 4                                               # drawn larger, then reduced
+    k = 2                                               # drawn larger, then reduced
     across = max(4, round(w / (h / rows) * 1.75))
     H, W = h * k, w * k
     y = (np.arange(H) * rows / H)[:, None]

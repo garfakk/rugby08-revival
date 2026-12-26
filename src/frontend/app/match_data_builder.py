@@ -14,7 +14,7 @@ from backend import game_specific_variables as gsv
 from backend import pitch_lines, pitch_stripes
 from shared.config import config
 from shared import commentary, shirt_names
-from app import appearance, competition_branding, difficulty, dressing, matchday
+from app import appearance, competition_branding, difficulty, dressing, matchday, team_colours
 from app.game_data import WIND_POWER_MAX, frontend_logo, normalise_position, wind_world_xz
 from app.state import DataStore, MatchConfig, TeamSlot
 
@@ -289,6 +289,8 @@ def _build_team_match_data(ds: DataStore, slot: TeamSlot, is_home: bool, size: i
         "kit_front": _team_asset_path(ds, slot.team_id, selected_kit.get("frontKitFile", "")),
         "kit_back": _team_asset_path(ds, slot.team_id, selected_kit.get("backKitFile", "")),
         "banners": _team_asset_path(ds, slot.team_id, team_info.get("banners", "")),
+        # main and second, [] = the kit's (backend/team_colours.py)
+        "colours": team_colours.rgb(slot.team_id, slot.season, team_info),
         "logo": _team_asset_path(ds, slot.team_id, logos.get("main", "")),
         "logo_frontend": _team_asset_path(ds, slot.team_id, frontend_logo(team_info)),
         "logo_small": _team_asset_path(ds, slot.team_id, logos.get("small", "")),
@@ -439,25 +441,33 @@ def _ad_motion(cfg):
     return {"ad_motion": {"scene": scene, "mode": cfg.ad_motion}} if scene else {}
 
 
+def _winter(cfg) -> bool:
+    """A cold day: coats and scarves in the stands."""
+    return cfg.environment == "cold" or cfg.precip_mode == "snow" or cfg.breath is True
+
+
 def _crowd(cfg):
     """The crowd of this match (backend crowd): {"scene" (game path of the
-    scene pack of the environment), "size", "colours" (bool), "mood"}; None
+    scene pack of the environment), "size", "colours" (bool: supporters in
+    them, "shares" of the crowd), "winter" (coats), "mood"}; None
     when it is the game's own (always, while crowd.OPTIONS_ENABLED is off,
     and outside expert mode). A career match brings its attendance: "fill"
     and "shares" (cfg.crowd_fill, crowd_fans), for everyone."""
     if cfg.crowd_fill is not None:
         scene = _scene(cfg)
         return scene and {"scene": scene, "size": "full", "fill": cfg.crowd_fill, "colours": bool(cfg.crowd_fans),
-                          "shares": cfg.crowd_fans, "mood": "normal"}
+                          "shares": cfg.crowd_fans, "winter": _winter(cfg), "mood": "normal"}
     from backend import crowd
     from shared.user_prefs import user_prefs
     if not crowd.OPTIONS_ENABLED or not user_prefs.expert_mode:
         return None
-    if cfg.crowd_size == "full" and not cfg.crowd_colours and cfg.crowd_mood == "normal":
+    fans = cfg.crowd_neutral < 100
+    if cfg.crowd_size == "full" and not fans and cfg.crowd_mood == "normal" and not _winter(cfg):
         return None
     scene = _scene(cfg)
     return scene and {
-            "scene": scene, "size": cfg.crowd_size, "colours": bool(cfg.crowd_colours), "mood": cfg.crowd_mood}
+            "scene": scene, "size": cfg.crowd_size, "colours": fans, "winter": _winter(cfg),
+            "shares": crowd.fan_shares(cfg.crowd_neutral) if fans else None, "mood": cfg.crowd_mood}
 
 
 def _stadium_flags(cfg):
