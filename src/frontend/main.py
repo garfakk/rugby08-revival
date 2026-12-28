@@ -7,6 +7,7 @@ DataStore loads teams/players/stadiums/tournaments once, at startup.
 import gc
 import os
 import sys
+import traceback
 import argparse
 import threading
 import time
@@ -72,8 +73,8 @@ from shared.log import get_logger, setup_logging
 setup_logging()
 log = get_logger(__name__)
 
-from PyQt5.QtWidgets import QApplication, QMainWindow, QWidget, QHBoxLayout, QSizePolicy
-from PyQt5.QtCore import Qt, QEvent, QTimer, pyqtSignal
+from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QWidget, QHBoxLayout, QSizePolicy
+from PyQt5.QtCore import Qt, QEvent, QThread, QTimer, pyqtSignal
 from PyQt5.QtGui import QIcon, QSurfaceFormat
 
 # Scale the WHOLE UI with the display, not just the text. Every size in this UI
@@ -188,7 +189,7 @@ from screens.team_editor import TeamEditorScreen
 from screens.player_editor import PlayerEditorScreen
 from screens.game_roster import GameRosterScreen
 from shared.config import config
-from shared.user_prefs import user_prefs
+from shared.user_prefs import CAREER_OFFERED, user_prefs
 from shared.game_profile import game_profile
 from app.display import native_resolution, native_screen_ratio, screen_pixels
 from app.gamepad import GamepadNavigator, open_source as open_gamepads, key_target
@@ -723,7 +724,8 @@ class MainWindow(QMainWindow):
         yield
         self.screen_about = AboutScreen(self.show_main)
         self.screen_game_modes = GameModesScreen(self.show_main, self.show_challenge_mode,
-                                                 self.show_tournament_hub, self.show_career_hub)
+                                                 self.show_tournament_hub,
+                                                 self.show_career_hub if CAREER_OFFERED else None)
         self.screen_ingame = GameWidget(self.show_main, self.show_match_setup,
                                          result_callback=self.show_post_match,
                                          on_loading_end=self.music.stop_loading)
@@ -1039,7 +1041,7 @@ class MainWindow(QMainWindow):
         `force` = (winner team id, forfeit): expert mode's MORE > Play but
         force the result (session.finish_forced), recorded whatever happens."""
         from app.match_data_builder import build_match_data
-        from app.tournament import calendar, report, weather
+        from app.tournament import bridge, calendar, report, weather
         from screens.tournament.common import competition_emblem
         cfg, repairs = session.begin_game(fixture)
         if start:
@@ -1088,7 +1090,6 @@ class MainWindow(QMainWindow):
             """EDIT SQUAD: the quick match squad editor on the tournament's
             squad, for this match only — the default lineup (the dashboard's
             Squad tab) is left as it is."""
-            from app.tournament import bridge
             slot = cfg.home if name == "home" else cfg.away
             tid = slot.team_id
             players, lineup, to_pid = bridge.editable_squad(session.t, fixture, tid)
@@ -1131,6 +1132,7 @@ class MainWindow(QMainWindow):
             on_edit_squad=edit_squad,
             controller_sides=managed, controllers=cfg.controllers,
             on_controllers=lambda c: setattr(cfg, "controllers", c),
+            referee=bridge.referee_briefing(self.data, t, fixture),
             play_label="PERFORM TOSS" if user_prefs.coin_toss else "KICK OFF"))
         self.screens.show_screen(self.screen_presentation)
 
@@ -1426,6 +1428,22 @@ def apply_language(code=None):
         log.info(f"Language: {i18n.LANGUAGES.get(code, code)}")
 
 
+def _keep_running(kind, error, trace):
+    """sys.excepthook: without one, PyQt5 closes the whole program at the first
+    error in a click or a timer. Logged instead (R08Revival.log) and carried on
+    from; an error while the screens are built ends it, with a message."""
+    traceback.print_exception(kind, error, trace)
+    if issubclass(kind, KeyboardInterrupt):
+        os._exit(130)
+    app = QApplication.instance()
+    if app is None or QThread.currentThread() is not app.thread():
+        return
+    window = next((w for w in app.topLevelWidgets() if isinstance(w, MainWindow)), None)
+    if window is None or not window._boot_done:
+        QMessageBox.critical(None, "Rugby 08 Revival", f"Rugby 08 Revival can't start:\n{kind.__name__}: {error}")
+        os._exit(1)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Rugby 08 Revival")
     parser.add_argument("--show-config", action="store_true",
@@ -1452,6 +1470,7 @@ def main():
     QSurfaceFormat.setDefaultFormat(fmt)
 
     app = QApplication(sys.argv)
+    sys.excepthook = _keep_running
     apply_language()
     register_fonts()
     app.setStyleSheet(APP_STYLESHEET)

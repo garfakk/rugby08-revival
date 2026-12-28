@@ -227,8 +227,25 @@ def cross_group_ranking(t, stage, position) -> list:
         if len(tab) >= position:
             rows.append(tab[position - 1])
 
+    return _across_groups(t, rows)
+
+
+def best_of_rest(t, stage, position) -> list:
+    """The teams finishing `position` (1-based) or lower in the groups of
+    `stage`, all in one ranking, best first (Champions Cup from 2026-27: the
+    four best teams outside their pool's top three)."""
+    rows = [r for g in stage.groups for r in group_table(t, stage, g)[position - 1:]]
+    return _across_groups(t, rows)
+
+
+def _across_groups(t, rows) -> list:
+    chain = t.template.get("tiebreakers") or []
+    # wins count first where the competition says so
+    wins_first = chain[:1] == ["wins"]
+
     def key(r):
         n = max(1, r.played)
-        return (r.points / n, r.points_diff / n, r.tries_diff / n, r.points_for / n)
+        return (r.points / n, r.won / n if wins_first else 0,
+                r.points_diff / n, r.tries_diff / n if not wins_first else 0, r.points_for / n)
 
     return sorted(rows, key=key, reverse=True)

@@ -10,8 +10,8 @@ Rugby08.exe process, notably) need to define it."""
 from PyQt5.QtWidgets import QApplication, QStackedWidget
 
 # Rounds of posted events run before a screen is painted: a screen sizing parts of itself from its own
-# size (resizeEvent -> setFixedSize -> one more relayout, scroll bars appearing) settles in a few rounds.
-SETTLE_PASSES = 4
+# size (resizeEvent -> setFixedSize -> one more relayout, scroll bars appearing) settles in a few rounds (a round with nothing posted costs nothing).
+SETTLE_PASSES = 8
 
 
 def present(stack, screen, call_on_show=True):

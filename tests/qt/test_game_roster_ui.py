@@ -24,8 +24,6 @@ def screen(qapp, data_dir, tmp_path, monkeypatch):
     saves.mkdir()
     import screens.game_roster as G
     monkeypatch.setattr(G, "game_save_directory", lambda create=False: str(saves))
-    monkeypatch.setattr(G, "saved_rosters", lambda directory=None: {
-        n[:-4]: str(saves / n / n) for n in os.listdir(saves) if n.endswith(".ros")})
     monkeypatch.setattr(G, "EXPORT_MEMORY", str(tmp_path / "roster_export.json"))
     from app.state import DataStore
     ds = DataStore()
@@ -41,10 +39,58 @@ def screen(qapp, data_dir, tmp_path, monkeypatch):
 
 
 def _open_stock(w, qapp):
-    from screens.game_roster import STOCK
-    w.i_roster.set_value(STOCK)
-    w.open_roster(STOCK)
+    from app.roster_import.export_plan import stock_roster_path
+    w.open_roster(stock_roster_path())
     _settle(qapp)
+
+
+def test_import_starts_with_browse_alone(screen, qapp, tmp_path, monkeypatch):
+    """Nothing but BROWSE until a roster is read; a bad file changes nothing."""
+    import screens.game_roster as G
+    from app.roster_import.export_plan import stock_roster_path
+    w = screen
+    bad = tmp_path / "bad.ros"
+    bad.write_bytes(b"nope")
+    picked = [str(bad), "", stock_roster_path()]
+    monkeypatch.setattr(G.FileDialog, "getOpenFileName", lambda *a, **k: (picked.pop(0), ""))
+    for _ in range(2):                                     # unreadable, then cancelled
+        assert w.i_start_btn.isVisible() and not w.i_list.isVisible() and not w.primary.isVisible()
+        w.i_start_btn.click()
+        _settle(qapp)
+    assert w.imp is None and not w.i_list.isVisible()
+    w.i_start_btn.click()
+    _settle(qapp)
+    assert w.imp is not None and w.i_list.isVisible() and w.primary.isVisible()
+
+
+def test_export_starts_from_the_original_game(screen, qapp):
+    """Nothing to open, and one button: EXPORT. What was saved before from
+    another roster comes back without its slots."""
+    import json
+    import screens.game_roster as G
+    from PyQt5.QtWidgets import QPushButton
+    from app.roster_import.export_plan import stock_roster_path
+    w = screen
+    w.tabs.set_index(1)
+    _settle(qapp)
+    assert w.exp.base_path == stock_roster_path()
+    texts = {b.text() for b in w.findChildren(QPushButton) if b.isVisible()}
+    assert "EXPORT" in texts and not texts & {"BROWSE…", "SAVE TO GAME", "SAVE AS FILE…"}
+    w.e_team.set_value("France")
+    w.fill_export()
+    w.e_list.check_shown()
+    w._pin(next(s.index for s in w.exp.slots if s.empty), w.exp.ticked[0])
+    w.remember_export()
+    memory = G.load_export_memory()
+    assert memory["pins"]
+    memory["into"] = "/gone/other.rdf"
+    with open(G.EXPORT_MEMORY, "w", encoding="utf-8") as f:
+        json.dump(memory, f)
+    again = G.GameRosterScreen(w.ds, lambda: None)
+    again.on_show()
+    again.tabs.set_index(1)
+    assert again.exp.base_path == stock_roster_path() and again.exp.ticked and not again.exp.pinned
+    again.close()
 
 
 def test_import_ticks_targets_and_undo(screen, qapp):
@@ -99,7 +145,7 @@ def test_import_ticks_targets_and_undo(screen, qapp):
     assert not w.undo_btn.isVisible()
 
 
-def test_export_saves_where_the_game_loads(screen, qapp):
+def test_export_saves_a_file(screen, qapp, tmp_path, monkeypatch):
     w = screen
     w.tabs.set_index(1)
     _settle(qapp)
@@ -117,17 +163,19 @@ def test_export_saves_where_the_game_loads(screen, qapp):
     empty = next(s.index for s in w.exp.slots if s.empty)
     w._pin(empty, pid)
     assert w.exp.describe(pid)[0] == "empty" and w.e_auto_btn.isEnabled()
-    w.e_name.set_value("My Team!")
-    w.save_to_game()
+    import screens.game_roster as G
+    asked = []
+    monkeypatch.setattr(G.FileDialog, "getSaveFileName",
+                        lambda _p, _t, start, _f: (asked.append(start), (str(tmp_path / "out"), ""))[1])
+    w.primary.click()
     _settle(qapp)
-    path = w.saves / "MyTeam.ros" / "MyTeam.ros"
+    path = tmp_path / "out.ros"
+    assert os.path.basename(asked[0]) == "R08REV.ros"             # a name to start from
     assert path.is_file() and C.load(str(path))[1] == "ros"
-    w.save_to_game()                                        # same name: asks first
-    _settle(qapp)
-    assert w._dialog is not None
+    assert not list(w.saves.iterdir())                      # nothing in the game's own folder
 
 
-def test_export_is_remembered(screen, qapp):
+def test_export_is_remembered(screen, qapp, tmp_path, monkeypatch):
     """Saved once, the next visit comes back with the same season, base,
     name, ticks, slots and filter, ready to save again; the team goes too."""
     import screens.game_roster as G
@@ -143,8 +191,8 @@ def test_export_is_remembered(screen, qapp):
     pid = ticked[0]
     empty = next(s.index for s in w.exp.slots if s.empty)
     w._pin(empty, pid)
-    w.e_name.set_value("ENG")
-    w.save_to_game()
+    monkeypatch.setattr(G.FileDialog, "getSaveFileName", lambda *a, **k: (str(tmp_path / "ENG.ros"), ""))
+    w.export_file()
     _settle(qapp)
     assert "1 team" in w.status.text()
     memory = G.load_export_memory()
@@ -157,7 +205,7 @@ def test_export_is_remembered(screen, qapp):
     again.tabs.set_index(1)
     _settle(qapp)
     try:
-        assert again.e_name.value() == "ENG" and again.e_season.value() == w.e_season.value()
+        assert again.exp_name == "ENG" and again.e_season.value() == w.e_season.value()
         assert again.e_team.value() == "England"
         assert again.exp.ticked == ticked and again.exp.pinned == {pid: empty}
         assert again.primary.isEnabled()

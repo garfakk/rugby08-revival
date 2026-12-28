@@ -12,7 +12,6 @@
 The possibilities are infinite, and future updates will include:
 - Improved gameplay
 - Dynamic evolution of the players in tournaments, based on their performance in match
-- Completely new career mode
 - And much more!
 
 ## Screenshots:

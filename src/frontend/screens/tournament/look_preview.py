@@ -21,6 +21,7 @@ from PyQt5.QtWidgets import QGridLayout, QHBoxLayout, QSizePolicy, QVBoxLayout, 
 from app import competition_branding
 from shared.config import config
 from shared.log import get_logger
+from ui.pixmap_utils import draw_fitted, fit_pixmap
 from ui.broadcast import tracked_font
 from ui.editor_kit import ChoiceField, Note, compact_button
 from ui.theme import (ACCENT, BG_CARD, BORDER, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY, FONT_DISPLAY,
@@ -65,7 +66,7 @@ def _ads_pixmap(path, size):
                 boards[0].image().convert("RGBA").save(buf, "PNG")
                 pix = QPixmap()
                 pix.loadFromData(buf.getvalue(), "PNG")
-                pix = pix.scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                pix = fit_pixmap(pix, size)
         except Exception as e:
             log.warning(f"ads preview {path}: {e}")
         _PIX[key] = pix
@@ -133,8 +134,7 @@ def _pixmap(path, size):
     key = (path, size)
     if key not in _PIX:
         pix = QPixmap(path)
-        _PIX[key] = None if pix.isNull() else pix.scaled(size, size, Qt.KeepAspectRatio,
-                                                         Qt.SmoothTransformation)
+        _PIX[key] = None if pix.isNull() else fit_pixmap(pix, size)
     return _PIX[key]
 
 
@@ -154,10 +154,7 @@ class LookCard(ActivatableCard):
         p.setRenderHint(QPainter.SmoothPixmapTransform)
         box = QRectF(10, 8, self.W - 20, 64)
         if self.pix is not None:
-            s = min(box.width() / self.pix.width(), box.height() / self.pix.height())
-            w, h = self.pix.width() * s, self.pix.height() * s
-            p.drawPixmap(QRectF(box.center().x() - w / 2, box.center().y() - h / 2, w, h), self.pix,
-                         QRectF(self.pix.rect()))
+            draw_fitted(p, box, self.pix)
         p.setFont(tracked_font(FONT_DISPLAY, T_SMALL, QFont.DemiBold, 0.4))
         p.setPen(QColor(FG_PRIMARY if self.selected else FG_SECONDARY))
         mode = Qt.ElideMiddle if self.label[-2:].isdigit() else Qt.ElideRight      # its year stays
@@ -256,10 +253,7 @@ class _Picture(QWidget):
         p.setPen(QColor(BORDER))
         p.drawRect(box.adjusted(0.5, 0.5, -0.5, -0.5))
         if self.pix is not None:
-            s = min((self.S - 8) / self.pix.width(), (self.S - 8) / self.pix.height())
-            w, h = self.pix.width() * s, self.pix.height() * s
-            p.drawPixmap(QRectF(box.center().x() - w / 2, box.center().y() - h / 2, w, h), self.pix,
-                         QRectF(self.pix.rect()))
+            draw_fitted(p, box.adjusted(4, 4, -4, -4), self.pix)
         else:
             p.setPen(QColor(FG_TERTIARY))
             p.setFont(tracked_font(FONT_DISPLAY, T_SMALL - 1, QFont.DemiBold, 0.4))

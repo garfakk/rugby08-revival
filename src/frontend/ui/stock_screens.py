@@ -26,6 +26,7 @@ from PyQt5.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from app.input import Action, KEYMAP
 from ui import skin
+from ui.pixmap_utils import draw_fitted
 from ui.broadcast import MenuTile, display_label
 from ui.theme import FONT_MENU
 
@@ -389,7 +390,7 @@ class Emblem(QWidget):
         p.setRenderHint(QPainter.SmoothPixmapTransform)
         size = min(320, self.width() - 40, self.height() - 40)
         if size > 20:
-            p.drawPixmap(QRect((self.width() - size) // 2, 40, size, size), self.pixmap)
+            draw_fitted(p, QRect((self.width() - size) // 2, 40, size, size), self.pixmap)
 
 
 def wizard(screen, body_layout):
@@ -465,8 +466,7 @@ class NextMatch(QWidget):
         mid, big = w // 2, int(h * 0.66)
 
         def picture(pix, cx, size, cy):
-            if pix is not None and not pix.isNull():
-                p.drawPixmap(QRect(int(cx - size / 2), int(cy - size / 2), size, size), pix)
+            draw_fitted(p, QRect(int(cx - size / 2), int(cy - size / 2), size, size), pix)
 
         if self.home:
             picture(self.emblem, mid, big, h * 0.46)
@@ -815,11 +815,12 @@ def presentation(screen, body, body_layout, bottom):
     mv.addStretch(3)
     mv.addWidget(screen.controller_board)
     mv.addStretch(2)
-    bottom.removeWidget(screen.play_btn)
-    as_entry(screen.play_btn)
-    screen.play_btn.setMinimumHeight(0)
-    screen.play_btn.setMinimumWidth(0)
-    mv.addWidget(screen.play_btn)
+    for button in (screen.referee_btn, screen.play_btn):
+        bottom.removeWidget(button)
+        as_entry(button)
+        button.setMinimumHeight(0)
+        button.setMinimumWidth(0)
+        mv.addWidget(button)
     screen.stock_foot = clear_bg(QWidget(), "presentationFoot")
     mv.addWidget(screen.stock_foot)
     lay.addWidget(screen.home_card, 1)
@@ -874,6 +875,7 @@ def fit_presentation(screen):
     foot = round(14 * h / BODY)
     line = min(38, kit - 4)
     screen.play_btn.setFixedHeight(line)
+    screen.referee_btn.setFixedHeight(line)
     screen.round_label.setFixedHeight(top)
     screen.stock_foot.setFixedHeight(foot + (kit - line) // 2)
     screen.middle.setFixedWidth(max(250, min(340, round(screen.width() * 0.21))))
@@ -923,7 +925,7 @@ def paint_challenge(p, card):
                      "#ffffff" if on else skin.LINE)
     size, y = int(h * 0.5), int(h * 0.38)
     for side, x in (("home", 44), ("away", 44 + size + 54)):
-        p.drawPixmap(QRect(x, y, size, size), card._crests[side])
+        draw_fitted(p, QRect(x, y, size, size), card._crests[side])
         if d["user_side"] == side:              # yours
             skin.fading_line(p, x, h - 9, size, 3, "#ffffff", solid=0.2)
     p.setFont(skin.menu_font(h * 0.13))

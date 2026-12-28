@@ -8,7 +8,18 @@
  "controllers": {
   "1": "team_A"
  },
- "crowd": null,
+ "crowd": {
+  "colours": true,
+  "mood": "normal",
+  "near": false,
+  "scene": "stadiums/stadiumaustralia.day",
+  "shares": [
+   0.625,
+   0.125
+  ],
+  "size": "full",
+  "winter": false
+ },
  "difficulty": 2,
  "environment": "day",
  "flags": "",

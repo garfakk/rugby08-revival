@@ -12,17 +12,16 @@ Drop-in for QProgressBar as far as the loading screen is concerned:
 and `celebrate()` / `celebration_finished` preserve the same hand-off used
 to reveal the embedded game window once loading completes.
 """
-import math
-
 from PyQt5.QtCore import Qt, QTimer, QRectF, pyqtSignal
-from PyQt5.QtGui import QPainter, QColor, QRadialGradient, QFont, QPen
+from PyQt5.QtGui import QPainter, QColor, QFont, QPen
 from PyQt5.QtWidgets import QWidget
 
-from ui.theme import ACCENT, ACCENT_LITE, GREEN, BORDER_EM, FG_PRIMARY, FG_SECONDARY, GREEN_2
+from ui.theme import ACCENT, FG_PRIMARY, FG_SECONDARY, GREEN, STOCK
 from ui.broadcast import tracked_font
 
 FRAME_MS = 33
 CELEBRATION_MS = 500
+DONE = "#ffffff" if STOCK else GREEN
 
 
 class CircularLoadingRing(QWidget):
@@ -44,13 +43,12 @@ class CircularLoadingRing(QWidget):
         # abandoned load can never fire its hand-off into the NEXT one (see
         # _emit_celebration).
         self._celebration_token = 0
-        self._pulse = 0.0
         self._fade = 1.0           # see set_fade()
 
         self._timer = QTimer(self)
         # Qt's default (CoarseTimer) is allowed up to ~5% slack and gets
         # batched with other timers for power saving — visible as jitter at
-        # a 33 ms interval. PreciseTimer keeps the ring's easing/pulse smooth.
+        # a 33 ms interval. PreciseTimer keeps the ring's easing smooth.
         self._timer.setTimerType(Qt.PreciseTimer)
         self._timer.timeout.connect(self._tick)
         self._timer.start(FRAME_MS)
@@ -98,9 +96,10 @@ class CircularLoadingRing(QWidget):
 
     # ── animation ────────────────────────────────────────────────────────
     def _tick(self):
+        if not self.isVisible():
+            return
         frac = (self._value - self._min) / (self._max - self._min)
-        self._shown_frac += (frac - self._shown_frac) * 0.18
-        self._pulse = (self._pulse + FRAME_MS / 1000.0) % 2.0
+        self._shown_frac += (frac - self._shown_frac) * 0.4
         self.update()
 
     # ── paint ────────────────────────────────────────────────────────────
@@ -114,51 +113,27 @@ class CircularLoadingRing(QWidget):
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        if self._fade < 1.0:
-            p.setOpacity(self._fade)
+        p.setOpacity(self._fade)
 
         side = min(self.width(), self.height())
         cx, cy = self.width() / 2, self.height() / 2
-        r = side / 2 - 14
-        thick = max(6, side * 0.045)
-
-        glow_r = r + side * 0.16
-        glow = QRadialGradient(cx, cy, glow_r)
-        pulse = 0.5 + 0.5 * math.sin(self._pulse * math.pi)
-        glow_col = QColor(ACCENT if not self._celebrating else BORDER_EM)
-        glow_col.setAlpha(int(14 + 10 * pulse))
-        glow.setColorAt(0.0, glow_col)
-        glow.setColorAt(1.0, QColor(glow_col.red(), glow_col.green(), glow_col.blue(), 0))
-        p.setPen(Qt.NoPen)
-        p.setBrush(glow)
-        p.drawEllipse(QRectF(cx - glow_r, cy - glow_r, glow_r * 2, glow_r * 2))
-
+        thick = max(6, side * 0.04)
+        r = side / 2 - 22
+        full = self._celebrating
+        frac = 1.0 if full else self._shown_frac
         ring_rect = QRectF(cx - r, cy - r, r * 2, r * 2)
-        # Built fresh (not via p.pen()): the glow was drawn with Qt.NoPen,
-        # and a QPen copied from that keeps NoPen's style even after its
-        # color/width are changed — nothing then draws.
-        pen = QPen()
-        pen.setWidthF(thick)
+        pen = QPen(QColor(255, 255, 255, 20), thick)
         pen.setCapStyle(Qt.RoundCap)
-        pen.setColor(QColor(ACCENT))
         p.setPen(pen)
-        p.drawArc(ring_rect, 0, 360 * 16)
+        p.drawEllipse(ring_rect)
 
-        frac = 1.0 if self._celebrating else self._shown_frac
-        pen.setColor(QColor(GREEN_2 if self._celebrating else BORDER_EM))
-        p.setPen(pen)
-        span = int(-360 * frac * 16)
-        p.drawArc(ring_rect, 90 * 16, span)
-
-        # leading-edge dot, like a stopwatch hand
-        if 0.0 < frac < 1.0:
-            ang = math.radians(90 - 360 * frac)
-            hx = cx + r * math.cos(ang)
-            hy = cy - r * math.sin(ang)
-            p.setPen(Qt.NoPen)
-            p.setBrush(QColor(GREEN_2))
-            hr = thick * 0.55
-            p.drawEllipse(QRectF(hx - hr, hy - hr, hr * 2, hr * 2))
+        if frac > 0.001:
+            pen.setColor(QColor(DONE if full else ACCENT))
+            p.setPen(pen)
+            if full:
+                p.drawEllipse(ring_rect)
+            else:
+                p.drawArc(ring_rect, 90 * 16, int(-360 * frac * 16))
 
         # Number and "%" measured and centered as one unit, sign written
         # after the digits — a fixed split point either overlaps two-digit

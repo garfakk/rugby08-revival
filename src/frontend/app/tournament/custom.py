@@ -1086,8 +1086,20 @@ def design_of_template(tid, tpl) -> dict:
 
 def can_copy(tpl) -> bool:
     """Whether a design can describe the competition: not when its pools
-    play each other (the Nations Championship)."""
-    return not any(s.get("cross") for s in tpl.get("stages") or [])
+    play each other (the Nations Championship), nor when a pool's teams
+    don't all meet (the Champions Cup from 2026-27)."""
+    return not any(s.get("cross") or _partial_pools(s) for s in tpl.get("stages") or [])
+
+
+def _partial_pools(stage) -> bool:
+    pools = {}
+    for f in stage.get("fixtures") or []:
+        pools.setdefault(f.get("group"), []).append({str(f["home"]), str(f["away"])})
+    for pairs in pools.values():
+        n = len(set().union(*pairs))
+        if len({frozenset(p) for p in pairs}) < n * (n - 1) // 2:
+            return True
+    return False
 
 
 def _tie_refs(rnd) -> list:

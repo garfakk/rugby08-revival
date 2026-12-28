@@ -23,6 +23,7 @@ FEATURES = (
     "stats",
     "news",
     "lineups",
+    "officials",    # who refereed: read by the next matches
 )
 
 for _name in FEATURES:

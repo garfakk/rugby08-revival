@@ -53,7 +53,8 @@ def store(tmp_path, monkeypatch):
 def test_load_sorts_by_name_and_fills_defaults(store):
     refs = R.load()
     assert list(refs) == ["amy", "zed"]
-    assert refs["zed"] == {"name": "Zed Ref", "face": "45001", "kit": "stock:d", "kit_back": "", "rules": {}}
+    assert refs["zed"] == {"name": "Zed Ref", "face": "45001", "kit": "stock:d", "kit_back": "", "rules": {},
+                           "home_lean": 0, "real": False}
 
 
 def test_save_and_delete_are_the_users(store):
@@ -102,16 +103,15 @@ def test_pick(store):
     assert R.pick(refs, R.RANDOM) in refs
 
 
-def test_builder_only_in_expert_mode(store, monkeypatch):
+def test_builder_in_any_mode(store, monkeypatch):
     from app.match_data_builder import _referee
     from shared.user_prefs import user_prefs
     ds = types.SimpleNamespace(referees=R.load())
     slot = types.SimpleNamespace(kit=lambda ds: {"color": "#ffffff"})
     cfg = types.SimpleNamespace(referee="zed", referee_kit="", home=slot, away=slot)
-    monkeypatch.setattr(user_prefs, "expert_mode", False, raising=False)
-    assert _referee(ds, cfg) == {}
-    monkeypatch.setattr(user_prefs, "expert_mode", True, raising=False)
-    assert _referee(ds, cfg)["name"] == "Zed Ref"
+    for expert in (True, False):
+        monkeypatch.setattr(user_prefs, "expert_mode", expert, raising=False)
+        assert _referee(ds, cfg)["name"] == "Zed Ref"
     cfg.referee_kit = "stock:a"
     assert _referee(ds, cfg)["kit_front"] == "stock:a"           # another kit on him
     cfg.referee = ""
@@ -127,11 +127,11 @@ def test_tournament_draw(store):
     ds = types.SimpleNamespace(referees=refs)
     t = types.SimpleNamespace(options={}, seed=7)
     fixtures = [types.SimpleNamespace(id=f"f{i}") for i in range(30)]
-    assert fixture_referee(ds, t, fixtures[0]) == ""            # the game's own
+    assert fixture_referee(ds, t, fixtures[0]) in refs          # never the game's own
     t.options["referee"] = "zed"
     assert fixture_referee(ds, t, fixtures[0]) == "zed"
     t.options["referee"] = "gone"
-    assert fixture_referee(ds, t, fixtures[0]) == ""
+    assert fixture_referee(ds, t, fixtures[0]) in refs
     t.options["referee"] = R.RANDOM
     drawn = [fixture_referee(ds, t, f) for f in fixtures]
     assert set(drawn) == {"amy", "zed"}                           # both get matches
@@ -154,7 +154,7 @@ def kit_files(store):
 
 def test_kits_are_stock_then_mod_files(kit_files):
     assert R.kits() == ["stock:a", "stock:d", "referees/kits/black.png", "referees/kits/yellow.png"]
-    assert R.kit_label("stock:d") == "green" and R.kit_label("referees/kits/yellow.png") == "yellow"
+    assert R.kit_label("stock:d") == "Rugby 08 Green" and R.kit_label("referees/kits/yellow.png") == "Yellow"
     assert R.kit_back("referees/kits/black.png") == "referees/kits/black_back.png"
     assert R.kit_back("referees/kits/yellow.png") == "" == R.kit_back("stock:a")
     assert R.kit_colour("referees/kits/yellow.png") == (250, 230, 0)
@@ -168,7 +168,6 @@ def test_best_kit_stands_out_from_both_teams(kit_files):
     assert R.best_kit([], ["#000000"]) is None
     assert R.best_kit([black], []) == black
     assert R.resolve_kit("", ["#000000"]) is None
-    assert R.resolve_kit(R.AUTO_KIT, ["#000000", "#ffffff"]) in R.kits()
     assert R.resolve_kit("stock:d", ["#3c9646"]) == "stock:d"                # asked for: kept
 
 

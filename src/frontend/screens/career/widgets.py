@@ -11,6 +11,7 @@ from PyQt5.QtGui import QColor, QFont, QPainter
 from PyQt5.QtWidgets import QGridLayout, QScrollArea, QVBoxLayout, QWidget
 
 from app.season import season_label
+from ui.pixmap_utils import logical_size
 from ui.broadcast import tracked_font
 from ui.editor_kit import ConfirmDialog, Note
 from ui.theme import (AWAY_TINT, BG_PANEL, BORDER, DANGER_LITE, FG_PRIMARY, FG_SECONDARY,
@@ -59,7 +60,7 @@ class TrophyCard(QWidget):
         p.drawRoundedRect(QRectF(0.5, 0.5, w - 1, h - 1), 6, 6)
         if not won:
             p.setOpacity(0.45)
-        p.drawPixmap(int((w - self._emblem.width()) / 2), 14, self._emblem)
+        p.drawPixmap(int((w - logical_size(self._emblem)[0]) / 2), 14, self._emblem)
         p.setOpacity(1.0)
         p.setPen(QColor(FG_PRIMARY))
         p.setFont(tracked_font(FONT_DISPLAY, 11, QFont.Bold, 0.8))

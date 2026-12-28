@@ -32,6 +32,7 @@ from app.challenges import HALF_LENGTHS
 from app.season import season_label
 from app.tournament import custom as C
 from shared.log import get_logger
+from ui.pixmap_utils import draw_fitted
 from ui.broadcast import tracked_font
 from ui.dropdown import PopupList
 from ui.editor_kit import (Badge, ChoiceField, ConfirmDialog, FieldGrid, FormDialog, NumberField, Note,
@@ -432,9 +433,7 @@ class TeamTile(ActivatableCard):
         p.setRenderHint(QPainter.SmoothPixmapTransform)
         p.setRenderHint(QPainter.Antialiasing)
         if self.pix is not None and not self.pix.isNull():
-            s = min(44 / self.pix.width(), 44 / self.pix.height())
-            w, h = self.pix.width() * s, self.pix.height() * s
-            p.drawPixmap(QRectF((self.W - w) / 2, 8 + (44 - h) / 2, w, h), self.pix, QRectF(self.pix.rect()))
+            draw_fitted(p, QRectF((self.W - 44) / 2, 8, 44, 44), self.pix)
         p.setFont(tracked_font(FONT_DISPLAY, T_SMALL, QFont.DemiBold, 0.3))
         p.setPen(QColor(FG_PRIMARY if self.selected else FG_TERTIARY))
         text = p.fontMetrics().elidedText(self.name, Qt.ElideRight, self.W - 12)

@@ -40,7 +40,10 @@ Texture link: RenderMethod struct relocs -> __EAGL::TAR:::RUNTIME_ALLOC::...
 SHAPENAME=<id>,... = the SHPI shape id inside the companion .fsh.
 """
 import bisect
+import gc
 import struct, re, io, math
+
+import numpy as np
 from elftools.elf.elffile import ELFFile
 
 
@@ -58,24 +61,30 @@ class Mesh:
 
 
 def _tristrip_to_tris(idx):
-    tris = []
-    for i in range(len(idx) - 2):
-        a, b, c = idx[i], idx[i + 1], idx[i + 2]
-        if a == b or b == c or a == c:
-            continue                       # degenerate (strip restart)
-        tris.append((a, c, b) if i & 1 else (a, b, c))
-    return tris
+    """(n, 3) array of the triangles of a strip, without the degenerate
+    ones (strip restarts)."""
+    idx = np.asarray(idx, np.int64)
+    if len(idx) < 3:
+        return np.empty((0, 3), np.int64)
+    tris = np.stack([idx[:-2], idx[1:-1], idx[2:]], 1)
+    tris[1::2, 1:] = tris[1::2, :0:-1].copy()               # every other one turns the other way
+    return tris[_proper(tris)]
+
+
+def _proper(tris):
+    a, b, c = tris.T
+    return (a != b) & (b != c) & (a != c)
 
 
 def _overshared_edges(tris):
     """Fraction of edges used by more than two triangles — a real surface
     almost never has any, so a high value means the wrong primitive type."""
-    uses = {}
-    for a, b, c in tris:
-        for e in ((a, b), (b, c), (c, a)):
-            k = (e[0], e[1]) if e[0] < e[1] else (e[1], e[0])
-            uses[k] = uses.get(k, 0) + 1
-    return sum(1 for n in uses.values() if n > 2) / len(uses) if uses else 0.0
+    if not len(tris):
+        return 0.0
+    tris = np.asarray(tris, np.int64)
+    edges = np.sort(np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]]), 1)
+    uses = np.unique(edges[:, 0] << 32 | edges[:, 1], return_counts=True)[1]
+    return int((uses > 2).sum()) / len(uses)
 
 
 def _triangles(idx, vcount):
@@ -85,14 +94,14 @@ def _triangles(idx, vcount):
     every face (streaks around the eyes and mouth). A list is only taken when
     the count divides by 3 and it is clearly the better-formed surface; the
     strip stays the default."""
-    strip = [t for t in _tristrip_to_tris(idx) if max(t) < vcount]
-    if len(idx) % 3:
-        return strip
-    tri_list = [t for t in zip(idx[0::3], idx[1::3], idx[2::3])
-                if len(set(t)) == 3 and max(t) < vcount]
-    if _overshared_edges(strip) > _overshared_edges(tri_list) + 0.05:
-        return tri_list
-    return strip
+    found = _tristrip_to_tris(idx)
+    found = found[found.max(1) < vcount] if len(found) else found
+    if len(idx) % 3 == 0 and len(idx):
+        tri_list = np.asarray(idx, np.int64).reshape(-1, 3)
+        tri_list = tri_list[_proper(tri_list) & (tri_list.max(1) < vcount)]
+        if _overshared_edges(found) > _overshared_edges(tri_list) + 0.05:
+            found = tri_list
+    return list(map(tuple, found.tolist()))
 
 
 def _samples(count, n=48):
@@ -190,6 +199,18 @@ def _parse_groups(data, rel, syms, u32, rm_geo):
 
 def parse_o(blob):
     """Parse .o bytes -> list[Mesh].  Raises on non-model .o (no __Model)."""
+    # a stadium is a million small tuples: looking for garbage among them,
+    # again and again, takes as long as reading them
+    collecting = gc.isenabled()
+    gc.disable()
+    try:
+        return _parse(blob)
+    finally:
+        if collecting:
+            gc.enable()
+
+
+def _parse(blob):
     f = ELFFile(io.BytesIO(blob))
     data = f.get_section_by_name('.data').data()
     data_offset = f.get_section_by_name('.data')['sh_offset']
@@ -302,17 +323,17 @@ def parse_o(blob):
         # without a skeleton of their own.
         bone_off = 0x0c if (has_norm and norm_off >= 0x10 and stride >= 0x28) else None
         color_off = 0x0c if (not has_norm and stride in (16, 24)) else None
-        for i in range(vcount):
-            o = vptr + i * stride
-            if bone_off is not None:
-                m.bones.append(struct.unpack_from('<I', data, o + bone_off)[0])
-            else:
-                m.bones.append(0)
-            if color_off is not None:
-                m.colors.append(struct.unpack_from('<I', data, o + color_off)[0])
-            m.positions.append(struct.unpack_from('<3f', data, o))
-            m.normals.append(struct.unpack_from('<3f', data, o + norm_off) if has_norm else (0, 0, 1))
-            m.uvs.append(struct.unpack_from('<2f', data, o + uv_off) if m.has_uv else (0.0, 0.0))
+        rows = np.frombuffer(data, np.uint8, vcount * stride, vptr).reshape(vcount, stride)
+
+        def field(at, kind, n):
+            """The vertices' `n` values at `at`, as a list (of tuples)."""
+            values = rows[:, at:at + 4 * n].copy().view(kind).tolist()
+            return [v[0] for v in values] if n == 1 else list(map(tuple, values))
+        m.bones = field(bone_off, '<u4', 1) if bone_off is not None else [0] * vcount
+        m.colors = field(color_off, '<u4', 1) if color_off is not None else []
+        m.positions = field(0, '<f4', 3)
+        m.normals = field(norm_off, '<f4', 3) if has_norm else [(0, 0, 1)] * vcount
+        m.uvs = field(uv_off, '<f4', 2) if m.has_uv else [(0.0, 0.0)] * vcount
         idx = struct.unpack_from(f'<{icount}H', data, iptr)
         m.indices = idx                         # raw, for callers that judge the primitive type
         m.triangles = _triangles(idx, vcount)   # also guards multi-batch descriptors

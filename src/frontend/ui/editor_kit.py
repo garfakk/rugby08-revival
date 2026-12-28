@@ -25,9 +25,10 @@ from PyQt5.QtGui import (
     QPainter, QColor, QPen, QFont, QFontMetrics, QPixmap, QImageReader, QBrush, QPolygonF,
 )
 from PyQt5 import sip
-from PyQt5.QtCore import Qt, QRectF, QRect, QSize, QTimer, QPoint, QPointF, pyqtSignal, QEvent
+from PyQt5.QtCore import Qt, QRectF, QRect, QTimer, QPoint, QPointF, pyqtSignal, QEvent
 
 from shared import kit_files
+from ui.pixmap_utils import draw_fitted
 from ui.broadcast import Card, HintBar, draw_frame, tracked_font, display_label, eyebrow_label, scroll_wrap
 from ui.dropdown import PopupList
 from ui.widgets import SettingRow, StyledButton
@@ -261,9 +262,7 @@ class Avatar(QWidget):
         p.setRenderHint(QPainter.SmoothPixmapTransform)
         r = QRectF(self.rect()).adjusted(2, 2, -2, -2)
         if not self._pix.isNull():
-            scaled = self._pix.scaled(self.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            p.drawPixmap((self.width() - scaled.width()) // 2,
-                         (self.height() - scaled.height()) // 2, scaled)
+            draw_fitted(p, self.rect(), self._pix)
             return
         p.setBrush(QColor(BG_RAISED))
         p.setPen(QPen(QColor(self._tint), 2))
@@ -316,10 +315,7 @@ class Thumb(QWidget):
         p.fillRect(QRect(self.width() // 2, self.height() // 2, self.width(), self.height()),
                    QColor("#0c0f16"))
         if not self._pix.isNull():
-            scaled = self._pix.scaled(self.size() - QSize(4, 4), Qt.KeepAspectRatio,
-                                      Qt.SmoothTransformation)
-            p.drawPixmap((self.width() - scaled.width()) // 2,
-                         (self.height() - scaled.height()) // 2, scaled)
+            draw_fitted(p, self.rect().adjusted(2, 2, -2, -2), self._pix)
         elif self._text:
             p.setPen(QColor(FG_TERTIARY))
             p.setFont(tracked_font(FONT_DISPLAY, T_SMALL, QFont.DemiBold, 0.6))
@@ -1550,9 +1546,7 @@ class AssetField(FieldBase):
         tr = QRectF(box.x() + 8, box.y() + 5, 40, box.height() - 10)
         p.fillRect(tr, QColor(BG_BASE))
         if not self._thumb.isNull():
-            scaled = self._thumb.scaled(tr.size().toSize(), Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            p.drawPixmap(int(tr.center().x() - scaled.width() / 2),
-                         int(tr.center().y() - scaled.height() / 2), scaled)
+            draw_fitted(p, tr, self._thumb)
         p.setPen(QPen(QColor(BORDER), 1))
         p.drawRect(tr)
 
@@ -1972,9 +1966,7 @@ class LayerStackField(QWidget):
             swatch = row.get("swatch")
             pix = load_pixmap(row.get("thumb", ""), 96)
             if not pix.isNull():
-                scaled = pix.scaled(tr.size().toSize(), Qt.KeepAspectRatio, Qt.SmoothTransformation)
-                p.drawPixmap(int(tr.center().x() - scaled.width() / 2),
-                             int(tr.center().y() - scaled.height() / 2), scaled)
+                draw_fitted(p, tr, pix)
             elif swatch:
                 p.fillRect(tr.adjusted(1, 1, -1, -1), QColor(swatch))
             p.setPen(QPen(QColor(BORDER), 1))
@@ -2058,9 +2050,7 @@ class FrameStrip(QWidget):
             r = QRectF(x, (self.th - th) / 2, tw, th)
             p.fillRect(r, QColor(BG_BASE))
             if pix is not None and not pix.isNull():
-                scaled = pix.scaled(int(tw) - 2, int(th) - 2, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-                p.drawPixmap(int(r.center().x() - scaled.width() / 2),
-                             int(r.center().y() - scaled.height() / 2), scaled)
+                draw_fitted(p, r.adjusted(1, 1, -1, -1), pix)
             p.setPen(QPen(QColor(BORDER if ok else DANGER_LITE), 1))
             p.drawRect(r)
             if not ok:
@@ -2409,6 +2399,7 @@ class TabStrip(QWidget):
         candidates = [(font, pad)] + [(font, p) for p in (30, 20, 14) if p < pad]
         candidates += [(tracked_font(FONT_DISPLAY, size, QFont.Bold, track=1.0), 14)
                        for size in range(self._size - 1, 8, -1)]
+        candidates += [(candidates[-1][0], p) for p in (10, 6)]
         for font, pad in candidates:
             rects = self._rects_with(font, pad)
             if not rects or rects[-1].right() <= self.width():

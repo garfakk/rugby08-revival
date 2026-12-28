@@ -284,13 +284,17 @@ def _build_team_match_data(ds: DataStore, slot: TeamSlot, is_home: bool, size: i
     selected_kit = _selected_kit_data(ds, slot)
     logos = team_info.get("logos", {})
 
+    colours = team_colours.rgb(slot.team_id, slot.season, team_info)
+    crowd_colours = team_colours.crowd_rgb(slot.team_id, slot.season, team_info)
+
     team = {
         "name": team_info.get("name", "team_A" if is_home else "team_B"),
         "kit_front": _team_asset_path(ds, slot.team_id, selected_kit.get("frontKitFile", "")),
         "kit_back": _team_asset_path(ds, slot.team_id, selected_kit.get("backKitFile", "")),
         "banners": _team_asset_path(ds, slot.team_id, team_info.get("banners", "")),
         # main and second, [] = the kit's (backend/team_colours.py)
-        "colours": team_colours.rgb(slot.team_id, slot.season, team_info),
+        "colours": colours,
+        **({"crowd_colours": crowd_colours} if crowd_colours != colours else {}),
         "logo": _team_asset_path(ds, slot.team_id, logos.get("main", "")),
         "logo_frontend": _team_asset_path(ds, slot.team_id, frontend_logo(team_info)),
         "logo_small": _team_asset_path(ds, slot.team_id, logos.get("small", "")),
@@ -449,25 +453,28 @@ def _winter(cfg) -> bool:
 def _crowd(cfg):
     """The crowd of this match (backend crowd): {"scene" (game path of the
     scene pack of the environment), "size", "colours" (bool: supporters in
-    them, "shares" of the crowd), "winter" (coats), "mood"}; None
-    when it is the game's own (always, while crowd.OPTIONS_ENABLED is off,
-    and outside expert mode). A career match brings its attendance: "fill"
-    and "shares" (cfg.crowd_fill, crowd_fans), for everyone."""
-    if cfg.crowd_fill is not None:
-        scene = _scene(cfg)
-        return scene and {"scene": scene, "size": "full", "fill": cfg.crowd_fill, "colours": bool(cfg.crowd_fans),
-                          "shares": cfg.crowd_fans, "winter": _winter(cfg), "mood": "normal"}
+    them, "shares" of the crowd), "winter" (coats), "mood", "near" (in 3D)}.
+    Settings > Crowd says whose: the game's own is left as it is, but for the
+    "mood" (None = nothing to do). The choices of the match (size, neutral
+    fans, mood) are expert mode's; without it, a full ground. A career match
+    brings its attendance, "fill" and "shares" (cfg.crowd_fill, crowd_fans)."""
     from backend import crowd
     from shared.user_prefs import user_prefs
-    if not crowd.OPTIONS_ENABLED or not user_prefs.expert_mode:
-        return None
-    fans = cfg.crowd_neutral < 100
-    if cfg.crowd_size == "full" and not fans and cfg.crowd_mood == "normal" and not _winter(cfg):
+    career, expert = cfg.crowd_fill is not None, crowd.OPTIONS_ENABLED and user_prefs.expert_mode
+    mood = cfg.crowd_mood if expert and not career else "normal"
+    if user_prefs.crowd == "stock" and mood == "normal":
         return None
     scene = _scene(cfg)
-    return scene and {
-            "scene": scene, "size": cfg.crowd_size, "colours": fans, "winter": _winter(cfg),
-            "shares": crowd.fan_shares(cfg.crowd_neutral) if fans else None, "mood": cfg.crowd_mood}
+    if not scene:
+        return None
+    if user_prefs.crowd == "stock":
+        return {"scene": scene, "stock": True, "mood": mood}
+    spec = {"scene": scene, "size": "full", "winter": _winter(cfg), "mood": mood, "near": user_prefs.crowd == "3d"}
+    if career:
+        return {**spec, "fill": cfg.crowd_fill, "colours": bool(cfg.crowd_fans), "shares": cfg.crowd_fans}
+    neutral = cfg.crowd_neutral if expert else crowd.NEUTRAL
+    return {**spec, "size": cfg.crowd_size if expert else "full", "colours": neutral < 100,
+            "shares": crowd.fan_shares(neutral)}
 
 
 def _stadium_flags(cfg):
@@ -477,22 +484,6 @@ def _stadium_flags(cfg):
     if cfg.stadium_flags is None:
         return cfg.match_type == "world_cup" or bool(cfg.occasion)
     return cfg.stadium_flags
-
-
-def _sleeve_patch(cfg, ds):
-    """{"sleeve_patch": {"image", "badge"}}: the player's own picture, the
-    competition's patch or a badge of its logo (Settings > Sleeve Patch);
-    {} = the kits as they are."""
-    from shared.user_prefs import user_prefs
-    mode, own = user_prefs.sleeve_patch, user_prefs.sleeve_patch_file
-    if mode == "own":
-        return {"sleeve_patch": {"image": own, "badge": False}} if os.path.isfile(own) else {}
-    tid, info = competition_branding.resolve(ds, getattr(cfg, "tournament_logo_choice", "") or "")
-    for key in ("patch", "logo") if mode == "competition" else ():
-        rel = _tournament_asset_path(ds, tid, (info or {}).get(key, ""))
-        if rel:
-            return {"sleeve_patch": {"image": os.path.join(config.mod_data_directory, rel), "badge": key == "logo"}}
-    return {}
 
 
 def _event_banner(cfg, ds):
@@ -538,17 +529,26 @@ def _presentation(home_info: dict, away_info: dict, cfg) -> dict:
     }
 
 
+def crowd_share(size) -> float:
+    """0..1: how full the ground is with the "crowd_size" choice."""
+    from backend import crowd
+    from shared.user_prefs import user_prefs
+    chosen = crowd.OPTIONS_ENABLED and user_prefs.expert_mode and user_prefs.crowd != "stock"
+    return crowd.SIZES.get(size, 100) / 100 if chosen else 1.0
+
+
 def _referee(ds, cfg):
     """match_data["referee"] (backend/referee.py): the chosen referee's head,
-    kit and rules; {} = the game's own (always, outside expert mode)."""
-    from app import referees
-    from shared.user_prefs import user_prefs
-    if not user_prefs.expert_mode:
-        return {}
+    kit and rules; {} = the game's own."""
+    from app import referee_profile, referees
     pool = getattr(ds, "referees", None) or {}
     colours = [slot.kit(ds).get("color") for slot in (cfg.home, cfg.away)]
     kit = referees.resolve_kit(getattr(cfg, "referee_kit", ""), colours)
-    return referees.match_data(pool, referees.pick(pool, cfg.referee), kit)
+    rid = referees.pick(pool, cfg.referee)
+    favour = getattr(cfg, "referee_favour", None)
+    if favour is None:
+        favour = referee_profile.favour(pool.get(rid), crowd_share(getattr(cfg, "crowd_size", "full")))
+    return referees.match_data(pool, rid, kit, favour)
 
 
 def build_match_data(ds: DataStore, cfg: MatchConfig):
@@ -693,7 +693,6 @@ def build_match_data(ds: DataStore, cfg: MatchConfig):
         "crowd": _crowd(cfg),
         **_ad_motion(cfg),
         **_event_banner(cfg, ds),
-        **_sleeve_patch(cfg, ds),
         "rain": cfg.rain,
         "fog": cfg.fog if cfg.fog in gsv.fog_levels else "off",
         "ball": selected_ball,

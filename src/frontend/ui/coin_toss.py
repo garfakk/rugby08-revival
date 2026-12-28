@@ -38,6 +38,7 @@ from app.coin_toss import (
 from app.game_data import WIND_POWER_MAX, WIND_POWER_NAMES
 from app.input import Action, KEYMAP
 from ui import StyledButton
+from ui.pixmap_utils import draw_fitted
 from ui.broadcast import Card, eyebrow_label, label_css
 from ui.theme import (
     ACCENT, HOME_TINT, AWAY_TINT, FG_PRIMARY, FG_TERTIARY, GREEN, DANGER_LITE, WARN,
@@ -624,8 +625,7 @@ class PitchWidget(QWidget):
         pix = self.crests.get(side)
         if pix is not None and not pix.isNull():
             inner = int(size * 0.74)
-            p.drawPixmap(QRectF(at.x() - inner / 2, at.y() - inner / 2, inner, inner), pix,
-                         QRectF(pix.rect()))
+            draw_fitted(p, QRectF(at.x() - inner / 2, at.y() - inner / 2, inner, inner), pix)
         else:
             p.setPen(ring)
             p.setFont(QFont(FONT_DISPLAY, int(size * 0.32), QFont.Bold))

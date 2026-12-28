@@ -17,11 +17,12 @@ the fixed ids the slots of each team are written under), team_A = home.
 from backend import crowd
 from backend import game_specific_variables as gsv
 from shared.log import get_logger
+from shared.user_prefs import user_prefs
 
 from app import competition_branding, matchday
 from app.state import MatchConfig
 
-from . import calendar, rules, trophy, weather
+from . import calendar, officials, rules, trophy, weather
 from .engine import kit_variant
 from .effects import MatchContext, effective_record, effective_stats, is_available
 from .model import MatchResult, PlayerLine, SideResult
@@ -110,16 +111,15 @@ def _game_stage(t, fixture, match_type) -> str:
 
 
 def fixture_referee(ds, t, fixture):
-    """The referee of `fixture` (app/referees.py) for option "referee": the
-    game's own (""), one id for every match, or "random": drawn from all the
-    referees, the same one every time for the same fixture."""
-    from app import referees
-    from .engine import fixture_rng
-    choice = t.options.get("referee") or referees.STOCK
-    pool = getattr(ds, "referees", None) or {}
-    if choice == referees.RANDOM:
-        return referees.draw("all", pool, fixture_rng(t, fixture, "referee").random()) or referees.STOCK
-    return choice if choice in pool else referees.STOCK
+    """The referee of `fixture` (tournament/officials.py)."""
+    return officials.fixture_referee(getattr(ds, "referees", None) or {}, t, fixture)
+
+
+def referee_briefing(ds, t, fixture):
+    """officials.briefing with the ground as full as this match's."""
+    from app.match_data_builder import crowd_share
+    return officials.briefing(getattr(ds, "referees", None) or {}, t, fixture,
+                              crowd_share(t.options.get("crowd_size", "full")))
 
 
 def fixture_referee_kit(ds, t, fixture, colours):
@@ -171,14 +171,16 @@ def to_match_config(ds, t, fixture) -> MatchConfig:
     cfg.law_5022, cfg.law_22m, cfg.law_penalty_touch = (rules.laws(t)[k] for k in
                                                         ("law_5022", "law_22m", "law_penalty_touch"))
     cfg.squad_23 = matchday.tournament_size(t) == matchday.FULL
-    # the crowd (the game's own unless set in the wizard or the dashboard)
     cfg.crowd_size = opts.get("crowd_size", "full")
-    # "crowd_colours": the older choice, all neutral or the teams' colours
-    cfg.crowd_neutral = int(opts.get("crowd_neutral", crowd.NEUTRAL if opts.get("crowd_colours") else 100))
+    neutral = int(opts.get("crowd_neutral", crowd.NEUTRAL))
+    cfg.crowd_neutral = neutral if neutral in crowd.NEUTRALS else crowd.NEUTRAL      # 100: an older "not set"
     cfg.crowd_mood = opts.get("crowd_mood", "normal")
-    cfg.referee = fixture_referee(ds, t, fixture)
-    cfg.referee_kit = fixture_referee_kit(ds, t, fixture,
-                                          [slot.kit(ds).get("color") for slot in (cfg.home, cfg.away)])
+    if user_prefs.expert_mode:      # a tournament's referee settings are expert mode's
+        cfg.referee = fixture_referee(ds, t, fixture)
+        brief = referee_briefing(ds, t, fixture)
+        cfg.referee_favour = brief["favour"] if brief else 0
+        cfg.referee_kit = fixture_referee_kit(ds, t, fixture,
+                                              [slot.kit(ds).get("color") for slot in (cfg.home, cfg.away)])
     cfg.match_type = game_match_type(tpl, fixture)
     cfg.match_subtype = _game_stage(t, fixture, cfg.match_type)
     day = calendar.fixture_date(t, fixture) if fixture.final else None

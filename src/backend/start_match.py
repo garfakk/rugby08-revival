@@ -128,6 +128,7 @@ def start_match(match_data, copy_static_files = True, create_mission_file = True
     # This removes all the non-original R08 files
     report('clean', "Cleaning game files")
     game_files_processor.clean_generated_files()
+    mod_utils.unlink_game_files(config.game_launcher_directory)
     if clean_files:
         game_files_processor.clean_non_original_files()
         log.info("Non-original game files removed")
@@ -145,8 +146,8 @@ def start_match(match_data, copy_static_files = True, create_mission_file = True
     else:
         log.debug("Statics files not copied")
 
-    # Settings > Controller > Controller Mode: Fix = the mode's rows in the game's
-    # controltypes.csv (backend/controller_fix.py), Pad Layer = the layer next
+    # Settings > Controller > Controller Mode: Fixed = the mode's rows in the game's
+    # controltypes.csv (backend/controller_fix.py), Custom = the layer next
     # to the game (backend/pad_layer.py); each taken away in the other modes
     controller_fix.deploy(config.game_launcher_directory, user_prefs.controller_mode)
     pad_layer.deploy(config.game_launcher_directory, user_prefs.pad_layer,
@@ -204,6 +205,7 @@ def start_match(match_data, copy_static_files = True, create_mission_file = True
             mod_utils.configure_match_laws(config.game_launcher_directory,
                                            match_data.get("laws") or {})
             mod_utils.configure_match_fog(config.game_launcher_directory, match_data.get("fog"))
+            mod_utils.configure_match_crowd(config.game_launcher_directory)
     else:
         log.debug("No windowing helper used (d3d8 proxy off)")
             

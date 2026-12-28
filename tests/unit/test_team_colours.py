@@ -43,6 +43,12 @@ def test_a_new_era_starts_at_its_season():
     assert TC.of("999999", "2024") == {} and TC.rgb("999999", "2024") == []
 
 
+def test_paris_supporters_wear_mostly_pink():
+    main, second = TC.rgb("10102", "2026")
+    assert main[2] > main[0] and TC.crowd_rgb("10102", "2026") == [second, main]      # the minimap stays blue
+    assert TC.crowd_rgb("10101", "2026") == TC.rgb("10101", "2026")
+
+
 def test_the_editors_choice_covers_the_seasons_with_the_same_colour():
     w = {"2009": {}, "2010": {}, "2024": {}}
     TC.set_own(w, "10101", "2024", "primary", "#00ff00")

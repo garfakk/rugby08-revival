@@ -19,6 +19,7 @@ A template is a JSON file describing a competition's structure and rules:
       "group_names": {"A": "Pool A"}},
      {"id": "ko", "name": "Knockouts", "kind": "knockout", "rounds": [
         {"id": "qf", "name": "Quarter-final", "match_subtype": "quarter_final",
+         "higher_seed_home": true,      # optional: the better ranked of the pools hosts ("P" refs)
          "ties": [["pools:A1", "pools:B2"], ...]},
         {"id": "final", "name": "Final", "match_subtype": "final", "final": true,
          "ties": [["W:sf1", "W:sf2"]]}]}],

@@ -225,6 +225,7 @@ class TournamentIntroScreen(Screen):
         if not 0 < progress < 1:
             return self._emblem
         pix = QPixmap(self._emblem)
+        pix.setDevicePixelRatio(1.0)            # painted in its own pixels
         pw = pix.width()
         x = -pw * 0.3 + pw * 1.6 * progress
         g = QLinearGradient(x - pw * 0.25, 0, x + pw * 0.25, pix.height() * 0.3)

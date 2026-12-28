@@ -204,6 +204,8 @@ def test_menu_style_is_remembered(tmp_path, monkeypatch):
     assert prefs.menu_style == "revival"             # the default
     prefs.menu_style = "stock"
     prefs.save()
+    assert up.UserPrefs().menu_style == "revival"    # not offered for now
+    monkeypatch.setattr(up, "MENU_STYLE_OFFERED", True)
     assert up.UserPrefs().menu_style == "stock"
     prefs.menu_style = "nonsense"
     prefs.save()

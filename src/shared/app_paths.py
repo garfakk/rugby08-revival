@@ -150,21 +150,3 @@ def game_save_directory(create=False):
         except OSError:
             return None
     return None
-
-
-def saved_rosters(directory=None):
-    """{name: path} of the rosters saved in the game's folder (<Name>.ros/
-    <Name>.ros, as the game writes them, or a loose <Name>.ros)."""
-    directory = directory or game_save_directory()
-    found = {}
-    if not directory or not os.path.isdir(directory):
-        return found
-    for entry in sorted(os.listdir(directory)):
-        if not entry.lower().endswith(".ros"):
-            continue
-        full = os.path.join(directory, entry)
-        inner = os.path.join(full, entry)
-        path = inner if os.path.isfile(inner) else (full if os.path.isfile(full) else None)
-        if path:
-            found[entry[:-4]] = path
-    return found

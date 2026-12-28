@@ -19,9 +19,10 @@ Splitting the data into its own repository is a change of `data.repo` here
 (and in the release scripts); the data files themselves are fetched from
 wherever each data release's manifest says.
 """
-import configparser
 import json
 import os
+
+from shared import ini_file
 
 DEFAULTS = {
     "program": {"repo": "garfakk/rugby08-revival", "tag_prefix": "v",
@@ -38,11 +39,7 @@ def _config_ini():
 
 
 def _updates_section(config_ini):
-    cp = configparser.ConfigParser(strict=False)
-    try:
-        cp.read(config_ini, encoding="utf-8")
-    except (OSError, configparser.Error):
-        pass
+    cp = ini_file.read(config_ini)
     return dict(cp.items("Updates", raw=True)) if cp.has_section("Updates") else {}
 
 

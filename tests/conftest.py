@@ -154,6 +154,9 @@ def real_raw():
         mp.undo()
 
 
+SPARED = []         # processes a test tried to end
+
+
 @pytest.fixture(autouse=True)
 def _no_system_side_effects(monkeypatch):
     """Nothing in a test may edit the user's Wine registry or start the game."""
@@ -166,6 +169,16 @@ def _no_system_side_effects(monkeypatch):
                  "_wine_reg_add", "_wine_reg_delete"):
         monkeypatch.setattr(mod_utils, name, forbidden)
     monkeypatch.setattr(R08_handler, "start_R08_executable", forbidden)
+
+    # The user may be playing while the tests run: a real game must never be ended by one
+    # (closing the in-game screen once ended the match being played).
+    import psutil
+
+    def spared(process):
+        SPARED.append(process.pid)
+        raise AssertionError(f"a test tried to end process {process.pid}")
+    for name in ("terminate", "kill"):
+        monkeypatch.setattr(psutil.Process, name, spared)
 
 
 @pytest.fixture(autouse=True)

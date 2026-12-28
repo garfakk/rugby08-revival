@@ -32,6 +32,7 @@ from ui.player_stage import KitStage
 from ui.controller_board import ControllerBoard
 from app.state import controllers_for
 from ui.checklist import CheckList
+from ui.pixmap_utils import fit_pixmap
 from ui.broadcast import Card, SelectorRow, HintBar, page_header, eyebrow_label, display_label
 from ui.editor_kit import Note
 from ui import stock_screens
@@ -129,6 +130,9 @@ class Presentation:
     controller_sides: Optional[set] = None
     controllers: dict = field(default_factory=dict)
     on_controllers: Optional[Callable] = None
+    # what to know about the referee (tournament/officials.briefing): a popup
+    # when the screen opens, again from its button; None = nothing to say
+    referee: Optional[dict] = None
 
 
 def _kit_assets(ds, team_id, season, key, kit_variant="", kit_override=None):
@@ -260,8 +264,7 @@ class _SideCard(QWidget):
 
     def _apply_crest(self):
         if not self._crest_src.isNull():
-            self.crest.setPixmap(self._crest_src.scaled(self._crest_size, self._crest_size, Qt.KeepAspectRatio,
-                                                        Qt.SmoothTransformation))
+            self.crest.setPixmap(fit_pixmap(self._crest_src, self._crest_size))
 
     def set_controlled(self, controlled):
         self.eyebrow.setText(f"{self.side} · you".upper() if controlled else self.side.upper())
@@ -301,6 +304,7 @@ class MatchPresentationScreen(KickoffTransition, Screen):
         self.ds = ds
         self.p = None
         self._choice_rows = []
+        self._announce_referee = False
         self._build()
 
     # ── layout ───────────────────────────────────────────────────────────
@@ -418,6 +422,12 @@ class MatchPresentationScreen(KickoffTransition, Screen):
         for card in (self.home_card, self.away_card):
             self.focus.register(card.squad_btn)
             bottom.addWidget(card.squad_btn)
+        self.referee_btn = StyledButton("REFEREE", "neutral")
+        self.referee_btn.setMinimumHeight(BTN_HEIGHT + 12)
+        self.referee_btn.clicked.connect(self.show_referee)
+        self.referee_btn.hide()
+        self.focus.register(self.referee_btn)
+        bottom.addWidget(self.referee_btn)
         self.play_btn = StyledButton("KICK OFF", "primary")
         self.play_btn.setMinimumHeight(BTN_HEIGHT + 12)
         self.play_btn.setMinimumWidth(220)
@@ -462,6 +472,8 @@ class MatchPresentationScreen(KickoffTransition, Screen):
         self.objectives_scroll.verticalScrollBar().setValue(0)
         self._build_choices(p.choices)
         self.play_btn.setText(p.play_label)
+        self.referee_btn.setVisible(bool(p.referee))
+        self._announce_referee = bool(p.referee)      # once: not again after the squad editor
         self.text_scroll.setVisible(bool(p.briefing or details))
         self.text_scroll.verticalScrollBar().setValue(0)
 
@@ -551,8 +563,19 @@ class MatchPresentationScreen(KickoffTransition, Screen):
             self.continue_btn.setFocus()
             return
         self.play_btn.setFocus()
+        if self._announce_referee:
+            self.show_referee()
 
     # ── actions ──────────────────────────────────────────────────────────
+    def show_referee(self):
+        """The referee's stats and how the teams stand with him."""
+        from ui.referee_card import show_briefing
+        self._announce_referee = False
+        names, crests = {}, {}
+        for side, card in (("home", self.home_card), ("away", self.away_card)):
+            names[side], crests[side] = card.name.text(), card._crest_src
+        return show_briefing(self, self.p.referee, names, crests)
+
     def _kickoff(self):
         if self.p and self.p.on_kickoff:
             self.p.on_kickoff()

@@ -24,7 +24,7 @@ from PyQt5 import sip
 from PyQt5.QtCore import Qt, QEvent, QStandardPaths, QTimer
 
 sys.path.append(str(Path(__file__).parent.parent.parent))
-from shared.user_prefs import user_prefs, COIN_TOSS_OFFERED, SCREEN_RATIOS
+from shared.user_prefs import user_prefs, COIN_TOSS_OFFERED, CROWD_3D_OFFERED, MENU_STYLE_OFFERED, SCREEN_RATIOS
 from shared.game_profile import game_profile, SECTIONS, RESOLUTIONS, UNSAFE_RESOLUTIONS
 
 from shared.log import ROOT as LOG_ROOT, setup_logging
@@ -62,7 +62,8 @@ PAD_ROWS_MIN_WIDTH = 540    # the rows beside it, never cut
 # user_prefs.CONTROLLER_MODES, as the row shows them
 # user_prefs.MENU_STYLES, as the row shows them
 MENU_STYLE_CHOICES = (("revival", "Revival"), ("stock", "Rugby 08"))
-CONTROLLER_MODE_CHOICES = (("off", "Off"), ("fix", "Fix"), ("layer", "Pad Layer"))
+CROWD_CHOICES = (("stock", "Original"), ("2d", "Enhanced")) + ((("3d", "3D"),) if CROWD_3D_OFFERED else ())
+CONTROLLER_MODE_CHOICES = (("off", "Original"), ("fix", "Fixed"), ("layer", "Custom"))
 
 
 def restart_app():
@@ -81,10 +82,6 @@ def restart_app():
     app.quit()
 
 
-#: Settings > Advanced > Sleeve Patch (user_prefs.sleeve_patch)
-PATCHES = {"": "Off", "competition": "Competition", "own": "Own Picture"}
-
-
 class SettingsScreen(QWidget):
     def __init__(self, back_callback, on_windowed_mode_changed=None, music=None,
                  on_data_changed=None):
@@ -100,7 +97,7 @@ class SettingsScreen(QWidget):
         self._music = music
         self._pages = []            # TabPage per tab
         self._rows = []             # per tab: [SettingRow]
-        self._pad_rows = {}         # Controller tab, Pad Layer: button rows -> game button
+        self._pad_rows = {}         # Controller tab, Custom: button rows -> game button
         self._init_ui()
         self._profile_revision = game_profile.revision
 
@@ -134,7 +131,7 @@ class SettingsScreen(QWidget):
         self.tabs.setFixedWidth(CONTENT_WIDTH - 40)     # fits the smallest window
         cl.addWidget(self.tabs, 0, Qt.AlignHCenter)
 
-        # Controller tab with the Pad Layer: the pad drawing left of the
+        # Controller tab in Custom mode: the pad drawing left of the
         # button rows, kept in view as they scroll (ui.pad_diagram)
         self.pad_diagram = PadDiagram()
         self.pad_diagram.setMinimumWidth(360)
@@ -252,7 +249,8 @@ class SettingsScreen(QWidget):
         # own, closest preset (main.MainWindow._pick_screen_ratio).
         rows.append(CycleRow("Screen Ratio", RATIO_CHOICES, user_prefs.screen_ratio_label(),
                               user_prefs.set_screen_ratio))
-        rows.append(self._style_row())
+        if MENU_STYLE_OFFERED:
+            rows.append(self._style_row())
         return rows
 
     def _style_row(self):
@@ -432,6 +430,10 @@ class SettingsScreen(QWidget):
             user_prefs.tmo = bool(on)
             user_prefs.save()
 
+        def _set_crowd(name):
+            user_prefs.crowd = next(code for code, n in CROWD_CHOICES if n == name)
+            user_prefs.save()
+
         def _set_referee_strictness(on):
             user_prefs.referee_strictness = bool(on)
             user_prefs.save()
@@ -445,16 +447,17 @@ class SettingsScreen(QWidget):
         # Tactics Mod: ama1's gameplay (backend/tactics_mod.py), from the next match.
         # 23rd Player: squads of 23 in the seasons that had them (app/matchday.py).
         # Video Referee: doubtful tries reviewed (rugby08patches.dll tmo).
+        # Crowd: the game's own, untouched, or the mod's (backend/crowd.py).
         levels = [level.capitalize() for level in difficulty.LEVELS]
         rows = [
             CycleRow("Preferred Difficulty", levels, difficulty.preferred().capitalize(), _set_difficulty),
             CycleRow("Wind", ["Standard", "Advanced"], user_prefs.wind_mode.capitalize(), _set_wind_mode),
             ToggleRow("23rd Player", user_prefs.squad_23, _set_squad_23),
             ToggleRow("Video Referee (TMO)", user_prefs.tmo, _set_tmo),
+            ToggleRow("Referee Strictness", user_prefs.referee_strictness, _set_referee_strictness),
+            CycleRow("Crowd", [n for _c, n in CROWD_CHOICES], dict(CROWD_CHOICES)[user_prefs.crowd], _set_crowd),
             ToggleRow("Tactics Mod (ama1)", user_prefs.tactics_mod, _set_tactics_mod),
         ]
-        if user_prefs.expert_mode:      # referees are chosen in expert mode only
-            rows.append(ToggleRow("Referee Strictness", user_prefs.referee_strictness, _set_referee_strictness))
         if COIN_TOSS_OFFERED:      # not offered for now (shared/user_prefs.py)
             rows.insert(2, ToggleRow("Coin Toss", user_prefs.coin_toss, _set_coin_toss))
         return rows
@@ -472,8 +475,8 @@ class SettingsScreen(QWidget):
         ]
 
     def _pad_layer_rows(self):
-        """Controller Mode: Off, Fix (backend/controller_fix.py: the game's own
-        pad code set right) or Pad Layer (backend/pad_layer.py: every pad read
+        """Controller Mode: Original, Fixed (backend/controller_fix.py: the game's own
+        pad code set right) or Custom (backend/pad_layer.py: every pad read
         through the mod's layer, the last resort); with the layer, which pad
         button plays each game button."""
         labels = [label for _key, label in CONTROLLER_MODE_CHOICES]
@@ -571,36 +574,8 @@ class SettingsScreen(QWidget):
                      style_label(user_prefs.match_picker), _set_picker),
             ToggleRow("Check For Updates", user_prefs.check_updates, _set_check_updates),
             CycleRow("Log Level", LOG_LEVELS, user_prefs.log_level or current, _set_log_level),
-            CycleRow("Sleeve Patch", list(PATCHES.values()), PATCHES[user_prefs.sleeve_patch], self._set_patch),
-            ActionRow("Sleeve Patch Picture", "CHOOSE…", self._pick_patch),
             self._dgvoodoo_row(),
         ]
-
-    def _set_patch(self, label):
-        user_prefs.sleeve_patch = next(k for k, v in PATCHES.items() if v == label)
-        user_prefs.save()
-
-    def _pick_patch(self):
-        """The picture of Sleeve Patch "Own Picture"."""
-        from PIL import Image
-        from ui.file_dialog import FileDialog
-        path, _ = FileDialog.getOpenFileName(self, "Sleeve patch", os.path.expanduser("~"),
-                                             "Pictures (*.png *.jpg *.jpeg *.webp)")
-        if not path:
-            return
-        try:
-            with Image.open(path) as im:
-                im.load()
-        except (OSError, ValueError):
-            ConfirmDialog(self, "Not added", "This picture can't be read.", [("OK", "primary", "ok")], lambda _r: None)
-            return
-        user_prefs.sleeve_patch, user_prefs.sleeve_patch_file = "own", path
-        user_prefs.save()
-        index = TABS.index("Advanced")
-        self._fill_page(index)
-        row = next((r for r in self._rows[index] if r.label.text() == "Sleeve Patch"), None)
-        if row is not None:
-            row.setFocus()
 
     def _set_show_no_kit(self, on):
         if user_prefs.show_no_kit == bool(on):
@@ -671,7 +646,6 @@ class SettingsScreen(QWidget):
             user_prefs.log_level = ""
             user_prefs.match_picker = DEFAULT_STYLE
             user_prefs.use_dgvoodoo = ""
-            user_prefs.sleeve_patch = ""
             user_prefs.save()
             setup_logging()
             self._set_show_no_kit(False)
@@ -690,6 +664,7 @@ class SettingsScreen(QWidget):
                 user_prefs.tactics_mod = False
                 user_prefs.squad_23 = True
                 user_prefs.tmo = True
+                user_prefs.crowd = "2d"
                 user_prefs.referee_strictness = True
                 user_prefs.save()
             game_profile.reset([s.key for s in dict(SECTIONS)[GAME_SECTION[tab]]])

@@ -57,16 +57,16 @@ VALUES = {
 DEFAULTS = {"difficulty": "elite", "halftime_length": "5m",
             "injuries": True, "fatigue": True, "suspensions": True, "cpu_squads": "default",
             "law_5022": True, "law_22m": True, "law_penalty_touch": True, "law_squad_23": True,
-            "crowd_size": "full", "crowd_neutral": 100, "crowd_mood": "normal",
-            "referee": "", "referee_kits": []}
+            "crowd_size": "full", "crowd_neutral": crowd.NEUTRAL, "crowd_mood": "normal",
+            "referee": "random", "referee_kits": []}
 KIT_ROW = "referee_kit:"   # + kit: one toggle row per referee kit ("referee_kits")
 
 
 def referee_values():
-    """The referee choices (app/referees.py): the game's own, one drawn for
-    each match, or the same one every match."""
+    """The referee choices (app/referees.py): one drawn for each match, or the
+    same one every match."""
     from app import referees
-    return ([(referees.STOCK, "Game's own"), (referees.RANDOM, "Random")]
+    return ([(referees.RANDOM, "Random")]
             + [(rid, r["name"] or rid) for rid, r in referees.load().items()])
 
 
@@ -74,7 +74,7 @@ def referee_kit_keys():
     """The rows of the referee kits a competition's referees may wear (none
     ticked: each referee's own)."""
     from app import referees
-    return [KIT_ROW + kit for kit in referees.kits()]
+    return [KIT_ROW + kit for kit in referees.grouped_kits()]
 
 
 class PrefsPanel(QWidget):
@@ -107,6 +107,8 @@ class PrefsPanel(QWidget):
                 continue
             if not user_prefs.squad_23:         # off in the settings: always 22
                 keys = [k for k in keys if k != "law_squad_23"]
+            if user_prefs.crowd == "stock":     # the game's own: only its mood
+                keys = [k for k in keys if k not in ("crowd_size", "crowd_neutral")]
             if title in EXPERT_GROUPS and not user_prefs.expert_mode:
                 continue
             column = transparent(QWidget(), f"tourPrefs_{title}")
@@ -191,7 +193,7 @@ class PrefsPanel(QWidget):
         if key.startswith(KIT_ROW):
             from app import referees
             kit = key[len(KIT_ROW):]
-            return ToggleRow(f"{referees.kit_label(kit).capitalize()} kit",
+            return ToggleRow(f"{referees.kit_label(kit)} kit",
                              kit in (self._values.get("referee_kits") or []),
                              lambda on, k=kit: self._set_kit(k, bool(on)))
         label, kind = PREFS[key]

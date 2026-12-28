@@ -8,7 +8,6 @@ a tournament in its settings (one for every match, or one drawn per match).
 A match can also put any other kit on him (app/referees.py kits).
 """
 import copy
-import os
 
 from PyQt5.QtCore import QTimer
 from PyQt5.QtGui import QPixmap
@@ -16,13 +15,12 @@ from PyQt5.QtWidgets import QSizePolicy
 
 from app import referees as R
 from backend import referee as backend_referee
-from backend.mod_utils import stock_head_path, stock_portrait_path
 from shared.config import config
 from shared.log import get_logger
 from ui.editor_kit import (LOAD_FILES, ChoiceField, FieldGrid, Note, SectionCard, TextField,
                            compact_button, load_from_disk)
 from ui.face_picker import FacePicker
-from ui.face_thumbs import face_thumbnail
+from ui.referee_card import face_pixmap, shirt_pixmap
 from ui.theme import ACCENT, FG_SECONDARY, FG_TERTIARY
 
 from .editor_base import EditorScreen
@@ -76,7 +74,8 @@ class RefereeEditorScreen(EditorScreen):
         self.f_kit.off_list_badge = False
         self.f_kit.actions = (LOAD_FILES,)
         self.f_kit.section_for = lambda v: "" if v == LOAD_FILES else (
-            "stock" if v in R.STOCK_KITS else "custom")
+            R.kit_names(v)[0])
+        self.f_kit.icon_for = lambda v: None if v == LOAD_FILES else shirt_pixmap(v)
         self.f_kit.on_hover = lambda v: self.refresh_stage(kit=None if v == LOAD_FILES else v)
         self.f_kit.on_popup_closed = self.refresh_stage
         self.f_kit.edited.connect(self._set_kit)
@@ -157,7 +156,7 @@ class RefereeEditorScreen(EditorScreen):
 
     def refresh_view(self):
         self.f_name.set_value(self.d.get("name", ""))
-        kits = R.kits()
+        kits = R.grouped_kits()
         if self.d.get("kit") and self.d["kit"] not in kits:
             kits.append(self.d["kit"])
         self.f_kit.set_options(kits + [LOAD_FILES])
@@ -250,16 +249,7 @@ class RefereeEditorScreen(EditorScreen):
 
     # ── preview ──────────────────────────────────────────────────────────
     def _face_pixmap(self, face):
-        face = str(face or "")
-        if face.isdigit():
-            # the stock referees have no menu portrait: their head's own face then
-            path = (stock_portrait_path(face, os.path.join(config.temp_directory, "stock_portraits"))
-                    or stock_head_path(face, os.path.join(config.temp_directory, "stock_heads")))
-        else:
-            path = os.path.join(config.mod_data_directory, face) if face else None
-        if not path:
-            return QPixmap()
-        return face_thumbnail(os.path.join(config.temp_directory, "head_thumbs"), path, size=96)
+        return face_pixmap(face) if face else QPixmap()
 
     def _kit_label(self, value):
         if value == LOAD_FILES:

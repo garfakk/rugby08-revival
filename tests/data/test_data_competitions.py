@@ -109,3 +109,21 @@ def test_templates_set_the_laws_of_their_time():
     for tid, laws in LAWS.items():
         opts = templates[tid]["default_options"]
         assert tuple(opts[k] for k in KEYS) == laws, tid
+
+
+def test_champions_cup_2027_higher_seed_hosts():
+    """2026-27: 1-16 seeding, the better ranked club at home up to the semi-finals."""
+    if not HAS_DATA:
+        pytest.skip("no data pack")
+    import copy
+    tpl = copy.deepcopy(formats.load_templates(TEMPLATE_DIRS)["european_cup_2027"])
+    parts = engine.default_participants(tpl, "2027")
+    for seed in range(3):
+        t = engine.create_tournament(store(), copy.deepcopy(tpl), "2027", parts, humans=[], seed=seed)
+        engine.simulate_to_end(t)
+        assert t.finished
+        r16 = [tid for f in t.fixtures if f.round_id == "r16" for tid in (f.home, f.away)]
+        assert len(set(r16)) == 16
+        for f in t.fixtures:
+            if f.round_id in ("qf", "sf"):
+                assert engine._entry_rank(t, f.stage_id, f.home) < engine._entry_rank(t, f.stage_id, f.away)

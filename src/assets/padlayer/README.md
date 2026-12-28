@@ -1,6 +1,6 @@
 # Pad layer (dinput.dll proxy)
 
-Optional controller layer for Rugby 08 (Revival: Settings > Controller > Controller Mode "Pad Layer").
+Optional controller layer for Rugby 08 (Revival: Settings > Controller > Controller Mode "Custom").
 Every gamepad SDL2 knows (Xbox 360/One/Series, DualShock 3/4, DualSense,
 Switch Pro, 8BitDo, Logitech, generic DirectInput pads...) is shown to the game
 as one known pad, with a correct right stick, and every game button can be

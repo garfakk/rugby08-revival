@@ -1,5 +1,5 @@
 """
-app/dinput_order.py — the game's pad order (Controller Mode "Fix", Windows)
+app/dinput_order.py — the game's pad order (Controller Mode "Fixed", Windows)
 ===========================================================================
 The game numbers its pads in DirectInput's order (Rugby08.exe INPUT_init
 0x890b70: DirectInput 7, EnumDevices(0, ALLDEVICES)). A pad slot is a device of

@@ -666,3 +666,18 @@ def test_fog_when_it_is_cool_damp_and_still(ds):
             assert {"light": "haze", "medium": "mist", "thick": "fog"}[fc["fog"]] in fc["summary"]
     from backend import game_specific_variables as gsv
     assert seen <= set(gsv.fog_levels) and "off" in seen
+
+
+def test_best_of_rest_ranks_everyone_below_the_cut_together(monkeypatch):
+    """P4+#n (Champions Cup from 2026-27): the n-th best of all teams 4th or
+    lower, whatever their pool; more wins before points difference."""
+    from types import SimpleNamespace as NS
+    from app.tournament import engine, standings
+    row = lambda tid, pts, won, diff: standings.Row(tid, played=4, points=pts, won=won, points_for=diff)
+    tables = {"A": [row(f"a{i}", 20, 4, 90) for i in range(3)] + [row("a4", 9, 1, 50), row("a5", 8, 2, 0)],
+              "B": [row(f"b{i}", 6, 1, 0) for i in range(3)] + [row("b4", 5, 1, 0), row("b5", 9, 2, 1)]}
+    monkeypatch.setattr(standings, "group_table", lambda t, stage, g: tables[g.id])
+    stage = NS(id="pools", status="done", groups=[NS(id="A"), NS(id="B")])
+    t = NS(template={"tiebreakers": ["wins", "points_diff"]}, components={}, stage=lambda sid: stage)
+    got = [engine.resolve_ref(t, f"pools:P4+#{n}") for n in range(1, 6)]
+    assert got == ["b5", "a4", "a5", "b4", None]

@@ -57,6 +57,89 @@ def test_deploy_replaces_then_cleans_up(tmp_path, monkeypatch):
     assert hand_made.exists()
 
 
+DAY = "aee3684b4499d255320af73ab7b8ffe2.big"                            # md5("stadiums/auckland.day")
+
+
+def _scene(height):
+    """A scene pack whose crowd pictures are `height` pixels high."""
+    picture = struct.pack("<IHH", 0x62, 1024, height)
+    return pack_big([("Crowd.fsh", b"SHPI" + struct.pack("<II4s4sI", 40, 1, b"GIMX", b"lo00", 24) + picture)])
+
+
+def test_a_match_cut_short_leaves_nothing_behind(tmp_path, monkeypatch):
+    data, game = tmp_path / "data", tmp_path / "game"
+    data.mkdir()
+    game.mkdir()
+    (data / "day.big").write_bytes(b"EDEN")
+    point_config(monkeypatch, data_dir=str(data), game_dir=str(game))
+
+    def cut_short(*_args):
+        raise KeyboardInterrupt
+    with monkeypatch.context() as m:
+        m.setattr(GFP, "_deploy_crowd", cut_short)
+        try:
+            GFP.deploy_stadium_files({"stadium_files": {"stadiums/auckland.day": "day.big"}})
+        except KeyboardInterrupt:
+            pass
+    assert (game / DAY).exists()
+    GFP.deploy_stadium_files({})
+    assert os.listdir(game) == []
+
+
+def test_a_file_still_in_use_goes_at_the_next_match(tmp_path, monkeypatch):
+    point_config(monkeypatch, game_dir=str(tmp_path))
+    (tmp_path / DAY).write_bytes(b"x")
+    (tmp_path / GFP.STADIUM_MANIFEST).write_text(DAY + "\n")
+
+    def in_use(_path):
+        raise PermissionError
+    with monkeypatch.context() as m:
+        m.setattr(GFP.os, "remove", in_use)
+        GFP.deploy_stadium_files({})
+    assert (tmp_path / DAY).exists()
+    GFP.deploy_stadium_files({})
+    assert os.listdir(tmp_path) == []
+
+
+def test_a_scene_left_with_an_old_crowd_goes(tmp_path, monkeypatch):
+    point_config(monkeypatch, game_dir=str(tmp_path))
+    (tmp_path / DAY).write_bytes(_scene(1024))
+    GFP.deploy_stadium_files({})
+    assert os.listdir(tmp_path) == []
+
+
+def test_a_kept_scene_with_an_old_crowd_goes_too(tmp_path, monkeypatch):
+    point_config(monkeypatch, game_dir=str(tmp_path))
+    (tmp_path / (DAY + GFP.OWN_SCENE)).write_bytes(_scene(1024))
+    GFP.deploy_stadium_files({})
+    assert os.listdir(tmp_path) == []
+
+
+def test_the_3d_crowd_of_another_match_goes(tmp_path, monkeypatch):
+    """Not in the list of the last match's files: its seats fit no other ground."""
+    point_config(monkeypatch, game_dir=str(tmp_path))
+    (tmp_path / GFP.crowd_3d.FILE).write_bytes(b"x")
+    GFP.deploy_stadium_files({})
+    assert os.listdir(tmp_path) == []
+
+
+def test_a_scene_dropped_by_hand_comes_back_as_it_was(tmp_path, monkeypatch):
+    point_config(monkeypatch, game_dir=str(tmp_path))
+    (tmp_path / DAY).write_bytes(_scene(128))
+
+    def dress(_spec, _match, game_dir, _deployed):
+        with open(GFP._loose_copy("stadiums/auckland.day", game_dir)[1], "wb") as fh:
+            fh.write(_scene(1024))
+        return []
+    with monkeypatch.context() as m:
+        m.setattr(GFP, "_deploy_crowd", dress)
+        for _match in range(2):
+            GFP.deploy_stadium_files({})
+            assert (tmp_path / DAY).read_bytes() == _scene(1024)
+    GFP.deploy_stadium_files({})
+    assert os.listdir(tmp_path) == [DAY] and (tmp_path / DAY).read_bytes() == _scene(128)
+
+
 def test_stadium_name_written_over_its_slots(tmp_path, monkeypatch):
     point_config(monkeypatch, game_dir=str(tmp_path))
     GFP.edit_teams_name({"team_A": {"name": "Blues"}, "team_B": {"name": "Chiefs"},
@@ -82,3 +165,14 @@ def test_stripes_of_the_matchs_environment_are_written_in_the_deployed_scene(tmp
                               "stadium_stripes": {"scene": "stadiums/auckland.night", "values": {"opacity": 70}}})
     scene = game / GFP.stadium_game_filename("stadiums/auckland.night")
     assert pitch_stripes.read(str(scene))["opacity"] == 70
+
+
+def test_a_hand_dropped_scene_is_kept_from_before_the_match(tmp_path):
+    """Several steps change the same scene: the copy kept is the first one's."""
+    from backend import game_files_processor as gfp
+    path = tmp_path / gfp.stadium_game_filename("stadiums/x.day")
+    path.write_text("mine")
+    for step in ("stripes", "crowd", "boards"):
+        gfp._loose_copy("stadiums/x.day", str(tmp_path))
+        path.write_text(step)
+    assert open(str(path) + gfp.OWN_SCENE).read() == "mine"

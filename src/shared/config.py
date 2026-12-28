@@ -6,7 +6,7 @@ import sys
 import shutil
 import tempfile
 
-from shared import mod_overlay
+from shared import ini_file, mod_overlay
 from shared.app_paths import (FROZEN, app_directory, app_data_directory, check_writable_or_exit,
                               is_portable, mod_data_directory,
                               user_data_directory)
@@ -472,10 +472,8 @@ class Config:
   @staticmethod
   def _config_is_valid(config_filepath):
     """config.ini exists and points at a real Rugby 08 install."""
-    cp = configparser.ConfigParser()
+    cp = ini_file.read(config_filepath, interpolation=None)
     try:
-      if not cp.read(config_filepath):
-        return False
       main = cp['Main']
       return os.path.isfile(os.path.join(main['R08_directory'], main['R08_filename']))
     except (KeyError, configparser.Error, OSError):
@@ -567,15 +565,9 @@ class Config:
     return parts
 
   def _load_config_file(self, config_filepath, section_name):
-    config = configparser.ConfigParser()
-    
     if not os.path.isfile(config_filepath):
       return False
-        
-    try:
-      config.read(config_filepath)
-    except Exception:
-      return False
+    config = ini_file.read(config_filepath, interpolation=None)
 
     # Handle [Main] section for specific attributes
     if config.has_section('Main') and section_name == 'Main':

@@ -34,11 +34,11 @@ team-wide), the half-back, midfield and back-three unit combinations
 Only applies to a CPU side against a human side; with humans on both sides
 (or none) nothing is changed, the match is plain elite.
 """
-import configparser
 import copy
 import os
 
 from app import star_classes as SC
+from shared import ini_file
 
 # .mis diff= value each level runs the stock AI at.
 MISSION_DIFFICULTY = {"club": 0, "pro": 1, "elite": 2, "legend": 2, "immortal": 2}
@@ -398,11 +398,7 @@ def config_overrides(level: str, config_ini: str = None) -> dict:
     if config_ini is None:
         from shared.app_paths import user_data_directory
         config_ini = os.path.join(user_data_directory(), "config.ini")
-    cp = configparser.ConfigParser(strict=False, inline_comment_prefixes=("#", ";"))
-    try:
-        cp.read(config_ini, encoding="utf-8")
-    except (OSError, configparser.Error):
-        return {}
+    cp = ini_file.read(config_ini, inline_comment_prefixes=("#", ";"))
     if not cp.has_section(CONFIG_SECTION):
         return {}
     known = PROFILES.get(level, {}).get("cpu_edge", {})

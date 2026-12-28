@@ -245,7 +245,7 @@ class LinuxJoystickSource:
 
 def open_source():
     """This platform's pad source, None when there is none. On Windows with
-    Settings > Controller Mode "Fix" or "Pad Layer": SDL2, every kind of pad
+    Settings > Controller Mode "Fixed" or "Custom": SDL2, every kind of pad
     in the game's order (app/sdl_pads.py); XInput if that fails."""
     if sys.platform == "win32":
         from shared.user_prefs import user_prefs

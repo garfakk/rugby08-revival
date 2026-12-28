@@ -24,7 +24,7 @@ import struct
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
-from shared import ea_memcard
+from shared import ea_memcard, ini_file
 from shared.config import config
 from shared.log import get_logger
 from shared.user_prefs import PREFS_DIR
@@ -260,11 +260,7 @@ class GameProfile:
 
     # ── persistence ──
     def _load(self):
-        cp = configparser.ConfigParser()
-        try:
-            cp.read(SETTINGS_FILE)
-        except (OSError, configparser.Error):
-            return
+        cp = ini_file.read(SETTINGS_FILE)
         if not cp.has_section(_SECTION):
             return
         for key, text in cp.items(_SECTION):
@@ -287,8 +283,7 @@ class GameProfile:
             for key, v in self._overrides.items()
         }
         try:
-            with open(SETTINGS_FILE, "w") as fh:
-                cp.write(fh)
+            ini_file.write(SETTINGS_FILE, cp)
         except OSError as e:
             log.warning(f"could not save {SETTINGS_FILE}: {e}")
 

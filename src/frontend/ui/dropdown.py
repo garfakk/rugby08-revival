@@ -15,6 +15,7 @@ from PyQt5.QtCore import Qt, QPoint, QPointF, QRect, QRectF, QEvent, QTimer, pyq
 
 from app.season import is_season_label
 from ui import key_focus, skin
+from ui.pixmap_utils import draw_fitted
 from ui.broadcast import tracked_font, eyebrow_label, draw_frame
 from ui.theme import (
     STOCK, DROPDOWN_BG, DROPDOWN_BORDER, DROPDOWN_FOCUS, DROPDOWN_ROW,
@@ -230,9 +231,9 @@ class OptionRow(QWidget):
             x0 = int(self.play_rect().right()) + 10
         if self.icon is not None and not self.icon.isNull():
             ih = self.ROW_H - 8
-            scaled = self.icon.scaled(ih * 2, ih, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            p.drawPixmap(10, (self.ROW_H - scaled.height()) // 2, scaled)
-            x0 = 10 + ih * 2 + 8 if scaled.width() > ih else 10 + ih + 8
+            iw = min(ih * 2, round(ih * self.icon.width() / self.icon.height()))
+            draw_fitted(p, QRectF(10, 4, iw, ih), self.icon)
+            x0 = 10 + ih * 2 + 8 if iw > ih else 10 + ih + 8
         avail = self.width() - x0 - 12 - (self.ASSIGN_W + 8 if self.actions else 0)
         text_font = tracked_font(FONT_DISPLAY, 13, QFont.DemiBold, track=0.4)
         season = is_season_label(self.text)       # always whole: its tag gives way

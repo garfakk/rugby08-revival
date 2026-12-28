@@ -3,7 +3,8 @@ scoreboard and the supporters' clothes (backend/team_colours.py, crowd.py).
 
 data/team_colours.json gives them for the teams of the data pack: {team id:
 [{"primary", "secondary"}, {"from": season, ...}]}, a new entry only when a
-team really changed colours. The team editor's own choice is in the season
+team really changed colours; "crowd": "secondary" when the supporters wear
+mostly the second one. The team editor's own choice is in the season
 ("colours"). A team with neither takes its kit's (match time).
 """
 import json
@@ -56,6 +57,16 @@ def rgb(team_id, season, info=None) -> list:
     found = of(team_id, season, info)
     out = [parse_color(found.get(k)) for k in KEYS]
     return [c for c in out if c] if out[0] else []
+
+
+def crowd_rgb(team_id, season, info=None) -> list:
+    """rgb() as the supporters wear them, the one most of them wear first."""
+    entry = {}
+    for e in _pack().get(str(team_id)) or []:
+        if _year(season) >= e.get("from", 0):
+            entry = e
+    out = rgb(team_id, season, info)
+    return out[::-1] if entry.get("crowd") == "secondary" else out
 
 
 def set_own(seasons, team_id, season, key, value):

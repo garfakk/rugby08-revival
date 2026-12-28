@@ -545,7 +545,7 @@ class MatchConfig:
     # The crowd (backend crowd): how full the stands are (crowd.SIZES), how
     # many % are neutral (the others in their team's colours), a quieter crowd. Defaults = the game's own.
     crowd_size: str = "full"
-    crowd_neutral: int = 100
+    crowd_neutral: int = 25
     crowd_mood: str = "normal"
     # A special match ("Final 2027"): its stadium flags and a banner of its own
     # (app/event_banner); "" = an ordinary one
@@ -560,11 +560,13 @@ class MatchConfig:
     # "" = the stadium's own
     ad_motion: str = ""
     # The referee (app/referees.py): an id, referees.RANDOM, or "" = the
-    # game's own. Expert mode only; a tournament draws one per fixture.
+    # game's own. A tournament (expert mode only) draws one per fixture.
     referee: str = ""
-    # The referee's kit (app/referees.py): "" = his own, referees.AUTO_KIT =
-    # the one that stands out most from both teams', or a kit
+    # The referee's kit (app/referees.py): "" = his own, or a kit
     referee_kit: str = ""
+    # Who gets the close calls (app/referee_profile.favour), None = as this
+    # referee is with a home crowd
+    referee_favour: Optional[int] = None
 
     # ── Advanced/.mis fields (config.advanced_user) ─────────────────────
     # Only reachable from the ADVANCED pane's extra sections, which only

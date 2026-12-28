@@ -7,6 +7,7 @@ is an events.bus subscriber. It works on the Tournament model only and
 never touches Qt or the game.
 """
 import random
+import re
 import uuid
 from datetime import datetime
 
@@ -211,7 +212,10 @@ def resolve_ref(t, ref):
         return None
     if rest.startswith("P") and "#" in rest:            # P2#1: best runner-up
         pos, n = rest[1:].split("#")
-        ranking = standings.cross_group_ranking(t, stage, int(pos))
+        if pos.endswith("+"):                           # P4+#1: best of all from 4th down
+            ranking = standings.best_of_rest(t, stage, int(pos[:-1]))
+        else:
+            ranking = standings.cross_group_ranking(t, stage, int(pos))
         n = int(n)
         return ranking[n - 1].team_id if len(ranking) >= n else None
     gid, pos = rest.rstrip("0123456789"), rest[len(rest.rstrip("0123456789")):]
@@ -244,8 +248,37 @@ def resolve_refs(t) -> None:
         if f.away_ref and not f.away:
             f.away = resolve_ref(t, f.away_ref)
             changed |= bool(f.away)
+        if changed and f.home and f.away:
+            _higher_seed_home(t, f)
     if changed:
         scheduler.assign_stadiums(t, t.components.get("stadium_ids", []))
+
+
+def _entry_rank(t, stage_id, team_id):
+    """A team's rank on entering a knockout stage, from the pool ref that
+    brought it in ("pools:P2#3" -> (2, 3)); None when it has none."""
+    for f in t.fixtures:
+        if f.stage_id != stage_id:
+            continue
+        for ref, tid in ((f.home_ref, f.home), (f.away_ref, f.away)):
+            m = re.search(r":P(\d+)\+?#(\d+)$", ref or "")
+            if m and tid == team_id:
+                return int(m.group(1)), int(m.group(2))
+    return None
+
+
+def _higher_seed_home(t, f) -> None:
+    """In a knockout round with "higher_seed_home", the better ranked team
+    of the pools hosts, whichever side of the bracket it came from."""
+    stage = t.stage(f.stage_id)
+    rnd = next((r for r in (stage.spec.get("rounds") or [] if stage else []) if r.get("id") == f.round_id), {})
+    if not rnd.get("higher_seed_home"):
+        return
+    home, away = _entry_rank(t, f.stage_id, f.home), _entry_rank(t, f.stage_id, f.away)
+    if home and away and away < home:
+        f.home, f.away = f.away, f.home
+        f.home_ref, f.away_ref = f.away_ref, f.home_ref
+        f.stadium_id = ""
 
 
 # ── playing ───────────────────────────────────────────────────────────────

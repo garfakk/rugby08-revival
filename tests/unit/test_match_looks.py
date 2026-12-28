@@ -1,47 +1,11 @@
-"""The sleeve patch, the event banner, the balls and the sponsors' logos."""
+"""The event banner, the balls and the sponsors' logos."""
 import random
 
 import numpy as np
 import pytest
-from PIL import Image
 
 from app import event_banner
 from app.career import balls, brands
-from shared import sleeve_patch
-
-
-def _kit():
-    px = np.zeros((1024, 1024, 3), np.uint8)
-    px[:] = (20, 40, 160)
-    px[:, 200:215] = (250, 250, 250)                     # a band round the cuff
-    return px
-
-
-def _patch():
-    return Image.new("RGBA", (200, 200), (255, 0, 0, 255))
-
-
-def test_patch_is_on_the_right_sleeve_only():
-    kit = _kit()
-    out = np.array(sleeve_patch.apply(Image.fromarray(kit), _patch()))
-    ys, xs = np.nonzero((out != kit).any(axis=2))
-    assert xs.min() >= 0.19 * 1024 and xs.max() <= 0.33 * 1024 and ys.max() <= 0.25 * 1024
-    assert tuple(out[150, 274]) == (255, 0, 0)
-
-
-def test_patch_covers_the_logo_already_there():
-    kit = _kit()
-    kit[90:205, 235:330] = (240, 220, 30)                # wider than the patch
-    out = np.array(sleeve_patch.apply(Image.fromarray(kit), _patch()))
-    assert not (out == (240, 220, 30)).all(axis=2).any()
-    assert (out[:, 200:215] == 250).all()                # the band stays
-
-
-def test_patch_keeps_the_design_of_a_sleeve():
-    kit = _kit()
-    kit[:, 230:320:20] = (250, 250, 250)
-    out = np.array(sleeve_patch.apply(Image.fromarray(kit), _patch()))
-    assert (out[5] == kit[5]).all()
 
 
 def test_banner_shows_the_occasion():

@@ -96,6 +96,31 @@ def test_match_setup_builds_match_data(window, qapp):
     assert {len(md[t]["players"]) for t in ("team_A", "team_B")} <= {22, 23}
 
 
+def test_match_setup_23rd_player(window, qapp, monkeypatch):
+    """yes / no only, set from the teams' seasons; a choice holds until a season changes."""
+    from app.match_data_builder import squad_size
+    from shared.user_prefs import user_prefs
+    monkeypatch.setattr(user_prefs, "squad_23", True)
+    window.show_match_setup()
+    qapp.processEvents()
+    setup = window.screen_match_setup.setup_screen
+    cfg, row = setup.cfg, setup.squad_row
+    monkeypatch.setattr(cfg.home, "season", cfg.home.season)
+    monkeypatch.setattr(cfg.away, "season", cfg.away.season)
+    assert row._values == ["no", "yes"]
+    for season, value, size in (("2020", "yes", 23), ("2005", "no", 22)):
+        cfg.home.season = cfg.away.season = season
+        setup._sync_squad_row()
+        assert (row.current(), squad_size(window.data, cfg)) == (value, size)
+    row.set_index(row.index_of("yes"))
+    row.changed.emit()
+    setup._sync_squad_row()
+    assert (row.current(), squad_size(window.data, cfg)) == ("yes", 23)
+    cfg.away.season = "2006"
+    setup._sync_squad_row()
+    assert (row.current(), squad_size(window.data, cfg)) == ("no", 22)
+
+
 def test_match_setup_dressing_choice(window, qapp, monkeypatch):
     """The pads / posts / ads rows: "Stadium default" gives the stadium's own
     set, a picked one goes to the match data."""
@@ -161,7 +186,8 @@ def test_match_setup_pitch_logo_preview(window, qapp, tmp_path):
 
 def test_editors_and_crowd_rows_in_expert_mode_only(window, qapp, monkeypatch):
     """Tools' tournament, stadium and referee editors, the hub's CREATE YOUR
-    OWN and quick match's crowd and referee rows show only in expert mode."""
+    OWN and quick match's crowd rows show only in expert mode, its referee
+    rows always."""
     from shared.user_prefs import user_prefs
     for expert in (False, True):
         monkeypatch.setattr(user_prefs, "expert_mode", expert, raising=False)
@@ -173,8 +199,7 @@ def test_editors_and_crowd_rows_in_expert_mode_only(window, qapp, monkeypatch):
         setup = window.screen_match_setup.setup_screen
         setup._apply_expert_mode()
         assert setup.crowd_rows and all(r.isHidden() is not expert for r in setup.crowd_rows.values())
-        assert setup.referee_row.isHidden() is not expert
-        assert setup.referee_kit_row.isHidden() is not expert
+        assert not setup.referee_row.isHidden() and not setup.referee_kit_row.isHidden()
 
 
 def test_match_setup_expert_start_minute(window, qapp, monkeypatch):
@@ -344,6 +369,27 @@ def test_settings_video_referee(window, qapp, monkeypatch):
     window.show_main()
 
 
+def test_settings_crowd(window, qapp, monkeypatch):
+    """Settings > Gameplay > Crowd: the game's own or 2D (default); 3D is not offered for now."""
+    from shared.user_prefs import user_prefs
+    from screens.settings import CROWD_CHOICES, TABS
+    monkeypatch.setattr(user_prefs, "save", lambda: None)
+    for attr in ("crowd", "tmo", "squad_23", "wind_mode", "difficulty", "lineout_jump", "tactics_mod", "coin_toss",
+                 "referee_strictness"):
+        monkeypatch.setattr(user_prefs, attr, getattr(user_prefs, attr))
+    user_prefs.crowd = "stock"
+    window.show_settings()
+    qapp.processEvents()
+    row = _settings_rows(window.screen_settings, "Gameplay")["Crowd"]
+    assert [code for code, _name in CROWD_CHOICES] == ["stock", "2d"]
+    for code, name in CROWD_CHOICES:
+        row.set_current(name)
+        assert user_prefs.crowd == code
+    window.screen_settings.reset_tab(TABS.index("Gameplay"))
+    assert user_prefs.crowd == "2d"
+    window.show_main()
+
+
 def test_settings_tabs_and_reset(window, qapp):
     """Tabs by topic; resetting a tab puts its settings back to their defaults."""
     from shared.game_profile import game_profile
@@ -408,16 +454,21 @@ def test_settings_language_asks_on_leave(window, qapp, monkeypatch):
 
 
 def test_menu_style_asks_to_restart(window, qapp, monkeypatch):
-    from screens.settings import MENU_STYLE_CHOICES
+    import screens.settings as S
+    from screens.settings import MENU_STYLE_CHOICES, TABS
     from shared.user_prefs import user_prefs
     from ui.editor_kit import ConfirmDialog
+    window.show_settings()
+    assert "Menu Style" not in _settings_rows(window.screen_settings, "Display")    # hidden for now
+    monkeypatch.setattr(S, "MENU_STYLE_OFFERED", True)
     monkeypatch.setattr(user_prefs, "menu_style", user_prefs.menu_style)
     monkeypatch.setattr(user_prefs, "save", lambda: None)
     s, backs = window.screen_settings, []
     monkeypatch.setattr(s, "back_callback", lambda: backs.append(1))
     window.show_settings()
+    s._fill_page(TABS.index("Display"))
     qapp.processEvents()
-    row = next(r for r in s._rows[0] if r.label.text() == "Menu Style")
+    row = _settings_rows(s, "Display")["Menu Style"]
     names = dict(MENU_STYLE_CHOICES)
     other = "revival" if user_prefs.menu_style == "stock" else "stock"
     was = user_prefs.menu_style
@@ -431,6 +482,8 @@ def test_menu_style_asks_to_restart(window, qapp, monkeypatch):
     row.set_current(names[was])
     s._leave()
     assert backs == [1, 1]
+    monkeypatch.setattr(S, "MENU_STYLE_OFFERED", False)
+    s._fill_page(TABS.index("Display"))
     window.show_main()
 
 
@@ -474,7 +527,7 @@ def test_settings_tactics_mod(window, qapp):
 
 
 def test_settings_referee_strictness(window, qapp, monkeypatch):
-    """Gameplay > Referee Strictness: expert mode only, on by default."""
+    """Gameplay > Referee Strictness: on by default, in any mode."""
     from screens.settings import TABS
     from shared.user_prefs import user_prefs
     s, tab = window.screen_settings, TABS.index("Gameplay")
@@ -482,9 +535,6 @@ def test_settings_referee_strictness(window, qapp, monkeypatch):
     qapp.processEvents()
     with monkeypatch.context() as m:
         m.setattr(user_prefs, "expert_mode", False)
-        s._fill_page(tab)
-        assert "Referee Strictness" not in _settings_rows(s, "Gameplay")
-        m.setattr(user_prefs, "expert_mode", True)
         s._fill_page(tab)
         assert user_prefs.referee_strictness is True
         _settings_rows(s, "Gameplay")["Referee Strictness"]._toggle()
@@ -531,7 +581,7 @@ def test_settings_music(window, qapp, tmp_path, monkeypatch):
 
 
 def test_settings_controller_mode(window, qapp, monkeypatch):
-    """Controller Mode: Off by default; Fix, then Pad Layer with its button
+    """Controller Mode: Original by default; Fixed, then Custom with its button
     rows (Lineout Maul too); a row sets the button; Reset turns it off."""
     from shared.user_prefs import user_prefs
     from screens.settings import TABS
@@ -546,7 +596,7 @@ def test_settings_controller_mode(window, qapp, monkeypatch):
     s._fill_page(TABS.index("Controller"))
     qapp.processEvents()
     rows = _settings_rows(s, "Controller")
-    assert rows["Controller Mode"].current() == "Off" and "Cross" not in rows
+    assert rows["Controller Mode"].current() == "Original" and "Cross" not in rows
     rows["Controller Mode"].adjust(1)
     assert user_prefs.controller_mode == "fix" and user_prefs.controller_fix
     rows = _settings_rows(s, "Controller")
@@ -1126,8 +1176,10 @@ def test_competition_emblem_prefers_the_menu_logo(qapp, tmp_path):
 
 
 def _geometries(w):
+    from PyQt5 import sip
     from PyQt5.QtWidgets import QWidget
-    return {id(c): (type(c).__name__, c.mapTo(w, c.rect().topLeft()), c.size())
+    # by C++ address: a Python wrapper's id() is reused once it is collected
+    return {sip.unwrapinstance(c): (type(c).__name__, c.mapTo(w, c.rect().topLeft()), c.size())
             for c in w.findChildren(QWidget) if c.isVisible()}
 
 
@@ -1463,8 +1515,8 @@ def test_boots_picker_folds_sections_and_player_teams_lists_every_season(window,
 
 
 def test_match_setup_crowd_rows(window, qapp, monkeypatch):
-    """crowd / supporters / atmosphere (expert mode): the game's own by
-    default, a choice goes to the match data."""
+    """crowd / neutral fans / atmosphere (expert mode): a choice goes to the
+    match data; the game's own crowd (Settings) leaves the atmosphere only."""
     from backend import crowd
     from shared.user_prefs import user_prefs
     monkeypatch.setattr(user_prefs, "expert_mode", True, raising=False)
@@ -1479,13 +1531,14 @@ def test_match_setup_crowd_rows(window, qapp, monkeypatch):
         assert build_match_data(window.data, setup.cfg)["crowd"] is None
         setup.cfg.crowd_size = "full"
         return
+    monkeypatch.setattr(user_prefs, "crowd", "2d")
     from app.match_data_builder import build_match_data
     window.show_match_setup()
     qapp.processEvents()
     setup = window.screen_match_setup.setup_screen
     if not setup.cfg.controllers:
         setup.cfg.controllers = {1: {"kind": "kbd", "label": "KEYBOARD", "zone": "home"}}
-    assert build_match_data(window.data, setup.cfg)["crowd"] is None
+    assert build_match_data(window.data, setup.cfg)["crowd"]["size"] == "full"
     rows = setup.crowd_rows
     rows["crowd_size"].set_values(["full", "busy", "half", "sparse"], index=2)
     rows["crowd_size"].changed.emit()
@@ -1500,7 +1553,13 @@ def test_match_setup_crowd_rows(window, qapp, monkeypatch):
     crowd = build_match_data(window.data, setup.cfg)["crowd"]
     assert crowd["size"] == "half" and crowd["colours"] is True and crowd["mood"] == "normal"
     assert sum(crowd["shares"]) == pytest.approx(0.75)
-    setup.cfg.crowd_size, setup.cfg.crowd_neutral = "full", 100
+    monkeypatch.setattr(user_prefs, "crowd", "stock")
+    setup._apply_expert_mode()
+    assert [attr for attr, row in rows.items() if not row.isHidden()] == ["crowd_mood"]
+    monkeypatch.setattr(user_prefs, "crowd", "2d")
+    setup._apply_expert_mode()
+    assert not any(row.isHidden() for row in rows.values())
+    setup.cfg.crowd_size, setup.cfg.crowd_neutral = "full", 25
 
 
 def test_new_player_joins_a_team_with_ratings_for_his_position(window, qapp):
@@ -1774,7 +1833,7 @@ def test_referee_editor_new_rename_kit_delete(window, qapp, monkeypatch, tmp_pat
     setup = window.screen_match_setup.setup_screen
     setup._sync_referees()
     assert (rid, "Test Referee") in setup.referee_row._values
-    assert ("stock:d", "green") in setup.referee_kit_row._values
+    assert ("stock:d", "Rugby 08 Green") in setup.referee_kit_row._values
     ed.delete_record()
     dialog = ed._dialog
     assert dialog is not None
@@ -1832,6 +1891,33 @@ def test_head_picker_referees_side(window, qapp, monkeypatch, tmp_path):
         assert plain._mode == "stock"
     finally:
         plain._close()
+
+
+def test_quick_match_referee_kit_follows_the_referee(window, qapp):
+    """The kit row shows the chosen referee's kit, with no "own" choice; another
+    kit holds until another referee is picked; "random" with a random referee."""
+    from app import referees as R
+    setup = window.screen_match_setup.setup_screen
+    cfg, row, kits = setup.cfg, setup.referee_row, setup.referee_kit_row
+
+    def pick(r, value):
+        r.set_index([v[0] for v in r._values].index(value))
+        r.changed.emit()
+
+    first, second = list(window.data.referees)[:2]
+    try:
+        for rid in (first, second):
+            pick(row, rid)
+            assert kits.current()[0] == window.data.referees[rid]["kit"]
+            assert R.OWN_KIT not in [v[0] for v in kits._values] and cfg.referee_kit == R.OWN_KIT
+        pick(kits, "stock:d")
+        setup._sync_referees()
+        assert kits.current()[0] == cfg.referee_kit == "stock:d"
+        pick(row, first)
+        assert kits.current()[0] == window.data.referees[first]["kit"]
+    finally:
+        pick(row, R.RANDOM)
+    assert kits.current() == (R.OWN_KIT, "random")
 
 
 def test_quick_match_referee_rows_preview(window, qapp, monkeypatch):
@@ -2085,3 +2171,86 @@ def test_settings_use_dgvoodoo(window, qapp, monkeypatch, tmp_path):
     for dialog in screen.findChildren(ConfirmDialog):
         dialog.hide()
         dialog.deleteLater()
+
+
+@pytest.mark.parametrize("saved, crowd", [("", "2d"), ("crowd = 3d", "2d"), ("crowd_3d = True", "2d"),
+                                          ("crowd = stock", "stock")])
+def test_the_crowd_is_2d_unless_the_original_is_chosen(tmp_path, monkeypatch, saved, crowd):
+    from shared import user_prefs as up
+    ini = tmp_path / "user_prefs.ini"
+    ini.write_text(f"[prefs]\n{saved}\n")
+    monkeypatch.setattr(up, "_PREFS_FILE", str(ini))
+    assert type(up.user_prefs)().crowd == crowd
+
+
+def test_career_mode_is_not_offered(window):
+    from ui.broadcast import MenuTile
+    tiles = [t for t in window.screen_game_modes.findChildren(MenuTile)]
+    assert len(tiles) == 2
+
+
+def test_referee_card_before_a_match(window, qapp):
+    """Opens once with the pre-match screen, again from REFEREE; no button
+    when there is nothing to say."""
+    from PyQt5.QtCore import Qt
+    from PyQt5.QtTest import QTest
+    from screens.match_presentation import Presentation, SideSpec
+    from ui.editor_kit import ConfirmDialog
+    record = {"matches": 2, "wins": 1, "yellows": 1, "reds": 1, "terms": -3}
+    brief = {"id": "x", "referee": {"name": "Some One", "face": "", "rules": {"ref_strictness": 80}, "home_lean": 3},
+             "home": record, "away": dict(record, matches=0, terms=0), "favour": -12}
+    screen = window.screen_presentation
+    teams = list(window.data.teams)[:2]
+    sides = [SideSpec(t, next(iter(window.data.teams[t])), "") for t in teams]
+
+    def cards():
+        return [d for d in screen.findChildren(ConfirmDialog) if d.isVisible()]
+    qapp.setActiveWindow(window)                            # else no focus to give back
+    screen.present(Presentation("Cup", *sides, referee=brief))
+    window.screens.show_screen(screen)
+    _wait(qapp, lambda: len(cards()) == 1, 10)
+    screen.grab()
+    QTest.keyClick(cards()[0], Qt.Key_Escape)
+    qapp.processEvents()
+    qapp.processEvents()
+    assert not cards() and screen.play_btn.hasFocus()
+    screen.on_show()                                        # back from the squad editor
+    assert not cards()
+    screen.referee_btn.click()
+    assert len(cards()) == 1
+    cards()[0].choose("ok")
+    screen.present(Presentation("Cup", *sides))
+    screen.on_show()
+    assert screen.referee_btn.isHidden() and not cards()
+    window.show_main()
+
+
+def test_referee_lists_in_quick_match(window, qapp, monkeypatch):
+    """The referee list shows the stats of the one under the cursor, the kit
+    list its kits under their competition."""
+    from shared.user_prefs import user_prefs
+    from app import referees as R
+    from ui.referee_card import RefereeStats
+    monkeypatch.setattr(user_prefs, "expert_mode", True, raising=False)
+    monkeypatch.setattr(user_prefs, "referee_strictness", True)
+    window.show_match_setup()
+    qapp.processEvents()
+    setup = window.screen_match_setup.setup_screen
+    row = setup.referee_row
+    row._open_popup()
+    card = row._popup.findChild(RefereeStats)
+    assert R.STOCK not in [v[0] for v in row._values]       # the game's own: not offered
+    row._popup.set_highlight(1)
+    assert card.isVisible()
+    row._popup.set_highlight(0)                             # random: nobody yet
+    assert not card.isVisible()
+    row._popup.close_popup()
+    monkeypatch.setattr(user_prefs, "referee_strictness", False)     # all whistle the same
+    assert setup._referee_stats("") is None
+    row = setup.referee_kit_row
+    row._open_popup()
+    rows = row._popup._rows
+    heads = [r.text for r in rows if r.disabled]
+    assert "RUGBY 08" in heads and rows[-1].icon is not None
+    row._popup.close_popup()
+    window.show_main()

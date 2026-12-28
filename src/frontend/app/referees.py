@@ -13,17 +13,18 @@ The data pack lists them in referees/referees.json:
 - rules: his strictness, reR08 ref_* .mis keys (backend/referee.py); {} = the
   stock game's whistling, as the game's own referee has. No editor for them
   yet; Settings > Referee Strictness turns them all off
+- home_lean: 0 to 4, how much a home crowd weighs on him (app/referee_profile.py)
+- real: a real person: always fair, no home lean, no grudge
 
 The referee editor's changes are the user's, in user_data/edits/referees.json
 ({id: record, or null for a pack referee removed}), laid over the pack's at
 load: a new data pack never erases them.
 
 Any kit goes with any referee: a match can put another kit on him
-(MatchConfig.referee_kit: one kit, or AUTO = the kit of `kits` that stands out
-most from both teams' kits), and a tournament lists the kits its referees wear
+(MatchConfig.referee_kit), and a tournament lists the kits its referees wear
 (option "referee_kits"), the best one picked for each match.
 
-Only in expert mode: outside it every match has the game's own referee.
+Quick match chooses one in any mode; tournaments only in expert mode.
 """
 import copy
 import json
@@ -31,6 +32,7 @@ import os
 import random
 import re
 
+from app import referee_profile
 from shared.config import config
 from shared.log import get_logger
 
@@ -43,9 +45,8 @@ STOCK_KIT_COLOURS = {"stock:a": (232, 120, 30), "stock:d": (60, 150, 70)}
 KIT_DIR = "referees/kits"
 KIT_EXTS = (".png", ".jpg", ".jpeg", ".webp")
 OWN_KIT = ""        # MatchConfig.referee_kit: the referee's own kit
-AUTO_KIT = "auto"   # the kit that stands out most from both teams'
 _colour_cache = {}
-FIELDS = ("name", "face", "kit", "kit_back", "rules")
+FIELDS = ("name", "face", "kit", "kit_back", "rules", "home_lean", "real")
 
 
 def pack_file():
@@ -76,6 +77,8 @@ def normalise(record):
         "kit": str(record.get("kit") or "stock:a"),
         "kit_back": str(record.get("kit_back") or ""),
         "rules": copy.deepcopy(record.get("rules")) if isinstance(record.get("rules"), dict) else {},
+        "home_lean": referee_profile.lean(record),
+        "real": bool(record.get("real")),
     }
     return out
 
@@ -91,10 +94,13 @@ def load():
         if record is None:
             out.pop(rid, None)
         elif isinstance(record, dict):
-            rules = out[rid]["rules"] if rid in out else {}
+            before = out.get(rid)
             out[rid] = normalise(record)
-            # an edited pack referee keeps the pack's strictness
-            out[rid]["rules"] = out[rid]["rules"] or rules
+            if before:          # an edited pack referee keeps the pack's strictness and lean
+                out[rid]["rules"] = out[rid]["rules"] or before["rules"]
+                for key in ("home_lean", "real"):
+                    if key not in record:
+                        out[rid][key] = before[key]
     return dict(sorted(out.items(), key=lambda kv: (kv[1]["name"].lower(), kv[0])))
 
 
@@ -116,8 +122,9 @@ def save(rid, record):
     if original == record:
         edits.pop(rid, None)
     else:
-        if original and original["rules"] == record["rules"]:
-            del record["rules"]        # follows the pack's (load)
+        for key in ("rules", "home_lean", "real"):
+            if original and original[key] == record[key]:
+                del record[key]        # follows the pack's (load)
         edits[rid] = record
     _write_edits(edits)
 
@@ -159,10 +166,11 @@ def draw(pool, referees, seed):
     return random.Random(str(seed)).choice(sorted(ids))
 
 
-def match_data(referees, rid, kit=None):
+def match_data(referees, rid, kit=None, favour=0):
     """match_data["referee"] for referee `rid` (backend/referee.py) wearing
     `kit` (None: his own); {} = the game's own referee in his own kit. The
-    game's own referee (no `rid`) can wear another kit too."""
+    game's own referee (no `rid`) can wear another kit too. `favour`: who gets
+    the close calls (app/referee_profile.py)."""
     record = referees.get(rid) if rid else None
     if not record:
         if not kit:
@@ -176,7 +184,7 @@ def match_data(referees, rid, kit=None):
         "face": int(face) if face.isdigit() else face,
         "kit_front": kit or record["kit"],
         "kit_back": kit_back(kit) if kit else record["kit_back"],
-        "rules": copy.deepcopy(record["rules"]),
+        "rules": {**referee_profile.bias_rules(favour), **copy.deepcopy(record["rules"])},
     }
 
 
@@ -194,10 +202,32 @@ def kits():
                                if n.lower().endswith(KIT_EXTS) and "_back." not in n.lower()]
 
 
-def kit_label(kit):
+KIT_GROUPS = ("World Cup", "World Rugby", "Rugby 08", "Other")
+_KIT_NAME = re.compile(r"(rwc|wr|irb)_?(\d{4})_(.+)")
+
+
+def kit_names(kit):
+    """(group, name in it) of a kit: ("World Cup", "2007 Red")."""
     if kit in STOCK_KITS:
-        return STOCK_KITS[kit]
-    return os.path.splitext(os.path.basename(str(kit)))[0].replace("_", " ")
+        return "Rugby 08", STOCK_KITS[kit].capitalize()
+    stem = os.path.splitext(os.path.basename(str(kit)))[0]
+    known = _KIT_NAME.fullmatch(stem.lower())
+    group = "Other" if not known else "World Cup" if known[1] == "rwc" else "World Rugby"
+    words = (f"{known[2]} {known[3]}" if known else stem).replace("_", " ").split()
+    return group, " ".join(w[:1].upper() + w[1:] for w in words)
+
+
+def kit_label(kit):
+    """"World Cup 2007 Red"; a kit of the user's by its name alone."""
+    group, name = kit_names(kit)
+    return name if group == "Other" else f"{group} {name}"
+
+
+def grouped_kits():
+    """kits() as shown in a list: group after group, newest kit first."""
+    order = sorted(kits(), key=lambda k: kit_names(k)[1])
+    order.sort(key=lambda k: (re.match(r"\d{4}", kit_names(k)[1]) or [""])[0], reverse=True)
+    return sorted(order, key=lambda k: KIT_GROUPS.index(kit_names(k)[0]))
 
 
 def kit_back(kit):
@@ -269,11 +299,9 @@ def best_kit(candidates, team_colours, rng=None):
 
 def resolve_kit(choice, team_colours, rng=None):
     """The kit MatchConfig.referee_kit `choice` stands for: None = the
-    referee's own, AUTO = the best of all kits, a list = the best of those."""
+    referee's own, a list = the one of it that stands out most."""
     if not choice:
         return None
-    if choice == AUTO_KIT:
-        return best_kit(kits(), team_colours, rng)
     if isinstance(choice, (list, tuple)):
         return best_kit(choice, team_colours, rng)
     return choice

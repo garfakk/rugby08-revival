@@ -22,18 +22,54 @@ from shared.log import get_logger, logging_active
 log = get_logger(__name__)
 
 
-# Copy a file and logs the result
 def copy_file(source, destination):
+  """Copy a file, True when done. The destination is replaced, not written
+  over: a game still running keeps the DLLs it has loaded (written over, it
+  crashes at once), and a symbolic link gives way to a real file, whatever it
+  points at (another copy of the game) staying as it is."""
+  tmp = f"{destination}.r08new"
   try:
-    shutil.copy2(source, destination)
-#    print(f"Successfuly copied {source} into {destination}")
-    log.debug(f"Successfully copied {source.split('/')[-1]}")
+    if os.path.isdir(destination) or (os.path.exists(destination) and os.path.samefile(source, destination)
+                                      and not os.path.islink(destination)):
+      shutil.copy2(source, destination)
+    else:
+      shutil.copy2(source, tmp)
+      os.replace(tmp, destination)
+    log.debug(f"Successfully copied {os.path.basename(source)}")
     return True
-
   except Exception as e:
     log.error(f"Unable to copy {source} into {destination}: {e}")
-#    print(f"Unable to copy {source.split('/')[-1]}")
+    try:
+      os.remove(tmp)
+    except OSError:
+      pass
     return False
+
+
+def unlink_game_files(game_dir):
+  """A game folder made of symbolic links to another copy: the files next to
+  the exe become this folder's own, for what a match writes there not to end up
+  in the other copy. Links to nothing are removed. Folders (Data, Audio) stay
+  shared. Returns how many links were replaced."""
+  done = 0
+  try:
+    links = [e.path for e in os.scandir(game_dir) if e.is_symlink() and not e.is_dir()]
+  except OSError:
+    return 0
+  for path in links:
+    try:
+      if os.path.exists(path):
+        if not copy_file(os.path.realpath(path), path):
+          continue
+      else:
+        os.remove(path)
+      done += 1
+    except OSError as e:
+      log.warning(f"Cannot replace the link {path}: {e}")
+  if done:
+    log.info(f"{done} linked files of the game folder made its own")
+  return done
+
 
 def repair_fsh_chains(data):
   """`data` (an FSH, or a .big holding uncompressed ones) with every entry's
@@ -1639,6 +1675,18 @@ def configure_match_fog(game_dir, fog):
     log.warning(f"cannot update {ini}: {e}")
     return
   log.info(f"Fog: {level}")
+
+
+def configure_match_crowd(game_dir):
+  """rugby08patches.dll crowd3d for this match: on when the match has its 3D
+  crowd file (backend/crowd_3d.py)."""
+  from backend.crowd_3d import FILE
+  ini = os.path.join(game_dir, "rugby08patches.ini")
+  on = os.path.isfile(os.path.join(game_dir, FILE))
+  try:
+    _set_ini_value(ini, "patches", "crowd3d", "1" if on else "0")
+  except OSError as e:
+    log.warning(f"cannot update {ini}: {e}")
 
 
 def _find_in_dir(directory, name):

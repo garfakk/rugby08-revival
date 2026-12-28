@@ -1,18 +1,18 @@
 """
 app/sdl_pads.py — the menus' pads in the game's order (Controller Mode)
 =======================================================================
-On Windows with Settings > Controller > Controller Mode "Fix" or "Pad Layer",
+On Windows with Settings > Controller > Controller Mode "Fixed" or "Custom",
 the menus read the pads with the 64-bit SDL2 shipped with the pad layer
 (assets/padlayer/x64/SDL2.dll), which sees every kind of pad (Xbox,
 PlayStation, Switch, generic), not just XInput ones: every pad gets an icon on
 the controllers board, and PAD n there is the game's n-th pad.
 
 The order:
-  "Pad Layer" (game_order=False): the pad layer's (reR08 patches_dll/padlayer/
+  "Custom" (game_order=False): the pad layer's (reR08 patches_dll/padlayer/
       dinput.cpp DeviceKey/Eligible): XInput pads first by slot, then by GUID,
       path, name; wheels, flight sticks and throttles left out. Same SDL
       hints too.
-  "Fix" (game_order=True): the game's own DirectInput order
+  "Fixed" (game_order=True): the game's own DirectInput order
       (app/dinput_order.py), each pad found by its ids; a device the game
       numbers that SDL can't read keeps its number, without buttons.
 """

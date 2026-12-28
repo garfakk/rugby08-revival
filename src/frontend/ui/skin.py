@@ -25,6 +25,7 @@ from PyQt5.QtWidgets import QAbstractButton, QApplication, QLabel, QScrollArea, 
 from app.input import Action, KEYMAP
 from shared.log import get_logger
 from ui import motion
+from ui.pixmap_utils import draw_fitted
 from ui.theme import ACCENT, ACCENT_DIM, BORDER, FONT_BODY, FONT_DISPLAY, FONT_MENU, STOCK
 
 log = get_logger(__name__)
@@ -341,7 +342,7 @@ def brand(p, rect, left):
     p.save()
     p.setRenderHint(QPainter.SmoothPixmapTransform)
     p.setOpacity(p.opacity() * 0.9)
-    p.drawPixmap(QRectF(rect.width() - w - 20, 6, w, h), logo, QRectF(logo.rect()))
+    draw_fitted(p, QRectF(rect.width() - w - 20, 6, w, h), logo)
     p.restore()
 
 
@@ -673,9 +674,9 @@ class TitleLogo(QWidget):
         u, logo = self._unit, texture("title")
         emblem = medal()
         if not emblem.isNull():
-            p.drawPixmap(QRectF(34 * u, 7 * u, 64 * u, 64 * u), emblem, QRectF(emblem.rect()))
+            draw_fitted(p, QRectF(34 * u, 7 * u, 64 * u, 64 * u), emblem)
         if not logo.isNull():
-            p.drawPixmap(QRectF(100 * u, 3 * u, 256 * u, 64 * u), logo, QRectF(logo.rect()))
+            draw_fitted(p, QRectF(100 * u, 3 * u, 256 * u, 64 * u), logo)
         else:
             font = QFont(FONT_MENU)
             font.setPixelSize(round(44 * u))

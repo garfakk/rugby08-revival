@@ -1,8 +1,8 @@
 """
-backend/pad_layer.py — Controller Mode "Pad Layer" (Settings > Controller)
+backend/pad_layer.py — Controller Mode "Custom" (Settings > Controller)
 =========================================================================
 The last resort when a pad does not work with the game's own code (Controller
-Mode "Fix", backend/controller_fix.py, comes first). Off by default. On: the pad layer (assets/padlayer, built from
+Mode "Fixed", backend/controller_fix.py, comes first). Off by default. On: the pad layer (assets/padlayer, built from
 reR08 patches_dll/padlayer) goes next to Rugby08.exe:
 
     dinput.dll   DirectInput proxy: keyboard and mouse stay the game's own;

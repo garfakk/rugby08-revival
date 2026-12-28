@@ -18,6 +18,7 @@ from PyQt5.QtCore import Qt
 
 from app.screen_base import Screen
 from ui import StyledButton
+from ui.pixmap_utils import fit_pixmap
 from ui.broadcast import (
     Card, HintBar, page_header, eyebrow_label, display_label, label_css, scroll_wrap,
 )
@@ -267,7 +268,7 @@ class MatchReport(QWidget):
         if os.path.exists(path):
             pix = QPixmap(path)
             if not pix.isNull():
-                label.setPixmap(pix.scaled(CREST - 8, CREST - 8, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+                label.setPixmap(fit_pixmap(pix, CREST - 8))
 
     def _fill_scorers(self, holder, players, times=None):
         times = times or {}

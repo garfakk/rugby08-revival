@@ -422,6 +422,19 @@ def test_real_d3d8_auto_from_original_game_folder(tmp_path):
     assert M.prepare_real_d3d8(str(game), "", str(original), auto=True) == ""
 
 
+def test_configure_match_crowd(tmp_path):
+    from backend import crowd_3d
+    from backend import mod_utils as M
+    ini = tmp_path / "rugby08patches.ini"
+    ini.write_text("[patches]\nwind = 1\n")
+    (tmp_path / crowd_3d.FILE).write_bytes(b"x")
+    M.configure_match_crowd(str(tmp_path))
+    assert "crowd3d = 1" in ini.read_text()
+    (tmp_path / crowd_3d.FILE).unlink()                     # a match without it: the patch off
+    M.configure_match_crowd(str(tmp_path))
+    assert "crowd3d = 0" in ini.read_text()
+
+
 def test_configure_match_fog(tmp_path):
     ini = tmp_path / "rugby08patches.ini"
     ini.write_text("[patches]\nwind = 1\n")

@@ -45,6 +45,7 @@ from ui.controller_board import KBD, ControllerBoard
 from ui.atmosphere import AtmosphereWidget
 from ui.kickoff_transition import KickoffTransition, WALKOFF_MS
 from ui.side_panel import SidePanelSlide
+from ui.pixmap_utils import fit_pixmap
 from ui.broadcast import (
     Card, SelectorRow, TeamNamePicker, GroupPicker, HintBar,
     page_header, eyebrow_label, display_label, scroll_wrap,
@@ -360,8 +361,7 @@ class TeamColumn(QWidget):
     def _apply_crest(self):
         if self._crest_src.isNull():
             return
-        self.crest_lbl.setPixmap(self._crest_src.scaled(
-            self._crest_size, self._crest_size, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+        self.crest_lbl.setPixmap(fit_pixmap(self._crest_src, self._crest_size))
 
     # ── the groups picker (app/team_browse.py) ─────────────────────────────
     def _info_for(self, tid):
@@ -909,6 +909,7 @@ class MatchSetupScreen(KickoffTransition, Screen):
         # each time the screen opens (the direction is always random);
         # Standard = no row, the game's own wind.
         self.squad_row.setVisible(user_prefs.squad_23)
+        self._sync_squad_row()
         self.wind_power_row.setVisible(user_prefs.wind_mode == "advanced")
         self.wind_power_row.set_index(self.wind_power_row.index_of(random_wind(random)[0]))
         self._roof_calm = False
@@ -937,17 +938,43 @@ class MatchSetupScreen(KickoffTransition, Screen):
         them), keeping the current one."""
         from app import referees
         keep = self.cfg.referee
-        values = ([(referees.STOCK, "game's own"), (referees.RANDOM, "random")]
+        values = ([(referees.RANDOM, "random")]
                   + [(rid, r["name"] or rid) for rid, r in (getattr(self.ds, "referees", None) or {}).items()])
         index = next((i for i, v in enumerate(values) if v[0] == keep), 0)
         self.referee_row.set_values(values, index=index)
         self.cfg.referee = values[index][0]
-        keep = self.cfg.referee_kit
-        values = ([(referees.OWN_KIT, "referee's own"), (referees.AUTO_KIT, "best contrast")]
-                  + [(kit, referees.kit_label(kit)) for kit in referees.kits()])
-        index = next((i for i, v in enumerate(values) if v[0] == keep), 0)
-        self.referee_kit_row.set_values(values, index=index)
-        self.cfg.referee_kit = values[index][0]
+        self._sync_referee_kits()
+
+    def _on_referee_changed(self):
+        """Another referee: in his kit."""
+        from app import referees
+        self.cfg.referee = (self.referee_row.current() or ("", ""))[0]
+        self.cfg.referee_kit = referees.OWN_KIT
+        self._sync_referee_kits()
+
+    def _sync_referee_kits(self):
+        """The kits to choose from, on the chosen one: the referee's until
+        another is picked. A referee drawn at random: "random", the kit of
+        whoever is drawn."""
+        from app import referees
+        record = (getattr(self.ds, "referees", None) or {}).get(self.cfg.referee)
+        kits = referees.grouped_kits()
+        if record and record["kit"] not in kits:
+            kits.append(record["kit"])
+        values = [(kit, referees.kit_label(kit)) for kit in kits]
+        if not record:
+            values.insert(0, (referees.OWN_KIT, "random"))
+        if self.cfg.referee_kit not in kits:
+            self.cfg.referee_kit = referees.OWN_KIT
+        shown = self.cfg.referee_kit or (record["kit"] if record else referees.OWN_KIT)
+        self.referee_kit_row.set_values(values, index=[v[0] for v in values].index(shown))
+
+    def _on_referee_kit_changed(self):
+        from app import referees
+        kit = (self.referee_kit_row.current() or ("", ""))[0]
+        record = (getattr(self.ds, "referees", None) or {}).get(self.cfg.referee)
+        # his own kit stays "his own": it can have its own back
+        self.cfg.referee_kit = referees.OWN_KIT if record and kit == record["kit"] else kit
 
     def _referee_preview(self, referee, kit):
         """(head, front, back) of referee choice `referee` in kit choice
@@ -959,26 +986,52 @@ class MatchSetupScreen(KickoffTransition, Screen):
             return None
         record = (getattr(self.ds, "referees", None) or {}).get(referee) if referee else None
         face = record["face"] if record else "45000"
-        try:
-            colours = [slot.kit(self.ds).get("color") for slot in (self.cfg.home, self.cfg.away)]
-        except Exception:
-            colours = []
-        chosen = referees.resolve_kit(kit, colours, random.Random(0))
+        chosen = referees.resolve_kit(kit, self._team_colours(), random.Random(0))
         if chosen:
             return preview_files(face, chosen, referees.kit_back(chosen))
         return preview_files(face, record["kit"] if record else "stock:a",
                              record["kit_back"] if record else "")
 
+    def _kit_preview(self, kit):
+        """Kit choice `kit` on the chosen referee, or on anyone when he is
+        drawn at random."""
+        from app import referees
+        anyone = kit and self.cfg.referee == referees.RANDOM
+        return self._referee_preview(referees.STOCK if anyone else self.cfg.referee, kit)
+
+    def _team_colours(self):
+        """The main colour of both teams' chosen kits."""
+        try:
+            return [slot.kit(self.ds).get("color") for slot in (self.cfg.home, self.cfg.away)]
+        except Exception:
+            return []
+
+    def _referee_stats(self, referee):
+        """The record the stats of referee choice `referee` come from; None =
+        none to show (drawn at random, or all whistle the same)."""
+        from app import referee_profile, referees
+        if referee == referees.RANDOM or not referee_profile.active():
+            return None
+        return (getattr(self.ds, "referees", None) or {}).get(referee) or {}
+
+    def _referee_kit_list(self, row):
+        """How the kit row's list shows the kits: by competition, a small
+        shirt each."""
+        from app import referees
+        from ui.referee_card import shirt_pixmap
+        special = (referees.OWN_KIT,)
+        row.section = lambda v: "" if v[0] in special else referees.kit_names(v[0])[0]
+        row.name = lambda v: v[1] if v[0] in special else referees.kit_names(v[0])[1]
+        row.icon = lambda v: None if v[0] in special else shirt_pixmap(v[0])
+
     def _apply_expert_mode(self):
         """Show the expert rows only in expert mode. Hidden rows are skipped
         by keyboard/pad navigation (FocusManager.alive)."""
-        if hasattr(self, "referee_row"):
-            self.referee_row.setVisible(user_prefs.expert_mode)
-            self.referee_kit_row.setVisible(user_prefs.expert_mode)
         for row in self._late_start_rows():
             row.setVisible(user_prefs.expert_mode)
-        for row in getattr(self, "crowd_rows", {}).values():
-            row.setVisible(user_prefs.expert_mode)
+        for attr, row in getattr(self, "crowd_rows", {}).items():
+            # the game's own crowd (Settings) has a mood, nothing else to choose
+            row.setVisible(user_prefs.expert_mode and (attr == "crowd_mood" or user_prefs.crowd != "stock"))
         if getattr(self, "_crowd_heading", None) is not None:
             self._crowd_heading.setVisible(user_prefs.expert_mode)
 
@@ -1352,10 +1405,10 @@ class MatchSetupScreen(KickoffTransition, Screen):
             v.addWidget(row)
             self.law_rows[attr] = row
         self.squad_row = SelectorRow("23rd player")
-        self.squad_row.set_values([None, True, False], index=0)
-        self.squad_row._display = lambda v: {True: "on", False: "off"}.get(v) or \
-            f"by season ({'on' if squad_size(self.ds, self.cfg) == matchday.FULL else 'off'})"
-        self.squad_row.changed.connect(lambda: setattr(self.cfg, "squad_23", self.squad_row.current()))
+        self.squad_row.set_values(["no", "yes"], index=0)
+        self._squad_sides = None
+        self.squad_row.changed.connect(
+            lambda: setattr(self.cfg, "squad_23", self.squad_row.current() == "yes"))
         self.focus.register(self.squad_row)
         v.addWidget(self.squad_row)
 
@@ -1379,20 +1432,18 @@ class MatchSetupScreen(KickoffTransition, Screen):
             self.start_score_rows[side] = row
         self._sync_late_start_rows()
 
-        # Referee (app/referees.py): expert mode only (_apply_expert_mode)
+        # Referee (app/referees.py)
         from ui.referee_picker import RefereeRow
         self.referee_row = RefereeRow(
-            "referee", lambda v: self._referee_preview(v[0], self.cfg.referee_kit))
-        self.referee_row.set_status("EXPERT", EXPERT)
-        self.referee_row.changed.connect(
-            lambda: setattr(self.cfg, "referee", (self.referee_row.current() or ("", ""))[0]))
+            "referee", lambda v: self._referee_preview(v[0], ""))
+        self.referee_row.stats = lambda v: self._referee_stats(v[0])
+        self.referee_row.changed.connect(self._on_referee_changed)
         self.focus.register(self.referee_row)
         v.addWidget(self.referee_row)
         self.referee_kit_row = RefereeRow(
-            "referee kit", lambda v: self._referee_preview(self.cfg.referee, v[0]))
-        self.referee_kit_row.set_status("EXPERT", EXPERT)
-        self.referee_kit_row.changed.connect(
-            lambda: setattr(self.cfg, "referee_kit", (self.referee_kit_row.current() or ("", ""))[0]))
+            "referee kit", lambda v: self._kit_preview(v[0]))
+        self._referee_kit_list(self.referee_kit_row)
+        self.referee_kit_row.changed.connect(self._on_referee_kit_changed)
         self.focus.register(self.referee_kit_row)
         v.addWidget(self.referee_kit_row)
         self._sync_referees()
@@ -1698,6 +1749,17 @@ class MatchSetupScreen(KickoffTransition, Screen):
                 row.refresh()          # the suggestions follow the teams
         self._refresh_ball_options()
         self._refresh_controller_teams()
+        self._sync_squad_row()
+
+    def _sync_squad_row(self):
+        """The 23rd player as in the two teams' seasons; the user's own choice
+        holds until a season changes."""
+        sides = [(slot.season, slot.info(self.ds).get("type")) for slot in (self.cfg.home, self.cfg.away)]
+        if sides != self._squad_sides:
+            self._squad_sides = sides
+            self.cfg.squad_23 = None
+        full = squad_size(self.ds, self.cfg) == matchday.FULL
+        self.squad_row.set_index(self.squad_row.index_of("yes" if full else "no"))
 
     def _on_ball_changed(self):
         option = self.ball_row.current() or {}

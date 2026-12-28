@@ -23,7 +23,6 @@ import time
 import ctypes
 import shutil
 import platform
-import random
 import subprocess
 from pathlib import Path
 
@@ -32,14 +31,17 @@ from PyQt5.QtWidgets import (
     QApplication, QVBoxLayout, QHBoxLayout, QWidget, QLabel, QGraphicsOpacityEffect,
 )
 from PyQt5.QtCore import (QThread, pyqtSignal, QTimer, Qt, QRect, QPoint, QEvent,
-                          QPropertyAnimation, QEasingCurve, QVariantAnimation)
+                          QEasingCurve, QVariantAnimation)
 from PyQt5.QtGui import QWindow, QPixmap, QFont
 
 sys.path.append(str(Path(__file__).parent.parent.parent))
 from shared.config import config
 from shared.user_prefs import user_prefs, fit_rect
+from shared.app_paths import user_data_directory
 from shared.log import get_logger
+from app.loading_progress import GAME, LoadingProgress, load_times, save_times
 from ui.loading_ring import CircularLoadingRing
+from ui.pixmap_utils import fit_pixmap
 from ui.broadcast import display_label
 from ui.theme import BG_BASE, FG_SECONDARY, FG_MUTED
 
@@ -127,91 +129,19 @@ COUNTER_STALL_S = 3.0             # max: the top value depends on the match (see
                                   # COUNTER_NEAR rule missed it and the reveal
                                   # waited for the 45 s timeout)
 LOADED_SCREEN_ID = 0x0079         # team sheets: the match is loaded whatever the counter says
-LOADING_ANIM_MS = 400
 
-# ── Loading progress model ─────────────────────────────────────────────────────
-# The bar spans two things the user cannot tell apart: the mod's own preparation
-# work (file generation, reported step by step by backend.start_match) and the
-# game's boot (tracked through the boot counter read from process memory —
-# config.boot_counter_address / boot_counter_max — falling back to screen ids
-# paced by config.expected_boot_seconds when that counter is unavailable).
-PROGRESS_RESOLUTION = 1000        # QProgressBar range — sub-percent smoothness
-PREP_END      = 0.45              # preparation work owns 0 .. 45 % (measured:
-                                  # ~2 s of prep against ~7 s of boot, and the
-                                  # boot half is the one with a real signal)
-PROC_SEEN     = 0.48              # game process appeared — boot tracking starts
-                                  # here, NOT at the embed: the window can take a
-                                  # long time to appear and the boot counter is
-                                  # already climbing meanwhile
-EMBED_DONE    = 0.52              # game window found and reparented (floor only,
-                                  # in case the boot counter is unreadable)
-BOOT_END      = 0.97              # ceiling while booting; the reveal fills the rest
+# ── Loading ring ──────────────────────────────────────────────────────────────
+# app/loading_progress.py says how full it is: the preparation steps of
+# backend.start_match, then the game's own start (its boot counter read from
+# process memory, config.boot_counter_address / boot_counter_max).
+PROGRESS_RESOLUTION = 1000
+NAME_MAX_W = 300                  # a longer team name goes on a second line
+PROGRESS_TICK_MS = 33
 BOOT_WATCH_MS = 250               # boot-counter poll while waiting for the window
-# BOOT_CURVE used to be 1.25 (">1 = starts steady, picks up speed towards
-# the reveal"). In practice a >1 power curve on an already-fractional
-# by_counter/by_time value stays BELOW the raw signal for the whole boot
-# (x**1.25 < x for x in (0,1)) and only meets it at x=1 — so the bar
-# visibly lagged for the whole boot stretch (read as "stuck around 50%",
-# where the boot phase begins) and then had to close that accumulated
-# gap the moment _reveal_game fires, on top of FINISH_MS's own rush —
-# double deceleration followed by a double rush. 1.0 maps the tracked
-# boot signal straight through, so the bar's pace actually reflects it.
-BOOT_CURVE    = 1.0
-SCREEN_ID_STEP = 0.05             # bump per newly observed in-game screen id
-                                  # (only used when the boot counter is unreadable)
-PROGRESS_EASE_MS   = 40
-PROGRESS_EASE_RATE = 0.06         # fraction of the remaining gap eaten per tick
-
-# A stage's whole span (report() jumps the target to its END before the
-# stage's real work has even started) used to be closed almost entirely at
-# PROGRESS_EASE_RATE: the bar would rush to the target in well under a
-# second, then sit dead still — often for several real seconds — waiting
-# for the next report() once a slow stage (graphics/roster building, which
-# together are 72% of the weighted total) actually finishes. That dead
-# stop read as "slows down around 50%". Raising CRAWL_GAP so most of a big
-# span is walked at the slower CRAWL_RATE instead keeps the bar visibly,
-# continuously creeping the whole time a stage is genuinely working —
-# never stopped — and EASE_RATE still gives a satisfying burst forward for
-# the first slice whenever a new stage actually starts.
-                                  # (~0.45 s half-life: closes most of a jump in
-                                  # under a second, still never teleports)
-PROGRESS_CRAWL_GAP  = 0.35        # gap under which the bar switches to...
-PROGRESS_CRAWL_RATE = 0.028       # ...this slower rate, so it keeps inching
-                                  # instead of parking on the target and looking
-                                  # frozen until the next real signal. This is a
-                                  # gap-closing rate chasing a moving target, so
-                                  # it can never fully catch up during a fast
-                                  # boot — nudged up slightly from 0.02 to leave
-                                  # less for the adaptive finish (see FINISH_MS)
-                                  # to cover, without going high enough to look
-                                  # twitchy on a boot that genuinely takes a while
-# Human pacing: a perfectly smooth bar reads as fake, so the easing rate is
-# multiplied by a factor that changes every PACE_HOLD_S — the bar dawdles, then
-# surges, like real work. Never affects the target, only how fast the displayed
-# value chases it, so progress stays monotonic and honest.
-PACE_PROFILE   = ((0.35, 0.18), (0.65, 0.45), (1.00, 0.24), (1.90, 0.13))
-PACE_HOLD_S    = (0.35, 1.30)     # min/max seconds one pace factor lasts
-
-# The bar's crawl during boot is an exponential-decay chase of a moving
-# target (see _tick_progress): it structurally can never fully close the
-# gap while the target keeps climbing, so whatever's left over lands on
-# _reveal_game. A FIXED finish duration meant a boot that (for whatever
-# reason — an expected_boot_seconds that runs long relative to the real
-# machine, a counter that stayed unreadable) left a big gap got the exact
-# same rushed close as one that left a small gap — "almost no time
-# between 70 and 100 %". FINISH_MS is now a floor, not the whole
-# duration: _reveal_game adds time proportional to how much is actually
-# left to cover, so a big gap gets a proportionally longer, still-smooth
-# close instead of a snap.
-FINISH_MS      = 350              # floor — even a near-zero gap gets a small beat
-FINISH_MS_PER_GAP = 1400          # extra ms per 100% of remaining gap at reveal
+# The match is ready before the ring is full: the rest of it, longer for more.
+FINISH_MS      = 350
+FINISH_MS_PER_GAP = 1400
 FINISH_MS_MAX  = 1400
-FINISH_CURVE = 1.4                # >1 = the final fill accelerates into 100 % —
-                                  # kept mild now that BOOT_CURVE=1.0 means the
-                                  # bar should already be close when this fires;
-                                  # it used to also be covering BOOT_CURVE's
-                                  # accumulated lag, which is why it needed to
-                                  # be sharp (2.1) and quick (420ms) before
 FINISH_TICK_MS = 20
 # The game starts playing audio the moment its loading ends, so the ring must
 # already be full by then: once the boot counter's climb rate says it tops out
@@ -221,26 +151,6 @@ PREFILL_LEAD_S = 0.8
 PREFILL_MS     = 450
 PREFILL_MIN_SAMPLE_S = 0.3        # counter climb observed this long before its
                                   # rate is trusted
-
-# The reveal already forces the ring back to a visual 0 (see
-# restart_loading_display) even though the real, tracked progress is
-# already well ahead by then — but immediately snapping the display up to
-# catch up reads as fake, a bar that "starts" already most of the way
-# there. INTRO_* instead walks it up to INTRO_TARGET by hand, in small
-# randomly-paced steps that look like the first real steps of actual work
-# (clean_files, static files — genuinely quick, genuinely small), THEN
-# hands off to the normal tracked display — which, being already ahead,
-# jumps forward to meet the real value. That jump is the payoff: a
-# deliberately unhurried, believable start followed by a satisfying
-# acceleration, rather than one long uniform crawl.
-INTRO_TARGET      = 0.15
-# Steps are drawn from this weighted set rather than a flat range: real
-# counters don't tick evenly, they sit still and then skip several points
-# at once when a chunk of work lands. Weights keep most steps small with
-# the occasional jump.
-INTRO_STEPS       = ((1, 0.30), (2, 0.28), (3, 0.18), (4, 0.12), (5, 0.08), (7, 0.04))
-INTRO_DELAY_MS    = (90, 380)
-INTRO_HOLD_MS     = (500, 1100)   # dead stop on 0 before the first step
 
 # ── Game launcher thread ───────────────────────────────────────────────────────
 
@@ -399,25 +309,16 @@ class GameWidget(QWidget):
         self._bar_full = False
         self._loading_music_ended = False
         self._prefilling = False
-        # Pace jitter state (see PACE_PROFILE)
-        self._pace = 1.0
-        self._pace_until = 0.0
         self._bar_log_t0 = 0.0
         self._bar_log_last_tick = 0.0
 
-        # Loading-screen animation
-        self._anim_timer: QTimer | None = None
-        self._anim_dots = 0
-
         # Loading progress state
-        self._progress_target = 0.0
-        self._progress_shown = 0.0
+        self._times_file = os.path.join(user_data_directory(), "loading_times.json")
+        self._load = LoadingProgress(load_times(self._times_file))
         self._progress_timer: QTimer | None = None
         # False when the game is not embedded: the bar then only covers the
         # preparation work, since the game boots in a window we don't watch.
         self._track_boot = True
-        self._boot_started = 0.0
-        self._screen_ids_seen: set[int] = set()
 
         self._init_ui()
 
@@ -471,6 +372,9 @@ class GameWidget(QWidget):
         self._status.setParent(self._loading_panel)
         loading_layout.addSpacing(8)
         loading_layout.addWidget(self._status)
+        # as much above the ring as under it: the ring is the screen's centre
+        under = 8 + 2 * loading_layout.spacing() + self._status.sizeHint().height()
+        loading_layout.insertSpacing(1, under - loading_layout.spacing())
 
         loading_layout.addStretch()
         layout.addWidget(self._loading_panel, stretch=1)
@@ -483,10 +387,11 @@ class GameWidget(QWidget):
     def _build_crest_column(self, parent):
         crest = QLabel(parent)
         crest.setFixedSize(124, 124)
-        crest.setAlignment(Qt.AlignHCenter | Qt.AlignBottom)
+        crest.setAlignment(Qt.AlignCenter)      # both on one level, whatever their height
         crest.setStyleSheet("background: transparent;")
         name = display_label("", 17, QFont.DemiBold, track=2.0, color=FG_MUTED)
-        name.setAlignment(Qt.AlignCenter)
+        name.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
+        name.setWordWrap(True)
         name.setParent(parent)
         col = QVBoxLayout()
         col.setSpacing(6)
@@ -516,9 +421,8 @@ class GameWidget(QWidget):
                 if os.path.isfile(path):
                     pix = QPixmap(path)
                     if not pix.isNull():
-                        # Trim the logo's transparent margin: it is part of the
-                        # visual gap between crest and name. The crest sits on
-                        # the bottom of its box, right above the name.
+                        # Trim the logo's transparent margin, so the logo
+                        # itself is centred in its box, not its file.
                         try:
                             from PIL import Image
                             box = Image.open(path).convert("RGBA").getchannel("A").getbbox()
@@ -526,8 +430,17 @@ class GameWidget(QWidget):
                                 pix = pix.copy(box[0], box[1], box[2] - box[0], box[3] - box[1])
                         except Exception:
                             pass
-                        label.setPixmap(pix.scaled(118, 118, Qt.KeepAspectRatio,
-                                                    Qt.SmoothTransformation))
+                        label.setPixmap(fit_pixmap(pix, 118))
+        # both names in boxes of one size: the ring stays in the middle and
+        # the crests level, whatever the names
+        names = [crest._name_label for crest in (self._home_crest, self._away_crest)]
+        for name in names:
+            name.setMinimumSize(0, 0)
+            name.setMaximumSize(NAME_MAX_W, 16777215)
+        width = min(NAME_MAX_W, max(name.fontMetrics().horizontalAdvance(name.text()) + 4 for name in names))
+        height = max(name.heightForWidth(width) for name in names)
+        for name in names:
+            name.setFixedSize(width, height)
 
     # ── Kick-off transition (see MatchSetupScreen._begin_zoom_in) ─────────────
     # The loading screen is shown while match setup's players are still
@@ -567,8 +480,8 @@ class GameWidget(QWidget):
         if pix is None or pix.isNull():
             return QRect(), None
         w, h = int(pix.width() / pix.devicePixelRatio()), int(pix.height() / pix.devicePixelRatio())
-        # AlignHCenter | AlignBottom, as set in _build_crest_column
-        return QRect(box.x() + (box.width() - w) // 2, box.bottom() + 1 - h, w, h), pix
+        # centred, as set in _build_crest_column
+        return QRect(box.x() + (box.width() - w) // 2, box.y() + (box.height() - h) // 2, w, h), pix
 
     def play_intro_fade(self, duration_ms=1000):
         """Fade the loading elements in (not the crests: see show_crests).
@@ -604,72 +517,12 @@ class GameWidget(QWidget):
     # ── Public API ─────────────────────────────────────────────────────────────
 
     def restart_loading_display(self):
-        """Called right when this screen becomes visible, independent of
-        start_executable() (which may have run moments earlier while this
-        screen was still hidden behind match setup's kickoff animation) —
-        snaps the ring's drawn arc to 0 so the reveal always reads as a
-        fresh climb, even though the underlying progress is already ahead.
-        See _run_intro_climb for how it gets from there to that real value
-        without either looking frozen or looking fake.
-
-        _progress_shown is reset alongside the drawn arc (never
-        _progress_target — that's the real, monotonically-tracked backend
-        progress, and must keep whatever it already reached) so the eased
-        chase this feeds into (_tick_progress) starts from the same 0 the
-        intro climb just showed, instead of resuming from a stale, higher
-        value and painting a visible drop once the two hand off."""
+        """This screen comes into view, maybe moments after start_executable()
+        (hidden behind the match setup's kick-off animation): the ring climbs
+        from 0, at the pace of what is left to load."""
+        self._load.restart_ring(time.monotonic())
         self._progress.reset_display()
-        self._progress_shown = 0.0
-        self._run_intro_climb()
-
-    def _run_intro_climb(self):
-        self._intro_value = 0.0
-        self._progress.setValue(0)
-        if self._progress_timer:
-            self._progress_timer.stop()   # only the intro drives the ring for now
-
-        # restart_loading_display() can be called again before a previous
-        # climb's chain of singleShots has finished (e.g. the kickoff
-        # transition re-triggers it once the ring actually fades into view,
-        # on top of the one fired when the screen was first switched to) —
-        # a generation token lets the stale chain notice it's been
-        # superseded and quietly stop, instead of the two climbs
-        # interleaving writes to _intro_value.
-        self._intro_gen = getattr(self, "_intro_gen", 0) + 1
-        gen = self._intro_gen
-
-        def pick_step():
-            roll, acc = random.random(), 0.0
-            for points, weight in INTRO_STEPS:
-                acc += weight
-                if roll <= acc:
-                    return points / 100.0
-            return INTRO_STEPS[0][0] / 100.0
-
-        def step():
-            if gen != self._intro_gen:
-                return   # superseded by a later restart_loading_display()
-            self._intro_value = min(INTRO_TARGET, self._intro_value + pick_step())
-            self._progress.setValue(int(self._intro_value * PROGRESS_RESOLUTION))
-            if self._intro_value >= INTRO_TARGET:
-                # Hand off to the real tracked value — already well ahead
-                # after everything that ran hidden behind the kickoff
-                # animation, so this is where the climb visibly surges.
-                # Floor it at what the intro just displayed: _progress_shown
-                # was frozen (timer stopped) for the whole climb, so if real
-                # progress happened to still be behind INTRO_TARGET, the
-                # first tick after resuming would otherwise paint a value
-                # BELOW what's on screen right now — a visible regression.
-                self._progress_shown = max(self._progress_shown, self._intro_value)
-                if self._progress_timer:
-                    self._progress_timer.start(PROGRESS_EASE_MS)
-                return
-            QTimer.singleShot(random.randint(*INTRO_DELAY_MS), step)
-
-        # Sit visibly on 0 first: something that starts counting the
-        # instant it appears reads as scripted, a beat of nothing reads as
-        # work actually getting under way.
-        QTimer.singleShot(random.randint(*INTRO_HOLD_MS), step)
+        self._paint_progress()
 
     def start_executable(self, match_data=None):
         self.match_data = match_data
@@ -731,18 +584,20 @@ class GameWidget(QWidget):
         # game's boot happens in its own window and is not tracked.
         if not getattr(config, "embed_game", True):
             self._track_boot = False
+            self._load.without_game()
             self._show_message("Game is launching in its own window.")
             return
 
         if IS_LINUX and not HAS_XDOTOOL:
             self._track_boot = False
+            self._load.without_game()
             self._show_message(
                 "The game opens in its own window.\n"
                 "(Install xdotool to embed it here.)"
             )
             return
 
-        self._start_loading_anim()
+        self._show_loading()
 
         self._own_wid = int(self.window().winId())
         self._embed_deadline = time.time() + EMBED_TIMEOUT_S
@@ -758,26 +613,13 @@ class GameWidget(QWidget):
             self._show_message("Match in progress")
 
     def _show_message(self, text: str):
-        """Static status text on the loading panel (stops the LOADING animation)."""
-        self._stop_loading_anim()
+        """Status text on the loading panel."""
+        self._status.set_pulsing(False)
         self._status.setText(text)
 
-    def _start_loading_anim(self):
-        self._stop_loading_anim()
-        self._anim_dots = 0
+    def _show_loading(self):
         self._status.setText("LOADING")
-        self._anim_timer = QTimer(self)
-        self._anim_timer.timeout.connect(self._tick_loading_anim)
-        self._anim_timer.start(LOADING_ANIM_MS)
-
-    def _stop_loading_anim(self):
-        if self._anim_timer:
-            self._anim_timer.stop()
-            self._anim_timer = None
-
-    def _tick_loading_anim(self):
-        self._anim_dots = (self._anim_dots + 1) % 4
-        self._status.setText("LOADING" + "." * self._anim_dots)
+        self._status.set_pulsing(True)
 
     # ── Loading progress ───────────────────────────────────────────────────────
 
@@ -788,19 +630,16 @@ class GameWidget(QWidget):
         now = time.time()
         elapsed = now - (self._bar_log_t0 or now)
         parts = [f"+{elapsed:6.2f}s",
-                 f"shown={self._progress_shown:.3f}",
-                 f"target={self._progress_target:.3f}",
+                 f"shown={self._load.shown:.3f}",
+                 f"left={self._load.left(time.monotonic()):.1f}s",
                  f"{event}"]
         parts += [f"{k}={v}" for k, v in fields.items()]
         bar_log.debug(" ".join(parts))
 
     def _start_progress(self):
-        """Reset the bar and start easing it towards its target."""
-        self._progress_target = 0.0
-        self._progress_shown = 0.0
+        """A new load: the ring from 0."""
         self._track_boot = True
-        self._boot_started = 0.0
-        self._screen_ids_seen = set()
+        self._load.start(time.monotonic())
         self._bar_log_t0 = time.time()
         self._bar_log_last_tick = 0.0
         self._bar_log("start")
@@ -808,11 +647,9 @@ class GameWidget(QWidget):
         self._progress.show()
         if self._progress_timer is None:
             self._progress_timer = QTimer(self)
-            # CoarseTimer's batching/slack is noticeable at a 40 ms interval;
-            # see CircularLoadingRing's own timer for the same fix.
             self._progress_timer.setTimerType(Qt.PreciseTimer)
             self._progress_timer.timeout.connect(self._tick_progress)
-        self._progress_timer.start(PROGRESS_EASE_MS)
+        self._progress_timer.start(PROGRESS_TICK_MS)
 
     def _stop_progress(self, hide=False):
         if self._progress_timer:
@@ -820,70 +657,25 @@ class GameWidget(QWidget):
         if hide:
             self._progress.hide()
 
-    def _set_progress(self, target: float, shown_floor: float | None = None):
-        """Move the bar's target forward (never backwards). `shown_floor` snaps
-        the displayed value up immediately instead of easing towards it."""
-        self._progress_target = max(self._progress_target, min(1.0, float(target)))
-        if shown_floor is not None:
-            self._progress_shown = max(self._progress_shown, min(1.0, float(shown_floor)))
-            self._paint_progress()
-
     def _tick_progress(self):
-        """Ease the displayed value towards the target so the bar keeps moving
-        during long steps that report nothing (BIG repacking, game boot)."""
-        gap = self._progress_target - self._progress_shown
-        if gap > 0.0005:
-            # Big gap (a real signal landed): close it quickly. Small gap (the
-            # bar has caught up and nothing new is reported): crawl.
-            rate = PROGRESS_EASE_RATE if gap > PROGRESS_CRAWL_GAP else PROGRESS_CRAWL_RATE
-            self._progress_shown += gap * rate * self._pace_factor()
-        elif gap > 0:
-            self._progress_shown = self._progress_target
-        else:
-            return
+        self._load.tick(time.monotonic())
         self._paint_progress()
-        # sample the eased value once a second
         now = time.time()
         if now - self._bar_log_last_tick >= 1.0:
             self._bar_log_last_tick = now
-            self._bar_log("ease")
-
-    def _pace_factor(self):
-        """Current speed multiplier, re-rolled every PACE_HOLD_S seconds."""
-        now = time.time()
-        if now >= self._pace_until:
-            roll = random.random()
-            acc = 0.0
-            for factor, weight in PACE_PROFILE:
-                acc += weight
-                if roll <= acc:
-                    self._pace = factor
-                    break
-            else:
-                self._pace = 1.0
-            self._pace_until = now + random.uniform(*PACE_HOLD_S)
-        return self._pace
+            self._bar_log("tick")
+        if self._load.shown >= 1.0:             # only without the game's start
+            self._stop_progress()
 
     def _paint_progress(self):
-        self._progress.setValue(int(self._progress_shown * PROGRESS_RESOLUTION))
+        self._progress.setValue(int(self._load.shown * PROGRESS_RESOLUTION))
 
-    def _on_prep_progress(self, start: float, end: float, label: str):
-        """A preparation step in backend.start_match is about to run, covering
-        the [start, end] slice of the preparation work. The bar snaps to the
-        work actually done and then eases towards the end of the running step —
-        decelerating, never quite arriving — so a long step (BIG repacking)
-        keeps the bar moving instead of freezing until the next report."""
-        start = max(0.0, min(1.0, start))
-        end = max(start, min(1.0, end))
-        scale = 1.0 if not self._track_boot else PREP_END
-        # Target only, no shown_floor: steps that cost nothing report back to
-        # back, and snapping the displayed value to each one made the bar
-        # teleport (0.23 -> 0.75 in one frame). Easing glides there instead.
-        self._set_progress(end * scale)
-        if not self._track_boot and start >= 1.0:
-            self._stop_progress()
-            return
-        self._bar_log("prep", step=repr(label), span=f"{start:.3f}->{end:.3f}")
+    def _on_prep_progress(self, start: float, _end: float, label: str):
+        """A preparation step of backend.start_match is about to run; `start`
+        is 1 once they are all done and the game itself starts."""
+        name = label if start < 1.0 else (GAME if self._track_boot else None)
+        self._load.step(name, time.monotonic())
+        self._bar_log("step", name=repr(name))
 
     def _start_boot_watch(self):
         """Track the game's boot from the moment its process exists — the window
@@ -898,7 +690,7 @@ class GameWidget(QWidget):
         self._boot_timer.timeout.connect(self._note_boot_progress)
         self._boot_timer.start(BOOT_WATCH_MS)
         self._bar_log("boot_watch_start", pid=self._r08_pid)
-        self._start_loading_anim()
+        self._show_loading()
         self._note_boot_progress()
 
     def _stop_boot_watch(self):
@@ -907,50 +699,14 @@ class GameWidget(QWidget):
             self._boot_timer = None
 
     def _note_boot_progress(self):
-        """Advance the bar over the game's own boot, capped below 100 % until
-        the reveal. Primary signal: the game's boot counter (0 ..
-        config.boot_counter_max) read from process memory. Elapsed time (paced
-        by config.expected_boot_seconds) runs alongside as a floor so the bar
-        keeps moving if the counter stalls, and takes over entirely — together
-        with a bump per newly seen screen id — when the counter is not
-        configured or unreadable."""
-        if not self._boot_started:
-            self._boot_started = time.time()
-        span = BOOT_END - PROC_SEEN
-
-        expected = float(getattr(config, "expected_boot_seconds", 25) or 25)
-        elapsed = time.time() - self._boot_started
-        by_time = min(1.0, elapsed / expected) if expected > 0 else 1.0
-
+        """Tell the ring how far the game's own loading is, when its boot
+        counter can be read (else the ring goes by the time it usually takes)."""
         counter_max = int(getattr(config, "boot_counter_max", 0) or 0)
-        if counter_max > 0:
-            counter = self._read_boot_counter()
-            if counter is not None:
-                by_counter = max(0.0, min(1.0, counter / counter_max))
-                self._set_progress(PROC_SEEN + span * max(by_counter, by_time) ** BOOT_CURVE)
-              
-                if time.time() - self._bar_log_last_tick >= 1.0:
-                    self._bar_log_last_tick = time.time()
-                    self._bar_log("boot", counter=counter,
-                                  by_counter=f"{by_counter:.3f}",
-                                  by_time=f"{by_time:.3f}")
-                return
-          
-            if time.time() - self._bar_log_last_tick >= 1.0:
-                self._bar_log_last_tick = time.time()
-                self._bar_log("boot_counter_unreadable", pid=self._r08_pid)
-
-        screen_id = self._read_game_screen_id()
-        if screen_id is not None:
-            self._screen_ids_seen.add(screen_id)
-        by_screens = min(1.0, len(self._screen_ids_seen) * SCREEN_ID_STEP)
-
-        self._set_progress(PROC_SEEN + span * max(by_time, by_screens) ** BOOT_CURVE)
-      
+        counter = self._read_boot_counter() if counter_max > 0 else None
+        if counter is not None:
+            self._load.counter(min(1.0, counter / counter_max), time.monotonic())
         if time.time() - self._bar_log_last_tick >= 1.0:
-            self._bar_log_last_tick = time.time()
-            self._bar_log("boot_fallback", screen_id=screen_id,
-                          by_time=f"{by_time:.3f}", by_screens=f"{by_screens:.3f}")
+            self._bar_log("boot", counter=counter)
 
     # ── Embedding: shared ──────────────────────────────────────────────────────
 
@@ -992,13 +748,6 @@ class GameWidget(QWidget):
         self._bar_full = False
         self._loading_music_ended = False
         self._prefilling = False
-        # Boot tracking is per launch. Left over from the previous match,
-        # _boot_started makes the elapsed-time floor read as a boot that has
-        # already taken minutes (by_time pinned at 1.0), which slams the bar
-        # to BOOT_END the instant the second match starts; _screen_ids_seen
-        # does the same to the fallback signal.
-        self._boot_started = 0.0
-        self._screen_ids_seen.clear()
         # Restored because start_executable turns it off for the non-embedded
         # paths — one launch without embedding must not silently disable boot
         # tracking for every launch after it.
@@ -1025,14 +774,13 @@ class GameWidget(QWidget):
             self._fs_host.hide()
         self._loading_panel.show()
         self._stop_progress()
-        self._progress_target = 0.0
-        self._progress_shown = 0.0
+        self._load.start(time.monotonic())
         self._progress.setValue(0)
         # Clears the ring's celebration latch as well as its drawn arc — see
         # CircularLoadingRing.reset_display.
         self._progress.reset_display()
         self._progress.show()
-        self._start_loading_anim()
+        self._show_loading()
 
     def _poll_for_window(self):
         if time.time() > self._embed_deadline:
@@ -1116,7 +864,6 @@ class GameWidget(QWidget):
         if len(new_pids) == 1:
             self._r08_pid = next(iter(new_pids))
         if new_pids:
-            self._set_progress(PROC_SEEN)
             self._bar_log("proc_seen", pids=sorted(new_pids))
             self._start_boot_watch()
 
@@ -1335,7 +1082,6 @@ class GameWidget(QWidget):
         pids = self._new_game_pids()
         if not pids:
             return
-        self._set_progress(PROC_SEEN)
         self._bar_log("proc_seen", pids=sorted(pids))
         if len(pids) == 1 and not self._r08_pid:
             self._r08_pid = next(iter(pids))
@@ -1680,10 +1426,8 @@ class GameWidget(QWidget):
             self._stop_progress()
             self._show_game()
             return
-        # Floor only, and only if the boot signals have not got past it already.
-        self._set_progress(EMBED_DONE)
         self._bar_log("embed_done", pid=self._r08_pid)
-        self._start_loading_anim()
+        self._show_loading()
         size = self._embedded_window_size()
         self._loading_w = size[0] if size else 0
         self._frontend_deadline = time.time() + FRONTEND_TIMEOUT_S
@@ -1901,6 +1645,7 @@ class GameWidget(QWidget):
             return
         self._finishing = True
         self._game_ready = True
+        save_times(self._times_file, self._load.finished(time.monotonic()))
         if self._bar_full:
             self._end_loading_music()
         self._bar_log("reveal", counter=self._read_boot_counter())
@@ -1915,7 +1660,7 @@ class GameWidget(QWidget):
         if self._prefilling:
             return
 
-        gap = 1.0 - self._progress_shown
+        gap = 1.0 - self._load.shown
         finish_ms = min(FINISH_MS_MAX, FINISH_MS + gap * FINISH_MS_PER_GAP)
         if self._own_window_reveal():
             # The stadium flyover starts ~0.6 s after loading ends and runs
@@ -1935,7 +1680,7 @@ class GameWidget(QWidget):
     def _start_fill(self, finish_ms):
         """Walk the ring from where it is up to 100 % over `finish_ms`, then
         celebrate; the game is shown there if it is already ready."""
-        start = self._progress_shown
+        start = self._load.shown
         started = time.time()
         self._finish_timer = QTimer(self)
         # 20 ms interval: CoarseTimer's slack is proportionally largest here.
@@ -1944,9 +1689,8 @@ class GameWidget(QWidget):
         def tick():
             elapsed_ms = (time.time() - started) * 1000.0
             t = min(1.0, elapsed_ms / finish_ms) if finish_ms > 0 else 1.0
-            # Accelerate into 100 %: the last stretch snaps shut.
-            self._progress_shown = start + (1.0 - start) * (t ** FINISH_CURVE)
-            self._progress_target = max(self._progress_target, self._progress_shown)
+            # off from the pace it had, landing softly on 100 %
+            self._load.shown = start + (1.0 - start) * (t * (2.0 - t))
             self._paint_progress()
             if t >= 1.0:
                 if self._finish_timer:
@@ -1955,7 +1699,6 @@ class GameWidget(QWidget):
                 self._bar_full = True
                 self._end_loading_music()
                 self._bar_log("bar_full", game_ready=self._game_ready)
-                # Ball goes through the posts while the game finishes loading.
                 self._progress.celebrate()
                 if self._game_ready:
                     self._show_game()
@@ -2127,7 +1870,9 @@ class GameWidget(QWidget):
             self._reset_embed_state()
 
     def closeEvent(self, event):
-        self._terminate_game_process()
+        if self._game_active:       # else any Rugby08.exe running is not ours to end
+            self._game_active = False
+            self._terminate_game_process()
         if self._worker and self._worker.isRunning():
             self._worker.wait(5000)
         event.accept()
@@ -2171,16 +1916,8 @@ class GameWidget(QWidget):
             self.team_selection_callback()
 
     def _terminate_game_process(self):
-        pid = self._r08_pid
-        if not pid:
-            name = self._game_process_name()
-            for proc in psutil.process_iter(["pid", "name"]):
-                try:
-                    if proc.info["name"] == name:
-                        pid = proc.info["pid"]
-                        break
-                except (psutil.NoSuchProcess, psutil.AccessDenied):
-                    pass
+        # only the game started from here, never one that was already running
+        pid = self._r08_pid or next(iter(self._new_game_pids()), None)
         if pid:
             try:
                 psutil.Process(pid).terminate()

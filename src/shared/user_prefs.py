@@ -10,6 +10,7 @@ import configparser
 import os
 from urllib.parse import quote, unquote
 
+from shared import ini_file
 from shared.app_paths import user_data_directory
 from shared.config import config
 
@@ -40,9 +41,17 @@ _SECTION = "prefs"
 CONTROLLER_MODES = ("off", "fix", "layer")
 # Settings > Display > Menu Style: the mod's own look, or the stock game's
 MENU_STYLES = ("revival", "stock")
+#: whose crowd fills the stands: the game's own, the mod's as pictures, the mod's in 3D
+CROWDS = ("stock", "2d", "3d")
 # The coin toss before a match (Settings > Coin Toss) is not offered for now:
 # the setting is hidden and always off, whatever user_prefs.ini says.
 COIN_TOSS_OFFERED = False
+# Not offered for now either: the 3D crowd (a saved "3d" is 2D) and career mode
+# (its saves are kept).
+CROWD_3D_OFFERED = False
+CAREER_OFFERED = False
+# Nor the stock game's menu style: always the mod's own look.
+MENU_STYLE_OFFERED = False
 
 
 def fit_rect(left, top, width, height, ratio):
@@ -136,6 +145,10 @@ class UserPrefs:
         # rugby08patches.dll tmo: doubtful tries are reviewed on video (replay,
         # then TRY / NO TRY). Settings > Gameplay > Video Referee (TMO).
         self.tmo = True
+        # The match's crowd (CROWDS): the game's own, untouched, or the mod's
+        # supporters (backend/crowd.py), as pictures or in 3D
+        # (rugby08patches.dll crowd3d). Settings > Gameplay > Crowd.
+        self.crowd = "2d"
         # rugby08patches.dll lineout_jump: the front and middle jumpers can
         # each set up a maul or pass to the scrum-half (human: jumper key +
         # maul key = maul, key alone = pass). Off = the stock lineout.
@@ -156,10 +169,6 @@ class UserPrefs:
         # Settings > Advanced > Use dgVoodoo2: "on" / "off", or "" = on when
         # dgVoodoo2 is found (backend.mod_utils.dgvoodoo_wanted).
         self.use_dgvoodoo = ""
-        # Settings > Advanced > Sleeve Patch: "" none, "competition" the
-        # match's competition's, "own" the picture sleeve_patch_file
-        self.sleeve_patch = ""
-        self.sleeve_patch_file = ""
         self.lineout_maul_key = "space"
         self.lineout_maul_button = "rb"
         # Settings > Controller > Controller Mode (CONTROLLER_MODES):
@@ -213,36 +222,40 @@ class UserPrefs:
     def _load(self):
         if not os.path.isfile(_PREFS_FILE):
             return
-        cp = configparser.ConfigParser(strict=False)    # duplicate keys: last wins, not a silent reset
-        try:
-            cp.read(_PREFS_FILE)
-        except (OSError, configparser.Error):
-            return
+        cp = ini_file.read(_PREFS_FILE)
+
+        def flag(section, key, fallback):
+            try:
+                return cp.getboolean(section, key, fallback=fallback)
+            except ValueError:
+                log.warning(f"{key} in {_PREFS_FILE} is not True or False, ignored")
+                return fallback
+
         if cp.has_section(_SECTION):
-            self.game_windowed = cp.getboolean(_SECTION, "game_windowed", fallback=self.game_windowed)
+            self.game_windowed = flag(_SECTION, "game_windowed", fallback=self.game_windowed)
             self.log_level = cp.get(_SECTION, "log_level", fallback=self.log_level).strip().upper()
-            self.preview_3d = cp.getboolean(_SECTION, "preview_3d", fallback=self.preview_3d)
-            self.widescreen = cp.getboolean(_SECTION, "widescreen", fallback=self.widescreen)
+            self.preview_3d = flag(_SECTION, "preview_3d", fallback=self.preview_3d)
+            self.widescreen = flag(_SECTION, "widescreen", fallback=self.widescreen)
             self.widescreen_aspect = cp.get(_SECTION, "widescreen_aspect",
                                             fallback=self.widescreen_aspect).strip() or "auto"
             if cp.has_option(_SECTION, "widescreen") or cp.has_option(_SECTION, "widescreen_aspect"):
                 self.screen_ratio_set = True
             # the coin toss is not offered for now (COIN_TOSS_OFFERED): always off
-            self.coin_toss = COIN_TOSS_OFFERED and cp.getboolean(_SECTION, "coin_toss", fallback=self.coin_toss)
-            self.expert_mode = cp.getboolean(_SECTION, "expert_mode", fallback=self.expert_mode)
-            self.use_edits = cp.getboolean(_SECTION, "use_edits", fallback=self.use_edits)
-            self.animations = cp.getboolean(_SECTION, "animations", fallback=self.animations)
-            self.check_updates = cp.getboolean(_SECTION, "check_updates", fallback=self.check_updates)
+            self.coin_toss = COIN_TOSS_OFFERED and flag(_SECTION, "coin_toss", fallback=self.coin_toss)
+            self.expert_mode = flag(_SECTION, "expert_mode", fallback=self.expert_mode)
+            self.use_edits = flag(_SECTION, "use_edits", fallback=self.use_edits)
+            self.animations = flag(_SECTION, "animations", fallback=self.animations)
+            self.check_updates = flag(_SECTION, "check_updates", fallback=self.check_updates)
             self.match_picker = cp.get(_SECTION, "match_picker", fallback=self.match_picker).strip().lower()
             if self.match_picker not in ("classic", "groups"):     # the older team-first styles
                 self.match_picker = "groups"
             self.difficulty = cp.get(_SECTION, "difficulty", fallback=self.difficulty).strip().lower() \
                 or "elite"
             self.language = cp.get(_SECTION, "language", fallback=self.language).strip().lower() or "en"
-            self.translate_game = cp.getboolean(_SECTION, "translate_game", fallback=self.translate_game)
-            self.show_no_kit = cp.getboolean(_SECTION, "show_no_kit", fallback=self.show_no_kit)
+            self.translate_game = flag(_SECTION, "translate_game", fallback=self.translate_game)
+            self.show_no_kit = flag(_SECTION, "show_no_kit", fallback=self.show_no_kit)
             style = cp.get(_SECTION, "menu_style", fallback=self.menu_style).strip().lower()
-            self.menu_style = style if style in MENU_STYLES else "revival"
+            self.menu_style = style if style in MENU_STYLES and MENU_STYLE_OFFERED else "revival"
             # raw and percent-encoded: a file name can hold anything
             self.music_off = {unquote(t) for t in cp.get(_SECTION, "music_off", fallback="", raw=True)
                               .replace("%%", "%").split() if t}
@@ -250,26 +263,26 @@ class UserPrefs:
             mode = "standard" if mode == "default" else mode      # older name
             if mode in ("standard", "advanced"):
                 self.wind_mode = mode
-            self.lineout_jump = cp.getboolean(_SECTION, "lineout_jump", fallback=self.lineout_jump)
-            self.squad_23 = cp.getboolean(_SECTION, "squad_23", fallback=self.squad_23)
-            self.tmo = cp.getboolean(_SECTION, "tmo", fallback=self.tmo)
-            self.tactics_mod = cp.getboolean(_SECTION, "tactics_mod", fallback=self.tactics_mod)
-            self.referee_strictness = cp.getboolean(_SECTION, "referee_strictness",
+            self.lineout_jump = flag(_SECTION, "lineout_jump", fallback=self.lineout_jump)
+            self.squad_23 = flag(_SECTION, "squad_23", fallback=self.squad_23)
+            self.tmo = flag(_SECTION, "tmo", fallback=self.tmo)
+            # "crowd_3d": the older on/off choice
+            older = "3d" if flag(_SECTION, "crowd_3d", fallback=False) else self.crowd
+            crowd = cp.get(_SECTION, "crowd", fallback=older).strip().lower()
+            self.crowd = crowd if crowd in CROWDS and (crowd != "3d" or CROWD_3D_OFFERED) else "2d"
+            self.tactics_mod = flag(_SECTION, "tactics_mod", fallback=self.tactics_mod)
+            self.referee_strictness = flag(_SECTION, "referee_strictness",
                                                     fallback=self.referee_strictness)
             self.use_dgvoodoo = cp.get(_SECTION, "use_dgvoodoo", fallback="").strip().lower()
             if self.use_dgvoodoo not in ("on", "off"):
                 self.use_dgvoodoo = ""
-            self.sleeve_patch = cp.get(_SECTION, "sleeve_patch", fallback="").strip().lower()
-            if self.sleeve_patch not in ("competition", "own"):
-                self.sleeve_patch = ""
-            self.sleeve_patch_file = cp.get(_SECTION, "sleeve_patch_file", fallback="", raw=True).strip()
             self.lineout_maul_key = cp.get(_SECTION, "lineout_maul_key",
                                            fallback=self.lineout_maul_key).strip().lower() or "space"
             self.lineout_maul_button = cp.get(_SECTION, "lineout_maul_button",
                                               fallback=self.lineout_maul_button).strip().lower() or "none"
             mode = cp.get(_SECTION, "controller_mode", fallback="").strip().lower()
             if mode not in CONTROLLER_MODES:        # before: pad_layer = True/False
-                mode = "layer" if cp.getboolean(_SECTION, "pad_layer", fallback=False) else "off"
+                mode = "layer" if flag(_SECTION, "pad_layer", fallback=False) else "off"
             self.controller_mode = mode
             self.pad_buttons = parse_buttons(cp.get(_SECTION, "pad_buttons", fallback=""))
 
@@ -337,10 +350,9 @@ class UserPrefs:
                         "tactics_mod": str(self.tactics_mod),
                         "squad_23": str(self.squad_23),
                         "tmo": str(self.tmo),
+                        "crowd": self.crowd,
                         "referee_strictness": str(self.referee_strictness),
                         "use_dgvoodoo": self.use_dgvoodoo,
-                        "sleeve_patch": self.sleeve_patch,
-                        "sleeve_patch_file": self.sleeve_patch_file.replace("%", "%%"),
                         "lineout_maul_key": self.lineout_maul_key,
                         "lineout_maul_button": self.lineout_maul_button,
                         "controller_mode": self.controller_mode,
@@ -349,8 +361,7 @@ class UserPrefs:
             # left out until chosen, so the first launch still detects it
             del cp[_SECTION]["widescreen"], cp[_SECTION]["widescreen_aspect"]
         try:
-            with open(_PREFS_FILE, "w") as fh:
-                cp.write(fh)
+            ini_file.write(_PREFS_FILE, cp)
         except OSError as e:
             log.warning(f"could not save {_PREFS_FILE}: {e}")
 

@@ -3,15 +3,17 @@ screens/game_roster.py — players in and out of the original game's rosters
 =============================================================================
 One screen, two tabs (Tools › GAME ROSTER):
 
-  IMPORT  pick a roster (.ros saved by the game, .rdf, or the original
-          game's), tick players, and for each one: a new player, an update
-          of the same person, or a new player who takes another one's
-          places in the season's squads (app/roster_import/plan.py)
+  IMPORT  open a roster (.ros saved by the game, or .rdf) with BROWSE: the
+          rest of the tab shows once it is read. Tick players, and for each
+          one: a new player, an update of the same person, or a new player
+          who takes another one's places in the season's squads
+          (app/roster_import/plan.py)
   EXPORT  tick mod players; each lands in a slot of a roster (the same
           person, a team-mate in his team, an empty slot…), their teams
-          take the mod squads, and the roster is saved where the game loads
-          it (app/roster_import/export_plan.py). The export's choices
-          (season, base roster, name, ticks, slots, filters) are kept in
+          take the mod squads, and the roster is saved as a file
+          (app/roster_import/export_plan.py). It starts from the original
+          game's roster, nothing to open.
+          The export's choices (season, file name, ticks, slots, filters) are kept in
           roster_export.json and come back next time, ready to save again.
 
 Everything that changes how a row is treated sits in the card beside the
@@ -19,7 +21,6 @@ list; the list only ticks.
 """
 import json
 import os
-import re
 
 from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtGui import QFont
@@ -36,13 +37,13 @@ from app.roster_import.export_plan import ExportPlan, stock_roster_path
 from app.roster_import.reader import read_roster, RosterError
 from app.screen_base import Screen
 from app.season import season_label
-from shared.app_paths import game_save_directory, saved_rosters
+from shared.app_paths import game_save_directory
 from shared.config import config
 from shared.user_prefs import PREFS_DIR
 from ui.broadcast import HintBar, display_label, page_header
 from ui.dropdown import PopupList
 from ui.editor_kit import (
-    ChoiceField, ConfirmDialog, Note, SectionCard, TabStrip, TextField, compact_button,
+    ChoiceField, ConfirmDialog, Note, SectionCard, TabStrip, compact_button,
 )
 from ui.file_dialog import FileDialog
 from ui.form import SearchList
@@ -100,12 +101,6 @@ def default_season(ds):
     return max(s for s, n in counts.items() if n * 2 >= top)
 
 
-def roster_file_name(text):
-    """What the game accepts as a save name: letters and digits, 8 at most."""
-    name = re.sub(r"[^A-Za-z0-9_]", "", text or "")[:8]
-    return name or DEFAULT_NAME
-
-
 class TickList(SearchList):
     """A SearchList that keeps its ticks while the screen swaps the rows
     (team / show filters): `ticked` is the truth, the rows mirror it."""
@@ -144,12 +139,11 @@ class GameRosterScreen(Screen):
         self._dialog = None
         self.imp = None                  # ImportPlan of the open roster
         self.imp_roster = None
-        self.imp_source = None           # key of the roster dropdown
-        self.imp_files = {}              # dropdown key -> path
+        self.imp_source = None           # path of the open roster
         self.imp_team_of = {}            # roster id -> team names
         self.undo = None
         self.exp = None                  # ExportPlan
-        self.exp_files = {}
+        self.exp_name = DEFAULT_NAME     # the file name offered: the last one saved
         self._memory = None              # the last export's choices, until the plan takes them
         self._memory_read = False
         self._build()
@@ -192,12 +186,10 @@ class GameRosterScreen(Screen):
         fh.addWidget(self.status, stretch=3)
         self.undo_btn = compact_button("UNDO")
         self.undo_btn.clicked.connect(self.undo_import)
-        self.save_as_btn = compact_button("SAVE AS FILE…")
-        self.save_as_btn.clicked.connect(self.save_as_file)
         self.primary = compact_button("", "primary")
         self.primary.setMinimumWidth(200)
         self.primary.clicked.connect(self._primary)
-        for b in (self.undo_btn, self.save_as_btn, self.primary):
+        for b in (self.undo_btn, self.primary):
             fh.addWidget(b)
             self.focus.register(b)
         root.addWidget(foot)
@@ -232,17 +224,29 @@ class GameRosterScreen(Screen):
 
     # ── IMPORT ───────────────────────────────────────────────────────────
     def _build_import(self):
+        """The BROWSE button alone until a roster is read (open_roster)."""
+        self.i_pages = QStackedWidget()
+        start = QWidget()
+        sv = QVBoxLayout(start)
+        self.i_start_btn = self._button("BROWSE…", self.browse_import, "primary")
+        self.i_start_btn.setMinimumWidth(200)
+        sv.addWidget(self.i_start_btn, alignment=Qt.AlignCenter)
+        self.i_pages.addWidget(start)
+        self.i_pages.addWidget(self._build_import_plan())
+        return self.i_pages
+
+    def _file_label(self):
+        return display_label("", T_LABEL, QFont.DemiBold, track=0.4, color=FG_PRIMARY, upper=False)
+
+    def _build_import_plan(self):
         page = QWidget()
         v = QVBoxLayout(page)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(8)
         top = self._bar()
-        self.i_roster = self._field(ChoiceField("Roster", allow_blank=True,
-                                                blank_label="choose"), 280,
-                                    lambda key: self.open_roster(key))
-        self.i_roster.display = self._roster_label
-        top.addWidget(self.i_roster)
-        top.addWidget(self._button("OPEN FILE…", self.browse_import))
+        top.addWidget(self._button("BROWSE…", self.browse_import))
+        self.i_file = self._file_label()
+        top.addWidget(self.i_file)
         self.i_season = self._field(ChoiceField("Season", allow_blank=False,
                                                 display=season_label), 210, self._on_import_season)
         top.addWidget(self.i_season)
@@ -290,44 +294,24 @@ class GameRosterScreen(Screen):
         v.addLayout(row, stretch=1)
         return page
 
-    def _roster_label(self, key):
-        if key == STOCK:
+    @staticmethod
+    def _roster_name(path):
+        if path == stock_roster_path():
             return "Original game"
-        path = self.imp_files.get(key) or self.exp_files.get(key) or key
         return os.path.splitext(os.path.basename(path))[0]
 
-    def _roster_options(self, extra=None):
-        files = {STOCK: stock_roster_path()}
-        for name, path in saved_rosters().items():
-            files[path] = path
-        if extra:
-            files[extra] = extra
-        return files
-
-    @staticmethod
-    def _extra(path):
-        """A roster opened from elsewhere, kept in the dropdowns."""
-        if not path or path == stock_roster_path() or path in saved_rosters().values():
-            return None
-        return path
-
-    def refresh_import_sources(self, extra=None):
-        self.imp_files = self._roster_options(extra)
-        self.i_roster.set_options(list(self.imp_files))
-
-    def browse_import(self):
+    def _browse(self):
         start = game_save_directory() or os.path.expanduser("~")
         path, _ = FileDialog.getOpenFileName(self, "Rugby 08 roster", start,
                                               "Rugby 08 roster (*.ros *.rdf);;All files (*)")
+        return path
+
+    def browse_import(self):
+        path = self._browse()
         if path:
-            self.refresh_import_sources(extra=path)
-            self.i_roster.set_value(path)
             self.open_roster(path)
 
-    def open_roster(self, key):
-        path = self.imp_files.get(key, key)
-        if not path:
-            return
+    def open_roster(self, path):
         QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
             roster = read_roster(path)
@@ -341,7 +325,11 @@ class GameRosterScreen(Screen):
         plan.keep_identity = True
         plan.groups = {k for k, _l, _on in P.GROUPS} - {"squads"}
         self._dedupe(plan)
-        self.imp, self.imp_roster, self.imp_source = plan, roster, key
+        self.imp, self.imp_roster, self.imp_source = plan, roster, path
+        self.i_file.setText(self._roster_name(path))
+        self.i_pages.setCurrentIndex(1)
+        if QApplication.focusWidget() in (None, self, self.i_start_btn):
+            self.i_list.setFocus()
         self.imp_team_of = {}
         for team in sorted(roster["teams"].values(), key=lambda t: (t["type"] != "international",
                                                                     t["team_id"])):
@@ -579,18 +567,7 @@ class GameRosterScreen(Screen):
                                                 display=season_label), 210,
                                     lambda _v: self.new_export_plan())
         top.addWidget(self.e_season)
-        self.e_base = self._field(ChoiceField("Into", allow_blank=False), 280,
-                                  lambda _v: self.new_export_plan())
-        self.e_base.display = self._roster_label
-        top.addWidget(self.e_base)
-        top.addWidget(self._button("OPEN FILE…", self.browse_base))
         top.addStretch(1)
-        self.e_name = TextField("Name", max_bytes=8)
-        self.e_name.setFixedWidth(200)
-        self.e_name.label_width = 60
-        self.e_name.set_value(DEFAULT_NAME)
-        self.focus.register(self.e_name)
-        top.addWidget(self.e_name)
         v.addLayout(top)
 
         filters = self._bar()
@@ -631,38 +608,22 @@ class GameRosterScreen(Screen):
         v.addLayout(row, stretch=1)
         return page
 
-    def refresh_export_sources(self, extra=None):
-        self.exp_files = self._roster_options(extra)
-        self.e_base.set_options(list(self.exp_files))
-
-    def browse_base(self):
-        start = game_save_directory() or os.path.expanduser("~")
-        path, _ = FileDialog.getOpenFileName(self, "Rugby 08 roster", start,
-                                              "Rugby 08 roster (*.ros *.rdf);;All files (*)")
-        if path:
-            self.refresh_export_sources(extra=path)
-            self.e_base.set_value(path)
-            self.new_export_plan()
-
     def new_export_plan(self):
         season = self.e_season.value()
-        key = self.e_base.value() or STOCK
         if not season:
             return
         ticked = list(self.e_list.ticked)
         pinned = {}
-        if self.exp is not None and self.exp.base_path == self.exp_files.get(key):
+        if self.exp is not None:
             pinned = dict(self.exp.pinned)
         memory, self._memory = self._memory, None
         if memory and memory.get("season") == season:
             ticked = [p for p in memory.get("players", []) if p in self.ds.players]
             self.e_list.ticked = set(ticked)
-            into = memory.get("into")
-            if (stock_roster_path() if into == STOCK else into) == self.exp_files.get(key, key):
-                pinned = {str(p): int(i) for p, i in (memory.get("pins") or {}).items()
-                          if str(p) in ticked and isinstance(i, int) and 0 <= i < C.PLAYER_SLOTS}
+            pinned = {str(p): int(i) for p, i in (memory.get("pins") or {}).items()
+                      if str(p) in ticked and isinstance(i, int) and 0 <= i < C.PLAYER_SLOTS}
         try:
-            self.exp = ExportPlan(self.ds, season, self.exp_files.get(key, key),
+            self.exp = ExportPlan(self.ds, season, stock_roster_path(),
                                   mod_dir=config.mod_data_directory)
         except (RosterError, OSError) as e:
             self.exp = None
@@ -847,8 +808,8 @@ class GameRosterScreen(Screen):
             return
         save_export_memory({
             "season": self.exp.season,
-            "into": STOCK if self.exp.base_path == stock_roster_path() else self.exp.base_path,
-            "name": roster_file_name(self.e_name.value()),
+            "into": STOCK,
+            "name": self.exp_name,
             "players": list(self.exp.ticked),
             "pins": {p: i for p, i in self.exp.pinned.items() if i is not None},
             "team": self.e_team.value() or "",
@@ -856,7 +817,7 @@ class GameRosterScreen(Screen):
         })
 
     def _restore_export(self):
-        """The last export's season, base roster and name, once per run; its
+        """The last export's season and name, once per run; its
         ticks and slots follow when the plan is made (new_export_plan)."""
         if self._memory_read:
             return
@@ -867,14 +828,8 @@ class GameRosterScreen(Screen):
         if memory.get("season") in self.e_season.options:
             self.e_season.set_value(memory["season"])
         if memory.get("name"):
-            self.e_name.set_value(roster_file_name(memory["name"]))
-        into = memory.get("into")
-        if into == STOCK:
-            self.e_base.set_value(STOCK)
-        elif into and os.path.isfile(into):
-            self.refresh_export_sources(self._extra(into))
-            self.e_base.set_value(into)
-        else:
+            self.exp_name = str(memory["name"])
+        if memory.get("into") != STOCK:          # saved from another roster: its slots mean nothing here
             memory.pop("pins", None)
         self._memory = memory
 
@@ -896,43 +851,13 @@ class GameRosterScreen(Screen):
         n = len(getattr(self, "_export_teams", []))
         return f" · {n} team{'s' if n != 1 else ''}" if n else ""
 
-    def save_to_game(self):
-        folder = game_save_directory(create=True)
-        if not folder:
-            self.save_as_file()
-            return
-        name = roster_file_name(self.e_name.value())
-        self.e_name.set_value(name)
-        path = os.path.join(folder, f"{name}.ros", f"{name}.ros")
-
-        def write():
-            rdf = self._export_image()
-            if rdf is None:
-                return
-            try:
-                C.write(path, rdf)
-            except (OSError, RosterError) as e:
-                self.set_status(f"Save failed: {e}", DANGER_LITE)
-                return
-            self.remember_export()
-            self.set_status(f"Saved {name}{self._teams_text()} · in Rugby 08: My Rugby › Load/Save › Load",
-                            GREEN)
-            self.refresh_import_sources(self._extra(self.imp_files.get(self.imp_source)))
-            self.refresh_export_sources(self._extra(self.exp.base_path if self.exp else None))
-
-        if os.path.exists(path):
-            self.confirm(f"Replace {name}?", "", "REPLACE", write)
-        else:
-            write()
-
-    def save_as_file(self):
+    def export_file(self):
         rdf = self._export_image()
         if rdf is None:
             return
-        name = roster_file_name(self.e_name.value())
-        start = os.path.join(game_save_directory() or os.path.expanduser("~"), f"{name}.ros")
+        start = os.path.join(os.path.expanduser("~"), f"{self.exp_name}.ros")
         path, chosen = FileDialog.getSaveFileName(
-            self, "Save roster", start, "Rugby 08 roster (*.ros);;Raw roster (*.rdf)")
+            self, "Export roster", start, "Rugby 08 roster (*.ros);;Raw roster (*.rdf)")
         if not path:
             return
         if not path.lower().endswith((".ros", ".rdf")):
@@ -942,6 +867,7 @@ class GameRosterScreen(Screen):
         except (OSError, RosterError) as e:
             self.set_status(f"Save failed: {e}", DANGER_LITE)
             return
+        self.exp_name = os.path.splitext(os.path.basename(path))[0]
         self.remember_export()
         self.set_status(f"Saved {os.path.basename(path)}{self._teams_text()}", GREEN)
 
@@ -950,29 +876,22 @@ class GameRosterScreen(Screen):
         if self.tabs.index() == TAB_IMPORT:
             self.do_import()
         else:
-            self.save_to_game()
+            self.export_file()
 
     def _update_footer(self):
         importing = self.tabs.index() == TAB_IMPORT
         self.undo_btn.setVisible(importing and bool(self.undo))
-        self.save_as_btn.setVisible(not importing)
         if importing:
             n = len(self.i_list.ticked)
             self.primary.setText(f"IMPORT {n} PLAYER{'S' if n != 1 else ''}" if n else "IMPORT")
+            self.primary.setVisible(self.imp is not None)
             self.primary.setEnabled(bool(n) and self.imp is not None)
         else:
             ok = self.exp is not None and bool(self.exp.ticked) and not self.exp.left_out()
-            self.primary.setText("SAVE TO GAME")
-            self.primary.setVisible(game_save_directory(create=False) is not None
-                                    or self._can_make_save_dir())
+            self.primary.setText("EXPORT")
+            self.primary.setVisible(True)
             self.primary.setEnabled(ok)
-            self.save_as_btn.setEnabled(ok)
         self.hints.set_hints([("A", "tick"), ("X", "filter"), ("RB", "other tab"), ("RT", "next"), ("B", "back")])
-
-    @staticmethod
-    def _can_make_save_dir():
-        from shared.app_paths import _documents_directories
-        return any(os.path.isdir(d) for d in _documents_directories())
 
     def _on_tab(self, index):
         self.stack.setCurrentIndex(index)
@@ -986,15 +905,6 @@ class GameRosterScreen(Screen):
                                   f" font-family: '{FONT_DISPLAY}'; font-size: {T_LABEL}pt;"
                                   f" font-weight: 600;")
         self._status_fade.start(8000)
-
-    def confirm(self, title, text, action, then):
-        def choice(role):
-            self._dialog = None
-            if role == "go":
-                then()
-        self._dialog = ConfirmDialog(self, title, text,
-                                     [("CANCEL", "neutral", "cancel"), (action, "primary", "go")],
-                                     choice)
 
     def ask_edits_on(self, retry):
         def choice(role):
@@ -1014,13 +924,7 @@ class GameRosterScreen(Screen):
             field.set_options(seasons)
             if not field.value():
                 field.set_value(default)
-        self.refresh_import_sources(self._extra(self.imp_files.get(self.imp_source)))
-        self.refresh_export_sources(self._extra(self.exp.base_path if self.exp else None))
         self._restore_export()
-        if not self.e_base.value():
-            self.e_base.set_value(STOCK)
-        if self.imp is None:
-            self.i_roster.set_value("")
         self._on_tab(self.tabs.index())
         if QApplication.focusWidget() in (None, self):
             self.tabs.setFocus()
@@ -1040,7 +944,7 @@ class GameRosterScreen(Screen):
             self.tabs.set_index(1 - self.tabs.index())
             event.accept()
             return
-        if action == Action.BACK and not isinstance(focused, TextField):
+        if action == Action.BACK:
             self.leave()
             event.accept()
             return

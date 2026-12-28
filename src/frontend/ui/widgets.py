@@ -28,6 +28,7 @@ from PyQt5.QtGui import QFont, QColor, QPainter
 from PyQt5.QtCore import Qt, pyqtSignal, QEvent
 
 from ui import key_focus
+from ui.pixmap_utils import fit_pixmap
 from ui.theme import (
     ON_ACCENT, STOCK, PRIMARY, PRIMARY_DARK, PRIMARY_LITE,
     BG_BASE, BG_PANEL, BG_CARD, BG_RAISED, BG_HIGHLIGHT,
@@ -697,9 +698,7 @@ class KitPreviewBox(QLabel):
 
     def _update_scaled(self):
         if self._source_pixmap and not self._source_pixmap.isNull():
-            scaled = self._source_pixmap.scaled(
-                self.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation,
-            )
+            scaled = fit_pixmap(self._source_pixmap, self.width(), self.height())
             super().setPixmap(scaled)
 
     def resizeEvent(self, event):

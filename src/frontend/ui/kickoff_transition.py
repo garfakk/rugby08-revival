@@ -288,11 +288,7 @@ class KickoffTransition:
 
             def start_loading_fade():
                 if self._kickoff_running:
-                    # Re-triggers the ring's 0%-start climb (see
-                    # ingame._run_intro_climb) right as it becomes visible —
-                    # otherwise the climb that began back when this screen
-                    # was first switched to has already run ahead by the
-                    # time the fade reveals it.
+                    # the ring climbs from 0 as it comes into view
                     ingame.restart_loading_display()
                     ingame.play_intro_fade(LOADING_FADE_MS)
             QTimer.singleShot(fade_start, start_loading_fade)

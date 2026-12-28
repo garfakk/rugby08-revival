@@ -9,9 +9,11 @@ HintBar. Custom-painted so the built
 app matches the approved mockups (scratchpad/mockup/gen_mockups.py) exactly,
 not just approximately.
 """
+import math
+
 from PyQt5.QtWidgets import QWidget, QLabel, QFrame, QSizePolicy, QHBoxLayout, QVBoxLayout, QScrollArea
 from PyQt5.QtGui import QPainter, QColor, QFont, QFontMetrics, QPen
-from PyQt5.QtCore import Qt, pyqtSignal, pyqtProperty, QRectF, QSize
+from PyQt5.QtCore import Qt, pyqtSignal, pyqtProperty, QRectF, QSize, QVariantAnimation
 
 from ui.theme import (
     BG_BASE, BG_PANEL, BG_CARD, BG_RAISED, BG_HIGHLIGHT, DROPDOWN_BG, DROPDOWN_BORDER,
@@ -49,6 +51,10 @@ def label_css(size, weight=QFont.Bold, color=FG_PRIMARY, family=FONT_DISPLAY):
             f" font-weight: {_CSS_WEIGHT.get(weight, 400)};")
 
 
+PULSE_MS = 1800             # one fade out and back in
+PULSE_LOW = 0.3
+
+
 class _DisplayLabel(QLabel):
     # Never shorter than its own text plus its contents margins: the layout
     # is sized in pixels while the font is in points, so a row that fits at
@@ -60,6 +66,45 @@ class _DisplayLabel(QLabel):
         m = self.contentsMargins()
         return QSize(hint.width(), max(hint.height(),
                                        QFontMetrics(self.font()).height() + m.top() + m.bottom()))
+
+    # Slow fade in and out, for a one-line label. Painted rather than done
+    # with a QGraphicsOpacityEffect: the label's effect is the transition's.
+    _pulse = None
+
+    def set_pulsing(self, on):
+        if on and self._pulse is None:
+            self._pulse = QVariantAnimation(self)
+            self._pulse.setDuration(PULSE_MS)
+            self._pulse.setLoopCount(-1)
+            self._pulse.setStartValue(0.0)
+            self._pulse.setEndValue(1.0)
+            self._pulse.valueChanged.connect(lambda _v: self.update())
+            self._pulse.start()
+        elif not on and self._pulse is not None:
+            self._pulse.stop()
+            self._pulse.deleteLater()
+            self._pulse = None
+            self.update()
+
+    def hideEvent(self, event):
+        if self._pulse is not None:
+            self._pulse.pause()
+        super().hideEvent(event)
+
+    def showEvent(self, event):
+        if self._pulse is not None:
+            self._pulse.resume()
+        super().showEvent(event)
+
+    def paintEvent(self, event):
+        if self._pulse is None:
+            return super().paintEvent(event)
+        wave = 0.5 + 0.5 * math.cos(2 * math.pi * (self._pulse.currentValue() or 0.0))
+        p = QPainter(self)
+        p.setOpacity(PULSE_LOW + (1.0 - PULSE_LOW) * wave)
+        p.setFont(self.font())
+        p.setPen(self.palette().color(self.foregroundRole()))
+        p.drawText(self.contentsRect(), int(self.alignment()), self.text())
 
 
 def display_label(text, size, weight=QFont.Bold, track=1.0, color=FG_PRIMARY,

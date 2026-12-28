@@ -6,6 +6,7 @@ plays its Nth round on the same day, and each knockout round gets the next
 free day. Knockout fixtures carry refs that engine.resolve_refs fills in:
   "<stage>:<group><pos>"  e.g. "pools:A1"   (group winner of pool A)
   "<stage>:P<pos>#<n>"    e.g. "pools:P2#1" (best runner-up across groups)
+  "<stage>:P<pos>+#<n>"   e.g. "pools:P4+#1" (best of all teams 4th or lower)
   "W:<tie>" / "L:<tie>"   winner / loser of an earlier knockout tie
 
 A template can pin a real calendar instead (a historical tournament):

@@ -21,6 +21,7 @@ from app import variants as V
 from app.game_data import frontend_logo
 from app.input import KEYMAP, Action
 from app.tournament import standings
+from ui.pixmap_utils import canvas, draw_fitted, fit_pixmap, screen_ratio
 from ui.broadcast import draw_frame, eyebrow_label, tracked_font
 from ui.theme import (STOCK, ROW_LINE, ROW_SELECTED, ACCENT, ACCENT_DIM, AWAY_TINT, BG_BASE, BG_CARD, BG_HIGHLIGHT,
                       BG_PANEL, BG_RAISED, BORDER, DANGER_LITE, FG_MUTED, FG_PRIMARY, FG_SECONDARY, FG_TERTIARY,
@@ -71,8 +72,7 @@ def _shield_path(r: QRectF) -> QPainterPath:
 def painted_crest(name, team_id, size) -> QPixmap:
     """A shield in the team's stable colour with its initials — for a team
     whose data carries no crest."""
-    pix = QPixmap(size, size)
-    pix.fill(Qt.transparent)
+    pix = canvas(size)
     p = QPainter(pix)
     p.setRenderHint(QPainter.Antialiasing)
     r = QRectF(size * 0.1, size * 0.04, size * 0.8, size * 0.92)
@@ -95,7 +95,7 @@ def team_crest(ds, team_id, season=None, size=40, name=None, variant="") -> QPix
     painted shield when it has none. `season` picks the season's logo; any
     season of the team will do otherwise. `variant`: a competition variant's
     own logo, when it has one (app/variants.py)."""
-    key = (team_id, season, variant, size)
+    key = (team_id, season, variant, size, screen_ratio())
     if key in _CREST_CACHE:
         return _CREST_CACHE[key]
     seasons = (ds.teams.get(team_id) or {}) if ds is not None and team_id else {}
@@ -108,11 +108,9 @@ def team_crest(ds, team_id, season=None, size=40, name=None, variant="") -> QPix
     if pix.isNull():
         out = painted_crest(name or info.get("name") or team_id or "?", team_id, size)
     else:
-        scaled = pix.scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-        out = QPixmap(size, size)
-        out.fill(Qt.transparent)
+        out = canvas(size)
         p = QPainter(out)
-        p.drawPixmap((size - scaled.width()) // 2, (size - scaled.height()) // 2, scaled)
+        draw_fitted(p, QRectF(0, 0, size, size), pix)
         p.end()
     _CREST_CACHE[key] = out
     return out
@@ -130,10 +128,9 @@ def tournament_crest(ds, t, team_id, size=40) -> QPixmap:
 
 def placeholder_crest(size) -> QPixmap:
     """A dashed outline: a knockout slot whose team isn't known yet."""
-    key = ("?", None, size)
+    key = ("?", None, size, screen_ratio())
     if key not in _CREST_CACHE:
-        pix = QPixmap(size, size)
-        pix.fill(Qt.transparent)
+        pix = canvas(size)
         p = QPainter(pix)
         p.setRenderHint(QPainter.Antialiasing)
         p.setPen(QPen(QColor(FG_MUTED), max(1.0, size / 30), Qt.DashLine))
@@ -165,15 +162,15 @@ def competition_emblem(ds, template, size=72) -> QPixmap:
     candidates = [os.path.join(folder, e[k]) for e in entries for k in ("logo_frontend", "logo") if e.get(k)]
     path = next((c for c in candidates if os.path.isfile(c)), "")
     if path:
-        key = (path, os.path.getmtime(path), size)
+        key = (path, os.path.getmtime(path), size, screen_ratio())
         if key in _EMBLEM_CACHE:
             return _EMBLEM_CACHE[key]
         pix = QPixmap(path)
         if not pix.isNull():
-            pix = pix.scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+            pix = fit_pixmap(pix, size)
             _EMBLEM_CACHE[key] = pix
             return pix
-    key = (None, template.get("name", ""), size)
+    key = (None, template.get("name", ""), size, screen_ratio())
     if key in _EMBLEM_CACHE:
         return _EMBLEM_CACHE[key]
     _EMBLEM_CACHE[key] = _painted_emblem(template, size)
@@ -181,8 +178,7 @@ def competition_emblem(ds, template, size=72) -> QPixmap:
 
 
 def _painted_emblem(template, size) -> QPixmap:
-    pix = QPixmap(size, size)
-    pix.fill(Qt.transparent)
+    pix = canvas(size)
     p = QPainter(pix)
     p.setRenderHint(QPainter.Antialiasing)
     r = QRectF(2, 2, size - 4, size - 4)
@@ -233,13 +229,7 @@ class PixmapLabel(QWidget):
     def paintEvent(self, event):
         if self._pix is None or self._pix.isNull():
             return
-        p = QPainter(self)
-        p.setRenderHint(QPainter.SmoothPixmapTransform)
-        pw, ph = self._pix.width(), self._pix.height()
-        s = min(self.width() / max(pw, 1), self.height() / max(ph, 1))
-        w, h = pw * s, ph * s
-        p.drawPixmap(QRectF((self.width() - w) / 2, (self.height() - h) / 2, w, h), self._pix,
-                     QRectF(0, 0, pw, ph))
+        draw_fitted(QPainter(self), self.rect(), self._pix)
 
 
 # ── small painted pieces ─────────────────────────────────────────────────
@@ -460,6 +450,8 @@ def ref_label(t, ref) -> str:
         return f"Seed {rest[1:]}"
     if rest.startswith("P") and "#" in rest:
         pos, n = rest[1:].split("#")
+        if pos.endswith("+"):
+            return f"Best of the rest {n}"
         place = {"1": "group winner", "2": "runner-up", "3": "third place"}.get(pos, f"#{pos}")
         return f"Best {place} {n}" if n != "1" else f"Best {place}"
     gid = rest.rstrip("0123456789")

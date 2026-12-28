@@ -33,7 +33,7 @@ sys.path.append(str(Path(__file__).parent.parent))
 import backend.process_handler
 from backend.game_specific_variables import *
 from backend.mod_utils import *
-from backend import ad_scroll, adboards, crowd, game_strings, referee, pitch_lines, pitch_stripes, pitches, stadium_dressing, stadium_screen, team_colours
+from backend import ad_scroll, adboards, crowd, crowd_3d, game_strings, referee, pitch_lines, pitch_stripes, pitches, stadium_dressing, stadium_screen, team_colours
 from shared.app_paths import assets_directory
 from shared.config import *
 
@@ -634,8 +634,7 @@ def edit_graphics_files(match_data):
       # Create .fsh file from image and import it into a .big file
       copy_file(kit_front_fsh_template_filepath, kit_front_fsh_filepath)
       copy_file(kit_front_big_template_filepath, kit_front_big_filepath)
-      patched = _patched_kit(kit_front_source_filepath, match_data.get("sleeve_patch"), kit_front_fsh_filepath)
-      add_image_to_fsh_file(kit_front_fsh_filepath, patched or kit_front_source_filepath, fsh_image_sizes['front_kit'], fsh_files_offsets["front_kit"])
+      add_image_to_fsh_file(kit_front_fsh_filepath, kit_front_source_filepath, fsh_image_sizes['front_kit'], fsh_files_offsets["front_kit"])
       add_file_to_big_archive(kit_front_big_filepath, kit_front_fsh_filepath)
       # Remove the temporary FSH file now that it has been inserted into the BIG archive
       try:
@@ -797,6 +796,7 @@ def edit_teams_name(game_data):
 # the next one: the loose files would otherwise replace the stock stadium for
 # good). Files the user dropped there by hand are never touched.
 STADIUM_MANIFEST = "r08mod_stadium_files.txt"
+OWN_SCENE = ".r08mod_own"        # a scene pack dropped there by hand, kept as it was during a match
 
 
 def stadium_game_filename(game_path):
@@ -826,18 +826,49 @@ def _dress_stadium_screen(big_path, screen, match_data):
     log.warning(f"Stadium screen not dressed: {e}")
 
 
+def _manifest_names(game_dir):
+  try:
+    with open(os.path.join(game_dir, STADIUM_MANIFEST), encoding="utf-8") as fh:
+      return [line.strip() for line in fh if line.strip()]
+  except OSError:
+    return []
+
+
+def _record(game_dir, name):
+  """Name a file in the manifest before it is put in game_dir: it goes at the
+  next match even when this one's preparation is cut short."""
+  if name not in _manifest_names(game_dir):
+    with open(os.path.join(game_dir, STADIUM_MANIFEST), "a", encoding="utf-8") as fh:
+      fh.write(name + "\n")
+
+
+def _restore_scenes(game_dir):
+  """The stadium slots' loose scene packs as they were before the mod: the
+  ones dropped there by hand back, and those still wearing an earlier match's
+  crowd gone (left by a match cut short; the crowd can't be changed in them,
+  and their many flags could crash the game)."""
+  for slot in STADIUM_SLOTS.values():
+    for scene in slot["scenes"].values():
+      name = stadium_game_filename(scene)
+      path = os.path.join(game_dir, name)
+      try:
+        if os.path.isfile(path + OWN_SCENE):
+          os.replace(path + OWN_SCENE, path)
+        if os.path.isfile(path) and crowd.dressed(path):
+          os.remove(path)
+          log.info(f"Removed {name} ({scene}), left by an earlier match")
+      except (OSError, ValueError, struct.error) as e:
+        log.warning(f"cannot restore the scene {scene}: {e}")
+
+
 def deploy_stadium_files(match_data):
   """Remove the last match's custom stadium files, then put this match's
   (match_data["stadium_files"]: game path -> file in mod data) over the
   stadium slot's."""
   game_dir = config.game_launcher_directory
   manifest = os.path.join(game_dir, STADIUM_MANIFEST)
-  try:
-    with open(manifest, encoding="utf-8") as fh:
-      previous = [line.strip() for line in fh if line.strip()]
-  except OSError:
-    previous = []
-  for name in previous:
+  kept = []                                     # still in use: for the next match
+  for name in _manifest_names(game_dir):
     if os.path.basename(name) == name:          # a bare file name, never a path
       try:
         os.remove(os.path.join(game_dir, name))
@@ -845,9 +876,26 @@ def deploy_stadium_files(match_data):
         pass
       except OSError as e:
         log.warning(f"cannot remove the last custom stadium file {name}: {e}")
+        kept.append(name)
+  try:
+    if kept:
+      with open(manifest, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(kept) + "\n")
+    elif os.path.exists(manifest):
+      os.remove(manifest)
+  except OSError as e:
+    log.warning(f"cannot update {manifest}: {e}")
+  _restore_scenes(game_dir)
+  try:                                          # another match's 3D crowd: its seats fit no other ground
+    os.remove(os.path.join(game_dir, crowd_3d.FILE))
+  except FileNotFoundError:
+    pass
+  except OSError as e:
+    log.warning(f"cannot remove the last match's 3D crowd: {e}")
   deployed = []
   for game_path, source in (match_data.get("stadium_files") or {}).items():
     name = stadium_game_filename(game_path)
+    _record(game_dir, name)
     if copy_file(os.path.join(config.mod_data_directory, source), os.path.join(game_dir, name)):
       deployed.append(name)
       log.info(f"Custom stadium: {source} -> {game_path} ({name})")
@@ -868,14 +916,8 @@ def deploy_stadium_files(match_data):
   deployed += _deploy_team_colours(match_data, game_dir, deployed)
   deployed += _deploy_ad_motion(match_data.get("ad_motion"), game_dir, deployed)
   deployed += _deploy_event_banner(match_data.get("event_banner"), game_dir, deployed)
-  try:
-    if deployed:
-      with open(manifest, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(deployed) + "\n")
-    elif os.path.exists(manifest):
-      os.remove(manifest)
-  except OSError as e:
-    log.warning(f"cannot update {manifest}: {e}")
+  for name in deployed:
+    _record(game_dir, name)
 
 
 def _loose_copy(game_path, game_dir):
@@ -885,12 +927,17 @@ def _loose_copy(game_path, game_dir):
   name = stadium_game_filename(game_path)
   target = os.path.join(game_dir, name)
   if os.path.isfile(target):
+    # once: the next steps of this match find it already changed
+    if (game_path.startswith("stadiums/") and name not in _manifest_names(game_dir)
+        and not os.path.exists(target + OWN_SCENE)):
+      copy_file(target, target + OWN_SCENE)
     return name, target, False
   import tempfile
   with tempfile.TemporaryDirectory() as tmp:
     got = extract_files_from_big_archive(config.R08_data_gob_filepath, [name], tmp)
     if not got or not got.get(name) or not os.path.isfile(os.path.join(tmp, name)):
       return None
+    _record(game_dir, name)
     if not copy_file(os.path.join(tmp, name), target):
       return None
   return name, target, True
@@ -906,6 +953,7 @@ def _deploy_own_pitch(own, game_dir):
   put = []
   try:
     name = stadium_game_filename("stadiums/pitches/" + own["name"].lower())
+    _record(game_dir, name)
     if not copy_file(os.path.join(config.mod_data_directory, own["pack"]), os.path.join(game_dir, name)):
       return []
     put.append(name)
@@ -981,24 +1029,6 @@ def _add_back_23(fsh_path, source):
     replace_asset_in_fsh_file(fsh_path, image, index = MIN_SQUAD)
   except (OSError, ValueError, struct.error) as e:
     log.warning(f"No 23rd shirt added to {fsh_path}: {e}")
-
-
-def _patched_kit(front, patch, near):
-  """The kit picture `front` with the match's sleeve patch ({"image",
-  "badge"}: shared/sleeve_patch), as a temporary file beside `near`; None
-  without a patch."""
-  if not patch:
-    return None
-  from shared import sleeve_patch
-  try:
-    with Image.open(patch["image"]) as im, Image.open(front) as kit:
-      made = sleeve_patch.apply(kit, sleeve_patch.badge(im) if patch.get("badge") else im)
-    out = near + ".patch.png"
-    made.save(out)
-    return out
-  except (OSError, ValueError, KeyError) as e:
-    log.warning(f"Sleeve patch not applied: {e}")
-    return None
 
 
 def _deploy_event_banner(spec, game_dir, deployed):
@@ -1092,8 +1122,9 @@ def _deploy_team_colours(match_data, game_dir, deployed):
 
 
 def _deploy_crowd(spec, match_data, game_dir, deployed):
-  """This match's crowd (backend crowd): the scene pack's stands thinned and
-  fans in the teams' colours, the crowd sound files quietened. Returns the
+  """This match's crowd (backend crowd): the mod's supporters in the scene
+  pack's stands, unless the game's own are kept ("stock"), in 3D too
+  (crowd_3d.FILE, "near"), the crowd sound files quietened. Returns the
   file names it put in the game dir that aren't in `deployed` yet."""
   if not spec:
     return []
@@ -1104,18 +1135,23 @@ def _deploy_crowd(spec, match_data, game_dir, deployed):
       put.append(loose[0])
 
   try:
-    if spec.get("size", "full") != "full" or spec.get("colours") or spec.get("fill") is not None \
-            or spec.get("winter"):
+    if not spec.get("stock"):
       colours = {}
       if spec.get("colours"):
-        colours = {"home": _team_colours(match_data, "team_A"), "away": _team_colours(match_data, "team_B")}
+        colours = {side: [tuple(c) for c in (match_data.get(team) or {}).get("crowd_colours") or []]
+                   or _team_colours(match_data, team) for side, team in (("home", "team_A"), ("away", "team_B"))}
       scene = _loose_copy(spec["scene"], game_dir)
       if scene is None:
         log.warning(f"Crowd: the scene {spec['scene']} can't be read")
       else:
         created(scene)
+        if spec.get("near"):
+          _record(game_dir, crowd_3d.FILE)
         if crowd.apply(scene[1], spec.get("size", "full"), colours.get("home"), colours.get("away"),
-                       spec.get("fill"), spec.get("shares"), bool(spec.get("winter"))):
+                       spec.get("fill"), spec.get("shares"), bool(spec.get("winter")),
+                       os.path.join(game_dir, crowd_3d.FILE) if spec.get("near") else None):
+          if spec.get("near"):
+            put.append(crowd_3d.FILE)
           log.info(f"Crowd: {spec.get('fill') or spec.get('size')} stands, colours {colours or 'own'} on {spec['scene']}")
     if spec.get("mood") == "quiet":
       for game_path, quieten in ((crowd.SOUND_EVENTS, crowd.quiet_events),
