@@ -51,7 +51,7 @@ class MainMenuScreen(Screen):
         bl.addStretch(1)
 
         menu_col = QVBoxLayout()
-        menu_col.setSpacing(10)
+        menu_col.setSpacing(9)
         menu_col.addStretch(1)
 
         self._add_tiles(menu_col)

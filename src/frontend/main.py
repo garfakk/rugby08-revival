@@ -136,6 +136,10 @@ def _fit_ui_scale(design=DESIGN_SIZE):
             logical_w = math.ceil(screen_w / fit / step) * step
             if logical_w > 0 and (screen_h * logical_w) % screen_w == 0:
                 fit = screen_w / logical_w
+        # Never below 1: Qt 5 clips every widget to a corner of itself at a
+        # device pixel ratio under 1. Smaller screens (1024x768, 1280x720) get
+        # the layout at its minimum size and its scroll bars instead.
+        fit = max(fit, 1.0)
         factor = fit / display_scale
         if abs(factor - 1.0) > 0.005:
             os.environ["QT_SCALE_FACTOR"] = f"{factor:.6f}"
