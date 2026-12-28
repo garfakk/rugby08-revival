@@ -1,238 +1,879 @@
 {
   "id": "5003",
   "name": "Champions Cup",
-  "seasonal": false,
+  "seasonal": true,
   "pads": "assets/pads.png",
   "posts": "assets/posts.png",
   "logo": "assets/tournament_logo.png",
   "logo_frontend": "assets/logo_frontend.png",
   "pitch_logo": "assets/pitch_logos/pitch_logo_%.png",
-  "template": {
-    "id": "european_cup_2024",
-    "name": "Champions Cup 2023-2024",
-    "order": 51,
-    "description": "The real 2023-2024 draw: 24 clubs in four pools of six (each plays the five others once), the top four of each pool into a round of 16 seeded as in the real competition, quarter-finals, semi-finals and the final at a neutral ground. Clubs missing from the data are left out.",
-    "match_type": "european_cup",
-    "branding": "5003",
-    "variant": "european_cup",
-    "venue": "home",
-    "venues": [
-      "14"
-    ],
-    "points": {
-      "win": 4,
-      "draw": 2,
-      "loss": 0,
-      "try_bonus": {
-        "tries": 4
-      },
-      "losing_bonus": {
-        "margin": 7
-      }
-    },
-    "tiebreakers": [
-      "head_to_head",
-      "tries_for",
-      "points_diff",
-      "fewest_cards",
-      "lots"
-    ],
-    "knockout_draw": "tries_then_kicks",
-    "discipline": {
-      "red_ban": [
-        1,
-        3
-      ],
-      "yellow_accumulation": 3,
-      "yellow_ban": 1,
-      "citing_chance": 0.01
-    },
-    "default_options": {
-      "difficulty": "pro",
-      "halftime_length": "5m",
-      "injuries": true,
-      "suspensions": true,
-      "fatigue": true,
-      "cards": true,
-      "sim_variance": 1.0,
-      "injury_rate": 1.0,
-      "injury_duration": 1.0,
-      "law_5022": true,
-      "law_22m": true,
-      "law_penalty_touch": true
-    },
-    "stages": [
-      {
-        "id": "pools",
-        "name": "Pool stage",
-        "kind": "round_robin",
-        "calendar": {
-          "start": "12-08",
-          "offsets": [
-            0,
-            7,
-            35,
-            42,
-            49
-          ]
+  "seasons": {
+    "2024": {
+      "template": {
+        "id": "european_cup_2024",
+        "name": "Champions Cup",
+        "order": 51,
+        "description": "The real 2023-2024 draw: 24 clubs in four pools of six (each plays the five others once), the top four of each pool into a round of 16 seeded as in the real competition, quarter-finals, semi-finals and the final at a neutral ground. Clubs missing from the data are left out.",
+        "match_type": "european_cup",
+        "branding": "5003",
+        "variant": "european_cup",
+        "venue": "home",
+        "venues": [
+          "14"
+        ],
+        "points": {
+          "win": 4,
+          "draw": 2,
+          "loss": 0,
+          "try_bonus": {
+            "tries": 4
+          },
+          "losing_bonus": {
+            "margin": 7
+          }
         },
-        "legs": 1,
-        "match_subtype": "pool",
-        "group_names": {
-          "A": "Pool A",
-          "B": "Pool B",
-          "C": "Pool C",
-          "D": "Pool D"
+        "tiebreakers": [
+          "head_to_head",
+          "tries_for",
+          "points_diff",
+          "fewest_cards",
+          "lots"
+        ],
+        "knockout_draw": "tries_then_kicks",
+        "discipline": {
+          "red_ban": [
+            1,
+            3
+          ],
+          "yellow_accumulation": 3,
+          "yellow_ban": 1,
+          "citing_chance": 0.01
         },
-        "qualify": 4
-      },
-      {
-        "id": "knockouts",
-        "name": "Knockout stage",
-        "kind": "knockout",
-        "calendar": {
-          "start": "04-05",
-          "offsets": [
-            0,
-            14,
-            28,
-            49
-          ]
+        "default_options": {
+          "difficulty": "pro",
+          "halftime_length": "5m",
+          "injuries": true,
+          "suspensions": true,
+          "fatigue": true,
+          "cards": true,
+          "sim_variance": 1.0,
+          "injury_rate": 1.0,
+          "injury_duration": 1.0,
+          "law_5022": true,
+          "law_22m": true,
+          "law_penalty_touch": true
         },
-        "rounds": [
+        "stages": [
           {
-            "id": "r16",
-            "name": "Round of 16",
-            "match_subtype": "none",
-            "ties": [
-              [
-                "pools:P1#1",
-                "pools:P4#4"
-              ],
-              [
-                "pools:P1#2",
-                "pools:P4#3"
-              ],
-              [
-                "pools:P1#3",
-                "pools:P4#2"
-              ],
-              [
-                "pools:P1#4",
-                "pools:P4#1"
-              ],
-              [
-                "pools:P2#1",
-                "pools:P3#4"
-              ],
-              [
-                "pools:P2#2",
-                "pools:P3#3"
-              ],
-              [
-                "pools:P2#3",
-                "pools:P3#2"
-              ],
-              [
-                "pools:P2#4",
-                "pools:P3#1"
+            "id": "pools",
+            "name": "Pool stage",
+            "kind": "round_robin",
+            "calendar": {
+              "start": "12-08",
+              "offsets": [
+                0,
+                7,
+                35,
+                42,
+                49
               ]
-            ]
+            },
+            "legs": 1,
+            "match_subtype": "pool",
+            "group_names": {
+              "A": "Pool A",
+              "B": "Pool B",
+              "C": "Pool C",
+              "D": "Pool D"
+            },
+            "qualify": 4
           },
           {
-            "id": "qf",
-            "name": "Quarter-final",
-            "match_subtype": "quarter_final",
-            "ties": [
-              [
-                "W:r161",
-                "W:r168"
-              ],
-              [
-                "W:r164",
-                "W:r165"
-              ],
-              [
-                "W:r163",
-                "W:r166"
-              ],
-              [
-                "W:r162",
-                "W:r167"
+            "id": "knockouts",
+            "name": "Knockout stage",
+            "kind": "knockout",
+            "calendar": {
+              "start": "04-05",
+              "offsets": [
+                0,
+                14,
+                28,
+                49
               ]
-            ]
-          },
-          {
-            "id": "sf",
-            "name": "Semi-final",
-            "match_subtype": "semi_final",
-            "venue": "neutral",
-            "ties": [
-              [
-                "W:qf1",
-                "W:qf2"
-              ],
-              [
-                "W:qf3",
-                "W:qf4"
-              ]
-            ]
-          },
-          {
-            "id": "final",
-            "name": "Final",
-            "match_subtype": "final",
-            "final": true,
-            "venue": "neutral",
-            "ties": [
-              [
-                "W:sf1",
-                "W:sf2"
-              ]
+            },
+            "rounds": [
+              {
+                "id": "r16",
+                "name": "Round of 16",
+                "match_subtype": "none",
+                "ties": [
+                  [
+                    "pools:P1#1",
+                    "pools:P4#4"
+                  ],
+                  [
+                    "pools:P1#2",
+                    "pools:P4#3"
+                  ],
+                  [
+                    "pools:P1#3",
+                    "pools:P4#2"
+                  ],
+                  [
+                    "pools:P1#4",
+                    "pools:P4#1"
+                  ],
+                  [
+                    "pools:P2#1",
+                    "pools:P3#4"
+                  ],
+                  [
+                    "pools:P2#2",
+                    "pools:P3#3"
+                  ],
+                  [
+                    "pools:P2#3",
+                    "pools:P3#2"
+                  ],
+                  [
+                    "pools:P2#4",
+                    "pools:P3#1"
+                  ]
+                ]
+              },
+              {
+                "id": "qf",
+                "name": "Quarter-final",
+                "match_subtype": "quarter_final",
+                "ties": [
+                  [
+                    "W:r161",
+                    "W:r168"
+                  ],
+                  [
+                    "W:r164",
+                    "W:r165"
+                  ],
+                  [
+                    "W:r163",
+                    "W:r166"
+                  ],
+                  [
+                    "W:r162",
+                    "W:r167"
+                  ]
+                ]
+              },
+              {
+                "id": "sf",
+                "name": "Semi-final",
+                "match_subtype": "semi_final",
+                "venue": "neutral",
+                "ties": [
+                  [
+                    "W:qf1",
+                    "W:qf2"
+                  ],
+                  [
+                    "W:qf3",
+                    "W:qf4"
+                  ]
+                ]
+              },
+              {
+                "id": "final",
+                "name": "Final",
+                "match_subtype": "final",
+                "final": true,
+                "venue": "neutral",
+                "ties": [
+                  [
+                    "W:sf1",
+                    "W:sf2"
+                  ]
+                ]
+              }
             ]
           }
-        ]
-      }
-    ],
-    "participants": {
-      "default": {
-        "pools": {
-          "A": [
-            "2082",
-            "10112",
-            "2084",
-            "10145",
-            "10129",
-            "10104"
-          ],
-          "B": [
-            "10101",
-            "10135",
-            "10105",
-            "2087",
-            "10148",
-            "10128"
-          ],
-          "C": [
-            "10142",
-            "10132",
-            "10133",
-            "10140",
-            "2081",
-            "2088"
-          ],
-          "D": [
-            "10138",
-            "10123",
-            "2083",
-            "10137",
-            "10144",
-            "10102"
-          ]
-        }
+        ],
+        "participants": {
+          "default": {
+            "pools": {
+              "A": [
+                "2082",
+                "10112",
+                "2084",
+                "10145",
+                "10129",
+                "10104"
+              ],
+              "B": [
+                "10101",
+                "10135",
+                "10105",
+                "2087",
+                "10148",
+                "10128"
+              ],
+              "C": [
+                "10142",
+                "10132",
+                "10133",
+                "10140",
+                "2081",
+                "2088"
+              ],
+              "D": [
+                "10138",
+                "10123",
+                "2083",
+                "10137",
+                "10144",
+                "10102"
+              ]
+            }
+          }
+        },
+        "season": "2024"
       }
     },
-    "season": "2024"
+    "2027": {
+      "template": {
+        "id": "european_cup_2027",
+        "name": "Champions Cup 2026-2027",
+        "order": 50.9,
+        "description": "The real 2026-2027 draw and calendar: 24 clubs in four pools of six, each playing the four clubs from the other leagues; the top three of each pool and the four best of the rest into a round of 16 seeded 1-16, quarter-finals, semi-finals and the final in Lyon. A try bonus takes three tries more than the opponent.",
+        "match_type": "european_cup",
+        "branding": "5003",
+        "variant": "european_cup",
+        "venue": "home",
+        "venues": [
+          "ol_stadium"
+        ],
+        "points": {
+          "win": 4,
+          "draw": 2,
+          "loss": 0,
+          "try_bonus": {
+            "margin": 3
+          },
+          "losing_bonus": {
+            "margin": 7
+          }
+        },
+        "tiebreakers": [
+          "wins",
+          "points_diff",
+          "points_for",
+          "tries_for",
+          "lots"
+        ],
+        "knockout_draw": "tries_then_kicks",
+        "discipline": {
+          "red_ban": [
+            1,
+            3
+          ],
+          "yellow_accumulation": 3,
+          "yellow_ban": 1,
+          "citing_chance": 0.01
+        },
+        "default_options": {
+          "difficulty": "pro",
+          "halftime_length": "5m",
+          "injuries": true,
+          "suspensions": true,
+          "fatigue": true,
+          "cards": true,
+          "sim_variance": 1.0,
+          "injury_rate": 1.0,
+          "injury_duration": 1.0,
+          "law_5022": true,
+          "law_22m": true,
+          "law_penalty_touch": true
+        },
+        "stages": [
+          {
+            "id": "pools",
+            "name": "Pool stage",
+            "kind": "round_robin",
+            "legs": 1,
+            "match_subtype": "pool",
+            "group_names": {
+              "A": "Pool 1",
+              "B": "Pool 2",
+              "C": "Pool 3",
+              "D": "Pool 4"
+            },
+            "qualify": 3,
+            "fixtures": [
+              {
+                "date": "2026-10-16",
+                "time": "20:00",
+                "group": "C",
+                "home": "10134",
+                "away": "2082",
+                "venue": "Kingsholm Stadium, Gloucester",
+                "real_score": "36–36"
+              },
+              {
+                "date": "2026-10-17",
+                "time": "13:00",
+                "group": "A",
+                "home": "10144",
+                "away": "10133",
+                "venue": "CorpAcq Stadium, Manchester",
+                "real_score": "27–47"
+              },
+              {
+                "date": "2026-10-17",
+                "time": "14:00",
+                "group": "D",
+                "home": "10112",
+                "away": "10102",
+                "venue": "Loftus Versfeld, Pretoria",
+                "real_score": "56–20"
+              },
+              {
+                "date": "2026-10-17",
+                "time": "16:15",
+                "group": "A",
+                "home": "10103",
+                "away": "10138",
+                "venue": "Stade Marcel-Michelin, Clermont",
+                "real_score": "23–48"
+              },
+              {
+                "date": "2026-10-17",
+                "time": "16:15",
+                "group": "C",
+                "home": "10123",
+                "away": "10104",
+                "venue": "DHL Stadium, Cape Town",
+                "real_score": "49–12"
+              },
+              {
+                "date": "2026-10-17",
+                "time": "17:30",
+                "group": "B",
+                "home": "10129",
+                "away": "10145",
+                "venue": "Dexcom Stadium, Galway",
+                "real_score": "45–36"
+              },
+              {
+                "date": "2026-10-17",
+                "time": "18:30",
+                "group": "B",
+                "home": "2083",
+                "away": "10118",
+                "venue": "Stade Marcel-Deflandre, La Rochelle",
+                "real_score": "31–14"
+              },
+              {
+                "date": "2026-10-17",
+                "time": "20:00",
+                "group": "C",
+                "home": "10140",
+                "away": "2087",
+                "venue": "SuperValu Páirc Uí Chaoimh, Cork",
+                "real_score": "33–25"
+              },
+              {
+                "date": "2026-10-17",
+                "time": "20:00",
+                "group": "D",
+                "home": "10105",
+                "away": "2085",
+                "venue": "The Rec, Bath",
+                "real_score": "14–32"
+              },
+              {
+                "date": "2026-10-18",
+                "time": "14:00",
+                "group": "A",
+                "home": "2086",
+                "away": "10137",
+                "venue": "Stade du Hameau, Pau",
+                "real_score": "41–17"
+              },
+              {
+                "date": "2026-10-18",
+                "time": "16:15",
+                "group": "B",
+                "home": "10101",
+                "away": "10132",
+                "venue": "Stade Ernest-Wallon, Toulouse",
+                "real_score": "43–40"
+              },
+              {
+                "date": "2026-10-18",
+                "time": "17:30",
+                "group": "D",
+                "home": "10142",
+                "away": "10128",
+                "venue": "Franklin's Gardens, Northampton",
+                "real_score": "28–12"
+              },
+              {
+                "date": "2026-12-11",
+                "time": "20:00",
+                "group": "A",
+                "home": "10133",
+                "away": "2086",
+                "venue": "Scotstoun Stadium, Glasgow",
+                "real_score": "43–12"
+              },
+              {
+                "date": "2026-12-11",
+                "time": "20:00",
+                "group": "D",
+                "home": "10102",
+                "away": "10142",
+                "venue": "Stade Jean-Bouin, Paris",
+                "real_score": "31–38"
+              },
+              {
+                "date": "2026-12-12",
+                "time": "15:00",
+                "group": "B",
+                "home": "10118",
+                "away": "10101",
+                "venue": "Ellis Park Stadium, Johannesburg",
+                "real_score": "7–28"
+              },
+              {
+                "date": "2026-12-12",
+                "time": "15:15",
+                "group": "A",
+                "home": "10137",
+                "away": "10103",
+                "venue": "Mattioli Woods Welford Road, Leicester",
+                "real_score": "28–14"
+              },
+              {
+                "date": "2026-12-12",
+                "time": "16:15",
+                "group": "D",
+                "home": "2085",
+                "away": "10112",
+                "venue": "Septeo Stadium, Montpellier",
+                "real_score": "26–29"
+              },
+              {
+                "date": "2026-12-12",
+                "time": "17:30",
+                "group": "A",
+                "home": "10138",
+                "away": "10144",
+                "venue": "Laya Arena, Dublin",
+                "real_score": "31–34"
+              },
+              {
+                "date": "2026-12-12",
+                "time": "17:30",
+                "group": "B",
+                "home": "10145",
+                "away": "2083",
+                "venue": "StoneX Stadium, London",
+                "real_score": "26–29"
+              },
+              {
+                "date": "2026-12-12",
+                "time": "20:00",
+                "group": "C",
+                "home": "10104",
+                "away": "10140",
+                "venue": "Ashton Gate, Bristol",
+                "real_score": "14–15"
+              },
+              {
+                "date": "2026-12-12",
+                "time": "20:00",
+                "group": "D",
+                "home": "10128",
+                "away": "10105",
+                "venue": "Cardiff Arms Park, Cardiff",
+                "real_score": "35–40"
+              },
+              {
+                "date": "2026-12-13",
+                "time": "13:00",
+                "group": "B",
+                "home": "10132",
+                "away": "10129",
+                "venue": "Sandy Park, Exeter",
+                "real_score": "19–28"
+              },
+              {
+                "date": "2026-12-13",
+                "time": "16:15",
+                "group": "C",
+                "home": "2082",
+                "away": "10123",
+                "venue": "Stade Chaban-Delmas, Bordeaux",
+                "real_score": "31–17",
+                "stadium": "stade_chaban-delmas"
+              },
+              {
+                "date": "2026-12-13",
+                "time": "18:30",
+                "group": "C",
+                "home": "2087",
+                "away": "10134",
+                "venue": "Plenitude Arena, Nanterre",
+                "real_score": "52–24"
+              },
+              {
+                "date": "2027-01-08",
+                "time": "20:00",
+                "group": "A",
+                "home": "10133",
+                "away": "10137",
+                "venue": "Scotstoun Stadium, Glasgow"
+              },
+              {
+                "date": "2027-01-09",
+                "time": "13:00",
+                "group": "C",
+                "home": "10134",
+                "away": "10123",
+                "venue": "Kingsholm Stadium, Gloucester"
+              },
+              {
+                "date": "2027-01-09",
+                "time": "15:15",
+                "group": "B",
+                "home": "10132",
+                "away": "2083",
+                "venue": "Sandy Park, Exeter"
+              },
+              {
+                "date": "2027-01-09",
+                "time": "17:00",
+                "group": "D",
+                "home": "10112",
+                "away": "10105",
+                "venue": "Loftus Versfeld, Pretoria"
+              },
+              {
+                "date": "2027-01-09",
+                "time": "17:30",
+                "group": "A",
+                "home": "10138",
+                "away": "2086",
+                "venue": "Laya Arena, Dublin"
+              },
+              {
+                "date": "2027-01-09",
+                "time": "18:30",
+                "group": "D",
+                "home": "2085",
+                "away": "10142",
+                "venue": "Septeo Stadium, Montpellier"
+              },
+              {
+                "date": "2027-01-09",
+                "time": "20:00",
+                "group": "B",
+                "home": "10129",
+                "away": "10101",
+                "venue": "Dexcom Stadium, Galway"
+              },
+              {
+                "date": "2027-01-09",
+                "time": "21:00",
+                "group": "D",
+                "home": "10102",
+                "away": "10128",
+                "venue": "Stade Jean-Bouin, Paris"
+              },
+              {
+                "date": "2027-01-10",
+                "time": "14:00",
+                "group": "C",
+                "home": "2087",
+                "away": "10104"
+              },
+              {
+                "date": "2027-01-10",
+                "time": "15:15",
+                "group": "B",
+                "home": "10145",
+                "away": "10118",
+                "venue": "StoneX Stadium, London"
+              },
+              {
+                "date": "2027-01-10",
+                "time": "16:15",
+                "group": "C",
+                "home": "2082",
+                "away": "10140",
+                "venue": "Stade Chaban-Delmas, Bordeaux",
+                "stadium": "stade_chaban-delmas"
+              },
+              {
+                "date": "2027-01-10",
+                "time": "17:30",
+                "group": "A",
+                "home": "10144",
+                "away": "10103",
+                "venue": "CorpAcq Stadium, Manchester"
+              },
+              {
+                "date": "2027-01-15",
+                "time": "20:00",
+                "group": "D",
+                "home": "10142",
+                "away": "10112",
+                "venue": "Franklin's Gardens, Northampton"
+              },
+              {
+                "date": "2027-01-15",
+                "time": "20:00",
+                "group": "D",
+                "home": "10128",
+                "away": "2085",
+                "venue": "Cardiff Arms Park, Cardiff"
+              },
+              {
+                "date": "2027-01-16",
+                "time": "14:00",
+                "group": "A",
+                "home": "2086",
+                "away": "10144",
+                "venue": "Stade du Hameau, Pau"
+              },
+              {
+                "date": "2027-01-16",
+                "time": "15:00",
+                "group": "B",
+                "home": "10118",
+                "away": "10132",
+                "venue": "Ellis Park Stadium, Johannesburg"
+              },
+              {
+                "date": "2027-01-16",
+                "time": "15:15",
+                "group": "C",
+                "home": "10104",
+                "away": "2082",
+                "venue": "Ashton Gate, Bristol"
+              },
+              {
+                "date": "2027-01-16",
+                "time": "17:15",
+                "group": "C",
+                "home": "10123",
+                "away": "2087",
+                "venue": "DHL Stadium, Cape Town"
+              },
+              {
+                "date": "2027-01-16",
+                "time": "17:30",
+                "group": "C",
+                "home": "10140",
+                "away": "10134",
+                "venue": "Thomond Park, Limerick"
+              },
+              {
+                "date": "2027-01-16",
+                "time": "18:30",
+                "group": "B",
+                "home": "2083",
+                "away": "10129",
+                "venue": "Stade Marcel-Deflandre, La Rochelle"
+              },
+              {
+                "date": "2027-01-16",
+                "time": "20:00",
+                "group": "A",
+                "home": "10137",
+                "away": "10138",
+                "venue": "Mattioli Woods Welford Road, Leicester"
+              },
+              {
+                "date": "2027-01-16",
+                "time": "21:00",
+                "group": "A",
+                "home": "10103",
+                "away": "10133",
+                "venue": "Stade Marcel-Michelin, Clermont"
+              },
+              {
+                "date": "2027-01-17",
+                "time": "16:15",
+                "group": "B",
+                "home": "10101",
+                "away": "10145",
+                "venue": "Stade Ernest-Wallon, Toulouse"
+              },
+              {
+                "date": "2027-01-17",
+                "time": "17:30",
+                "group": "D",
+                "home": "10105",
+                "away": "10102",
+                "venue": "The Rec, Bath"
+              }
+            ]
+          },
+          {
+            "id": "knockouts",
+            "name": "Knockout stage",
+            "kind": "knockout",
+            "calendar": {
+              "start": "04-03",
+              "offsets": [
+                0,
+                7,
+                28,
+                49
+              ]
+            },
+            "rounds": [
+              {
+                "id": "r16",
+                "name": "Round of 16",
+                "match_subtype": "none",
+                "ties": [
+                  [
+                    "pools:P1#1",
+                    "pools:P4+#4"
+                  ],
+                  [
+                    "pools:P1#2",
+                    "pools:P4+#3"
+                  ],
+                  [
+                    "pools:P1#3",
+                    "pools:P4+#2"
+                  ],
+                  [
+                    "pools:P1#4",
+                    "pools:P4+#1"
+                  ],
+                  [
+                    "pools:P2#1",
+                    "pools:P3#4"
+                  ],
+                  [
+                    "pools:P2#2",
+                    "pools:P3#3"
+                  ],
+                  [
+                    "pools:P2#3",
+                    "pools:P3#2"
+                  ],
+                  [
+                    "pools:P2#4",
+                    "pools:P3#1"
+                  ]
+                ]
+              },
+              {
+                "id": "qf",
+                "name": "Quarter-final",
+                "match_subtype": "quarter_final",
+                "ties": [
+                  [
+                    "W:r161",
+                    "W:r168"
+                  ],
+                  [
+                    "W:r164",
+                    "W:r165"
+                  ],
+                  [
+                    "W:r163",
+                    "W:r166"
+                  ],
+                  [
+                    "W:r162",
+                    "W:r167"
+                  ]
+                ],
+                "higher_seed_home": true
+              },
+              {
+                "id": "sf",
+                "name": "Semi-final",
+                "match_subtype": "semi_final",
+                "ties": [
+                  [
+                    "W:qf1",
+                    "W:qf2"
+                  ],
+                  [
+                    "W:qf3",
+                    "W:qf4"
+                  ]
+                ],
+                "higher_seed_home": true
+              },
+              {
+                "id": "final",
+                "name": "Final",
+                "match_subtype": "final",
+                "final": true,
+                "venue": "neutral",
+                "ties": [
+                  [
+                    "W:sf1",
+                    "W:sf2"
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "participants": {
+          "default": {
+            "pools": {
+              "A": [
+                "10138",
+                "10133",
+                "2086",
+                "10144",
+                "10137",
+                "10103"
+              ],
+              "B": [
+                "10101",
+                "10118",
+                "10145",
+                "2083",
+                "10132",
+                "10129"
+              ],
+              "C": [
+                "2082",
+                "10123",
+                "2087",
+                "10140",
+                "10104",
+                "10134"
+              ],
+              "D": [
+                "10142",
+                "10105",
+                "10128",
+                "2085",
+                "10102",
+                "10112"
+              ]
+            }
+          }
+        },
+        "season": "2027",
+        "_sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_European_Rugby_Champions_Cup_pool_stage",
+          "https://www.rugbyworld.com/rugby-fixtures/champions-cup-fixtures",
+          "https://www.planetrugby.com/news/investec-champions-cup-2026-27-pool-fixtures",
+          "https://saracens.com/fixtures-results/"
+        ]
+      }
+    }
   },
   "trophy": {
     "ceremony": "EuroCup",

@@ -266,7 +266,7 @@
     "away": {
      "frontKitFile": "kits_2017/away_front.webp",
      "backKitFile": "kits_2017/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2017/away_preview.png",
      "color": "#1fbfd7",
      "shirtName": {
       "enabled": true,

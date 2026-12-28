@@ -21,7 +21,8 @@
    "ref_ruck_time": 5.5,
    "ref_advantage": 22,
    "ref_advantage_gain": 13
-  }
+  },
+  "home_lean": 2
  },
  "steve_smith": {
   "name": "Steve Smith",
@@ -40,7 +41,8 @@
    "ref_maul_collapse": 96,
    "ref_scrum_wheel": 97,
    "ref_offside_rand": "0.1"
-  }
+  },
+  "home_lean": 1
  },
  "gerry_maher": {
   "name": "Gerry Maher",
@@ -64,7 +66,8 @@
    "ref_maul_time": 3.5,
    "ref_advantage": 22,
    "ref_advantage_gain": 13
-  }
+  },
+  "home_lean": 3
  },
  "pierre_dubois": {
   "name": "Pierre Dubois",
@@ -89,7 +92,8 @@
    "ref_advantage": 20,
    "ref_advantage_gain": 12,
    "ref_curve": "100,96"
-  }
+  },
+  "home_lean": 3
  },
  "eddie_foskett": {
   "name": "Eddie Foskett",
@@ -137,7 +141,8 @@
    "ref_advantage": 30,
    "ref_advantage_gain": 20,
    "ref_escalate": "8,3"
-  }
+  },
+  "home_lean": 4
  },
  "wayne_barnes": {
   "name": "Wayne Barnes",
@@ -146,22 +151,20 @@
   "kit_back": "referees/kits/rwc2011_white_back.png",
   "rules": {
    "ref_strictness": 96,
-   "ref_knock_on": 99,
+   "ref_knock_on": 96,
    "ref_forward_pass": 96,
-   "ref_offside_foul": 97,
+   "ref_offside_foul": 96,
    "ref_high_tackle": 96,
-   "ref_ruck_hands": 98,
-   "ref_ruck_bury": 98,
+   "ref_ruck_hands": 96,
+   "ref_ruck_bury": 96,
    "ref_ruck_other": 96,
    "ref_maul_collapse": 96,
    "ref_scrum_wheel": 96,
-   "ref_offside_ruck": -0.1,
    "ref_offside_rand": "0.05",
-   "ref_ruck_time": 5.5,
-   "ref_advantage": 27,
-   "ref_advantage_gain": 16,
-   "ref_escalate": "10,2"
-  }
+   "ref_advantage": 25,
+   "ref_advantage_gain": 15
+  },
+  "real": true
  },
  "jaco_peyper": {
   "name": "Jaco Peyper",
@@ -169,23 +172,21 @@
   "kit": "referees/kits/rwc2019_purple.png",
   "kit_back": "referees/kits/rwc2019_purple_back.png",
   "rules": {
-   "ref_strictness": 98,
-   "ref_knock_on": 100,
-   "ref_forward_pass": 98,
-   "ref_offside_foul": 99,
-   "ref_high_tackle": 97,
-   "ref_ruck_hands": 98,
-   "ref_ruck_bury": 97,
-   "ref_ruck_other": 97,
-   "ref_maul_collapse": 98,
-   "ref_scrum_wheel": 99,
-   "ref_offside": -0.15,
+   "ref_strictness": 96,
+   "ref_knock_on": 96,
+   "ref_forward_pass": 96,
+   "ref_offside_foul": 96,
+   "ref_high_tackle": 96,
+   "ref_ruck_hands": 96,
+   "ref_ruck_bury": 96,
+   "ref_ruck_other": 96,
+   "ref_maul_collapse": 96,
+   "ref_scrum_wheel": 96,
    "ref_offside_rand": "0.05",
-   "ref_ruck_time": 5,
-   "ref_maul_time": 3.5,
-   "ref_advantage": 18,
-   "ref_advantage_gain": 11
-  }
+   "ref_advantage": 23,
+   "ref_advantage_gain": 14
+  },
+  "real": true
  },
  "nigel_owens": {
   "name": "Nigel Owens",
@@ -193,23 +194,20 @@
   "kit": "referees/kits/wr2021_white.png",
   "kit_back": "referees/kits/wr2021_white_back.png",
   "rules": {
-   "ref_strictness": 90,
-   "ref_knock_on": 97,
-   "ref_forward_pass": 90,
-   "ref_offside_foul": 91,
-   "ref_high_tackle": 92,
-   "ref_ruck_hands": 91,
-   "ref_ruck_bury": 89,
-   "ref_ruck_other": 87,
-   "ref_maul_collapse": 90,
-   "ref_scrum_wheel": 92,
-   "ref_offside": 0.15,
-   "ref_offside_rand": "0.1",
-   "ref_ruck_time": 6.5,
-   "ref_maul_time": 5,
-   "ref_advantage": 29,
-   "ref_advantage_gain": 18,
-   "ref_escalate": "8,3"
-  }
+   "ref_strictness": 96,
+   "ref_knock_on": 96,
+   "ref_forward_pass": 96,
+   "ref_offside_foul": 96,
+   "ref_high_tackle": 96,
+   "ref_ruck_hands": 96,
+   "ref_ruck_bury": 96,
+   "ref_ruck_other": 96,
+   "ref_maul_collapse": 96,
+   "ref_scrum_wheel": 96,
+   "ref_offside_rand": "0.05",
+   "ref_advantage": 27,
+   "ref_advantage_gain": 17
+  },
+  "real": true
  }
 }

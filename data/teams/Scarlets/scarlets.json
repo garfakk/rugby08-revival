@@ -1787,13 +1787,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#bd2231"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#1e4e5e"
     }
    },

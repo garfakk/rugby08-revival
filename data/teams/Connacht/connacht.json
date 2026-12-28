@@ -48,7 +48,7 @@
     "121085",
     "156767",
     "157435",
-    "153992",
+    "157438",
     "156854",
     "158266",
     "157440",
@@ -70,10 +70,9 @@
     "157439",
     "157445",
     "156830",
-    "157438",
+    "157436",
     "156872",
-    "156849",
-    "157436"
+    "156849"
    ],
    "primaryStadium": "galway",
    "noKit": true
@@ -158,8 +157,7 @@
     "157433",
     "158289",
     "156849",
-    "157436",
-    "153992"
+    "157436"
    ],
    "enabled": true,
    "primaryStadium": "galway"
@@ -1704,7 +1702,7 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#063426"
     },
     "away": {

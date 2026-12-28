@@ -457,14 +457,13 @@
     "156300",
     "153043",
     "153549",
-    "154967",
+    "145636",
     "154098",
     "153049",
     "153056",
-    "153058",
+    "156217",
     "153059",
-    "154545",
-    "145636"
+    "154545"
    ],
    "primaryStadium": "23",
    "noKit": true
@@ -556,7 +555,7 @@
     "154341",
     "152327",
     "154966",
-    "153058",
+    "156217",
     "154976"
    ],
    "primaryStadium": "23",
@@ -647,7 +646,7 @@
     "146333",
     "153549",
     "154972",
-    "153058"
+    "156217"
    ],
    "primaryStadium": "23"
   },
@@ -995,7 +994,7 @@
     "152498",
     "153175",
     "108942",
-    "156180",
+    "168133",
     "154904",
     "149497",
     "158446",
@@ -1769,13 +1768,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#19146b"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#dfdedf",
      "model3d": {
       "collar": "stand"

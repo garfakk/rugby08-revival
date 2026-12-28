@@ -194,10 +194,10 @@
    "roles": {
     "captain": "157844",
     "viceCaptain": "157174",
-    "longGK": "11168",
-    "shortGK": "11168",
-    "longPunt": "11168",
-    "shortPunt": "11168",
+    "longGK": "157926",
+    "shortGK": "157926",
+    "longPunt": "157926",
+    "shortPunt": "157926",
     "kickoff": "146024"
    },
    "setPlays": {
@@ -216,7 +216,7 @@
     "153848",
     "154089",
     "158006",
-    "11168",
+    "157926",
     "145127",
     "157182",
     "157174",
@@ -228,7 +228,7 @@
     "158047",
     "157922",
     "154057",
-    "157926",
+    "157636",
     "143638",
     "144935",
     "154075",
@@ -246,7 +246,7 @@
     "157456",
     "154206",
     "158053",
-    "157636"
+    "158690"
    ],
    "enabled": true,
    "primaryStadium": "55"
@@ -328,7 +328,8 @@
     "157941",
     "144935",
     "158048",
-    "154077"
+    "154077",
+    "158690"
    ],
    "enabled": true,
    "primaryStadium": "55"
@@ -364,11 +365,11 @@
    "roles": {
     "captain": "154091",
     "viceCaptain": "154078",
-    "longGK": "11168",
-    "shortGK": "11168",
-    "longPunt": "11168",
-    "shortPunt": "11168",
-    "kickoff": "11168"
+    "longGK": "155055",
+    "shortGK": "155055",
+    "longPunt": "155055",
+    "shortPunt": "155055",
+    "kickoff": "155055"
    },
    "setPlays": {
     "left": "",
@@ -386,7 +387,7 @@
     "154078",
     "158173",
     "154057",
-    "11168",
+    "155055",
     "144935",
     "157981",
     "158007",
@@ -398,7 +399,7 @@
     "158054",
     "157969",
     "158006",
-    "155055",
+    "156817",
     "154075",
     "157978",
     "157152",
@@ -419,7 +420,7 @@
     "157982",
     "158040",
     "154089",
-    "156817"
+    "158690"
    ],
    "enabled": true,
    "primaryStadium": "55"
@@ -1618,13 +1619,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#74b2dd"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#9dc4e1"
     }
    },
@@ -1728,11 +1729,11 @@
    "roles": {
     "captain": "",
     "viceCaptain": "",
-    "longGK": "11168",
-    "shortGK": "11168",
-    "longPunt": "11168",
-    "shortPunt": "11168",
-    "kickoff": "11168"
+    "longGK": "157926",
+    "shortGK": "157926",
+    "longPunt": "157926",
+    "shortPunt": "157926",
+    "kickoff": "157926"
    },
    "setPlays": {
     "left": "",
@@ -1750,7 +1751,7 @@
     "157161",
     "157922",
     "154057",
-    "11168",
+    "157926",
     "154085",
     "157250",
     "157178",

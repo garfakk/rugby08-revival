@@ -353,7 +353,7 @@
     "161106",
     "153199",
     "152611",
-    "166985",
+    "162494",
     "156084",
     "166981",
     "166976",
@@ -1770,7 +1770,7 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#e3e3e3",
      "model3d": {
       "collar": "stand"
@@ -1779,7 +1779,7 @@
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#081020"
     }
    },

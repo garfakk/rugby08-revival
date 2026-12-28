@@ -352,7 +352,7 @@
     "156615",
     "156101",
     "157030",
-    "154736",
+    "168136",
     "152800",
     "156109",
     "156730",
@@ -463,7 +463,7 @@
     "157008",
     "152664",
     "153396",
-    "154736",
+    "168136",
     "144851",
     "157030",
     "156795",
@@ -569,7 +569,7 @@
     "157169",
     "153396",
     "155051",
-    "154736",
+    "168136",
     "153077",
     "146251",
     "153073",
@@ -1881,13 +1881,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#023272"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#c4c6c1"
     }
    },

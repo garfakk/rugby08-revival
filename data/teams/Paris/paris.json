@@ -948,7 +948,7 @@
     "101650",
     "156279",
     "156246",
-    "156305",
+    "153627",
     "152721"
    ]
   },
@@ -1203,7 +1203,7 @@
     "141868",
     "11927",
     "154193",
-    "156305",
+    "153627",
     "142358",
     "113877",
     "154200",
@@ -1371,7 +1371,6 @@
     "142347",
     "142353",
     "142336",
-    "142339",
     "142350",
     "142351",
     "142357",
@@ -1790,13 +1789,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#e7377f"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#142543"
     }
    },

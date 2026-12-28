@@ -3505,6 +3505,231 @@
           "https://en.wikipedia.org/wiki/2026_Six_Nations_Championship"
         ]
       }
+    },
+    "2027": {
+      "pads": "modern/pads.png",
+      "posts": "modern/posts.png",
+      "logo": "modern/tournament_logo.png",
+      "logo_frontend": "modern/logo_frontend.png",
+      "pitch_logo": "modern/pitch_logos/pitch_logo_%.png",
+      "template": {
+        "id": "six_nations_2027",
+        "name": "Six Nations 2027",
+        "order": 20.005,
+        "description": "The 2027 championship: the real fixtures, dates and grounds, with each nation's season 2027 squad (or the nearest one in the data). Points: 4 a win, 2 a draw, a bonus point for 4 tries and for losing by 7 or less, 3 more for a Grand Slam.",
+        "season": "2027",
+        "match_type": "six_nations",
+        "variant": "six_nations",
+        "venue": "home",
+        "points": {
+          "win": 4,
+          "draw": 2,
+          "loss": 0,
+          "try_bonus": {
+            "tries": 4
+          },
+          "losing_bonus": {
+            "margin": 7
+          },
+          "grand_slam": 3
+        },
+        "tiebreakers": [
+          "points_diff",
+          "tries_for",
+          "lots"
+        ],
+        "discipline": {
+          "red_ban": [
+            1,
+            3
+          ],
+          "yellow_accumulation": 0,
+          "yellow_ban": 1,
+          "citing_chance": 0.01
+        },
+        "default_options": {
+          "difficulty": "pro",
+          "halftime_length": "5m",
+          "injuries": true,
+          "suspensions": true,
+          "fatigue": true,
+          "cards": true,
+          "sim_variance": 1.0,
+          "injury_rate": 1.0,
+          "injury_duration": 1.0,
+          "law_5022": true,
+          "law_22m": true,
+          "law_penalty_touch": true
+        },
+        "stages": [
+          {
+            "id": "table",
+            "name": "Championship",
+            "kind": "round_robin",
+            "legs": 1,
+            "match_subtype": "none",
+            "group_names": {
+              "A": "Table"
+            },
+            "fixtures": [
+              {
+                "date": "2027-02-05",
+                "time": "20:10",
+                "group": "A",
+                "home": "10003",
+                "away": "10002",
+                "stadium": "aviva_stadium",
+                "venue": "Aviva Stadium, Dublin"
+              },
+              {
+                "date": "2027-02-06",
+                "time": "14:10",
+                "group": "A",
+                "home": "1014",
+                "away": "1007",
+                "stadium": "29",
+                "venue": "Murrayfield Stadium, Edinburgh"
+              },
+              {
+                "date": "2027-02-06",
+                "time": "17:40",
+                "group": "A",
+                "home": "10001",
+                "away": "1022",
+                "stadium": "70",
+                "venue": "Stade de France, Saint-Denis"
+              },
+              {
+                "date": "2027-02-13",
+                "time": "15:10",
+                "group": "A",
+                "home": "1007",
+                "away": "10003",
+                "stadium": "stadio_olimpico",
+                "venue": "Stadio Olimpico, Rome"
+              },
+              {
+                "date": "2027-02-13",
+                "time": "16:40",
+                "group": "A",
+                "home": "1014",
+                "away": "1022",
+                "stadium": "29",
+                "venue": "Murrayfield Stadium, Edinburgh"
+              },
+              {
+                "date": "2027-02-14",
+                "time": "15:10",
+                "group": "A",
+                "home": "10002",
+                "away": "10001",
+                "stadium": "14",
+                "venue": "Twickenham Stadium, London"
+              },
+              {
+                "date": "2027-02-20",
+                "time": "14:10",
+                "group": "A",
+                "home": "1022",
+                "away": "10003",
+                "stadium": "32",
+                "venue": "Millennium Stadium, Cardiff"
+              },
+              {
+                "date": "2027-02-20",
+                "time": "16:40",
+                "group": "A",
+                "home": "10002",
+                "away": "1007",
+                "stadium": "14",
+                "venue": "Twickenham Stadium, London"
+              },
+              {
+                "date": "2027-02-21",
+                "time": "16:10",
+                "group": "A",
+                "home": "10001",
+                "away": "1014",
+                "stadium": "70",
+                "venue": "Stade de France, Saint-Denis"
+              },
+              {
+                "date": "2027-03-05",
+                "time": "20:10",
+                "group": "A",
+                "home": "1014",
+                "away": "10003",
+                "stadium": "29",
+                "venue": "Murrayfield Stadium, Edinburgh"
+              },
+              {
+                "date": "2027-03-06",
+                "time": "15:10",
+                "group": "A",
+                "home": "1007",
+                "away": "10001",
+                "stadium": "stadio_olimpico",
+                "venue": "Stadio Olimpico, Rome"
+              },
+              {
+                "date": "2027-03-06",
+                "time": "16:40",
+                "group": "A",
+                "home": "1022",
+                "away": "10002",
+                "stadium": "32",
+                "venue": "Millennium Stadium, Cardiff"
+              },
+              {
+                "date": "2027-03-13",
+                "time": "15:10",
+                "group": "A",
+                "home": "1007",
+                "away": "1022",
+                "stadium": "stadio_olimpico",
+                "venue": "Stadio Olimpico, Rome"
+              },
+              {
+                "date": "2027-03-13",
+                "time": "16:40",
+                "group": "A",
+                "home": "10002",
+                "away": "1014",
+                "stadium": "14",
+                "venue": "Twickenham Stadium, London"
+              },
+              {
+                "date": "2027-03-13",
+                "time": "20:10",
+                "group": "A",
+                "home": "10003",
+                "away": "10001",
+                "stadium": "aviva_stadium",
+                "venue": "Aviva Stadium, Dublin"
+              }
+            ]
+          }
+        ],
+        "participants": {
+          "default": {
+            "table": {
+              "A": [
+                "10001",
+                "10003",
+                "1007",
+                "1014",
+                "10002",
+                "1022"
+              ]
+            }
+          }
+        },
+        "_sources": [
+          "https://en.wikipedia.org/wiki/2027_Six_Nations_Championship",
+          "https://allianzstadiumtwickenham.com/guinness-six-nations",
+          "https://thebierkeller.com/when-does-the-six-nations-start/"
+        ]
+      }
     }
   },
   "trophy": {

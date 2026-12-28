@@ -894,7 +894,7 @@
     "157181",
     "156598",
     "153954",
-    "145606",
+    "156610",
     "156812",
     "142785",
     "157808",
@@ -902,7 +902,7 @@
     "157656",
     "157146",
     "146160",
-    "156610",
+    "157643",
     "146145",
     "156549",
     "154261",
@@ -918,8 +918,7 @@
     "157580",
     "157870",
     "157578",
-    "156835",
-    "157643"
+    "156835"
    ],
    "primaryStadium": "swansea",
    "noKit": true
@@ -1796,13 +1795,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#111211"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#c4c4c4"
     }
    },

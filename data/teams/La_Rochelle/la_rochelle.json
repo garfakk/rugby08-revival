@@ -81,19 +81,18 @@
     "155108",
     "153055",
     "155090",
-    "150436",
+    "153579",
     "155111",
     "155112",
     "155095",
     "155077",
     "146329",
     "150452",
-    "150443",
+    "155084",
     "155082",
     "150453",
     "155103",
-    "155093",
-    "153579"
+    "155093"
    ],
    "primaryStadium": "stade_marcel_deflandre"
   },
@@ -177,7 +176,7 @@
     "154867",
     "156381",
     "156256",
-    "167003",
+    "154905",
     "152974",
     "153223",
     "167035",
@@ -1444,7 +1443,7 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#080808",
      "model3d": {
       "collar": "stand"
@@ -1453,7 +1452,7 @@
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#e9bf02",
      "model3d": {
       "collar": "stand"

@@ -248,7 +248,7 @@
     "158009",
     "157621",
     "157908",
-    "155903",
+    "160654",
     "156457",
     "157693",
     "157982",
@@ -1688,13 +1688,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#09267a"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#372a2c"
     }
    },

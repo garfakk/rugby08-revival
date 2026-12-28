@@ -81,7 +81,7 @@
   "2089": [{"primary": "#cf2030", "secondary": "#1c1c1f"}],
   "10179": [{"primary": "#2f60b8", "secondary": "#f0f0ec"}],
   "10201": [{"primary": "#1a2b58", "secondary": "#cb2d30"}],
-  "10102": [{"primary": "#24449f", "secondary": "#ef6fae"}],
+  "10102": [{"primary": "#24449f", "secondary": "#ef6fae", "crowd": "secondary"}],
   "2086": [{"primary": "#14603f", "secondary": "#f0f0ec"}],
   "2030": [{"primary": "#cf2030", "secondary": "#f5c51d"}],
   "10163": [{"primary": "#1c1c1f", "secondary": "#f0f0ec"}],

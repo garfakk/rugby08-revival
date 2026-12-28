@@ -457,8 +457,7 @@
     "154523",
     "144828",
     "153591",
-    "154525",
-    "154515"
+    "154525"
    ],
    "primaryStadium": "68"
   },
@@ -996,7 +995,7 @@
     "154335",
     "110021",
     "153810",
-    "154515",
+    "143488",
     "156378",
     "154532",
     "155049"
@@ -1740,7 +1739,7 @@
     "153556",
     "156246",
     "145719",
-    "154515",
+    "143488",
     "144949",
     "154521",
     "153810",
@@ -1770,13 +1769,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#a00915"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#e0dfe0"
     }
    },

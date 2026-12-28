@@ -76,7 +76,7 @@
     "156793",
     "154540",
     "120415",
-    "143341",
+    "157513",
     "142976",
     "143797",
     "118703",
@@ -92,7 +92,7 @@
     "129510",
     "156403",
     "157335",
-    "157513",
+    "156841",
     "156894",
     "157515",
     "157510",
@@ -110,8 +110,7 @@
     "158229",
     "158257",
     "157339",
-    "156163",
-    "156841"
+    "168130"
    ],
    "enabled": true,
    "primaryStadium": "75",
@@ -219,7 +218,7 @@
     "157339",
     "158230",
     "157515",
-    "156163",
+    "168130",
     "158229",
     "156683",
     "158228",
@@ -2085,7 +2084,7 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#192e56",
      "shirtName": {
       "area": [
@@ -2100,7 +2099,7 @@
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#0594b0",
      "shirtName": {
       "area": [

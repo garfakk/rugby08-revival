@@ -479,13 +479,13 @@
     "home": {
      "frontKitFile": "kits_2017/home_front.webp",
      "backKitFile": "kits_2017/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2017/home_preview.png",
      "color": "#4e060b"
     },
     "away": {
      "frontKitFile": "kits_2017/away_front.webp",
      "backKitFile": "kits_2017/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2017/away_preview.png",
      "color": "#431b35"
     }
    },
@@ -702,7 +702,7 @@
     "144382",
     "144808",
     "142353",
-    "156220",
+    "154325",
     "158371",
     "152897",
     "114310",
@@ -774,7 +774,7 @@
     "145406",
     "153648",
     "153085",
-    "156220",
+    "154325",
     "144781",
     "152776",
     "154419",
@@ -989,7 +989,6 @@
     "152890",
     "153639",
     "153640",
-    "153122",
     "152893",
     "153144",
     "153641",
@@ -1629,13 +1628,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#490826"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#deddde"
     }
    },

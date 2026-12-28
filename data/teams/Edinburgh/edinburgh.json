@@ -204,7 +204,7 @@
     "away": {
      "frontKitFile": "kits_2017/away_front.webp",
      "backKitFile": "kits_2017/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2017/away_preview.png",
      "color": "#b40000",
      "model3d": {
       "collar": "stand"
@@ -1103,7 +1103,8 @@
     "153154",
     "156548",
     "157395",
-    "160507"
+    "160507",
+    "168140"
    ],
    "primaryStadium": "29",
    "noKit": true
@@ -1170,7 +1171,7 @@
     "142524",
     "153018",
     "157541",
-    "143177",
+    "148223",
     "156083",
     "143781",
     "157510",
@@ -1182,10 +1183,10 @@
     "156582",
     "158993",
     "157076",
-    "158987",
+    "160061",
     "157472",
     "156141",
-    "148223",
+    "163675",
     "158988",
     "153272",
     "153153",
@@ -1590,7 +1591,8 @@
     "144621",
     "152792",
     "144816",
-    "153291"
+    "153291",
+    "168140"
    ],
    "primaryStadium": "29",
    "noKit": true
@@ -1801,13 +1803,13 @@
     "home": {
      "frontKitFile": "kits_2027/home_front.webp",
      "backKitFile": "kits_2027/home_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/home_preview.png",
      "color": "#151d26"
     },
     "away": {
      "frontKitFile": "kits_2027/away_front.webp",
      "backKitFile": "kits_2027/away_back.webp",
-     "previewFile": "",
+     "previewFile": "kits_2027/away_preview.png",
      "color": "#aaa7ab"
     }
    },
