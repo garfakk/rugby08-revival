@@ -272,7 +272,7 @@ class SquadEditorScreen(Screen):
         card = Card()
         card.setFixedWidth(SIDE_PANEL_WIDTH)
         v = QVBoxLayout(card)
-        v.setContentsMargins(SIDE_PANEL_MARGIN, 14, SIDE_PANEL_MARGIN, 14)
+        v.setContentsMargins(SIDE_PANEL_MARGIN, 12, SIDE_PANEL_MARGIN, 12)
         v.setSpacing(6)
         self._side_layout = v
 
@@ -398,11 +398,11 @@ class SquadEditorScreen(Screen):
             for chip in self.sub_chips.values():
                 chip.setMinimumWidth((700 if small else 1050) // len(self.sub_chips))
             side = 16 if small else 60
-            self._body_layout.setContentsMargins(side, 10 if small else 20, side, 10 if small else 16)
+            self._body_layout.setContentsMargins(side, 6 if small else 20, side, 6 if small else 16)
             self._body_layout.setSpacing(16 if small else 24)
             # attribute rows down to 24 px (stat_compare's bar sits 18 px down)
             self.stats.setMinimumHeight(240 if small else 330)
-            self._sheet_layout.setContentsMargins(20, 10 if small else 16, 20, 10 if small else 16)
+            self._sheet_layout.setContentsMargins(20, 8 if small else 16, 20, 8 if small else 16)
             self._sheet_layout.setSpacing(3 if small else 6)
             self._rule_layout.setContentsMargins(0, 0 if small else 4, 0, 0 if small else 6)
         if hasattr(self, "_roles_slide"):
